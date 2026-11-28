@@ -1,0 +1,80 @@
+{
+  "id": "flourishing-south",
+  "slug": "flourishing-south",
+  "title": "The Flourishing South",
+  "type": "Region",
+  "category": "world",
+  "subcategory": "regions",
+  "summary": "Home to roughly seven Sovereign States bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries.",
+  "aliases": [
+    "Flourishing South",
+    "Southern Regions"
+  ],
+  "tags": [
+    "region"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Region",
+      "value": "Southern Mystheia"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[sovereigns|Sovereigns]]"
+    },
+    {
+      "label": "Predominant people",
+      "value": "[[humans|Humans]]"
+    },
+    {
+      "label": "Notable minority",
+      "value": "[[diamachs|Diamachs]]"
+    },
+    {
+      "label": "Ambrosial concentration",
+      "value": "Aurora Mountain"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Home to roughly seven [[sovereign-states|Sovereign States]] bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. Final state names remain open; working tradition labels are recorded below."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "sovereign-states",
+    "diamach-republic",
+    "sovereigns",
+    "humans",
+    "diamachs",
+    "mystheia",
+    "ambrosial-concentrations",
+    "regional-latticecraft"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "mystheia"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "humans"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "diamachs"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

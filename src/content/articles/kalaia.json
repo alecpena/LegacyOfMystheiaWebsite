@@ -1,0 +1,111 @@
+{
+  "id": "kalaia",
+  "slug": "kalaia",
+  "title": "Kalaia",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "The distinct humanoid race and dominant people of the Unforgiving West, known to outsiders as Wildfolks and organized into four clans.",
+  "aliases": [
+    "Wildfolks",
+    "Wildfolk",
+    "Kalaia (Wildfolks)"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (distinct humanoid race)"
+    },
+    {
+      "label": "Also known as",
+      "value": "Wildfolks (human-facing exonym)"
+    },
+    {
+      "label": "Name status",
+      "value": "Kalaia is a provisional endonym"
+    },
+    {
+      "label": "Homeland",
+      "value": "[[unforgiving-west|The Unforgiving West]]"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[freefolks|Freefolks]]"
+    },
+    {
+      "label": "Clans",
+      "value": "Coastal, Desert, Forest, Steppe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Distinct humanoid race and dominant people of the West. **Wildfolks** is the human-facing exonym; **Kalaia** is the provisional endonym, inspired by Filipino *laya* and *kalayaan*; in-world etymology is undeveloped. Individual and adjectival forms are not standardized. Proud hunting and warrior traditions: sustenance, prestige, competition, tradition, [[ambrosia|Ambrosia]] collection, and protection."
+        }
+      ]
+    },
+    {
+      "id": "the-four-kalaia-clans",
+      "heading": "The four Kalaia Clans",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Clans (not tribes) are grouped by ancestral homeland and biome, and share one race and ancestry."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Coastal.** beaches, rivers, and a vast central delta.",
+            "**Desert.** oasis network; largest oasis fed by underground channels rich in Ambrosia; [[ambrosial-arts|Ambrosial Arts]] let them move through sand.",
+            "**Forest.** lives atop tall trees; concealed principal settlement amid predator territory; uses [[orichalcum|Orichalcum]]-based [[latticecraft|Lattices]].",
+            "**Steppe.** nomadic, rides horse-like creatures, hunts bison-like creatures and plains predators."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biology-and-history",
+      "heading": "Biology and history",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Unusual biology gives strong adaptability to their biomes, associated with Ambrosia around Clear Lake; the mechanism is open. Do not assign fixed per-clan traits or quantified advantages. Biological affinity is not the same as learned Ambrosial Arts. History: unified empire → collapse (cause open) → Age of Warring Clans (Ambrosial Arts used in war) → relative peace with competitions instead of open war. They welcome human settlers; some live among humans."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "unforgiving-west",
+    "freefolks",
+    "arohani",
+    "humans",
+    "orichalcum",
+    "ambrosial-concentrations"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "unforgiving-west"
+    },
+    {
+      "type": "member_of",
+      "target": "freefolks"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

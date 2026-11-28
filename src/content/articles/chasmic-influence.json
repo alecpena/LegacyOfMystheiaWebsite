@@ -1,0 +1,113 @@
+{
+  "id": "chasmic-influence",
+  "slug": "chasmic-influence",
+  "title": "Chasmic Influence",
+  "type": "Phenomenon",
+  "category": "cosmology",
+  "subcategory": "nether",
+  "summary": "A five-stage scale for describing how far Chasmic influence has spread through a place, and how each region responds.",
+  "aliases": [
+    "Tainted",
+    "Blighted",
+    "Infested",
+    "Corrupted",
+    "Abyssal"
+  ],
+  "tags": [
+    "phenomenon"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "five-stage-scale",
+      "heading": "Five-stage scale",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Tainted → Blighted → Infested → Corrupted → Abyssal."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "label": "Tainted",
+              "text": "Subtle early influence; sickness, strange behavior, minor anomalies."
+            },
+            {
+              "label": "Blighted",
+              "text": "Visible damage and mutation; hostile growth, illness, declining stability."
+            },
+            {
+              "label": "Infested",
+              "text": "Creatures established and spreading; nests, incursions, danger to settlements."
+            },
+            {
+              "label": "Corrupted",
+              "text": "Extensive alien transformation of the environment; persistent distortion."
+            },
+            {
+              "label": "Abyssal",
+              "text": "Extreme influence near strongholds or entrances; powerful entities."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dimensions-of-influence",
+      "heading": "Dimensions of influence",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Environmental (soil, water, air, contamination), biological (mutation, illness), ecological (collapsed food chains, invasive species, alien ecosystems), medical/psychological (needs careful definition), and geographical (altered caves, new openings)."
+        }
+      ]
+    },
+    {
+      "id": "reclamation",
+      "heading": "Reclamation",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "More than killing monsters: map the zone, remove or contain entities, seal or neutralize sources, treat contamination and the exposed, restore habitats, then monitor for recurrence. May be costly, partial, or impossible."
+        }
+      ]
+    },
+    {
+      "id": "regional-responses",
+      "heading": "Regional responses",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**South response.** Organized military response, engineering, containment infrastructure, medicine.",
+            "**West response.** Local knowledge, mobility, hunting, salvage, improvised barriers.",
+            "**East response.** Ecological recovery, living systems, medicine. Communities may disagree on restoring, isolating, or destroying a site.",
+            "**North response.** Constant exposure and specialized containment. [[requiemzirkel|Requiemzirkel]] may exploit affected sites; imperial institutions may use or restrict findings.",
+            "**Central Lands response.** Displaced people, trade disruption, refugees, mercenaries, and disputes over responsibility."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "chasmics",
+    "nether-realm",
+    "miasma",
+    "flourishing-south",
+    "unforgiving-west",
+    "pristine-east",
+    "ominous-north",
+    "central-lands"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

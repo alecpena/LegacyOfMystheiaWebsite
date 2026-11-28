@@ -1,0 +1,61 @@
+{
+  "id": "central-lands",
+  "slug": "central-lands",
+  "title": "The Central Lands",
+  "type": "Region",
+  "category": "world",
+  "subcategory": "territories",
+  "summary": "A crossroads where the four regions meet. No single power controls them and no single culture dominates. Trade languages, hybrid cuisine, architecture, mixed religion, and independent institutions are possible.",
+  "aliases": [
+    "Central Lands"
+  ],
+  "tags": [
+    "region"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Crossroads where the four regions meet"
+    },
+    {
+      "label": "Status",
+      "value": "Not an official fifth region"
+    },
+    {
+      "label": "Control",
+      "value": "No single power controls them"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A crossroads where the four regions meet. No single power controls them and no single culture dominates. Trade languages, hybrid cuisine, architecture, mixed religion, and independent institutions are possible."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "mystheia",
+    "cultural-blending",
+    "flourishing-south",
+    "unforgiving-west",
+    "pristine-east",
+    "ominous-north"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "mystheia"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

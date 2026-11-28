@@ -1,0 +1,61 @@
+{
+  "id": "sovereigns",
+  "slug": "sovereigns",
+  "title": "Sovereigns",
+  "type": "Regional identity",
+  "category": "factions",
+  "subcategory": "identities",
+  "summary": "Broad Southern identity tied to the Sovereign States. Includes nobles, soldiers, artisans, scholars, farmers, and citizens.",
+  "aliases": [
+    "Sovereign"
+  ],
+  "tags": [
+    "regional-identity"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Regional collective identity"
+    },
+    {
+      "label": "Region",
+      "value": "[[flourishing-south|The Flourishing South]]"
+    },
+    {
+      "label": "Associated peoples",
+      "value": "[[humans|Humans]], [[diamachs|Diamachs]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Broad Southern identity tied to the [[sovereign-states|Sovereign States]]. Includes nobles, soldiers, artisans, scholars, farmers, and citizens."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "flourishing-south",
+    "sovereign-states",
+    "humans",
+    "diamachs",
+    "identities"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "flourishing-south"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

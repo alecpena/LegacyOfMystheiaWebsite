@@ -1,0 +1,79 @@
+{
+  "id": "cultural-blending",
+  "slug": "cultural-blending",
+  "title": "Cultural Blending",
+  "type": "Concept",
+  "category": "peoples",
+  "subcategory": "overview",
+  "summary": "Dominant culture is not set by the people forming the largest group. A mostly Kalaia settlement may be culturally Southern, and a human-majority one culturally Western.",
+  "aliases": [
+    "Cultural zones"
+  ],
+  "tags": [
+    "concept"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Dominant culture is not set by the people forming the largest group. A mostly [[kalaia|Kalaia]] settlement may be culturally Southern, and a human-majority one culturally Western."
+        }
+      ]
+    },
+    {
+      "id": "five-dimensions",
+      "heading": "Five dimensions",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Language, institutions and law, traditions, architecture, and self-identification. They may point in different directions."
+        }
+      ]
+    },
+    {
+      "id": "zones-of-blending",
+      "heading": "Zones of blending",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Heartland.** Deeply rooted, relatively homogeneous.",
+            "**Inner Border.** First clear signs of neighboring influence; local culture remains dominant.",
+            "**Outer Border.** Established hybrid communities and shared customs.",
+            "**Crossroads.** Multicultural, commercial, adaptive, with no single dominant culture. [[central-lands|The Central Lands]] are the major example.",
+            "**Frontier.** Weak institutions and survival-oriented practice; may form entirely new local cultures."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-blending-happens",
+      "heading": "How blending happens",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Trade and work, migration and intermarriage, conflict and annexation, education and worship, and mutual dependency. A practice adopted out of necessity may become a local tradition that no source community fully claims."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "peoples-of-mystheia",
+    "central-lands",
+    "mystheia"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

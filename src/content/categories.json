@@ -1,0 +1,75 @@
+{
+  "categories": [
+    {
+      "id": "world",
+      "title": "The World",
+      "icon": "compass",
+      "description": "The island of Mystheia, its four regions, the Central Lands and the territories beyond.",
+      "subcategories": [
+        { "id": "island", "title": "The Island" },
+        { "id": "regions", "title": "Regions" },
+        { "id": "territories", "title": "Territories and States" }
+      ]
+    },
+    {
+      "id": "peoples",
+      "title": "Peoples",
+      "icon": "users",
+      "description": "The peoples of Mystheia and how culture, ancestry and region interweave.",
+      "subcategories": [
+        { "id": "overview", "title": "Overview" },
+        { "id": "peoples", "title": "The Peoples" }
+      ]
+    },
+    {
+      "id": "factions",
+      "title": "Factions and Organizations",
+      "icon": "flag",
+      "description": "Regional identities, orders, and the independent organizations of Mystheia.",
+      "subcategories": [
+        { "id": "identities", "title": "Regional Identities" },
+        { "id": "groups", "title": "Groups and Orders" },
+        { "id": "organizations", "title": "Organizations" }
+      ]
+    },
+    {
+      "id": "arts",
+      "title": "Arts and Technologies",
+      "icon": "sparkles",
+      "description": "Ambrosia, Nectar and Ichor, and the disciplines, materials and devices built on them.",
+      "subcategories": [
+        { "id": "ambrosial", "title": "Ambrosia and Ambrosial Arts" },
+        { "id": "nectarial", "title": "Nectar and Nectarial Arts" },
+        { "id": "ichorial", "title": "Ichor and Ichorial Arts" }
+      ]
+    },
+    {
+      "id": "history",
+      "title": "History",
+      "icon": "scroll",
+      "description": "Eras, events and the long past of Mystheia.",
+      "subcategories": [{ "id": "overview", "title": "Overview" }]
+    },
+    {
+      "id": "cosmology",
+      "title": "Cosmology and the Unnatural",
+      "icon": "moon",
+      "description": "The realms of light and shadow, the Chasmics, and the phenomena that follow them.",
+      "subcategories": [{ "id": "nether", "title": "The Nether Realm" }]
+    },
+    {
+      "id": "characters",
+      "title": "Characters",
+      "icon": "user",
+      "description": "Biographies, affiliations and relationships. Planned; no canon-approved entries yet.",
+      "subcategories": [{ "id": "directory", "title": "Directory" }]
+    },
+    {
+      "id": "stories",
+      "title": "Stories and Media",
+      "icon": "book",
+      "description": "Published stories, illustrations and reading order. Planned for a later release.",
+      "subcategories": [{ "id": "published", "title": "Published Works" }]
+    }
+  ]
+}

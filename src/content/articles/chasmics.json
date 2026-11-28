@@ -1,0 +1,118 @@
+{
+  "id": "chasmics",
+  "slug": "chasmics",
+  "title": "Chasmics",
+  "type": "Entity",
+  "category": "cosmology",
+  "subcategory": "nether",
+  "summary": "Eldritch, alien beings from the Void/Nether, with bodies and forms unlike native life. They consume energy and matter and are tied to evolution, mutation, and directed, purposeful adaptation.",
+  "aliases": [
+    "Chasmic",
+    "The Infected",
+    "Infected"
+  ],
+  "tags": [
+    "entity"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Beings of the Nether Realm"
+    },
+    {
+      "label": "Origin",
+      "value": "[[nether-realm|The Nether Realm]]"
+    },
+    {
+      "label": "Feed on",
+      "value": "Ambrosia"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Eldritch, alien beings from the Void/Nether, with bodies and forms unlike native life. They consume energy and matter and are tied to evolution, mutation, and directed, purposeful adaptation. Their influence can transform places as well as produce monsters. Their mechanism differs from ordinary [[latticecraft|Latticecraft]]. They feed on [[ambrosia|Ambrosia]] as part of their nature and first emerged in ancient times."
+        }
+      ]
+    },
+    {
+      "id": "categories",
+      "heading": "Categories",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Descriptive, not self-designations: **true/originating Chasmics**, **Chasmic-infested** beings (another people's members invaded or altered), and **half-Chasmics** (native and Chasmic traits integrated). Agency and continuity of identity are open. v7.5 note: Naming Bible v3.11 calls beings of other peoples corrupted into half-Chasmics by mutation **the Infected** (or Corrupted), which merges the infested and half-Chasmic categories."
+        }
+      ]
+    },
+    {
+      "id": "the-three-divisions",
+      "heading": "The three divisions",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Named for the parts of a shadow; kinds, not ranks. Each is an **origin** with an oldest rendering: **Umvraea** (the common word is **Umbral**), **Penumvraea** (**Penumbral**), and **Antumvraea** (**Antumbral**). v7.6 reading, proposed: the Physical Realm holds abstract concepts, living beings, and matter, and each division is the shadow of one. **Umbral**: horrors of concepts, abstract shadows; the darkest, proud, with a god complex. **Penumbral**: horrors of living things, the shadows of anything that has life. **Antumbral**: horrors of non-living things, the shadows of anything material or any object. Word history: the peoples had no word for what came out of the dark, so they named darkness after the beings in it; ordinary words like *umbra* are worn-down Chasmic words (*Umvraea* became *Umbral*)."
+        }
+      ]
+    },
+    {
+      "id": "depth-and-mortal-tiers",
+      "heading": "Depth and mortal tiers",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Depth** is accumulated power, meaning how much Ambrosia a Chasmic has consumed. The oldest renderings are **Tenevraea**, **Vathyraea**, and **Avysraea**, which mortals turned into **Tenebral**, **Bathyal**, and **Abyssal**; they replace Rimward and Deep. These are mortal words, not geography: Chasmics do not necessarily live in any deep, and *Abyssal* is simply what *Avysraea* became. Depth is a status, not a class. A Chasmic rises by consuming Ambrosia and returns weaker if it dies, and depth is independent of origin, so a well-fed Antumvraean can outclass an Umvraean. Mortals classify Chasmics by how far their understanding reaches: **the Named**, **the Storied**, **the Unspoken**. The two views do not always match: a Tenebral Chasmic that devoured a city may be Storied, while an Abyssal one that surfaced once may survive only as Named, and some Abyssal Chasmics may never have surfaced. An Unspoken Chasmic's true name can only be approximated, so every people's records disagree."
+        }
+      ]
+    },
+    {
+      "id": "origins-and-appetite",
+      "heading": "Origins and appetite",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Origin shapes how a Chasmic feeds, like a gradient of scarcity. **Umvraeans** are the most carnivorous: they mostly consume other Chasmics to gain Ambrosia while also taking stray Ambrosia, which eases competition among themselves. **Penumvraeans** feed both ways, mainly to survive either way: omnivorous. **Antumvraeans** are the most herbivorous: the relative abundance of Ambrosia on Antumvraea means they rarely feed on other Chasmics and mostly take the Ambrosia that [[ichor|Ichor]] brings. Over time Umvraeans hunt Penumvraeans and Antumvraeans to absorb their Ambrosia. Appetite does not set power: an Antumvraean that has accumulated enough Ambrosia can outclass an Umvraean, as an elephant, the apex prey, is not easily brought down by a tiger, the apex predator."
+        }
+      ]
+    },
+    {
+      "id": "the-infected",
+      "heading": "The Infected",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Infection occurs when [[miasma|Miasma]] meets [[nectar|Nectar]], and it can spread as contagion. Outcomes range widely: some Infected become mindless, like Chasmics; some become horrific but remain aware; and a rare few reach a symbiosis in which the person gains new power while still being themselves. What decides the outcome is deliberately open. Some infections are reversible by severing the Miasma, while those permanently fused can no longer be cured. The Naming Bible calls beings of other peoples changed this way **the Infected** (or Corrupted) and records which origin touched them."
+        }
+      ],
+      "spoilerLevel": "minor"
+    }
+  ],
+  "relatedEntryIds": [
+    "nether-realm",
+    "chasmic-influence",
+    "miasma",
+    "exalted",
+    "ambrosia"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "nether-realm"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

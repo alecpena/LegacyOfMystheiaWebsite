@@ -1,0 +1,115 @@
+{
+  "id": "diamachs",
+  "slug": "diamachs",
+  "title": "Diamachs",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "Artificial, humanoid, semi-automaton beings (name from diamond + machines), conceptually akin to sophisticated synthetic beings. Master builders and Artificers, especially in mountains; associated with the South.",
+  "aliases": [
+    "Diamach",
+    "Synthids"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (artificial, humanoid, semi-automaton)"
+    },
+    {
+      "label": "Region",
+      "value": "[[flourishing-south|The Flourishing South]]"
+    },
+    {
+      "label": "State",
+      "value": "[[diamach-republic|The Diamach Republic]]"
+    },
+    {
+      "label": "Known for",
+      "value": "Master builders and Artificers"
+    },
+    {
+      "label": "Name",
+      "value": "From “diamond” and “machines”"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Artificial, humanoid, semi-automaton beings (name from *diamond* + *machines*), conceptually akin to sophisticated synthetic beings. Master builders and Artificers, especially in mountains; associated with the South. They are persons, not mindless constructs. Do not rely heavily on [[ambrosia|Ambrosia]], though that does not mean they cannot use it. Their origin history is recorded below; reproduction and material composition remain open."
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "heading": "History",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Diamachs began with the peoples' attempts to build autonomous machines. When those makers learned to harness Ambrosia, the first golems followed, then mechanical bodies, and at last Diamachs with consciousness. The **Diamach-Human Wars** broke out across the South, and the Diamachs took the Aurora Mountains and their vast reserves of Ambrosia ore. A treaty eventually ended the war."
+        }
+      ]
+    },
+    {
+      "id": "the-mirror-of-the-exalted",
+      "heading": "The mirror of the Exalted",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Diamachs were the peoples' attempt to replicate the [[exalted|Exalted]], beings who harness Ambrosia directly. Proposal: Diamach manufacturing designations began as imitations of the Exalted's Generation and Series marks. The vocabularies stay apart: Diamachs are *refined*, while Exalted are *kindled*."
+        }
+      ]
+    },
+    {
+      "id": "philosophies",
+      "heading": "Philosophies",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A spectrum of attitudes toward upgrades and the body, not separate races."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Synthids** (one extreme): aesthetic upgrades and optimization toward nanolattices and a near-digital, hive-mind path; hate scratches, tarnish, and dents; favour force shields, laser-like weapons, and drones; look alike by following trends; high-end upgrades also signal wealth.",
+            "**Emethysts** (the majority): upgrade “just right” while keeping their identity; not all can afford high-end upgrades, but enough to avoid the Gearpunk look. Name from the golem's animating word *emet*, “truth,” echoing *amethyst*.",
+            "**Gearpunks** (the other extreme): preserve what they value, change parts only when necessary, prize individuality, unafraid of damage, asymmetrical silhouettes; some by conviction, some by necessity."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "diamach-republic",
+    "flourishing-south",
+    "exalted",
+    "ambrosial-arts",
+    "humans"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "flourishing-south"
+    },
+    {
+      "type": "part_of",
+      "target": "diamach-republic"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

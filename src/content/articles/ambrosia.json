@@ -1,0 +1,114 @@
+{
+  "id": "ambrosia",
+  "slug": "ambrosia",
+  "title": "Ambrosia",
+  "type": "Substance",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "A primordial essence present throughout Mystheia and underlying its supernatural phenomena. It can be gathered, stored, transferred, routed, and brought into interaction through compatible materials.",
+  "aliases": [
+    "Veyra"
+  ],
+  "tags": [
+    "substance"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Fundamental force (energy)"
+    },
+    {
+      "label": "Domain",
+      "value": "The world"
+    },
+    {
+      "label": "Associated discipline",
+      "value": "[[ambrosial-arts|Ambrosial Arts]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A primordial essence present throughout [[mystheia|Mystheia]] and underlying its supernatural phenomena. It can be gathered, stored, transferred, routed, and brought into interaction through compatible materials. Abundance and behavior vary by place. Not simply electricity, heat, or any familiar phenomenon; its ultimate nature and origin remain mysterious."
+        }
+      ]
+    },
+    {
+      "id": "core-principle",
+      "heading": "Core principle",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "callout",
+          "title": "Core principle",
+          "tone": "principle",
+          "text": "Ambrosia supplies energy; the [[latticecraft|Lattice]] establishes the interaction; materials determine how the interaction manifests."
+        }
+      ]
+    },
+    {
+      "id": "the-three-fundamental-forces",
+      "heading": "The three fundamental forces",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Ambrosia** is the fundamental energy, **Nectar** the fundamental life force, and **Ichor** the fundamental ethereal force, like a soul or spirit. In this universe all three are fundamental: they always exist. They are independent, so anyone can harness Ambrosia or [[nectar|Nectar]] without caring about the other two, and [[ichor|Ichor]] stands on its own rather than existing only to counter the others."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Foundation",
+            "Fundamental force",
+            "Domain",
+            "Arts"
+          ],
+          "rows": [
+            [
+              "**Ambrosia**",
+              "Energy",
+              "World",
+              "[[ambrosial-arts|Ambrosial Arts]]"
+            ],
+            [
+              "**Nectar**",
+              "Life force",
+              "Flesh",
+              "[[nectarial-arts|Nectarial Arts]]"
+            ],
+            [
+              "**Ichor**",
+              "Ethereal force (the soul, for now)",
+              "Spirit",
+              "[[ichorial-arts|Ichorial Arts]]"
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ambrosial-arts",
+    "ambrosial-concentrations",
+    "latticecraft",
+    "orichalcum",
+    "nectar",
+    "ichor"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "ambrosial-arts"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

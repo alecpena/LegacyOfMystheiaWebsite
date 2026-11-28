@@ -1,0 +1,148 @@
+{
+  "id": "identities",
+  "slug": "identities",
+  "title": "Identities and Affiliations",
+  "type": "Overview",
+  "category": "factions",
+  "subcategory": "identities",
+  "summary": "A person holds many identities at once. Regional labels are cultural and geographic, not species, governments or moral alignments.",
+  "aliases": [
+    "Regional identities",
+    "Exonyms and endonyms"
+  ],
+  "tags": [
+    "overview"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "working-classifications",
+      "heading": "Working classifications",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Designation",
+            "Working classification",
+            "Basis"
+          ],
+          "rows": [
+            [
+              "[[sovereigns|Sovereigns]]",
+              "Regional collective identity",
+              "Cultural, geographical, and civic belonging associated with the South"
+            ],
+            [
+              "[[freefolks|Freefolks]]",
+              "Regional collective identity",
+              "Western identity emphasizing independence and freedom; embraced by Westerners themselves"
+            ],
+            [
+              "[[imperials|Imperials]]",
+              "Regional collective identity",
+              "Northern identity associated with the [[ominous-north|Ominous North]] and its political-cultural sphere"
+            ],
+            [
+              "[[verdants|Verdants]]",
+              "Regional collective identity",
+              "Eastern identity associated with the [[pristine-east|Pristine East]] and its peoples and traditions"
+            ],
+            [
+              "[[gnostics|Gnostics]]",
+              "Cross-racial capability and tradition",
+              "Access to [[ichor|Ichor]] and [[ichorial-arts|Ichorial Arts]]; mostly isolationist; respect [[nectar|Nectar]], let [[ambrosia|Ambrosia]] be, and focus on Ichor"
+            ],
+            [
+              "[[exalted|Exalted]]",
+              "Order (not a people)",
+              "Created, selected, or recruited individuals who become living [[latticecraft|Lattices]]; grouped by Generation"
+            ],
+            [
+              "[[chasmics|Chasmics]]",
+              "People of Nether origin",
+              "Shadows of things in the world; feed on Ambrosia; can corrupt others into the Infected"
+            ],
+            [
+              "[[draconoblesse|Draconoblesse]]",
+              "People and cross-racial bloodline",
+              "The original dragonborn people and those with their ancestry; [[syzygy|Syzygy]] combines their Nectar with Ambrosia"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "layers-of-identity",
+      "heading": "Layers of identity",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Record separately: people/ancestry; clan or community; regional identity; political affiliation; cultural upbringing; occupation; personal allegiance. They can overlap or diverge."
+        }
+      ]
+    },
+    {
+      "id": "identity-and-affiliation",
+      "heading": "Identity and affiliation",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Regional identity says where someone belongs culturally; affiliation says whom they serve. The four regional identities are not organizations, and Gnostics are not one institution."
+        }
+      ]
+    },
+    {
+      "id": "overlapping-categories",
+      "heading": "Overlapping categories",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A person can have a regional identity and also be Gnostic, Draconoblesse-blooded, Chasmic-infested, or a member of another exceptional category. These do not replace racial, cultural, or regional identity."
+        }
+      ]
+    },
+    {
+      "id": "exonyms-endonyms-and-scholarly-terms",
+      "heading": "Exonyms, endonyms and scholarly terms",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Endonym**: a people's own name. **Exonym**: an outsider's name. **Scholarly designation**: a standardized classification term. **Demonym**: inhabitant of a place. **Ethnonym**: name of a people-based group. One people may have several exonyms; some may be neutral, affectionate, archaic, or derogatory."
+        }
+      ]
+    },
+    {
+      "id": "current-naming-status",
+      "heading": "Current naming status",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[[kalaia|Wildfolks]], [[arohani|Islandfolks]], Forestmen, and Spiritkind are treated as human-facing exonyms or broad outsider classifications. Provisional endonyms: Kalaia, Arohani, [[xoyari|Xoyari]], [[porceelie|Porceelies]]. [[wights|Wight]] is an established condition that can affect any people; whether it is also used as a population label or outsider classification is open."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "sovereigns",
+    "freefolks",
+    "imperials",
+    "verdants",
+    "gnostics",
+    "exalted",
+    "chasmics",
+    "draconoblesse",
+    "peoples-of-mystheia"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

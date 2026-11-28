@@ -1,0 +1,70 @@
+{
+  "id": "humans",
+  "slug": "humans",
+  "title": "Humans",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "Present across all regions; identity does not imply a single culture or allegiance.",
+  "aliases": [
+    "Human"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People"
+    },
+    {
+      "label": "Present in",
+      "value": "All regions"
+    },
+    {
+      "label": "Predominant in",
+      "value": "[[flourishing-south|The Flourishing South]]"
+    },
+    {
+      "label": "Western cultural identities",
+      "value": "Crafters, Forgers, Cultivators"
+    },
+    {
+      "label": "Southern traditions",
+      "value": "Seven, one per Sovereign State"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Present across all regions; identity does not imply a single culture or allegiance. In the West three broad cultural identities exist: **Crafters** (near the South: artisans, makers, builders, merchants), **Forgers** (near the North: metalworking, mining, forging), **Cultivators** (near the East: agriculture, land stewardship). These are cultural identities, not rigid occupations. Humans may live among [[kalaia|Kalaia]] and [[arohani|Arohani]] communities. In the South, Humans follow seven cultural traditions, one per Sovereign State."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "flourishing-south",
+    "sovereign-states",
+    "diamach-republic",
+    "unforgiving-west",
+    "sovereigns",
+    "peoples-of-mystheia"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "flourishing-south"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

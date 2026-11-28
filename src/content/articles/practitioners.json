@@ -1,0 +1,120 @@
+{
+  "id": "practitioners",
+  "slug": "practitioners",
+  "title": "Practitioners and Society",
+  "type": "Society",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "Who works with Ambrosial Arts, from everyday users to architects of complex Lattices, and why role is not rank.",
+  "aliases": [
+    "Latticecrafters",
+    "Artificers"
+  ],
+  "tags": [
+    "society"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "roles",
+      "heading": "Roles",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Role",
+            "Typical involvement"
+          ],
+          "rows": [
+            [
+              "User",
+              "Operates devices; knows ordinary controls and limits"
+            ],
+            [
+              "Practitioner",
+              "Uses regularly; understands practical behavior"
+            ],
+            [
+              "Technician",
+              "Maintains, tests, repairs, calibrates"
+            ],
+            [
+              "Artisan / Latticecrafter",
+              "Crafts, modifies, assembles, repairs; may be an Artificer"
+            ],
+            [
+              "Manufacturer",
+              "Produces standardized components at scale"
+            ],
+            [
+              "Scholar",
+              "Studies records, classifications, theory"
+            ],
+            [
+              "Researcher",
+              "Investigates unknown phenomena and new principles"
+            ],
+            [
+              "Architect",
+              "Designs complex [[latticecraft|Lattices]] and new configurations"
+            ],
+            [
+              "Enthusiast",
+              "Self-taught experimenter"
+            ],
+            [
+              "Natural Lattice Keeper",
+              "Studies or cultivates natural and living Lattices"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "roles-are-not-ranks",
+      "heading": "Roles are not ranks",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Descriptive roles overlap. A technician may know failure modes better than the scholar who proposed the theory."
+        }
+      ]
+    },
+    {
+      "id": "access-is-not-knowledge",
+      "heading": "Access is not knowledge",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cost, education, region, politics, and materials shape access. A person may understand an apparatus they cannot afford, or use daily one they cannot explain."
+        }
+      ]
+    },
+    {
+      "id": "regional-generalizations",
+      "heading": "Regional generalizations",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Southern merchant, soldier, and skeptic may all differ. Tendencies explain institutions, not individuals."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ambrosial-arts",
+    "latticecraft",
+    "diamachs",
+    "regional-latticecraft"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

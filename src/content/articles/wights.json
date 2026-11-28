@@ -1,0 +1,59 @@
+{
+  "id": "wights",
+  "slug": "wights",
+  "title": "Wights",
+  "type": "Condition",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "A condition, not a race; it can affect members of any people. Wights are broadly \"lesser Voracins\": altered to have some Voracin-like traits and a hunger for life force, generally less voracious.",
+  "aliases": [
+    "Wight"
+  ],
+  "tags": [
+    "condition"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Condition, not a race"
+    },
+    {
+      "label": "Can affect",
+      "value": "Members of any people"
+    },
+    {
+      "label": "Origin",
+      "value": "Requiemzirkel and Voracin experimentation"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A **condition, not a race**; it can affect members of any people. Wights are broadly \"lesser [[voracins|Voracins]]\": altered to have some Voracin-like traits and a hunger for life force, generally less voracious. Product of [[requiemzirkel|Requiemzirkel]] and Voracin experimentation (mechanism open: not just an infection). A Wight keeps their original anatomy and identity (e.g. a [[wargrams|Wargram]] Wight keeps beast-like features). Not automatically a faction, evil, or imperial loyalist."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "voracins",
+    "requiemzirkel",
+    "nectar",
+    "ominous-north"
+  ],
+  "relationships": [
+    {
+      "type": "caused_by",
+      "target": "requiemzirkel"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

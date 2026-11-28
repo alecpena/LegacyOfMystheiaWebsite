@@ -1,0 +1,81 @@
+{
+  "id": "xoyari",
+  "slug": "xoyari",
+  "title": "Xoyari",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "The predominant people of the Pristine East, whose homeland is Xoyaria; outsiders call them Forestmen.",
+  "aliases": [
+    "Forestmen",
+    "Xoyari (Forestmen)",
+    "Xoyaria"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (humanoid)"
+    },
+    {
+      "label": "Also known as",
+      "value": "Forestmen (outsider term)"
+    },
+    {
+      "label": "Name status",
+      "value": "Xoyari is a provisional endonym"
+    },
+    {
+      "label": "Homeland",
+      "value": "Xoyaria, in [[pristine-east|The Pristine East]]"
+    },
+    {
+      "label": "Governance",
+      "value": "A council oversees internal and external affairs"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provisional endonym; homeland **Xoyaria**. *Forestmen* is an outsider term. Humanoid with naturally wood-like skin tones and recognizably reddish hair (possible camouflage origin). Not plant people and no innate plant manipulation. Arcology-like settlements built around natural features; they adapt themselves to the environment before altering it. Ambrosial craft rests on knowledge of flora and funga, plant-based [[latticecraft|Lattices]], and prized [[ambrosia|Ambrosia]]-imbued textiles and woods."
+        }
+      ]
+    },
+    {
+      "id": "society",
+      "heading": "Society",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A council oversees internal and external affairs. Aware of the wider world but prefer isolation and regulate contact; a few may be permitted to leave to learn. Collectively protectors of their homeland and the World Tree, but the Xoyari are **not** the [[ardenglades|Ardenglades]]. Differs from the Forest Clan of the [[kalaia|Kalaia]] (tree-top homes, [[orichalcum|Orichalcum]] Lattices)."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "pristine-east",
+    "porceelie",
+    "verdants",
+    "ardenglades",
+    "kalaia"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "pristine-east"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

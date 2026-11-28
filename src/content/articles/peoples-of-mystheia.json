@@ -1,0 +1,105 @@
+{
+  "id": "peoples-of-mystheia",
+  "slug": "peoples-of-mystheia",
+  "title": "Peoples of Mystheia",
+  "type": "Overview",
+  "category": "peoples",
+  "subcategory": "overview",
+  "summary": "Each region has one predominant and one notable minority people. Ancestry, culture, region and allegiance are separate axes.",
+  "aliases": [
+    "Peoples",
+    "Races"
+  ],
+  "tags": [
+    "overview"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "peoples-by-region",
+      "heading": "Peoples by region",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Region",
+            "Predominant people",
+            "Notable minority people"
+          ],
+          "rows": [
+            [
+              "[[ominous-north|Ominous North]]",
+              "[[voracins|Voracins]]",
+              "[[wargrams|Wargrams]]"
+            ],
+            [
+              "[[pristine-east|Pristine East]]",
+              "[[xoyari|Xoyari]]",
+              "[[porceelie|Porceelies]]"
+            ],
+            [
+              "[[unforgiving-west|Unforgiving West]]",
+              "[[kalaia|Kalaia]]",
+              "[[arohani|Arohani]]"
+            ],
+            [
+              "[[flourishing-south|Flourishing South]]",
+              "[[humans|Humans]]",
+              "[[diamachs|Diamachs]]"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Four concepts that must stay distinct",
+          "tone": "principle",
+          "text": "**Demographic predominance** (who is most numerous), **political predominance** (who governs), **territorial control** (who holds a place), and **cultural influence** (whose language and customs shape life). The table is a broad overview, not a census. Voracin presence does not erase Wargram indigeneity; Porceelies are not absorbed into Xoyari identity. [[draconoblesse|Draconoblesse]] are also a named people, but are treated separately as an exceptional people/bloodline category rather than assigned to this four-region predominant/minority pattern."
+        }
+      ]
+    },
+    {
+      "id": "race-is-not-culture",
+      "heading": "Race is not culture",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Westborn person may serve a Sovereign State; a Diamach may work with [[requiemzirkel|Requiemzirkel]]; a Xoyari may reject the [[ardenglades|Ardenglades]]; a [[wights|Wight]] may become a [[gnostics|Gnostic]]."
+        }
+      ]
+    },
+    {
+      "id": "ancestry-and-culture",
+      "heading": "Ancestry and culture",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cultural blending is not biological mixing. A mixed-culture community need not be mixed-ancestry, and a person of mixed ancestry may be raised in one culture. Mixed ancestry must not become a power ranking (not automatically stronger, destined, or unstable)."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "humans",
+    "diamachs",
+    "kalaia",
+    "arohani",
+    "xoyari",
+    "porceelie",
+    "voracins",
+    "wargrams",
+    "draconoblesse",
+    "wights",
+    "cultural-blending",
+    "identities"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

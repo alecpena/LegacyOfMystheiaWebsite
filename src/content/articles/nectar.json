@@ -1,0 +1,120 @@
+{
+  "id": "nectar",
+  "slug": "nectar",
+  "title": "Nectar",
+  "type": "Substance",
+  "category": "arts",
+  "subcategory": "nectarial",
+  "summary": "Nectar is the vital essence inherent in every living being. It sustains life and can be expended to enhance, transform, or otherwise affect the living body.",
+  "aliases": [
+    "Life force"
+  ],
+  "tags": [
+    "substance"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Fundamental force (life force)"
+    },
+    {
+      "label": "Domain",
+      "value": "Flesh"
+    },
+    {
+      "label": "Associated discipline",
+      "value": "[[nectarial-arts|Nectarial Arts]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Nectar** is the vital essence inherent in every living being. It sustains life and can be expended to enhance, transform, or otherwise affect the living body. **Nectarial Arts** manipulate Nectar; they can account for superhuman strength, speed, senses, endurance, and other feats beyond ordinary training. All living beings possess Nectar, but possession does not automatically mean conscious mastery. Nectar is internal and replenishable, though overexpenditure can cause severe exhaustion, bodily harm, or death. [[voracins|Voracins]] consume Nectar for sustenance; [[porceelie|Porceelies]] have a true form composed of pure Nectar; [[wargrams|Wargrams]] use Nectar for Bestial Form and have exceptional replenishment. [[gnostics|Gnostics]] are notable practitioners, not the only beings that possess Nectar."
+        }
+      ]
+    },
+    {
+      "id": "the-three-fundamental-forces",
+      "heading": "The three fundamental forces",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Foundation",
+            "Fundamental force",
+            "Domain",
+            "Arts"
+          ],
+          "rows": [
+            [
+              "**Ambrosia**",
+              "Energy",
+              "World",
+              "[[ambrosial-arts|Ambrosial Arts]]"
+            ],
+            [
+              "**Nectar**",
+              "Life force",
+              "Flesh",
+              "[[nectarial-arts|Nectarial Arts]]"
+            ],
+            [
+              "**Ichor**",
+              "Ethereal force (the soul, for now)",
+              "Spirit",
+              "[[ichorial-arts|Ichorial Arts]]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nectar-among-the-peoples",
+      "heading": "Nectar among the peoples",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every living being has Nectar. The peoples especially associated with it are **Voracins**, who consume it; **Porceelies**, whose true form is pure Nectar; and **Wargrams**, who use Nectarial Arts for Bestial Form and can replenish their Nectar. Voracin feeding on Wargrams may be sustainable without killing them, though feeding still depletes and affects the Wargram. Porceelie Nectar is considered exceptionally concentrated or desirable. Possession of Nectar is universal; conscious practice and specialized abilities vary."
+        }
+      ]
+    },
+    {
+      "id": "the-extraction-taboo",
+      "heading": "The extraction taboo",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A Gnostic practice involving the manipulation or extraction of another being's Nectar is taboo. The taboo reflects that Nectar is inseparable from the life of its possessor; non-consensual extraction can violate, weaken, injure, or kill the victim. Earlier provisional Gnostics used other people's Nectar, an approach now condemned. The exact historical circumstances, voluntary exceptions, and severity of the taboo remain to be developed."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "nectarial-arts",
+    "ambrosia",
+    "ichor",
+    "voracins",
+    "porceelie",
+    "wargrams",
+    "syzygy"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "nectarial-arts"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

@@ -1,0 +1,107 @@
+{
+  "id": "arohani",
+  "slug": "arohani",
+  "title": "Arohani",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "Semi-aquatic humanoids who lived mostly on the ocean before settling the small fertile islands around Mystheia; formerly labeled Islandfolks.",
+  "aliases": [
+    "Islandfolks",
+    "Islandfolk",
+    "Arohani (Islandfolks)"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (semi-aquatic humanoids)"
+    },
+    {
+      "label": "Also known as",
+      "value": "Islandfolks (outsider label)"
+    },
+    {
+      "label": "Name status",
+      "value": "Arohani is a provisional endonym"
+    },
+    {
+      "label": "Homeland",
+      "value": "The small fertile islands around Mystheia"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[freefolks|Freefolks]]"
+    },
+    {
+      "label": "Groupings",
+      "value": "Original, Cursed and Modern Arohani"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provisional endonym for the people formerly labeled Islandfolks (still usable as an outsider label). Semi-aquatic humanoids who lived mostly on the ocean before settling the small fertile islands around [[mystheia|Mystheia]]. Peaceful today; associated with art, music, seafaring, and star-mapping for practical navigation (not prophecy). Not a fifth [[kalaia|Kalaia]] clan. [[freefolks|Freefolk]] by regional identity."
+        }
+      ]
+    },
+    {
+      "id": "physiology",
+      "heading": "Physiology",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Broader arms, some fin-like appendages, retractable finger and toe membranes, a protective eye membrane, large lung capacity, bulkier builds, and the ability to drink salt or fresh water (preferring salt). Not fish-men or merfolk. The saltwater mechanism is to be developed as a coherent adaptation."
+        }
+      ]
+    },
+    {
+      "id": "maritime-history",
+      "heading": "Maritime history",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Historically [[ambrosia|Ambrosia]]-powered ships did not rely on wind; Ambrosia also toughened wooden hulls and improved weapons. Their ships were feared, even by pirates. They still occasionally sail to hunt or for deliberately mysterious purposes. Whether current ships keep these systems is open; engineering belongs in the [[ambrosial-arts|Ambrosial Arts]] reference."
+        }
+      ],
+      "spoilerLevel": "minor"
+    },
+    {
+      "id": "groupings",
+      "heading": "Groupings",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cultural inspiration is **Polynesian**: open-ocean voyaging, star-guided wayfinding, island life, and strong warrior traditions. Historically warlike and still feared and respected; some still hunt sea monsters. Three cultural and historical groupings, not separate races: **Original Arohani**, the ancestral raiders who came from beyond Mystheia; **Cursed Arohani**, sea-dwellers associated in popular accounts with wreckages and maritime curses; and **Modern Arohani**, island communities who choose peaceful lives while keeping seafaring traditions. Their own names for the groupings and a collective endonym are open, as is whether to keep the echo of Māori *aroha* in the race name."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "unforgiving-west",
+    "freefolks",
+    "kalaia",
+    "ambrosia"
+  ],
+  "relationships": [
+    {
+      "type": "member_of",
+      "target": "freefolks"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

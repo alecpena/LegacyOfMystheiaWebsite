@@ -1,0 +1,84 @@
+{
+  "id": "ominous-north",
+  "slug": "ominous-north",
+  "title": "The Ominous North",
+  "type": "Region",
+  "category": "world",
+  "subcategory": "regions",
+  "summary": "Closest to the Forbidden Lands. Home to the Voracin Empire, annexed human settlements, and Wargram communities both under imperial rule and independent.",
+  "aliases": [
+    "Ominous North",
+    "Northern Mystheia"
+  ],
+  "tags": [
+    "region"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Region",
+      "value": "Northern Mystheia"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[imperials|Imperials]]"
+    },
+    {
+      "label": "Predominant people",
+      "value": "[[voracins|Voracins]]"
+    },
+    {
+      "label": "Notable minority",
+      "value": "[[wargrams|Wargrams]]"
+    },
+    {
+      "label": "Nearest territory",
+      "value": "[[forbidden-lands|The Forbidden Lands]]"
+    },
+    {
+      "label": "Ambrosial concentration",
+      "value": "Abyssal Chasm"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Closest to the [[forbidden-lands|Forbidden Lands]]. Home to the [[voracins|Voracin Empire]], annexed human settlements, and [[wargrams|Wargram]] communities both under imperial rule and independent. Constant exposure to dangerous phenomena produced expertise in containment and survival. Development is uneven: advanced facilities beside neglected settlements."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "imperials",
+    "voracins",
+    "wargrams",
+    "requiemzirkel",
+    "forbidden-lands",
+    "mystheia",
+    "ambrosial-concentrations",
+    "regional-latticecraft"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "mystheia"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "voracins"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "wargrams"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

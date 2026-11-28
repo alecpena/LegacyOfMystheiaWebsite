@@ -1,0 +1,38 @@
+/* Design tokens: plan section 6, adjusted for contrast on parchment (text tokens are darker than decorative ones). */
+:root {
+  --dark: #171d18;
+  --dark-nav: #202820;
+  --dark-raised: #2a352b;
+  --parchment: #f2ebdd;
+  --parchment-2: #e9e1cf;
+  --parchment-3: #ded3bd;
+  --surface: #f7f2e7;
+  --ink: #292b25;
+  --muted: #5d5f55;           /* #74766D from the plan is only ~3.8:1 on parchment; this is ~6:1 */
+  --gold: #b79b62;            /* decoration and dark-surface text */
+  --gold-text: #6f5a28;       /* gold when used as text on parchment (>= 5:1) */
+  --teal: #58766f;
+  --teal-text: #3b5851;
+  --border: #d8d0bf;
+  --border-strong: #c3b79d;
+  --on-dark: #f4ecd9;
+  --on-dark-muted: #c3c6b8;
+
+  --est: #2d6a4f; --est-bg: #e1efe6;
+  --prov: #7a5a12; --prov-bg: #f6ecd0;
+  --rum: #6a4f86; --rum-bg: #ece4f3;
+  --unc: #2b5f86; --unc-bg: #e2edf6;
+  --dep: #8a3b36; --dep-bg: #f5e2df;
+
+  --tone-south: #c9962f; --tone-west: #c2703d; --tone-east: #3f8f5a;
+  --tone-north: #6b5b9a; --tone-central: #3d8a96; --tone-mist: #8eabb0;
+
+  --font-display: Georgia, 'Times New Roman', 'Iowan Old Style', serif;
+  --font-body: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --header-h: 68px;
+  --sidebar-w: 272px;
+  --radius: 6px;
+  --shadow: 0 12px 34px #171d1818;
+  --focus: 0 0 0 3px #f2ebdd, 0 0 0 5px #2b5f86;
+}

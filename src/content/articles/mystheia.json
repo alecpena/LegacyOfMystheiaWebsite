@@ -1,0 +1,131 @@
+{
+  "id": "mystheia",
+  "slug": "mystheia",
+  "title": "Mystheia",
+  "type": "Landmass",
+  "category": "world",
+  "subcategory": "island",
+  "summary": "An island landmass roughly the size of Great Britain, where four principal regions meet around the Central Lands.",
+  "aliases": [
+    "The World"
+  ],
+  "tags": [
+    "landmass"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Island landmass"
+    },
+    {
+      "label": "Size",
+      "value": "Roughly the size of Great Britain"
+    },
+    {
+      "label": "Principal regions",
+      "value": "Four, meeting around the [[central-lands|Central Lands]]"
+    },
+    {
+      "label": "Notable territory",
+      "value": "[[forbidden-lands|The Forbidden Lands]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mystheia is an island landmass roughly the size of Great Britain. The story centers on its lower half, the Southern Regions. Four principal regions meet around the [[central-lands|Central Lands]], which are **not** an official fifth region."
+        }
+      ]
+    },
+    {
+      "id": "the-four-regions",
+      "heading": "The four regions",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Region",
+            "Regional identity",
+            "Peoples and character"
+          ],
+          "rows": [
+            [
+              "[[flourishing-south|The Flourishing South]]",
+              "[[sovereigns|Sovereigns]]",
+              "[[humans|Humans]] (predominant) and [[diamachs|Diamachs]]. Sophisticated states, institutions, education, craft, standardized Ambrosial manufacturing."
+            ],
+            [
+              "[[unforgiving-west|The Unforgiving West]]",
+              "[[freefolks|Freefolks]]",
+              "[[kalaia|Kalaia]] (predominant) and [[arohani|Arohani]]. Harsh land, apex predators, decentralized communities, adaptation and salvage."
+            ],
+            [
+              "[[pristine-east|The Pristine East]]",
+              "[[verdants|Verdants]]",
+              "[[xoyari|Xoyari]] (predominant) and [[porceelie|Porceelies]]. Rainforest, wetlands, the World Tree, deep ecological and medicinal knowledge."
+            ],
+            [
+              "[[ominous-north|The Ominous North]]",
+              "[[imperials|Imperials]]",
+              "[[voracins|Voracins]] (predominant) and [[wargrams|Wargrams]]. Voracin Empire, annexed settlements, containment expertise, experimental research."
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "regional-virtues-and-flaws",
+      "heading": "Regional virtues and flaws",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "South: civilization, craft, trade, governance; can be arrogant or expansionist. West: adaptability, survival, specialized craft; can be territorial or suspicious. East: ecology, medicine, spiritual traditions; can be dogmatic or exclusionary. North: forbidden knowledge, unusual technology; can be oppressive yet productive. Tendencies, never rules for individuals."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "flourishing-south",
+    "unforgiving-west",
+    "pristine-east",
+    "ominous-north",
+    "central-lands",
+    "forbidden-lands",
+    "peoples-of-mystheia"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "flourishing-south"
+    },
+    {
+      "type": "part_of",
+      "target": "unforgiving-west"
+    },
+    {
+      "type": "part_of",
+      "target": "pristine-east"
+    },
+    {
+      "type": "part_of",
+      "target": "ominous-north"
+    },
+    {
+      "type": "part_of",
+      "target": "central-lands"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

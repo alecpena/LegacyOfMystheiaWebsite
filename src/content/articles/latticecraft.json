@@ -1,0 +1,221 @@
+{
+  "id": "latticecraft",
+  "slug": "latticecraft",
+  "title": "Latticecraft",
+  "type": "Discipline / Technique",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "The craft of building Lattices: functional arrangements of nodes, paths, junctions, regulators and boundaries that govern the flow and reactions of Ambrosia.",
+  "aliases": [
+    "Lattice Engineering",
+    "Lattices",
+    "Lattice"
+  ],
+  "tags": [
+    "discipline-technique"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Technique / concept"
+    },
+    {
+      "label": "Associated discipline",
+      "value": "[[ambrosial-arts|Ambrosial Arts]]"
+    },
+    {
+      "label": "Associated material",
+      "value": "[[orichalcum|Orichalcum]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-is-a-lattice",
+      "heading": "What is a Lattice?",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A physical arrangement or mechanism that controls Ambrosial flow and interaction. Not a collection of magical symbols; it may be engraved, internal, composite, grown, or biological."
+        }
+      ]
+    },
+    {
+      "id": "inscription-apparatus-and-latticecraft",
+      "heading": "Inscription, apparatus and Latticecraft",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inscription is one way to encode or construct a Lattice. An apparatus is a device or installation using one or more Lattices. Latticecraft is the practical discipline of designing and making them."
+        }
+      ]
+    },
+    {
+      "id": "components",
+      "heading": "Components",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Nodes.** Functional points where [[ambrosia|Ambrosia]] enters, exits, accumulates, divides, merges, or interacts. Not necessarily an entrance or exit.",
+            "**Paths.** Channels that guide flow: grooves, conductive threads, mineral veins, prepared internal structures, or biological conduits.",
+            "**Junctions.** Where paths connect, split, merge, or redirect. A crossing is not a connection unless built as one.",
+            "**Regulators.** Control quantity, timing, conditions, activation, or output.",
+            "**Boundaries.** Define operating areas, isolate components, and constrain interactions."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "three-functional-layers",
+      "heading": "Three functional layers",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "steps",
+          "title": "Three functional layers of a Lattice",
+          "note": "Layers are analytically distinct but physically integrated; one component may serve several roles.",
+          "items": [
+            {
+              "label": "Routing Geometry",
+              "text": "Paths, branches, loops, returns"
+            },
+            {
+              "label": "Interaction Architecture",
+              "text": "Nodes, gates, regulators, interfaces"
+            },
+            {
+              "label": "Responsive Materials",
+              "text": "Materials, targets, tissues, environment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gates-and-control-pathways",
+      "heading": "Gates and control pathways",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gates may be open, closed, conditional, or regulated. Ambrosial pathways carry usable Ambrosia; control pathways carry a signal or physical response and need not carry Ambrosia."
+        }
+      ]
+    },
+    {
+      "id": "logic-analogies",
+      "heading": "Logic analogies",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Reservoir ~ power source, gate ~ switch, restrictor ~ resistor. AND, OR, NOT, and threshold behaviors are conceptual analogies. Ambrosia is not literally electricity."
+        }
+      ]
+    },
+    {
+      "id": "six-geometric-structures",
+      "heading": "Six geometric structures",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Linear path, curved path, junction, loop, enclosure, nested structure. No shape has inherent magical meaning. Geometry determines the arrangement of interactions, not the effect."
+        }
+      ]
+    },
+    {
+      "id": "six-operations",
+      "heading": "Six operations",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Admission, routing, coupling, transformation, regulation, and discharge form a proposed logical grammar; not strictly linear."
+        }
+      ]
+    },
+    {
+      "id": "construction-methods",
+      "heading": "Construction methods",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Surface (inspectable, exposed), internal (compact, hard to repair), and composite (layered materials, interface risks). Modern devices mix visible engraving with hidden structures."
+        }
+      ]
+    },
+    {
+      "id": "modular-integrated-and-hybrid-lattices",
+      "heading": "Modular, integrated and hybrid Lattices",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Modular is repairable but has more connections; integrated is compact but costly to repair; hybrid pairs replaceable modules with integrated cores."
+        }
+      ]
+    },
+    {
+      "id": "operating-behavior",
+      "heading": "Operating behavior",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Continuous, activation-based, or hybrid. Triggers may be buttons, levers, pressure, or sensors."
+        }
+      ]
+    },
+    {
+      "id": "refinement-qualities",
+      "heading": "Refinement qualities",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Precision, density, complexity, stability, and efficiency improve independently. Miniaturization raises density and precision but not total output. Fancy engraving is not power."
+        }
+      ]
+    },
+    {
+      "id": "complexity-tiers",
+      "heading": "Complexity tiers",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Basic (one interaction), Simple (basic control), Compound (coordinated Lattices), Complex (multiple compound subsystems). Integrated describes construction, not a tier."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ambrosial-arts",
+    "ambrosia",
+    "orichalcum",
+    "apparatuses",
+    "regional-latticecraft",
+    "exalted"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "ambrosial-arts"
+    },
+    {
+      "type": "uses",
+      "target": "orichalcum"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

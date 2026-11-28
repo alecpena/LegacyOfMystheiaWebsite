@@ -1,0 +1,151 @@
+{
+  "id": "orichalcum",
+  "slug": "orichalcum",
+  "title": "Orichalcum",
+  "type": "Material",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "A substrate and control material for particular Lattice arrangements, used in Southern plates, Western wiring, and Forest Clan Lattices. Not the source of Ambrosia and not required for every Lattice.",
+  "aliases": [
+    "Ambrosial-compatible materials",
+    "Veyrite",
+    "Orichalcum plates"
+  ],
+  "tags": [
+    "material"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Material"
+    },
+    {
+      "label": "Role",
+      "value": "Substrate and control material for particular Lattice arrangements"
+    },
+    {
+      "label": "Associated discipline",
+      "value": "[[ambrosial-arts|Ambrosial Arts]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A substrate and control material for particular [[latticecraft|Lattice]] arrangements, used in Southern plates, Western wiring, and Forest Clan Lattices. Not the source of [[ambrosia|Ambrosia]] and not required for every Lattice."
+        }
+      ]
+    },
+    {
+      "id": "ambrosial-compatible-materials",
+      "heading": "Ambrosial-compatible materials",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Descriptive umbrella for materials that interact with Ambrosia; not a finalized family name and not a single mineral. In-world names may vary by region and craft."
+        }
+      ]
+    },
+    {
+      "id": "functional-groups",
+      "heading": "Functional groups",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Conductive, reservoir, responsive, and structural materials: functional classes, not formal mineral families. Raw material is irregular; refinement improves predictability."
+        }
+      ]
+    },
+    {
+      "id": "material-properties",
+      "heading": "Material properties",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Property",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "Conductivity",
+              "How effectively a material transmits or routes Ambrosia"
+            ],
+            [
+              "Retention",
+              "How well it holds or accumulates Ambrosia"
+            ],
+            [
+              "Responsiveness",
+              "How readily it reacts to an interaction"
+            ],
+            [
+              "Stability",
+              "How well it keeps its structure in operation"
+            ],
+            [
+              "Resolution",
+              "How finely its internal structure can be modified"
+            ],
+            [
+              "Compatibility",
+              "Which inscriptions and interactions it can support"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "responsive-material",
+      "heading": "Responsive material",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A substance capable of undergoing a specific physical or metaphysical response when exposed to Ambrosia. Responsive materials may be naturally occurring or artificially manufactured. Responsiveness is interaction-specific unless demonstrated otherwise; what makes a material responsive remains open."
+        },
+        {
+          "type": "paragraph",
+          "text": "A responsive material may produce an intended effect and also heat, dissipation, residue, or transformed byproducts. The resulting forms may include crystalline, gaseous, or other states."
+        }
+      ]
+    },
+    {
+      "id": "material-preparation",
+      "heading": "Material preparation",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Sorting, cutting, purifying, annealing, layering, and conditioning under controlled Ambrosial conditions make behavior consistent. Material assessors are a proposed specialist role."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ambrosial-arts",
+    "latticecraft",
+    "ambrosia",
+    "orichalloy",
+    "regional-latticecraft",
+    "kalaia"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "ambrosial-arts"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

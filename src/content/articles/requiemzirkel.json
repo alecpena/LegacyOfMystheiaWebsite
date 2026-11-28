@@ -1,0 +1,70 @@
+{
+  "id": "requiemzirkel",
+  "slug": "requiemzirkel",
+  "title": "Requiemzirkel",
+  "type": "Research organization",
+  "category": "factions",
+  "subcategory": "organizations",
+  "summary": "Research organization associated with the Ominous North and Imperial sphere, pursuing knowledge through widely unethical means: biological experimentation, alteration, and life-force research.",
+  "aliases": [],
+  "tags": [
+    "research-organization"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Type",
+      "value": "Research organization"
+    },
+    {
+      "label": "Associated region",
+      "value": "[[ominous-north|The Ominous North]]"
+    },
+    {
+      "label": "Sphere",
+      "value": "Operates within the Imperial sphere"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Research organization associated with the [[ominous-north|Ominous North]] and Imperial sphere, pursuing knowledge through widely unethical means: biological experimentation, alteration, and life-force research. Central to [[voracins|Voracin]] experimentation and the creation of [[wights|Wights]]. An institution in its own right, not another name for the Empire or an equal independent regional power; it operates within the Imperial sphere, is tolerated, protected, and used by imperial authorities, and is semi-autonomous with internal factions. Associated with Bio-[[latticecraft|Latticecraft]]."
+        }
+      ]
+    },
+    {
+      "id": "bio-latticecraft",
+      "heading": "Bio-Latticecraft",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Living tissue, artificial nerves and veins, integrated Lattices. Risks include rejection, uncontrolled growth, corruption, and feedback."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ominous-north",
+    "voracins",
+    "wights",
+    "imperials",
+    "organizations",
+    "regional-latticecraft"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "ominous-north"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

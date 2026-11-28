@@ -1,0 +1,58 @@
+{
+  "id": "syzygy",
+  "slug": "syzygy",
+  "title": "Syzygy",
+  "type": "Ability",
+  "category": "arts",
+  "subcategory": "nectarial",
+  "summary": "Syzygy is the defining ability of the Draconoblesse: the combined use of their own Nectar and Ambrosia, which their bodies already interact with directly, without Lattices.",
+  "aliases": [],
+  "tags": [
+    "ability"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Defining ability of the Draconoblesse"
+    },
+    {
+      "label": "Combines",
+      "value": "Their own Nectar with Ambrosia"
+    },
+    {
+      "label": "Requires",
+      "value": "No Lattices"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Syzygy** is the defining ability of the **Draconoblesse**: the combined use of their own [[nectar|Nectar]] and [[ambrosia|Ambrosia]], which their bodies already interact with directly, without [[latticecraft|Lattices]]. It is not a fourth fundamental force, and it is not an Ichorial application. Its precise mechanics, range of effects, and whether [[draconoblesse|Draconoblesse]]-blooded individuals of other races can perform it remain provisional."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "draconoblesse",
+    "nectar",
+    "ambrosia",
+    "nectarial-arts"
+  ],
+  "relationships": [
+    {
+      "type": "practices",
+      "target": "nectar"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "voracins",
+  "slug": "voracins",
+  "title": "Voracins",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "A distinct humanoid race that invaded Mystheia from across the sea and now rules the Ominous North as the Voracin Empire; they subsist mainly on Nectar.",
+  "aliases": [
+    "Voracin",
+    "Voracin Empire",
+    "The Voracin Empire"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (distinct humanoid race)"
+    },
+    {
+      "label": "Region",
+      "value": "[[ominous-north|The Ominous North]]"
+    },
+    {
+      "label": "Government",
+      "value": "Centralized monarchy with a noble hierarchy"
+    },
+    {
+      "label": "Sustenance",
+      "value": "Mainly Nectar (life force)"
+    },
+    {
+      "label": "Related condition",
+      "value": "[[wights|Wights]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Distinct humanoid race of the Voracin Empire. Skin ranges from very light cool grayish-lavender to soft dusty pale pink. Outsiders portray them as demonic (horns, bat-like wings, tails); range and prevalence are unfixed. A Roman Empire-like people who **invaded Mystheia from across the sea** and now rule the [[ominous-north|Ominous North]], the former [[wargrams|Wargram]] lands; their homeland and the history of the crossing are open. Name from *voracious*; whether it is an endonym is undecided. They subsist mainly on [[nectar|Nectar]] (life force), taken particularly from other beings, which distinguishes them from [[wights|Wights]]. Do not treat all Voracins as morally identical."
+        }
+      ]
+    },
+    {
+      "id": "the-empire-and-its-civil-war",
+      "heading": "The Empire and its civil war",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Centralized monarchy with a noble hierarchy. A civil war divides a **traditionalist / continuity** position (keep feeding on others' life force) from a **reformist / coexistence** position (rely on lesser beings and [[ambrosia|Ambrosia]] as alternatives, including feeding only from the near-dead and convicted criminals). Labels are descriptive, not final faction names; neither side is simple."
+        }
+      ]
+    },
+    {
+      "id": "titles",
+      "heading": "Titles",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The factions share titles below the top but differ at the very top. The traditionalist throne is held by the **Imperator / Imperatrix** (Emperor / Empress, originally “commander”); the reformist leader is the **Princeps** (“first citizen”). Shared ranks: Augustus/Augusta (consort), Nobilissimus/Nobilissima (heirs and kin), Patricius/Patricia, Dux/Ducissa (frontier or military province; Lowland Wargram territories may be governed by a Dux), Comes/Comitissa, Eques, Gardingus/Gardinga (a Visigothic household rank), and military Legatus, Tribunus, Centurio. Traditionalists may address superiors as *Dominus/Domina*, reformists as *Civis*."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ominous-north",
+    "wargrams",
+    "wights",
+    "requiemzirkel",
+    "imperials",
+    "nectar"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "ominous-north"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

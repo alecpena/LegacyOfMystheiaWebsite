@@ -1,0 +1,55 @@
+{
+  "id": "featherites",
+  "slug": "featherites",
+  "title": "The Featherites",
+  "type": "Volunteer network",
+  "category": "factions",
+  "subcategory": "organizations",
+  "summary": "Independently funded, semi-clandestine volunteer network protecting ordinary citizens from external threats and from abuses or corruption inside governments and institutions.",
+  "aliases": [
+    "Featherites"
+  ],
+  "tags": [
+    "volunteer-network"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Type",
+      "value": "Independently funded volunteer network"
+    },
+    {
+      "label": "Based in",
+      "value": "The Sovereign States"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Independently funded, semi-clandestine volunteer network protecting ordinary citizens from external threats and from abuses or corruption inside governments and institutions. Based in the [[sovereign-states|Sovereign States]]; membership may cross regions and races (soldiers, scouts, healers, investigators, craftspeople, scholars, citizens). Team-oriented, mission-based. Not rebels, not a state arm, not necessarily anti-government. \"Featherites\" is the organization's own name, not a short form of \"The Feather\"."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "sovereign-states",
+    "flourishing-south",
+    "organizations"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "sovereign-states"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

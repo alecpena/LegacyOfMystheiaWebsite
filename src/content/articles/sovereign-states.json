@@ -1,0 +1,84 @@
+{
+  "id": "sovereign-states",
+  "slug": "sovereign-states",
+  "title": "The Sovereign States",
+  "type": "Political entities",
+  "category": "world",
+  "subcategory": "territories",
+  "summary": "Seven Southern states, each with a distinct Human culture, bound by a mutual-defense alliance against Northern threats.",
+  "aliases": [
+    "Seven Sovereign States",
+    "Southern states"
+  ],
+  "tags": [
+    "political-entities"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Number",
+      "value": "Seven"
+    },
+    {
+      "label": "Region",
+      "value": "[[flourishing-south|The Flourishing South]]"
+    },
+    {
+      "label": "Bound by",
+      "value": "A mutual-defense alliance against Northern threats"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Home to roughly seven Sovereign States bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. Final state names remain open; working tradition labels are recorded below."
+        }
+      ]
+    },
+    {
+      "id": "the-seven-states",
+      "heading": "The seven states",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each state has a distinct Human culture inspired by a real medieval kingdom, plus a Mystheian layer. Working labels:"
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Bellacorte** (Venice & Genoa): coastal, the strongest navy, built on foreign trade.",
+            "**Castilia** (Castile): purist, near-isolationist, long dynastic lineages, hostile to other races.",
+            "**Valois** (Capetian France): ruled by the Holy Church; [[ambrosial-arts|Ambrosial Arts]] heavily restricted and policed by the Holy Army.",
+            "**Albion** (England): border state, most open to outsiders and other races; royal head of state with a council of ministers; adventurers and traders; open to Ambrosial Arts, some familiarity with [[nectarial-arts|Nectarial Arts]].",
+            "**Eisenmark** (German lands of the Holy Roman Empire): arcane centre of innovation and learning, near-dependent on Ambrosial Arts.",
+            "**Medovia** (Kievan Rus' & Poland; from Slavic *med*, “honey”): neutral breadbasket supplying other states; its Nectarial reputation may come from [[gnostics|Gnostic]] communities sheltering in its countryside.",
+            "**The Diamach Republic.** Described in [[diamach-republic|its own article]]."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "flourishing-south",
+    "diamach-republic",
+    "sovereigns",
+    "humans",
+    "featherites"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "flourishing-south"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "gnostics",
+  "slug": "gnostics",
+  "title": "Gnostics",
+  "type": "Group",
+  "category": "factions",
+  "subcategory": "groups",
+  "summary": "Cross-racial practitioners distinguished by access to Ichor and the Ichorial Arts. Rare and mostly isolationist: hermits or small communities living apart, usually minding their own affairs rather than serving society.",
+  "aliases": [
+    "Gnostic"
+  ],
+  "tags": [
+    "group"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Cross-racial capability and tradition"
+    },
+    {
+      "label": "Associated Arts",
+      "value": "[[ichorial-arts|Ichorial Arts]]"
+    },
+    {
+      "label": "Disposition",
+      "value": "Rare and mostly isolationist"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cross-racial practitioners distinguished by access to [[ichor|Ichor]] and the **Ichorial Arts**. Rare and mostly isolationist: hermits or small communities living apart, usually minding their own affairs rather than serving society. They are not oathkeepers, judges, or a centralized organization. The tradition **respects Nectar, tries to let Ambrosia be, and focuses on Ichor**; how strictly an individual follows this varies. [[nectarial-arts|Nectarial Arts]] are far more effective against [[chasmics|Chasmics]] (and can harm [[exalted|Exalted]]) than [[ambrosial-arts|Ambrosial Arts]]; the reason remains unexplained. Ichor manifestations may take tangible forms such as blades, shields, armor, or floating forms, rather than generic psychic or telekinetic powers."
+        }
+      ]
+    },
+    {
+      "id": "the-gnostic-way-of-life",
+      "heading": "The Gnostic way of life",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Gnostics are isolationists: hermits or small groups living in isolation. They may interact with others, but more often keep to their own business. They respect [[nectar|Nectar]], try to let [[ambrosia|Ambrosia]] be, and focus on Ichor. They are not designed as a service class such as oathkeepers or judges."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ichorial-arts",
+    "ichor",
+    "nectar",
+    "identities"
+  ],
+  "relationships": [
+    {
+      "type": "practices",
+      "target": "ichorial-arts"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

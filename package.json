@@ -1,0 +1,32 @@
+{
+  "name": "legacy-of-mystheia-world-archive",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "The World Archive: a reader-facing encyclopedia for the Legacy of Mystheia universe.",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run validate && tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "build:preview": "ARCHIVE_INCLUDE_REVIEW=1 npm run build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-content.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "set-status": "node scripts/set-status.mjs",
+    "import:compendium": "node scripts/import-compendium.mjs"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}
