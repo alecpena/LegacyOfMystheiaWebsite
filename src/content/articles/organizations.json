@@ -1,0 +1,58 @@
+{
+  "id": "organizations",
+  "slug": "organizations",
+  "title": "Organizations and Institutions",
+  "type": "Overview",
+  "category": "factions",
+  "subcategory": "organizations",
+  "summary": "An organization may originate in a region without being subordinate to its dominant faction or government. It may cooperate with, criticize, resist, or oppose authorities.",
+  "aliases": [
+    "Institutions"
+  ],
+  "tags": [
+    "overview"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An organization may originate in a region without being subordinate to its dominant faction or government. It may cooperate with, criticize, resist, or oppose authorities. Membership does not replace a person's peoplehood, regional identity, or allegiance. The four below are documented examples, not an exhaustive list. Institutional independence does not mean every organization is sovereign or wholly outside state influence."
+        }
+      ]
+    },
+    {
+      "id": "documented-organizations",
+      "heading": "Documented organizations",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "relatedEntries",
+          "ids": [
+            "requiemzirkel",
+            "ardenglades",
+            "orichalloy",
+            "featherites"
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "requiemzirkel",
+    "ardenglades",
+    "orichalloy",
+    "featherites",
+    "identities"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

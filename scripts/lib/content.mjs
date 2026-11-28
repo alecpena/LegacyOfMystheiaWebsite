@@ -1,0 +1,286 @@
+// Shared content tooling: loading, public/private filtering and validation.
+// Used by the Vite plugin (build + dev), the validate script, and the tests.
+// Plain ESM JavaScript so it can run under Node without a build step.
+
+import fs from 'node:fs';
+import path from 'node:path';
+
+export const PUBLICATION_STATUSES = ['draft', 'review', 'published', 'archived'];
+export const CANON_STATUSES = ['established', 'provisional', 'rumored', 'unconfirmed', 'deprecated'];
+export const SPOILER_LEVELS = ['none', 'minor', 'major'];
+export const RELATIONSHIP_TYPES = [
+  'related_to', 'located_in', 'inhabited_by', 'member_of', 'founded_by', 'practices',
+  'uses', 'part_of', 'opposes', 'appears_in', 'occurred_at', 'caused_by',
+];
+export const BLOCK_TYPES = [
+  'paragraph', 'heading', 'image', 'quote', 'list', 'table', 'callout',
+  'timeline', 'steps', 'gallery', 'relatedEntries',
+];
+
+/** Matches inline internal links in article text: [[article-id]] or [[article-id|label]]. */
+export const LINK_RE = /\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g;
+
+/**
+ * Phrases that indicate author-side commentary rather than reader-facing prose.
+ * Published articles must not contain these (validation error); review articles get a warning.
+ */
+export const AUTHOR_NOTE_PATTERNS = [
+  [/\bv\d+\.\d+\b/i, 'version reference (e.g. "v7.3")'],
+  [/\bNaming Bible\b/i, 'reference to the Naming Bible'],
+  [/\bCultural Atlas\b/i, 'reference to the Cultural Atlas'],
+  [/\bCompendium\b/i, 'reference to the Compendium'],
+  [/(^|\.\s+)Open:/, '"Open:" author note'],
+  [/\b(?:is|are|remains?|remain)\s+(?:still\s+)?open\b/i, '"is/are open" author note'],
+  [/\bnot yet (?:canon|decided|written)\b/i, '"not yet canon/decided" author note'],
+  [/\bundecided\b/i, '"undecided" author note'],
+  [/\b(?:TODO|TBD|FIXME|lorem ipsum)\b/i, 'placeholder text'],
+];
+
+/**
+ * Advisory only (never blocks publishing): editorial choices the author should make consciously,
+ * e.g. whether real-world inspirations belong in a public, in-world-facing encyclopedia.
+ */
+export const ADVISORY_PATTERNS = [
+  [/\b(?:cultural inspiration|inspired by|is inspired)\b/i, 'real-world inspiration note'],
+  [/\bProtoss\b/, 'pop-culture reference'],
+];
+
+/** Walk every piece of reader-visible text in an article: [location, text]. */
+export function* articleTexts(article) {
+  yield ['title', article.title];
+  yield ['summary', article.summary ?? ''];
+  for (const row of article.infobox ?? []) yield [`infobox:${row.label}`, `${row.label} ${row.value}`];
+  for (const section of article.sections ?? []) {
+    yield [`section:${section.id}:heading`, section.heading];
+    for (const [i, block] of (section.blocks ?? []).entries()) {
+      const loc = `section:${section.id}:block${i}`;
+      switch (block.type) {
+        case 'paragraph': case 'quote': yield [loc, block.text]; break;
+        case 'heading': yield [loc, block.text]; break;
+        case 'callout': yield [loc, `${block.title ?? ''} ${block.text}`]; break;
+        case 'list': for (const item of block.items) yield [loc, item]; break;
+        case 'table':
+          for (const h of block.head) yield [loc, h];
+          for (const r of block.rows) for (const c of r) yield [loc, c];
+          break;
+        case 'timeline': for (const t of block.items) yield [loc, `${t.title} ${t.text}`]; break;
+        case 'steps':
+          yield [loc, `${block.title ?? ''} ${block.note ?? ''}`];
+          for (const t of block.items) yield [loc, `${t.label} ${t.text}`];
+          break;
+        default: break;
+      }
+    }
+  }
+}
+
+export function linkTargets(article) {
+  const targets = new Set();
+  for (const [, text] of articleTexts(article)) {
+    for (const m of text.matchAll(LINK_RE)) targets.add(m[1]);
+  }
+  for (const id of article.relatedEntryIds ?? []) targets.add(id);
+  for (const rel of article.relationships ?? []) targets.add(rel.target);
+  return targets;
+}
+
+export function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf8'));
+}
+
+/** Load raw content from src/content. Does not filter by publication status. */
+export function loadContent(root) {
+  const contentDir = path.join(root, 'src', 'content');
+  const articlesDir = path.join(contentDir, 'articles');
+  const files = fs.existsSync(articlesDir)
+    ? fs.readdirSync(articlesDir).filter((f) => f.endsWith('.json')).sort()
+    : [];
+  const articles = files.map((f) => ({ ...readJson(path.join(articlesDir, f)), __file: f }));
+  const categories = readJson(path.join(contentDir, 'categories.json'));
+  const mapFile = path.join(contentDir, 'map', 'schematic.json');
+  const map = fs.existsSync(mapFile) ? readJson(mapFile) : null;
+  return { articles, categories, map };
+}
+
+/**
+ * Decide which articles may be shipped to readers.
+ *  - drafts are never shipped unless includeDrafts is explicitly set (local authoring only)
+ *  - review articles ship only in preview builds (includeReview)
+ *  - archived articles are retained in the data but never shipped
+ *  - spoilerLevel "major" never ships in a production build
+ */
+export function filterPublic(articles, { includeReview = false, includeDrafts = false } = {}) {
+  const allowed = new Set(['published']);
+  if (includeReview || includeDrafts) allowed.add('review');
+  if (includeDrafts) allowed.add('draft');
+  return articles.filter((a) => {
+    if (!allowed.has(a.publicationStatus)) return false;
+    if (!includeReview && !includeDrafts && a.spoilerLevel === 'major') return false;
+    return true;
+  });
+}
+
+/**
+ * Strip references that point at non-shipped articles, so the shipped dataset is self-consistent
+ * and never leaks the existence of private entries through ids.
+ */
+export function sanitizeShipped(shipped) {
+  const ids = new Set(shipped.map((a) => a.id));
+  const fixText = (text) =>
+    typeof text === 'string'
+      ? text.replace(LINK_RE, (_, id, label) => (ids.has(id) ? `[[${id}${label ? `|${label}` : ''}]]` : (label ?? id)))
+      : text;
+  return shipped.map((a) => {
+    const copy = JSON.parse(JSON.stringify(a));
+    delete copy.__file;
+    copy.relatedEntryIds = (copy.relatedEntryIds ?? []).filter((id) => ids.has(id));
+    copy.relationships = (copy.relationships ?? []).filter((r) => ids.has(r.target));
+    const mapText = (s) => fixText(s);
+    copy.infobox = (copy.infobox ?? []).map((r) => ({ ...r, value: mapText(r.value) }));
+    for (const section of copy.sections ?? []) {
+      for (const b of section.blocks ?? []) {
+        for (const key of ['text', 'title', 'note']) if (key in b) b[key] = mapText(b[key]);
+        if (b.items) b.items = b.items.map((it) => (typeof it === 'string' ? mapText(it) : { ...it, text: mapText(it.text), title: mapText(it.title), label: mapText(it.label) }));
+        if (b.rows) b.rows = b.rows.map((r) => r.map(mapText));
+        if (b.ids) b.ids = b.ids.filter((id) => ids.has(id));
+      }
+    }
+    return copy;
+  });
+}
+
+/** Keep only map regions whose article ships; region blurbs are lore text and must not outlive their article. */
+export function filterMap(map, shippedIds) {
+  if (!map) return null;
+  const regions = (map.regions ?? []).filter((r) => r.articleId && shippedIds.has(r.articleId));
+  return regions.length ? { ...map, regions } : null;
+}
+
+/** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
+export function buildPayload({ articles, categories, map }, options = {}) {
+  const shipped = sanitizeShipped(filterPublic(articles, options));
+  const ids = new Set(shipped.map((a) => a.id));
+  return {
+    articles: shipped,
+    categories: categories.categories,
+    map: filterMap(map, ids),
+    withheld: articles.length - shipped.length,
+  };
+}
+
+/** Validate content. Returns { errors: string[], warnings: string[], stats }. */
+export function validateContent({ articles, categories, map }) {
+  const errors = [];
+  const warnings = [];
+  const err = (id, msg) => errors.push(`${id}: ${msg}`);
+  const warn = (id, msg) => warnings.push(`${id}: ${msg}`);
+
+  const byId = new Map();
+  const slugs = new Map();
+  const categoryIds = new Set(categories.categories.map((c) => c.id));
+  const subcategoryKeys = new Set(
+    categories.categories.flatMap((c) => (c.subcategories ?? []).map((s) => `${c.id}/${s.id}`)),
+  );
+
+  for (const a of articles) {
+    const id = a.id ?? a.__file ?? '(unknown)';
+    for (const f of ['id', 'slug', 'title', 'type', 'category', 'summary', 'publicationStatus', 'canonStatus', 'spoilerLevel']) {
+      if (a[f] === undefined || a[f] === null || a[f] === '') err(id, `missing required field "${f}"`);
+    }
+    if (!a.id) continue;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(a.id)) err(id, 'id must be lowercase kebab-case');
+    if (a.slug !== a.id) err(id, `slug "${a.slug}" must equal id (stable URLs)`);
+    if (a.__file && a.__file !== `${a.id}.json`) err(id, `file name "${a.__file}" must be "${a.id}.json"`);
+    if (byId.has(a.id)) err(id, 'duplicate id');
+    byId.set(a.id, a);
+    if (slugs.has(a.slug)) err(id, `duplicate slug "${a.slug}"`);
+    slugs.set(a.slug, a.id);
+    if (a.publicationStatus && !PUBLICATION_STATUSES.includes(a.publicationStatus)) err(id, `invalid publicationStatus "${a.publicationStatus}"`);
+    if (a.canonStatus && !CANON_STATUSES.includes(a.canonStatus)) err(id, `invalid canonStatus "${a.canonStatus}"`);
+    if (a.spoilerLevel && !SPOILER_LEVELS.includes(a.spoilerLevel)) err(id, `invalid spoilerLevel "${a.spoilerLevel}"`);
+    if (a.category && !categoryIds.has(a.category)) err(id, `unknown category "${a.category}"`);
+    if (a.category && a.subcategory && !subcategoryKeys.has(`${a.category}/${a.subcategory}`)) err(id, `unknown subcategory "${a.category}/${a.subcategory}"`);
+    if (!Array.isArray(a.sections) || a.sections.length === 0) err(id, 'article needs at least one section');
+
+    const sectionIds = new Set();
+    for (const s of a.sections ?? []) {
+      if (!s.id || !s.heading) err(id, 'section needs id and heading');
+      if (sectionIds.has(s.id)) err(id, `duplicate section id "${s.id}"`);
+      sectionIds.add(s.id);
+      if (s.canonStatus && !CANON_STATUSES.includes(s.canonStatus)) err(id, `section "${s.id}": invalid canonStatus`);
+      if (s.spoilerLevel && !SPOILER_LEVELS.includes(s.spoilerLevel)) err(id, `section "${s.id}": invalid spoilerLevel`);
+      for (const [i, b] of (s.blocks ?? []).entries()) {
+        if (!BLOCK_TYPES.includes(b.type)) err(id, `section "${s.id}" block ${i}: unknown block type "${b.type}"`);
+        if (b.type === 'image' && !b.alt) err(id, `section "${s.id}" block ${i}: image needs alt text`);
+        if (b.type === 'table' && b.rows?.some((r) => r.length !== b.head.length)) err(id, `section "${s.id}" block ${i}: table row length mismatch`);
+      }
+    }
+    for (const row of a.infobox ?? []) {
+      if (!row.label || !row.value) err(id, 'infobox rows need a label and a value (omit the row rather than leaving it empty)');
+      else if (/^(tbd|todo|n\/a|none|\?+|lorem.*)$/i.test(String(row.value).trim())) err(id, `infobox "${row.label}" contains a placeholder value`);
+    }
+    for (const rel of a.relationships ?? []) {
+      if (!RELATIONSHIP_TYPES.includes(rel.type)) err(id, `invalid relationship type "${rel.type}"`);
+    }
+
+    // Advisory lint: always a warning.
+    const advisorySeen = new Set();
+    for (const [loc, text] of articleTexts(a)) {
+      for (const [re, label] of ADVISORY_PATTERNS) {
+        if (re.test(text) && !advisorySeen.has(label)) { advisorySeen.add(label); warn(id, `advisory (${label}) at ${loc}`); }
+      }
+    }
+
+    // Author-note lint: error when publishing, warning while in review.
+    const lintSeverity = a.publicationStatus === 'published' ? err : warn;
+    const seen = new Set();
+    for (const [loc, text] of articleTexts(a)) {
+      for (const [re, label] of AUTHOR_NOTE_PATTERNS) {
+        if (re.test(text) && !seen.has(`${label}`)) {
+          seen.add(label);
+          lintSeverity(id, `author-side wording at ${loc}: ${label}`);
+        }
+      }
+    }
+  }
+
+  // Cross references.
+  for (const a of byId.values()) {
+    for (const target of linkTargets(a)) {
+      const t = byId.get(target);
+      if (!t) { err(a.id, `links to missing article "${target}"`); continue; }
+      if (target === a.id) continue;
+      if (a.publicationStatus === 'published' && t.publicationStatus !== 'published') {
+        // Safe by construction: the build strips these links, so readers see plain text. Still worth knowing.
+        warn(a.id, `links to non-published article "${target}" (${t.publicationStatus}); it renders as plain text until that article is published`);
+      }
+    }
+  }
+
+  // Navigation completeness.
+  for (const c of categories.categories) {
+    const members = [...byId.values()].filter((a) => a.category === c.id);
+    if (members.length === 0) warn(`category:${c.id}`, 'has no articles (hidden from navigation until content exists)');
+  }
+
+  // Alias collisions make search ambiguous.
+  const aliasOwner = new Map();
+  for (const a of byId.values()) {
+    for (const term of [a.title, ...(a.aliases ?? [])]) {
+      const k = term.toLowerCase();
+      if (aliasOwner.has(k) && aliasOwner.get(k) !== a.id) warn(a.id, `title/alias "${term}" also used by "${aliasOwner.get(k)}"`);
+      else aliasOwner.set(k, a.id);
+    }
+  }
+
+  // Map data.
+  if (map) {
+    for (const r of map.regions ?? []) {
+      if (r.articleId && !byId.has(r.articleId)) err(`map:${r.id}`, `links to missing article "${r.articleId}"`);
+    }
+  }
+
+  const stats = { total: byId.size };
+  for (const s of PUBLICATION_STATUSES) stats[s] = [...byId.values()].filter((a) => a.publicationStatus === s).length;
+  return { errors, warnings, stats };
+}

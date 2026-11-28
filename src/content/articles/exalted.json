@@ -1,0 +1,128 @@
+{
+  "id": "exalted",
+  "slug": "exalted",
+  "title": "The Exalted",
+  "type": "Order",
+  "category": "factions",
+  "subcategory": "groups",
+  "summary": "Celestial, almost god-like beings, not necessarily born so: selected individuals offered an ascension that turns their very constitution into a living Lattice of countless interconnected nano-Lattices.",
+  "aliases": [
+    "Exalted"
+  ],
+  "tags": [
+    "order"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Order, not a people"
+    },
+    {
+      "label": "Nature",
+      "value": "Beings whose bodies are living Lattices"
+    },
+    {
+      "label": "Organized by",
+      "value": "Generation"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Celestial, almost god-like beings, not necessarily born so: selected individuals offered an ascension that turns their very constitution into a living [[latticecraft|Lattice]] of countless interconnected nano-Lattices. \"An Exalted does not merely use a Lattice; their being is a Lattice.\" Exceptional [[ambrosia|Ambrosia]] control; tied to floating islands and technology resembling magic. Associated with purging the [[chasmics|Chasmics]]. Not automatically benevolent or unanimous. Ancient temples, statues, and academies mark where they once operated. Exalted are not powered by Ambrosia; their nano-lattices let them use Ambrosia without always carrying weapons. They are the weapons, though they still carry their own, and they can turn off the Ambrosia absorption their nano-lattices regulate."
+        }
+      ]
+    },
+    {
+      "id": "the-exalted-as-an-order",
+      "heading": "The Exalted as an order",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Exalted are not a people but an **order**, much as the [[gnostics|Gnostics]] are a group rather than a race, because later Generations are drawn from other peoples. Their nano-lattices let their bodies use Ambrosia directly."
+        }
+      ]
+    },
+    {
+      "id": "the-exalted-as-reflection",
+      "heading": "The Exalted as reflection",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cosmologically, the Exalted are the **reflection** of the Physical Realm, as the Chasmics are its shadow. They are not necessarily the angels of the Soul Realm. The first Exalted exist because [[ichor|Ichor]] and Ambrosia gave them essence and form. There is no Reflection Realm: the Exalted share the Physical plane. Most are living beings with artificial, robot-like bodies. Beyond the Exalted that people know there are **lesser Exalted**, a lowest tier. The better Exalted break them apart for raw materials to build newer Exalted; they do not consume their own kind. Exalted pride spread the belief that the Mystheians were made in the Exalted's image. Neither shadow nor reflection implies a moral alignment."
+        }
+      ]
+    },
+    {
+      "id": "generations",
+      "heading": "Generations",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A **Generation** groups the Exalted by the era in which they were developed or recruited; at least six or seven are planned, named with the Hebrew alphabet (Aleph, Beth, Gimel, Daleth, He, Vau, Zain, and onward). **Aleph** were Created as Exalted, with no life before. **Beth** were Selected from among the peoples. **Gimel** were Recruited from among the peoples. **The newest Generation is the strongest**: most are new recruits carrying trillions of nano-lattices, and many, though not all, are arrogant with a god complex. In the material recorded so far, that is Gimel."
+        }
+      ]
+    },
+    {
+      "id": "series-blueprints-and-versions",
+      "heading": "Series, blueprints and Versions",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Each Generation has three **Series**, like entry, mid-range, and high-end product lines: Aleph (virtues) Benison, Clemency, Fidelity; Beth (forms of the halo) Nimbus, Aureole, Mandorla; Gimel (lattice geometry) Tessera, Helix, Vertex. A new Exalted's lattices are built on a **blueprint**, an improved design of an existing Exalted, and they take that blueprint's name with a regnal numeral (a **Version**). Exalted sharing a blueprint find individuality in personal expression and small modifications."
+        }
+      ]
+    },
+    {
+      "id": "proven-kindled-and-fallen",
+      "heading": "Proven, Kindled and Fallen",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An Exalted who proves themselves may earn a radiant **Proven** name built from their birth name, and a proven design can itself become a blueprint. Some older Exalted update their own lattices to approach the newest Generation's strength, a painful process; they become **Kindled**, seen as devotion by the faithful and as patching by arrogant newcomers. Exalted who change themselves far from their original design, like jailbreaking a device, often become **the Fallen**: they lose the angelic mark in their names and are struck from the records."
+        }
+      ]
+    },
+    {
+      "id": "ambrosia",
+      "heading": "Ambrosia",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Neither the Exalted nor the [[draconoblesse|Draconoblesse]] are inherent sources of Ambrosia. Their exceptional constitutions or abilities may let them channel, interact with, absorb, or convert externally sourced Ambrosia in unusual ways, but Ambrosia itself remains external."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "draconoblesse",
+    "diamachs",
+    "chasmics",
+    "latticecraft",
+    "ambrosia",
+    "history-of-mystheia"
+  ],
+  "relationships": [
+    {
+      "type": "uses",
+      "target": "latticecraft"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

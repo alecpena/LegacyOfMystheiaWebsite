@@ -1,0 +1,97 @@
+{
+  "id": "diamach-republic",
+  "slug": "diamach-republic",
+  "title": "The Diamach Republic",
+  "type": "State",
+  "category": "world",
+  "subcategory": "territories",
+  "summary": "The seventh state, ruled by Diamachs around Aurora Mountain, where they mine Ambrosia-rich minerals as their main income and trade them to other states, especially Eisenmark.",
+  "aliases": [
+    "Diamach Republic",
+    "Hajnalvár"
+  ],
+  "tags": [
+    "state"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Type",
+      "value": "The seventh Sovereign State"
+    },
+    {
+      "label": "Government",
+      "value": "Republic with elected and appointed officials"
+    },
+    {
+      "label": "Ruled by",
+      "value": "[[diamachs|Diamachs]]"
+    },
+    {
+      "label": "Territory",
+      "value": "Around Aurora Mountain"
+    },
+    {
+      "label": "Main income",
+      "value": "Mining and trading Ambrosia-rich minerals"
+    },
+    {
+      "label": "Human tradition",
+      "value": "Hajnalvár"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The seventh state, ruled by [[diamachs|Diamachs]] around Aurora Mountain, where they mine [[ambrosia|Ambrosia]]-rich minerals as their main income and trade them to other states, especially Eisenmark. A republic rather than a monarchy, with elected and appointed officials: the most modern and progressive Southern state, which may unsettle the monarchies. Its current President is an Emethyst whose true alignment is deliberately open. [[humans|Humans]] here (cultural tradition **Hajnalvár**) live with and under Diamach rule and are deliberately non-Ambrosial and non-Nectarial, developing other engineering: clockwork, hydraulics, steam, precision metalwork."
+        }
+      ],
+      "spoilerLevel": "minor"
+    },
+    {
+      "id": "hajnalvar-humans",
+      "heading": "Hajnalvár Humans",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Humans of the Diamach Republic, inspired by the medieval Kingdom of Hungary, whose chartered mining towns are a model for how these Humans hold their place within the Republic. They live around Aurora Mountain as miners, haulers, traders, and engineers. Family and workshop come before the self: Hajnalvár is the only tradition that writes the family name first. Masters **earn** a place predicate from their mine, workshop, or invention rather than inheriting land, so prestige comes from making, not birth. Names associated with Ambrosial concepts or with Eisenmark scholars are unfashionable or mildly insulting, implying a family that gave up on making things without Ambrosia. An older custom of naming a married woman after her husband may be fading, marking a generational divide."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "sovereign-states",
+    "flourishing-south",
+    "diamachs",
+    "humans",
+    "ambrosial-concentrations"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "sovereign-states"
+    },
+    {
+      "type": "located_in",
+      "target": "flourishing-south"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "diamachs"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "humans"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

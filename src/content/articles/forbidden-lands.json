@@ -1,0 +1,67 @@
+{
+  "id": "forbidden-lands",
+  "slug": "forbidden-lands",
+  "title": "The Forbidden Lands",
+  "type": "Territory",
+  "category": "world",
+  "subcategory": "territories",
+  "summary": "A territory beyond the familiar northern reaches, closest to the Ominous North, and the place the Porceelies originated.",
+  "aliases": [
+    "Forbidden Lands",
+    "Forbidden North",
+    "The Forbidden North"
+  ],
+  "tags": [
+    "territory"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Territory"
+    },
+    {
+      "label": "Nearest region",
+      "value": "[[ominous-north|The Ominous North]]"
+    },
+    {
+      "label": "Origin of",
+      "value": "[[porceelie|The Porceelies]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Empire and [[requiemzirkel|Requiemzirkel]] know more about threats from the Forbidden Lands, but not everything. Threats greater than familiar [[chasmics|Chasmic]] incursions may reach other regions, the North first. The [[porceelie|Porceelies]] originated here."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ominous-north",
+    "porceelie",
+    "requiemzirkel",
+    "chasmics",
+    "wargrams"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "ominous-north"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "porceelie"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

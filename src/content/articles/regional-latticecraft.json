@@ -1,0 +1,120 @@
+{
+  "id": "regional-latticecraft",
+  "slug": "regional-latticecraft",
+  "title": "Regional Latticecraft",
+  "type": "Technology",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "Distinct South, West, East and North approaches to Latticecraft have evolved with uneven access and sophistication.",
+  "aliases": [
+    "Regional traditions"
+  ],
+  "tags": [
+    "technology"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "four-traditions",
+      "heading": "Four traditions",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "table",
+          "head": [
+            "Tradition",
+            "Character",
+            "Description"
+          ],
+          "rows": [
+            [
+              "South · Inscribed",
+              "Precision & refinement",
+              "Fine engraving onto [[orichalcum|Orichalcum]] plates; standardized, compact, modular, reproducible."
+            ],
+            [
+              "West · Woven",
+              "Adaptation & improvisation",
+              "Orichalcum wiring, salvage, external channels, repairable parts."
+            ],
+            [
+              "East · Grown",
+              "Natural integration",
+              "Roots, fungi, living materials, wood and stone, wearable [[latticecraft|Lattices]]; [[xoyari|Xoyari]] plant-based Lattices and [[ambrosia|Ambrosia]]-imbued textiles."
+            ],
+            [
+              "North · Living",
+              "Experimentation",
+              "Biological conduits and embedded Lattices; asymmetrical composites; stability and ethics suffer."
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "title": "Provisional labels",
+          "tone": "note",
+          "text": "Inscribed, Woven, Grown, and Living are analytical shorthand, not confirmed in-world names. Traditions borrow from each other through trade, war, scholarship, and experimentation, and every mixture should have a reason."
+        }
+      ]
+    },
+    {
+      "id": "path-methods",
+      "heading": "Path methods",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Engraved, deposited, embedded, and natural or biological paths; none is exclusive to a region."
+        }
+      ]
+    },
+    {
+      "id": "voracin-latticecraft",
+      "heading": "Voracin Latticecraft",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Intricate, asymmetrical, sharp, with unusual mineral and composite arrangements."
+        }
+      ]
+    },
+    {
+      "id": "requiemzirkel-bio-latticecraft",
+      "heading": "Requiemzirkel Bio-Latticecraft",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Living tissue, artificial nerves and veins, integrated Lattices. Risks include rejection, uncontrolled growth, corruption, and feedback."
+        }
+      ]
+    },
+    {
+      "id": "regional-response-summary",
+      "heading": "Regional response summary",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "South favors engraving and standardization; West external paths and replaceable parts; East root networks and carved natural materials; North internal structures and biological conduits."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "latticecraft",
+    "flourishing-south",
+    "unforgiving-west",
+    "pristine-east",
+    "ominous-north",
+    "requiemzirkel",
+    "orichalcum"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

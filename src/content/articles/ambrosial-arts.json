@@ -1,0 +1,192 @@
+{
+  "id": "ambrosial-arts",
+  "slug": "ambrosial-arts",
+  "title": "Ambrosial Arts",
+  "type": "Art / Discipline",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "A working umbrella term for practices that harness or interact with Ambrosia: engineered Lattices, regional craft traditions and others.",
+  "aliases": [
+    "Veyric Artifice",
+    "Veyric Arts"
+  ],
+  "tags": [
+    "art-discipline"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "featured": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Arts"
+    },
+    {
+      "label": "Associated substance",
+      "value": "[[ambrosia|Ambrosia]]"
+    },
+    {
+      "label": "Medium",
+      "value": "Lattices and compatible materials"
+    },
+    {
+      "label": "Practitioners",
+      "value": "Artificers, Latticecrafters and others"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Working umbrella term for practices that harness or interact with [[ambrosia|Ambrosia]]: engineered [[latticecraft|Lattices]], regional craft traditions, and others. Not a finalized in-world discipline or a synonym for all technology."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "heading": "How it works",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Language of supply, flow, storage, and accounting is an author-facing design tool, not a claim that Ambrosia obeys known physical laws or is a measurable fuel. Ambrosia is not automatically consumed like fuel; what happens depends on its interaction and the system's return, retention, and loss pathways."
+        },
+        {
+          "type": "steps",
+          "title": "Ambrosial Arts · Simplified operating model",
+          "note": "A useful explanatory model, not a mandatory linear arrangement. Lattices may branch, combine, circulate, and use feedback.",
+          "items": [
+            {
+              "label": "Ambrosia Source",
+              "text": "Ambient or concentrated"
+            },
+            {
+              "label": "Intake & Distribution",
+              "text": "Receives and directs supply"
+            },
+            {
+              "label": "Lattice",
+              "text": "Controls flow & interaction"
+            },
+            {
+              "label": "Interaction",
+              "text": "Material, target, or environment"
+            },
+            {
+              "label": "Physical Result",
+              "text": "Heat, light, motion, etc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ordinary-ambrosial-and-hybrid",
+      "heading": "Ordinary, Ambrosial and hybrid",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ordinary machines (watermills, clocks, pumps, siege engines) work without Ambrosia. Ambrosial devices depend on a Lattice for a necessary function. Hybrids add an Ambrosial component to an ordinary machine; the whole machine does not become magical."
+        }
+      ]
+    },
+    {
+      "id": "lattices",
+      "heading": "Lattices",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A physical arrangement or mechanism that controls Ambrosial flow and interaction. Not a collection of magical symbols; it may be engraved, internal, composite, grown, or biological."
+        }
+      ]
+    },
+    {
+      "id": "inscription-apparatus-and-latticecraft",
+      "heading": "Inscription, apparatus and Latticecraft",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Inscription is one way to encode or construct a Lattice. An apparatus is a device or installation using one or more Lattices. Latticecraft is the practical discipline of designing and making them."
+        }
+      ]
+    },
+    {
+      "id": "artificers",
+      "heading": "Artificers",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A designer, maker, repairer, or operator in traditions that use the title (notably Southern and [[diamachs|Diamach]]). Not the universal name for practitioners; others may be keepers, healers, guardians, or simply users."
+        }
+      ]
+    },
+    {
+      "id": "understanding-varies",
+      "heading": "Understanding varies",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "People can operate Artifice without understanding it; a repairer can know construction without theory; a researcher can grasp a phenomenon without craft skill."
+        }
+      ]
+    },
+    {
+      "id": "material-mediated-expression",
+      "heading": "Material-mediated expression",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A working model for engineered Ambrosial Arts: Ambrosia is the active substance or power source; the Lattice routes, regulates, shapes, and controls its interaction; a responsive material produces the physical or metaphysical response. Remove the responsive material and a device may only route Ambrosia, with incidental losses. This model is useful but does not settle every form of Ambrosial phenomenon."
+        }
+      ]
+    },
+    {
+      "id": "other-supernatural-mechanisms",
+      "heading": "Other supernatural mechanisms",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "[[exalted|Exalted]], [[chasmics|Chasmics]], [[gnostics|Gnostics]] ([[ichor|Ichor]] and [[ichorial-arts|Ichorial Arts]]), and [[draconoblesse|Draconoblesse]] need not use Lattice-based Ambrosial Arts. Ambrosia, [[nectar|Nectar]], and Ichor are distinct; do not reduce every phenomenon to Lattices."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ambrosia",
+    "latticecraft",
+    "orichalcum",
+    "apparatuses",
+    "regional-latticecraft",
+    "nectarial-arts",
+    "ichorial-arts",
+    "diamachs"
+  ],
+  "relationships": [
+    {
+      "type": "uses",
+      "target": "ambrosia"
+    },
+    {
+      "type": "uses",
+      "target": "orichalcum"
+    },
+    {
+      "type": "uses",
+      "target": "latticecraft"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

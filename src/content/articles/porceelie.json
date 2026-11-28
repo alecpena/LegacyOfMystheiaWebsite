@@ -1,0 +1,118 @@
+{
+  "id": "porceelie",
+  "slug": "porceelie",
+  "title": "Porceelies",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "A fae-like people from the Forbidden Lands, now living mostly near the World Tree in Xoyaria; outsiders call them Spiritkind.",
+  "aliases": [
+    "Porceelie",
+    "Spiritkind",
+    "Porceelies (Spiritkind)"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (fae-like)"
+    },
+    {
+      "label": "Also known as",
+      "value": "Spiritkind"
+    },
+    {
+      "label": "Name status",
+      "value": "Porceelies is a provisional name"
+    },
+    {
+      "label": "Origin",
+      "value": "[[forbidden-lands|The Forbidden Lands]]"
+    },
+    {
+      "label": "Now living",
+      "value": "Mostly near the World Tree in Xoyaria"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Provisional name for a fae-like people from the [[forbidden-lands|Forbidden North]], now living mostly near the World Tree in Xoyaria. Fairy-like wings, porcelain-like skin with seam-like patterns, golden or silver hair, a distinct tattooing culture. They have physical bodies, not incorporeal spirits. Unusually concentrated life force gives exceptional longevity. *Spiritkind* is an older broad label, not their endonym."
+        }
+      ]
+    },
+    {
+      "id": "vessel-biology",
+      "heading": "Vessel-biology",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A new Porceelie is placed in a specially prepared porcelain-like, vase-shaped vessel (made with [[ambrosia|Ambrosia]]) that grows with them and becomes their body. Working explanation: their life force is so abundant it animates otherwise inanimate matter. Life force and Ambrosia are not the same substance. Mechanism open."
+        }
+      ]
+    },
+    {
+      "id": "true-nectarial-form",
+      "heading": "True Nectarial form",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The porcelain-like vessel is the Porceelie physical body. At least once in their lives, a Porceelie may break that physical form and release their true **Nectarial form**, understood as a form composed of pure [[nectar|Nectar]], in which they are at their most powerful. The release steadily uses up their Nectar until they slowly dissipate. Whether a release can ever be survived, stopped, or reversed is still being explored. Consequences worth developing: the release makes a Porceelie the most concentrated Nectar in the world, which bears on [[voracins|Voracins]] as their natural predators, and a power that costs one's life helps explain a historically pacifist culture. The vessel is what allows a Porceelie to use [[ichor|Ichor]]. Porceelies are contained in their vessels, but originally their Nectarial forms could survive without vessels; when and why that changed is open."
+        }
+      ]
+    },
+    {
+      "id": "homeland-branches",
+      "heading": "Homeland branches",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Porceelie are the Scottish, Irish, and Welsh of [[mystheia|Mystheia]]. In the Forbidden North their language had three homeland branches, agreed labels **Isle** (Irish-inspired), **Glen** (Scottish-inspired), and **Vale** (Welsh-inspired), whose names differ mainly in spelling and softened sounds. After displacement into the East, all three converged into one shared Adapted form, so only Ancestral names still reveal which homeland a family came from."
+        }
+      ]
+    },
+    {
+      "id": "porceelies-and-the-xoyari",
+      "heading": "Porceelies and the Xoyari",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Historically pacifist; some have learned to fight, but the culture is not uniformly militarized. Hunted by Voracins (natural predators) and by humans. Accepted in Xoyaria for their non-destructive way of life; free to travel but live mainly in their own communities. They hold an **honorary seat on the Xoyari council**; selection method is open. Protection and coexistence, not absorption."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "xoyari",
+    "pristine-east",
+    "forbidden-lands",
+    "nectar",
+    "voracins"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "pristine-east"
+    },
+    {
+      "type": "related_to",
+      "target": "forbidden-lands"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

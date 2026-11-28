@@ -1,0 +1,70 @@
+// End-to-end guarantee for plan §7: unpublished material must not be present in what ships to the browser.
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { buildPayload, loadContent } from '../scripts/lib/content.mjs';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const real = loadContent(root);
+
+/** Same corpus, but only the given ids are "published"; everything else is review/draft/archived. */
+const withPublished = (ids) => ({
+  ...real,
+  articles: real.articles.map((a, i) => ({
+    ...a,
+    publicationStatus: ids.includes(a.id) ? 'published' : ['review', 'draft', 'archived'][i % 3],
+  })),
+});
+
+const phrasesOf = (a) => [a.summary, ...a.sections.flatMap((s) => s.blocks.filter((b) => b.type === 'paragraph').map((b) => b.text.slice(0, 80)))];
+
+describe('shipped payload', () => {
+  const published = ['ambrosia', 'flourishing-south'];
+  const payload = buildPayload(withPublished(published));
+  const blob = JSON.stringify(payload);
+
+  it('contains only the published articles', () => {
+    expect(payload.articles.map((a) => a.id).sort()).toEqual([...published].sort());
+  });
+
+  it('contains no summary or opening text of any unpublished article (map blurbs included)', () => {
+    const hidden = real.articles.filter((a) => !published.includes(a.id));
+    expect(hidden.length).toBeGreaterThan(40);
+    // Compendium entries can legitimately appear in several articles; only text absent from every published article counts as a leak.
+    const publishedSource = JSON.stringify(real.articles.filter((a) => published.includes(a.id)));
+    let checked = 0;
+    for (const a of hidden) {
+      for (const phrase of phrasesOf(a)) {
+        if (phrase.length < 60 || publishedSource.includes(phrase)) continue;
+        checked++;
+        expect(blob, `leaked text from "${a.id}"`).not.toContain(phrase);
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
+  it('does not ship the blurb of a map region whose article is unpublished', () => {
+    const hiddenRegions = real.map.regions.filter((r) => !published.includes(r.articleId));
+    expect(hiddenRegions.length).toBeGreaterThan(3);
+    for (const r of hiddenRegions) expect(blob, `map blurb for ${r.id}`).not.toContain(r.blurb);
+  });
+
+  it('keeps only map regions whose article ships', () => {
+    expect(payload.map?.regions.map((r) => r.id)).toEqual(['south']);
+  });
+
+  it('has no dangling ids: every link, relation and related id resolves inside the shipped set', () => {
+    const ids = new Set(payload.articles.map((a) => a.id));
+    for (const a of payload.articles) {
+      for (const id of a.relatedEntryIds) expect(ids.has(id)).toBe(true);
+      for (const r of a.relationships) expect(ids.has(r.target)).toBe(true);
+      for (const m of JSON.stringify(a).matchAll(/\[\[([a-z0-9-]+)(?:\|[^\]]+)?\]\]/g)) expect(ids.has(m[1])).toBe(true);
+    }
+  });
+
+  it('ships nothing when nothing is published, and drops the map', () => {
+    const empty = buildPayload(withPublished([]));
+    expect(empty.articles).toEqual([]);
+    expect(empty.map).toBeNull();
+  });
+});

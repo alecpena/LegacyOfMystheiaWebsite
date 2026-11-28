@@ -1,0 +1,82 @@
+# Legacy of Mystheia — The World Archive
+
+A reader-facing, interactive encyclopedia for the *Legacy of Mystheia* universe: wiki-style, interlinked
+articles with a premium presentation. Built from the **World Archive Plan** (React + TypeScript + Vite, static
+first release, JSON content, client-side search).
+
+> **Status: MVP (plan Phases 0–2, with some of Phase 3).** 51 seed articles were imported from
+> *Consolidated Compendium v7.6* and are all in `review`. **Nothing is published until you promote it.**
+> See [`docs/PLAN-COVERAGE.md`](docs/PLAN-COVERAGE.md) for what is built and what is deliberately deferred.
+
+## Quick start
+
+```bash
+npm install
+npm run dev            # http://localhost:5173 — shows published + review articles (with a "Preview build" banner)
+npm test               # unit + content-leak tests
+npm run validate       # content QA (schema, links, author-side wording, publish rules)
+npm run build          # PUBLIC build: published articles only, validated first
+npm run build:preview  # labelled, noindex build that also includes review articles (for sharing a preview)
+npm run preview        # serve ./dist locally
+```
+
+## The one rule that shapes everything: public vs. private
+
+The plan requires that unpublished lore never reaches readers. Hiding it in the UI is not enough, so
+**filtering happens at build time** (`scripts/vite-plugin-archive.mjs` → `scripts/lib/content.mjs`):
+
+| Build | Ships |
+|---|---|
+| `npm run build` (public) | `published` only |
+| `npm run build:preview` / `npm run dev` | `published` + `review` (banner shown, `noindex` added) |
+| `ARCHIVE_INCLUDE_DRAFTS=1` | also `draft` (local authoring only, never deploy) |
+| any | `archived` never ships; `spoilerLevel: "major"` never ships in the public build |
+
+Links, related ids, relationships and **map regions** that point at anything not shipped are stripped from the
+bundle, so a reader can neither follow nor discover them. `tests/leak.test.mjs` proves this against the real content.
+
+## Publishing workflow
+
+1. Review an article (canon, spoilers, wording). Edit its JSON in `src/content/articles/`.
+2. Promote it:
+   ```bash
+   npm run set-status -- published ambrosia kalaia      # specific articles
+   npm run set-status -- published --category arts      # a whole subject
+   npm run set-status -- review --all                   # demote everything
+   ```
+3. `set-status` re-validates. A **published** article is rejected while it still contains author-side wording
+   ("Open: …", "…is open", version notes like "v7.3", references to the Naming Bible/Compendium, placeholders).
+   Review articles only get warnings, so you can see exactly what still needs an editorial pass.
+4. `npm run build` and deploy `dist/` to any static host.
+
+Writing or editing articles: [`docs/AUTHORING.md`](docs/AUTHORING.md).
+
+## Project layout
+
+```
+src/
+  app/            routes, path helpers
+  components/     layout, navigation, search, articles (block renderer), infobox, map, common
+  pages/          Home, Article, Category, Archive (filterable), Search, Map, NotFound
+  data/           archive (virtual module), articleRepository, searchIndex, inline-markup parser
+  content/        articles/*.json, categories.json, map/schematic.json   ← the content
+  styles/         tokens.css (design tokens), globals.css
+  types/          article.ts, relationship.ts
+scripts/          content lib, Vite plugin, validate, set-status, one-time Compendium importer, postbuild
+tests/            inline parser, search, content rules, public/private leak test
+docs/             AUTHORING, PLAN-COVERAGE, CONTENT-IMPORT, import-report (generated)
+```
+
+## Deploying
+
+`npm run build` writes `dist/` plus `404.html` and `_redirects` so deep links like `/article/ambrosia` work on
+GitHub Pages, Netlify and Cloudflare Pages. Under a sub-path (e.g. GitHub Pages project sites) build with
+`VITE_BASE=/your-repo/ npm run build`.
+
+## Decisions worth knowing
+
+- **Content is data.** A new article is a new JSON file; no code change. Ids are stable kebab-case and equal the slug and file name.
+- **Canon, publication and spoiler level are separate fields**, per the plan. Canon is always shown as icon + text, never colour alone.
+- **Open questions are not content.** Compendium entries marked *open*, plus all story/narrative and reference parts, were not imported.
+- **Nothing was invented.** Gaps in the plan (Calamities, Greater Chasmics, Characters, timeline, map coordinates) have no source canon yet and are not faked. The Compendium retired "Veyra" for "Ambrosia"; it remains only as a search alias.
+- **The map is a labelled schematic**, not a canonical map: regions are selectable and there is a list alternative. Swap in approved artwork and coordinates when they exist.

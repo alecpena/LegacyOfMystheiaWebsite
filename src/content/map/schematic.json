@@ -1,0 +1,57 @@
+{
+  "title": "Schematic map of Mystheia",
+  "notice": "This is a schematic of how the regions relate, not a canonical map. It follows the Compendium's provisional layout (South at the bottom, North at the top, West on the left, East on the right, the Central Lands where the four meet). Shapes, sizes and distances carry no meaning. Replace it with the approved world map once one exists.",
+  "viewBox": [0, 0, 100, 100],
+  "land": "M50 10 C60 8 72 16 80 26 C90 36 88 48 84 56 C92 64 86 76 74 82 C66 90 56 94 48 90 C40 96 30 90 24 80 C14 74 10 62 14 52 C6 42 14 30 22 24 C28 14 38 12 50 10 Z",
+  "regions": [
+    {
+      "id": "forbidden",
+      "label": "The Forbidden Lands",
+      "articleId": "forbidden-lands",
+      "dashed": true,
+      "shape": { "type": "ellipse", "cx": 50, "cy": 8, "rx": 22, "ry": 6 },
+      "tone": "mist",
+      "blurb": "A territory beyond the familiar northern reaches, closest to the Ominous North."
+    },
+    {
+      "id": "north",
+      "label": "The Ominous North",
+      "articleId": "ominous-north",
+      "shape": { "type": "ellipse", "cx": 50, "cy": 24, "rx": 17, "ry": 11 },
+      "tone": "north",
+      "blurb": "Home of the Voracin Empire, annexed settlements and Wargram communities."
+    },
+    {
+      "id": "west",
+      "label": "The Unforgiving West",
+      "articleId": "unforgiving-west",
+      "shape": { "type": "ellipse", "cx": 27, "cy": 50, "rx": 14, "ry": 13 },
+      "tone": "west",
+      "blurb": "Independent settlements, clan and nomadic groups, with strong survival and navigation skills."
+    },
+    {
+      "id": "east",
+      "label": "The Pristine East",
+      "articleId": "pristine-east",
+      "shape": { "type": "ellipse", "cx": 73, "cy": 47, "rx": 14, "ry": 13 },
+      "tone": "east",
+      "blurb": "Rainforest, jungle, wetlands, grassland and the World Tree."
+    },
+    {
+      "id": "central",
+      "label": "The Central Lands",
+      "articleId": "central-lands",
+      "shape": { "type": "ellipse", "cx": 50, "cy": 49, "rx": 9, "ry": 8 },
+      "tone": "central",
+      "blurb": "A crossroads where the four regions meet; no single power controls them."
+    },
+    {
+      "id": "south",
+      "label": "The Flourishing South",
+      "articleId": "flourishing-south",
+      "shape": { "type": "ellipse", "cx": 50, "cy": 75, "rx": 18, "ry": 12 },
+      "tone": "south",
+      "blurb": "Home to the Sovereign States, with developed infrastructure, formal education and trade."
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "orichalloy",
+  "slug": "orichalloy",
+  "title": "Orichalloy",
+  "type": "Guild",
+  "category": "factions",
+  "subcategory": "organizations",
+  "summary": "Western crafting and invention guild built on collaborative making from scraps, salvage, and overlooked materials. Name evokes Orichalcum and alloy but it does not work only with Orichalcum.",
+  "aliases": [],
+  "tags": [
+    "guild"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Type",
+      "value": "Crafting and invention guild"
+    },
+    {
+      "label": "Associated region",
+      "value": "[[unforgiving-west|The Unforgiving West]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Western crafting and invention guild built on collaborative making from scraps, salvage, and overlooked materials. Name evokes [[orichalcum|Orichalcum]] and alloy but it does not work only with Orichalcum. Associated with the West but not an arm of the [[freefolks|Freefolks]] or any government."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "unforgiving-west",
+    "orichalcum",
+    "freefolks",
+    "organizations"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "unforgiving-west"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

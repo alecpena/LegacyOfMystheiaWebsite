@@ -1,0 +1,104 @@
+{
+  "id": "draconoblesse",
+  "slug": "draconoblesse",
+  "title": "Draconoblesse",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "The original dragonborn people, and the cross-racial bloodline of those who share their ancestry.",
+  "aliases": [
+    "Dragonborn"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People and cross-racial bloodline"
+    },
+    {
+      "label": "Described as",
+      "value": "The original dragonborn people"
+    },
+    {
+      "label": "Signature ability",
+      "value": "[[syzygy|Syzygy]]"
+    },
+    {
+      "label": "Naming",
+      "value": "A single name, never passed down"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The original dragonborn people: proud and majestic, with their own peoplehood."
+        }
+      ]
+    },
+    {
+      "id": "as-a-bloodline",
+      "heading": "As a bloodline",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Primordial shapeshifters and dragonborn who once ruled [[mystheia|Mystheia]] and beyond. They interact with raw [[ambrosia|Ambrosia]] as part of their bodies, without [[latticecraft|Lattices]], and combine it with their [[nectar|Nectar]] through **Syzygy**. Three categories: the original people; Draconoblesse-blooded individuals of other races; possible half-bloods. Blood does not guarantee identity, appearance, or faction. Some are secluded, some seek lost dominion, some renounced nobility and live among ordinary people. Pure blood is not automatically greater ability or worth."
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "heading": "Names",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Original Draconoblesse bear a **single name** with no family name, and **no name is ever passed down**. Names sound ancient and unfamiliar: Greek reaching back to a lost pre-Greek language (-nth-, -ss-, -mn-, the archaic W). Those seeking lost dominion may claim the title *Wanax* (“high king”). Half-bloods and the blooded follow their own people's naming, with at most an **echo** of the Draconoblesse sound, so a name alone never proves Draconoblesse blood."
+        }
+      ]
+    },
+    {
+      "id": "ambrosia",
+      "heading": "Ambrosia",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Neither the [[exalted|Exalted]] nor the Draconoblesse are inherent sources of Ambrosia. Their exceptional constitutions or abilities may let them channel, interact with, absorb, or convert externally sourced Ambrosia in unusual ways, but Ambrosia itself remains external."
+        }
+      ]
+    },
+    {
+      "id": "in-history",
+      "heading": "In history",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ancient scholars imitated their capabilities and achieved only a fraction. Both later faded into legend. Deeper biological, technological, and metaphysical nature is reserved for later revelation."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "syzygy",
+    "exalted",
+    "nectar",
+    "ambrosia",
+    "history-of-mystheia",
+    "peoples-of-mystheia"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

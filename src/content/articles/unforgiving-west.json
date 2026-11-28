@@ -1,0 +1,80 @@
+{
+  "id": "unforgiving-west",
+  "slug": "unforgiving-west",
+  "title": "The Unforgiving West",
+  "type": "Region",
+  "category": "world",
+  "subcategory": "regions",
+  "summary": "Independent settlements, clan and nomadic groups, and strong survival and navigation skills. Includes human Crafters, Forgers, and Cultivators, the four Kalaia Clans, and Arohani.",
+  "aliases": [
+    "Unforgiving West",
+    "Western Mystheia"
+  ],
+  "tags": [
+    "region"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Region",
+      "value": "Western Mystheia"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[freefolks|Freefolks]]"
+    },
+    {
+      "label": "Predominant people",
+      "value": "[[kalaia|Kalaia]]"
+    },
+    {
+      "label": "Notable minority",
+      "value": "[[arohani|Arohani]]"
+    },
+    {
+      "label": "Ambrosial concentration",
+      "value": "Clear Lake"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Independent settlements, clan and nomadic groups, and strong survival and navigation skills. Includes human Crafters, Forgers, and Cultivators, the four [[kalaia|Kalaia]] Clans, and [[arohani|Arohani]]. Border communities salvage Southern and Northern scrap into tools, machines, and weapons. Not technologically inferior; repairable, improvised equipment can outperform fine instruments in harsh land."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "freefolks",
+    "kalaia",
+    "arohani",
+    "humans",
+    "orichalloy",
+    "mystheia",
+    "ambrosial-concentrations",
+    "regional-latticecraft"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "mystheia"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "kalaia"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "arohani"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

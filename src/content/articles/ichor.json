@@ -1,0 +1,137 @@
+{
+  "id": "ichor",
+  "slug": "ichor",
+  "title": "Ichor",
+  "type": "Substance",
+  "category": "arts",
+  "subcategory": "ichorial",
+  "summary": "The fundamental ethereal force of spirit, called the soul for now; the world itself has a soul.",
+  "aliases": [
+    "Soul"
+  ],
+  "tags": [
+    "substance"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Fundamental force (ethereal)"
+    },
+    {
+      "label": "Domain",
+      "value": "Spirit"
+    },
+    {
+      "label": "Called",
+      "value": "The soul, for now"
+    },
+    {
+      "label": "Associated discipline",
+      "value": "[[ichorial-arts|Ichorial Arts]]"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For now, Ichor is called **the soul**. This is not the real-world understanding of a soul or spirit: the world itself has a soul, and so do beings that are not alive in the ordinary sense. Ichor is neither within nor without; it is neither the world's energy nor a being's own life, but the spirit that runs through both."
+        }
+      ]
+    },
+    {
+      "id": "the-three-fundamental-forces",
+      "heading": "The three fundamental forces",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Ambrosia** is the fundamental energy, **Nectar** the fundamental life force, and **Ichor** the fundamental ethereal force, like a soul or spirit. In this universe all three are fundamental: they always exist. They are independent, so anyone can harness [[ambrosia|Ambrosia]] or [[nectar|Nectar]] without caring about the other two, and Ichor stands on its own rather than existing only to counter the others."
+        },
+        {
+          "type": "table",
+          "head": [
+            "Foundation",
+            "Fundamental force",
+            "Domain",
+            "Arts"
+          ],
+          "rows": [
+            [
+              "**Ambrosia**",
+              "Energy",
+              "World",
+              "[[ambrosial-arts|Ambrosial Arts]]"
+            ],
+            [
+              "**Nectar**",
+              "Life force",
+              "Flesh",
+              "[[nectarial-arts|Nectarial Arts]]"
+            ],
+            [
+              "**Ichor**",
+              "Ethereal force (the soul, for now)",
+              "Spirit",
+              "[[ichorial-arts|Ichorial Arts]]"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "the-world-flesh-and-spirit",
+      "heading": "The world, flesh and spirit",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "No being inherently possesses Ambrosia, not even the [[exalted|Exalted]]. **Ambrosia** is the fundamental energy of the **world**: external, drawn from the environment, concentrations, or compatible materials. **Nectar** is the fundamental life force of the **flesh**: internal and inherent to living beings. **Ichor** is the fundamental ethereal force of **spirit**, the soul: present in the world itself and in every being, and neither external nor internal. All three always exist, and none depends on the others. v7.3 supersedes the earlier World / Life / Self framing."
+        }
+      ]
+    },
+    {
+      "id": "what-has-a-soul",
+      "heading": "What has a soul",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The world has a soul, and so does every being. **Diamachs have souls.** Access to Ichor is very difficult, like understanding another dimension. Whether ordinary items and man-made objects also have souls is awaiting finalization."
+        }
+      ]
+    },
+    {
+      "id": "the-three-realms",
+      "heading": "The three realms",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **Soul Realm** is the light. The **Physical Realm** is the world. The **Nether Realm** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses. [[chasmics|Chasmics]] originate from the [[nether-realm|Nether Realm]]; as its shadows, each Chasmic is the shadow of something in the world."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ichorial-arts",
+    "gnostics",
+    "ambrosia",
+    "nectar",
+    "nether-realm"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "ichorial-arts"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

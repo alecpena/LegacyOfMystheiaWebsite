@@ -1,0 +1,122 @@
+{
+  "id": "history-of-mystheia",
+  "slug": "history-of-mystheia",
+  "title": "History of Mystheia",
+  "type": "Overview",
+  "category": "history",
+  "subcategory": "overview",
+  "summary": "A working outline of Mystheia’s past, from the first observations of Ambrosia to the regional traditions of today.",
+  "aliases": [
+    "History",
+    "Historical periods",
+    "Great Works"
+  ],
+  "tags": [
+    "overview"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "a-working-outline",
+      "heading": "A working outline",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The sequence is a working foundation, not a locked calendar. Stages overlap and did not happen everywhere at once."
+        },
+        {
+          "type": "timeline",
+          "items": [
+            {
+              "title": "Observation",
+              "text": "[[ambrosia|Ambrosia]] exists long before it is understood. Peoples notice unusual materials and phenomena and develop competing explanations. No deliberate personal use."
+            },
+            {
+              "title": "Collection & crude use",
+              "text": "Raw Ambrosial minerals are gathered as jewelry, charms, tools, and weapons, valued for observed properties without a designed [[latticecraft|Lattice]]."
+            },
+            {
+              "title": "Monumental Lattices",
+              "text": "Ancient civilizations, predating modern peoples by thousands of years, build vast, static, infrastructure-scale Lattices: channels, reservoirs, branches, central chambers, defensive arrays, siege-scale weapons. Powerful but wasteful and coarse."
+            },
+            {
+              "title": "Imitation & defense",
+              "text": "Scholars try to copy the [[exalted|Exalted]] and [[draconoblesse|Draconoblesse]] and reproduce only a fraction. Defenses are built against [[chasmics|Chasmics]] and other beings from beyond."
+            },
+            {
+              "title": "Refinement",
+              "text": "Knowledge of materials, control, and manufacture accumulates unevenly; it is lost, preserved, rediscovered, or developed independently. Exalted and Draconoblesse fade into legend."
+            },
+            {
+              "title": "Portable & personal Lattices",
+              "text": "Ambrosial use becomes portable and individual, shifting the balance against Chasmic threats; Mystheians become a danger to those who once threatened them."
+            },
+            {
+              "title": "Regional traditions",
+              "text": "Distinct South, West, East, and North approaches evolve with uneven access and sophistication."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "proposed-historical-periods",
+      "heading": "Proposed historical periods",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "For organization only: Primordial Age, Draconoblesse Dominion, Age of the Exalted, Age of Fragmentation, Imperial Expansion, Contemporary Age."
+        }
+      ]
+    },
+    {
+      "id": "the-great-works",
+      "heading": "The Great Works",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Convenient label for monumental ancient installations; not a finalized in-world term."
+        }
+      ]
+    },
+    {
+      "id": "ancient-is-not-inferior-or-superior",
+      "heading": "Ancient is not inferior or superior",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A small modern Lattice is not automatically more powerful than a monumental ancient one. Capacity, precision, stability, and efficiency are separate, and ancient works may contain principles modern builders cannot reproduce."
+        }
+      ]
+    },
+    {
+      "id": "kalaia-history",
+      "heading": "Kalaia history",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Unified empire → collapse → Age of Warring Clans → relative peace."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "exalted",
+    "draconoblesse",
+    "latticecraft",
+    "chasmics",
+    "kalaia",
+    "voracins"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

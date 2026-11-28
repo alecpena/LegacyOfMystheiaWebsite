@@ -1,0 +1,93 @@
+{
+  "id": "apparatuses",
+  "slug": "apparatuses",
+  "title": "Apparatuses and Everyday Life",
+  "type": "Technology",
+  "category": "arts",
+  "subcategory": "ambrosial",
+  "summary": "How Ambrosial Arts appears in everyday life, from basic Lattices to ceiling fans, refrigerators and portable utilities.",
+  "aliases": [
+    "Apparatuses",
+    "Everyday Latticecraft"
+  ],
+  "tags": [
+    "technology"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [],
+  "sections": [
+    {
+      "id": "basic-and-simple-lattices",
+      "heading": "Basic and simple Lattices",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Basic Lattices.** Thermal conversion (heat, not fire), photonic conversion, retention, transmission, mechanical conversion, structural reinforcement.",
+            "**Simple Lattices.** Activation (gate-controlled lamp), regulated (stove dial controls supply, not temperature), branching distribution (does not multiply supply), feedback regulation (refrigerator)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-compound-apparatuses",
+      "heading": "Everyday compound apparatuses",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**Compound I — Ceiling fan.** Reservoir, gate, speed regulator, mechanical core, then ordinary shaft, bearings, and blades. [[ambrosia|Ambrosia]] works alongside conventional engineering.",
+            "**Compound II — Refrigerator.** Sensor, gate, thermal transfer, heat receiver, dissipator. Cooling needs somewhere for heat to go. Direct transfer and mechanical assistance are both open.",
+            "**Compound III — Portable utility.** One reservoir, a junction, two gated branches (light and ignition heat). Branches share finite supply."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "application-areas",
+      "heading": "Application areas",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Domestic, industrial, agricultural, medical, transportation, communication, martial, and research. Household infrastructure ranges from replaceable cells to permanent connections."
+        }
+      ]
+    },
+    {
+      "id": "martial-uses",
+      "heading": "Martial uses",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Enhancement (sharper, stronger, better edge retention) is more accessible; projection (directed heat, force, fields) is rarer and costlier. Grounded physical improvements beat generic glowing blades."
+        }
+      ]
+    },
+    {
+      "id": "overclocking-and-overheating",
+      "heading": "Overclocking and overheating",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A device or practitioner may temporarily operate beyond ordinary rated parameters to increase output, throughput, intensity, speed, or peak performance. This is a performance mode, not necessarily an instant self-destruct: risks include accelerated wear, heat buildup, degradation, material damage, instability, and failure. Limits and recovery depend on the design. The term Overheat is illustrative, not universal."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "latticecraft",
+    "ambrosial-arts",
+    "regional-latticecraft",
+    "orichalcum"
+  ],
+  "relationships": [],
+  "updatedAt": "2026-11-28"
+}

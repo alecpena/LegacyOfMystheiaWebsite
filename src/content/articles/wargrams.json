@@ -1,0 +1,106 @@
+{
+  "id": "wargrams",
+  "slug": "wargrams",
+  "title": "Wargrams",
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "Original settlers of the Ominous North, predating the Voracin imperial order. Humanoid with distinctly beast-like anatomy: fur, claw-like nails, beast ears, tails. Not humans with animal features.",
+  "aliases": [
+    "Wargram"
+  ],
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People (humanoid, beast-like anatomy)"
+    },
+    {
+      "label": "Region",
+      "value": "[[ominous-north|The Ominous North]]"
+    },
+    {
+      "label": "Branches",
+      "value": "Lowland and Highland Wargrams"
+    },
+    {
+      "label": "Lowland Wargrams",
+      "value": "Live under the Voracin Emperor"
+    },
+    {
+      "label": "Highland Wargrams",
+      "value": "Cold grasslands above the icy mountains bordering the Forbidden Lands"
+    },
+    {
+      "label": "Clans",
+      "value": "Four"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Original settlers of the [[ominous-north|Ominous North]], predating the [[voracins|Voracin]] imperial order. Humanoid with distinctly beast-like anatomy: fur, claw-like nails, beast ears, tails. Not humans with animal features. Some live under the Empire; many resist Voracin claims; not a single political bloc. Two broad branches: **Lowland Wargrams** live under the Voracin Emperor; **Highland Wargrams** retreated to the cold grasslands above the icy mountains bordering the [[forbidden-lands|Forbidden Lands]] and come down to hunt, often ranging into the East's forests near the North/East border. The Wargrams once described as living in a mystical North/East forest are these highland hunters. Often perceived as uncultured, they have a rich culture and history."
+        }
+      ]
+    },
+    {
+      "id": "culture",
+      "heading": "Culture",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Often materially simple: hunting, gathering, agriculture, hunting sports. \"Savage\" is a temperament or familiarity with dangerous hunting, never a synonym for unintelligent or uncultured. Historically vicious, killing for sport; the way of life gradually changed (causes open). Some regard Voracins as prey. Through [[nectarial-arts|Nectarial Arts]] they can take a more beast-like Bestial Form with enhanced strength, speed, agility, and other superhuman feats. Their [[nectar|Nectar]] can replenish; transformation limits, costs, and recovery details remain open."
+        }
+      ]
+    },
+    {
+      "id": "clans-and-imperial-registry-names",
+      "heading": "Clans and imperial registry names",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Wargrams have four clans (not tribes) whose names and identities are not yet decided; the [[kalaia|Kalaia]] clan labels must not be reused. Highland communities preserve older forms. Lowland Wargrams are recorded in Voracin imperial registers with Latin endings added to their names, as Roman records Latinized Dacian names. Using one's registry name can read as assimilation among other Wargrams; refusing it can read as defiance."
+        }
+      ]
+    },
+    {
+      "id": "nectarial-transformation",
+      "heading": "Nectarial transformation",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Working decision: Wargrams use Nectar to enter their beast-like **Bestial Form**, rather than relying on [[ambrosial-arts|Ambrosial Arts]]. The transformation enhances strength, speed, agility, senses, and other physical capabilities. Wargrams can replenish Nectar, making them potentially sustainable sources for Voracins without necessarily being killed; [[porceelie|Porceelies]] remain exceptionally desirable because their true form is pure Nectar. Details remain open: exact recovery mechanism, transformation limits and costs, whether all Wargrams have the ability or it is learned, and Lowland/Highland variations."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ominous-north",
+    "voracins",
+    "forbidden-lands",
+    "imperials",
+    "nectarial-arts",
+    "wights"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "ominous-north"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

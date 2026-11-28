@@ -1,0 +1,79 @@
+{
+  "id": "pristine-east",
+  "slug": "pristine-east",
+  "title": "The Pristine East",
+  "type": "Region",
+  "category": "world",
+  "subcategory": "regions",
+  "summary": "Rainforest, jungle, wetlands, grassland, and the World Tree. The Xoyari heartland (Xoyaria) has almost no outside footprint; borders include human arcologies and technology-embracing Xoyari.",
+  "aliases": [
+    "Pristine East",
+    "Eastern Mystheia"
+  ],
+  "tags": [
+    "region"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Region",
+      "value": "Eastern Mystheia"
+    },
+    {
+      "label": "Regional identity",
+      "value": "[[verdants|Verdants]]"
+    },
+    {
+      "label": "Predominant people",
+      "value": "[[xoyari|Xoyari]]"
+    },
+    {
+      "label": "Notable minority",
+      "value": "[[porceelie|Porceelies]]"
+    },
+    {
+      "label": "Ambrosial concentration",
+      "value": "The World Tree"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Rainforest, jungle, wetlands, grassland, and the World Tree. The [[xoyari|Xoyari]] heartland (Xoyaria) has almost no outside footprint; borders include human arcologies and technology-embracing Xoyari. [[porceelie|Porceelies]] live mainly near the World Tree. Can be protective and wise, or dogmatic and exclusionary."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "verdants",
+    "xoyari",
+    "porceelie",
+    "ardenglades",
+    "mystheia",
+    "ambrosial-concentrations",
+    "regional-latticecraft"
+  ],
+  "relationships": [
+    {
+      "type": "part_of",
+      "target": "mystheia"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "xoyari"
+    },
+    {
+      "type": "inhabited_by",
+      "target": "porceelie"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

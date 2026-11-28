@@ -1,0 +1,60 @@
+{
+  "id": "ardenglades",
+  "slug": "ardenglades",
+  "title": "The Ardenglades",
+  "type": "Religious-military sect",
+  "category": "factions",
+  "subcategory": "organizations",
+  "summary": "Religious-military sect of the Pristine East whose mandate is to defend the World Tree and the natural order from any threat, external or internal.",
+  "aliases": [
+    "Ardenglades"
+  ],
+  "tags": [
+    "religious-military-sect"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "stub": true,
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Type",
+      "value": "Religious-military sect"
+    },
+    {
+      "label": "Associated region",
+      "value": "[[pristine-east|The Pristine East]]"
+    },
+    {
+      "label": "Mandate",
+      "value": "Defend the World Tree and the natural order"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Religious-military sect of the [[pristine-east|Pristine East]] whose mandate is to defend the World Tree and the natural order from any threat, external or internal. Not synonymous with [[verdants|Verdants]], the [[xoyari|Xoyari]], or the Xoyari council; membership is not limited to Xoyari. May disagree internally over what counts as a threat."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "pristine-east",
+    "xoyari",
+    "verdants",
+    "organizations"
+  ],
+  "relationships": [
+    {
+      "type": "located_in",
+      "target": "pristine-east"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}

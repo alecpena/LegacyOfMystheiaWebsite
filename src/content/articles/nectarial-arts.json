@@ -1,0 +1,81 @@
+{
+  "id": "nectarial-arts",
+  "slug": "nectarial-arts",
+  "title": "Nectarial Arts",
+  "type": "Art / Discipline",
+  "category": "arts",
+  "subcategory": "nectarial",
+  "summary": "The manipulation of Nectar, the internal vital essence of living beings, to enhance, transform or otherwise affect the living body.",
+  "aliases": [],
+  "tags": [
+    "art-discipline"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Arts"
+    },
+    {
+      "label": "Associated substance",
+      "value": "[[nectar|Nectar]]"
+    },
+    {
+      "label": "Character",
+      "value": "Embodied and personally sustained"
+    }
+  ],
+  "sections": [
+    {
+      "id": "nectarial-and-ambrosial-arts-compared",
+      "heading": "Nectarial and Ambrosial Arts compared",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "**Ambrosial Arts** are pseudo-scientific / pseudo-engineering practices using external [[ambrosia|Ambrosia]], [[latticecraft|Lattices]], [[orichalcum|Orichalcum]] plates and other compatible materials, and materials that react with Ambrosia to produce effects. Lattice patterns are functional arrangements governing flow, pathways, restrictions, and reactions—not symbols with inherent meanings. **Nectarial Arts** use internal vital essence for enhancement, transformation, and other life-based effects. [[ambrosial-arts|Ambrosial Arts]] are constructed and externalized; Nectarial Arts are embodied and personally sustained."
+        }
+      ]
+    },
+    {
+      "id": "wargram-transformation",
+      "heading": "Wargram transformation",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Working decision: [[wargrams|Wargrams]] use [[nectar|Nectar]] to enter their beast-like **Bestial Form**, rather than relying on Ambrosial Arts. The transformation enhances strength, speed, agility, senses, and other physical capabilities. Wargrams can replenish Nectar, making them potentially sustainable sources for [[voracins|Voracins]] without necessarily being killed; [[porceelie|Porceelies]] remain exceptionally desirable because their true form is pure Nectar. Details remain open: exact recovery mechanism, transformation limits and costs, whether all Wargrams have the ability or it is learned, and Lowland/Highland variations."
+        }
+      ]
+    },
+    {
+      "id": "porceelie-true-form",
+      "heading": "Porceelie true form",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The porcelain-like vessel is the Porceelie physical body. At least once in their lives, a Porceelie may break that physical form and release their true **Nectarial form**, understood as a form composed of pure Nectar, in which they are at their most powerful. The release steadily uses up their Nectar until they slowly dissipate. Whether a release can ever be survived, stopped, or reversed is still being explored. Consequences worth developing: the release makes a Porceelie the most concentrated Nectar in the world, which bears on Voracins as their natural predators, and a power that costs one's life helps explain a historically pacifist culture. The vessel is what allows a Porceelie to use [[ichor|Ichor]]. Porceelies are contained in their vessels, but originally their Nectarial forms could survive without vessels; when and why that changed is open."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "nectar",
+    "ambrosial-arts",
+    "wargrams",
+    "porceelie",
+    "gnostics",
+    "syzygy"
+  ],
+  "relationships": [
+    {
+      "type": "uses",
+      "target": "nectar"
+    }
+  ],
+  "updatedAt": "2026-11-28"
+}
