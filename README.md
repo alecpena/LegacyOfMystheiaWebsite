@@ -20,6 +20,14 @@ npm run build:preview  # labelled, noindex build that also includes review artic
 npm run preview        # serve ./dist locally
 ```
 
+## V1 and V2 UI
+
+- **V1** is the original interface: the wiki-style home at `/`, with sidebar, articles, search and map. It is unchanged.
+- **V2** is a cinematic landing page at **`/v2`** (hero, region cards, peoples, the three forces). It has its own shell and
+  links into the same articles; "Skip to the archive" and "Open the classic archive" lead to V1. Its copy is read from
+  the articles themselves, and entries that aren't in the current build are simply left out. The artwork is placeholder
+  SVG/gradients to be replaced with real illustrations. Code lives in `src/v2/` and `src/pages/V2LandingPage.tsx`.
+
 ## The one rule that shapes everything: public vs. private
 
 The plan requires that unpublished lore never reaches readers. Hiding it in the UI is not enough, so

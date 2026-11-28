@@ -1,0 +1,66 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
+import { InlineText } from '../components/articles/InlineText';
+import { RegionArt } from './RegionArt';
+import { REGION_CARDS } from './config';
+import { getArticle } from '../data/articleRepository';
+import { plainText } from '../data/inline';
+import { articlePath } from '../app/paths';
+import type { Article } from '../types/article';
+
+const row = (a: Article, label: string): string | undefined => {
+  const found = a.infobox.find((r) => r.label === label);
+  return found ? plainText(found.value) : undefined;
+};
+
+/**
+ * Tall region cards; one is open at a time. Hover/focus opens a card on desktop, tap/Enter on touch.
+ * The toggle is a real button (aria-expanded) so the pattern is keyboard- and screen-reader friendly.
+ */
+export function RegionShowcase() {
+  const cards = REGION_CARDS.map((c) => ({ ...c, article: getArticle(c.id) })).filter((c): c is typeof c & { article: Article } => !!c.article);
+  const [open, setOpen] = useState(cards[0]?.id ?? '');
+  if (cards.length === 0) return null;
+
+  return (
+    <div className="v2-regions" role="list">
+      {cards.map(({ id, tone, art, article }) => {
+        const isOpen = open === id;
+        const identity = row(article, 'Regional identity');
+        const peoples = [row(article, 'Predominant people'), row(article, 'Notable minority')].filter(Boolean).join(' · ');
+        return (
+          <article
+            key={id}
+            role="listitem"
+            className={`v2-region${isOpen ? ' open' : ''}`}
+            data-tone={tone}
+            onMouseEnter={() => setOpen(id)}
+          >
+            <RegionArt art={art} />
+            <div className="v2-region-body">
+              <button
+                type="button"
+                className="v2-region-toggle"
+                aria-expanded={isOpen}
+                aria-controls={`v2-region-${id}`}
+                onClick={() => setOpen(id)}
+                onFocus={() => setOpen(id)}
+              >
+                <span className="v2-kicker">{article.type}{identity ? ` · ${identity}` : ''}</span>
+                <h3>{article.title}</h3>
+              </button>
+              <div className="v2-region-more" id={`v2-region-${id}`} hidden={!isOpen}>
+                <p><InlineText text={article.summary} /></p>
+                {peoples && <div className="v2-peoples-line">{peoples}</div>}
+                <Link className="v2-link" to={articlePath(article.slug)}>
+                  Explore {article.title.replace(/^The /, 'the ')} <ArrowRight size={14} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
+}
