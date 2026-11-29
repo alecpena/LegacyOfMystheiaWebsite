@@ -30,13 +30,15 @@ Layout, north at the top:
 
 THE FORBIDDEN LANDS, the whole northern third of the island plus the islands off the northern coast: completely shrouded in thick, slow, swirling storm clouds and cold fog. The ground below is barely visible, only hints of dark jagged peaks and a faint cold grey-violet glow under the cloud. Ominous, unknowable.
 
-THE OMINOUS NORTH, a band across the upper middle just below the clouds: harsh dark mountains of black and ash-grey rock with snow on the highest peaks, deep chasm scars in the ground, a few small fortified cities with cold blue-white lights, some advanced and some neglected.
+THE OMINOUS NORTH, a band across the upper middle just below the clouds: harsh dark mountains of black and ash-grey rock with snow on the highest peaks, and cutting through them a huge, unmistakable ABYSSAL CHASM, a vast jagged fissure with cavern mouths opening along its walls, many times larger than any city. Inside it three zones are visible from above: icy blue glaciers, glowing orange magma, and sickly green-violet miasma. A few small fortified cities on the rim with cold blue-white lights.
 
-THE PRISTINE EAST, the large eastern side: dense emerald rainforest and jungle, winding rivers and wetlands, misty grassland at the edges, and one colossal ancient World Tree rising above the canopy near its heart with a soft golden-green glow.
+THE PRISTINE EAST, the large eastern side: dense emerald rainforest and jungle, winding rivers and wetlands, misty grassland at the edges. The colossal ancient WORLD TREE rises from the middle of it, towering over the canopy as large as a mountain range, with a vast network of forest and roots spreading out from it and a soft golden-green glow.
 
-THE UNFORGIVING WEST, the western side: rugged, harsh highlands in red-brown and ochre, canyons and dry steppe, scattered improvised settlements, and one clear lake set among the highlands.
+THE UNFORGIVING WEST, the western side: harsh, rugged land in mixed biomes that all meet at one deep, wide, dark-blue CLEAR LAKE in the middle. On one side of the lake, arid desert with sparse dunes; on another, dense green rainforest; on a third, open windswept steppe grassland. Rocky ridges between them, nomadic camps and improvised, scrap-built settlements. It must NOT read as one uniform desert.
 
-THE FLOURISHING SOUTH, the lower third: fertile green and golden farmland, rolling plains, harbours along the coast, orderly cities joined by roads (about seven city-states), and one tall mountain with a faint shimmering aurora above it.
+THE FLOURISHING SOUTH, the lower third: fertile green and golden farmland, rolling plains, harbours along the coast, orderly cities joined by roads (about seven city-states), and AURORA MOUNTAIN, the tallest peak on the whole island, a huge snow-capped rocky summit that dominates the south, with a bright shimmering aurora above it.
+
+LANDMARK SCALE: the World Tree, Clear Lake, Aurora Mountain and the Abyssal Chasm are drawn far larger than true scale, like landmarks on a lore map, so each one is clearly visible and recognisable at a glance, each roughly a fifth of its region.
 
 THE CENTRAL LANDS, a crossroads in the middle where all four regions meet and overlap: grassland with a river, roads converging on a large trade city, the terrain blending smoothly from desert-brown on the west, to jungle on the east, mountain on the north and farmland on the south. Not a separate region, just where the others meet.
 
@@ -48,7 +50,7 @@ Terrain should change gradually between regions, with no hard lines. Follow the 
 For tools that have one (SDXL, Flux with CFG, Leonardo, Midjourney `--no`):
 
 ```text
-text, letters, words, labels, captions, watermark, signature, icons, markers, banners, UI, compass, scale bar, grid, political border lines, flat top-down satellite photo, photorealistic aerial photograph, modern buildings, skyscrapers, cropped island, island touching the frame edge, tiny island in a huge empty ocean, neon colours, oversaturated, lens flare, people, ships, dragons
+text, letters, words, labels, captions, watermark, signature, icons, markers, banners, UI, compass, scale bar, grid, political border lines, uniform desert, sand dunes everywhere, tiny landmarks, flat top-down satellite photo, photorealistic aerial photograph, modern buildings, skyscrapers, cropped island, island touching the frame edge, tiny island in a huge empty ocean, neon colours, oversaturated, lens flare, people, ships, dragons
 ```
 
 ## Midjourney one-liner
@@ -68,4 +70,20 @@ text, letters, words, labels, captions, watermark, signature, icons, markers, ba
 
 Canon: the Pristine East's rainforest, jungle, wetlands, grassland and the World Tree; the Ominous North's constant dangerous phenomena and the Abyssal Chasm, with uneven development; the Flourishing South's developed infrastructure, trade and about seven Sovereign States, with Aurora Mountain; the Unforgiving West's harsh land, nomadic and clan settlements and Clear Lake; the Central Lands as a crossroads where the four regions meet; the Forbidden Lands as the territory closest to the Ominous North.
 
-*Creative choices, not canon:* mountains, snow and ash tones in the north; red-brown canyon and steppe terrain in the west; the colossal scale of the World Tree; the aurora over Aurora Mountain; the number of small islands.
+*Creative choices, not canon:* snow and ash tones in the north; the exact look of the chasm's three zones (the Compendium says it is a cavern network with icy, magma and necrotic-miasma regions); rocky ridges and nomadic camps in the west; the colossal scale of the landmarks; the aurora over Aurora Mountain; the number of small islands.
+
+*Canon for the four landmarks (Sources and Concentrations of Ambrosia):* the World Tree is a vast living centre tied to an extensive forest network; Aurora Mountain is a rocky peak and the highest point in Mystheia from sea level; Clear Lake is a deep lake that borders desert, rainforest and steppe; the Abyssal Chasm is a cavern network with icy, magma and necrotic-miasma regions, resource-rich and dangerous.
+
+## Fixing the second image without starting over
+
+If the overall picture is right and only parts need work, use **inpainting** with the masks in `docs/map-mockup/masks/` (1132 × 1389, white = repaint, soft edges; `preview-masks.png` shows where they sit). Use the same seed or a denoise of about 0.55 to 0.7 so the rest stays intact. The masks are placed by eye and can be trimmed; the west mask clips a little sea at its top-left corner.
+
+| Mask | Fix | Prompt |
+|---|---|---|
+| `west-biome-1132x1389.png` | The West reads as desert | `harsh rugged land in mixed biomes meeting at a deep dark-blue lake: arid desert with sparse dunes on one side, dense green rainforest on another, open windswept steppe grassland on a third, rocky ridges, nomadic camps and scrap-built settlements, oblique aerial painterly fantasy map, not a uniform desert` |
+| `north-mountains-1132x1389.png` plus `landmark-abyssal-chasm-1132x1389.png` | The Chasm is missing | `a huge jagged abyssal chasm cutting through dark snow-capped mountains, vast fissure with cavern mouths along its walls, icy blue glaciers, glowing orange magma and sickly green-violet miasma inside, fortified cities with cold lights on the rim, oblique aerial painterly fantasy map` |
+| `landmark-clear-lake-1132x1389.png` | Lake too small | `a deep wide dark-blue lake at the centre of rugged land, desert shore, rainforest shore and steppe shore, oblique aerial painterly fantasy map` |
+| `landmark-world-tree-1132x1389.png` | Tree too small | `a colossal ancient world tree towering over a rainforest canopy, as large as a mountain range, a golden-green glow, a network of forest and roots spreading out, oblique aerial painterly fantasy map` |
+| `landmark-aurora-mountain-1132x1389.png` | Mountain too small | `the tallest mountain on the island, a huge snow-capped rocky peak dominating the farmland around it, a bright shimmering aurora above the summit, oblique aerial painterly fantasy map` |
+
+Run them one at a time, starting with the Chasm and the West.
