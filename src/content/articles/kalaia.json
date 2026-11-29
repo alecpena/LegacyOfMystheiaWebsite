@@ -115,6 +115,10 @@
       "src": "/art/kalaia/hero.webp",
       "alt": "Two feather-cloaked Kalaia with taloned feet look out from a cliff at sunrise over mesas, a river with a sailing ship, and tree-top pavilions beside waterfalls.",
       "mobileSrc": "/art/kalaia/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/kalaia/portrait.webp",
+      "alt": "A Kalaia warrior in profile with feathered hair, white face markings and a feather mantle, a camel caravan crossing dunes below a stained-glass amber sun."
     }
   }
 }

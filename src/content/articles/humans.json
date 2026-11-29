@@ -74,6 +74,10 @@
       "src": "/art/humans/hero.webp",
       "alt": "A human couple on a stone terrace overlooking a walled kingdom with a white-spired castle, harbour ships, farmland and a harvest in the foreground, under a stained-glass sun.",
       "mobileSrc": "/art/humans/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/humans/portrait.webp",
+      "alt": "Three human heroes against a golden stained-glass halo: a feather-cloaked warrior, a braided woman in a red cloak with a star brooch, and a man in a green leaf-embroidered cloak, above a river valley and a walled city."
     }
   }
 }

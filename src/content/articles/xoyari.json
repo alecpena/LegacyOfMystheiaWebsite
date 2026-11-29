@@ -85,6 +85,10 @@
       "src": "/art/xoyari/hero.webp",
       "alt": "Two green-and-gold robed Xoyari among wisteria and lilies look out over a forested valley of waterfalls, canopy pavilions and a lake toward a vast luminous tree.",
       "mobileSrc": "/art/xoyari/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/xoyari/portrait.webp",
+      "alt": "Two Xoyari in leaf-patterned green and gold robes with flower crowns, before a vast tree city with waterfalls and green banners."
     }
   }
 }

@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    name: Typecheck, tests, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      # The public build validates content and must contain only published entries.
+      - run: npm run build
+      # The preview build holds every entry, so it is the largest: budget the bundle against it.
+      # Card images need Chromium, which the browser job exercises; skip them here.
+      - run: SHARE_CARDS=0 npm run build:preview
+      - run: npm run check:size
+
+  browser:
+    name: Browser tests (accessibility and features)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e

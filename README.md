@@ -14,8 +14,10 @@ first release, JSON content, client-side search).
 npm install
 npm run dev            # http://localhost:5173 — shows published + review articles (with a "Preview build" banner)
 npm test               # unit + content-leak tests
+npm run test:e2e       # browser tests: builds and serves the site, runs axe accessibility checks and feature tests in Chromium
+npm run check:size     # fails if the built JS/CSS (gzipped) outgrows its budget (run after build:preview)
 npm run validate       # content QA (schema, links, author-side wording, publish rules)
-npm run build          # PUBLIC build: published articles only, validated first
+npm run build          # PUBLIC build: published articles only, validated first; also writes static share pages and cards (see docs/SHARING.md; set SITE_URL for the deployed site)
 npm run build:preview  # labelled, noindex build that also includes review articles (for sharing a preview)
 npm run preview        # serve ./dist locally
 ```
@@ -25,7 +27,7 @@ npm run preview        # serve ./dist locally
 - **V1 (Classic)** is the private, author-facing compendium: the wiki-style home at `/`, with sidebar, articles, search and map. It exists only in **dev and preview builds**. A public build does not contain it.
 - **V2** is the **public** interface, under **`/v2`** (a public build redirects `/` there): the landing page, the regions index (`/v2/regions`,
   with map, list and comparison table), a page for each of the six regions (`/v2/regions/:slug`), peoples and factions (`/v2/peoples`, `/v2/factions`, each with a profile page per entry),
-  **every other entry** in a general reader (`/v2/article/:slug`), subject hubs (`/v2/powers`, `/v2/cosmology`, `/v2/history`), and V2 search and browse (`/v2/search`, `/v2/browse`). It has its own shell.
+  **every other entry** in a general reader (`/v2/article/:slug`), subject hubs (`/v2/powers`, `/v2/cosmology`, `/v2/history`), and V2 search and browse (`/v2/search`, `/v2/browse`), plus **`/v2/journey`** (saved entries and reading progress, kept in the reader's own browser). It has its own shell, with hover link previews, glossary previews, a spoiler veil, a command palette (Ctrl/Cmd+K) the relationship web (**`/v2/web`**), side-by-side region comparison (**`/v2/regions/compare`**) and share buttons, copy-link buttons and rich link previews ([`docs/SHARING.md`](docs/SHARING.md)).
   In preview builds each page has a "Classic layout" way back to V1 (public builds have none). Copy is read from the articles
   themselves; entries that aren't in the current build are left out, and text marked `{{classic|…}}` (real-world analogies,
   author notes) is **removed from the data in public builds**. Artwork is placeholder SVG/gradients until you supply images:

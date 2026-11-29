@@ -2,12 +2,11 @@
 // Entries that are not in the current build are skipped everywhere.
 
 import type { PlaceholderArt, Tone } from '../types/article';
+import theme from './share-theme.json';
 
+// Colours live in share-theme.json so the build script that renders share cards uses the very same values.
 /** Accent colour per tone (map shapes, list markers, card edges). */
-export const TONE_COLOR: Record<Tone, string> = {
-  south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0',
-  ambrosia: '#4a7fc4', nectar: '#b5485f', ichor: '#d4b06a', nether: '#5a3d7a',
-};
+export const TONE_COLOR = theme.tones as Record<Tone, string>;
 
 export interface RegionDef {
   id: string;
@@ -116,3 +115,36 @@ export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
 export const GROUP_ORDER: Record<string, string[]> = {
   realms: ['soul-realm', 'physical-realm', 'nether-realm'],
 };
+
+/** The article slug a V2 path shows, or null for every other page (landing, hubs, search, map…). */
+export function slugFromPath(pathname: string): string | null {
+  const m = /^\/v2\/(?:regions|peoples|factions|article)\/([^/]+)\/?$/.exec(pathname);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return null; }
+}
+
+/**
+ * Lore terms that get a preview card on their first plain mention on a page. The definition is the entry's own
+ * summary, so nothing here is written separately from the canon. `forms` are the exact, case-sensitive spellings
+ * that count as a mention (lowercase "nectar" the common noun is deliberately not matched).
+ */
+export const GLOSSARY: { id: string; forms: string[] }[] = [
+  { id: 'ambrosia', forms: ['Ambrosia'] },
+  { id: 'nectar', forms: ['Nectar'] },
+  { id: 'ichor', forms: ['Ichor'] },
+  { id: 'ambrosial-arts', forms: ['Ambrosial Arts'] },
+  { id: 'nectarial-arts', forms: ['Nectarial Arts'] },
+  { id: 'ichorial-arts', forms: ['Ichorial Arts'] },
+  { id: 'latticecraft', forms: ['Latticecraft', 'Lattices', 'Lattice'] },
+  { id: 'orichalcum', forms: ['Orichalcum'] },
+  { id: 'syzygy', forms: ['Syzygy'] },
+  { id: 'miasma', forms: ['Miasma'] },
+  { id: 'chasmics', forms: ['Chasmics'] },
+  { id: 'nether-realm', forms: ['Nether Realm'] },
+  { id: 'soul-realm', forms: ['Soul Realm'] },
+  { id: 'physical-realm', forms: ['Physical Realm'] },
+];
+
+/** Dot colour per subject in the relationship web and on share cards. Always paired with a text label, never colour alone. */
+export const CATEGORY_COLOR: Record<string, string> = theme.categories;
+export const categoryColor = (id: string): string => CATEGORY_COLOR[id] ?? theme.fallback;

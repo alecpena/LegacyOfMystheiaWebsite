@@ -1,0 +1,23 @@
+{
+  "tones": {
+    "south": "#c9962f",
+    "west": "#c2703d",
+    "east": "#3f8f5a",
+    "north": "#6b5b9a",
+    "central": "#3d8a96",
+    "mist": "#8eabb0",
+    "ambrosia": "#4a7fc4",
+    "nectar": "#b5485f",
+    "ichor": "#d4b06a",
+    "nether": "#5a3d7a"
+  },
+  "categories": {
+    "world": "#c9962f",
+    "peoples": "#d9825a",
+    "factions": "#9b8bd0",
+    "arts": "#5b95dc",
+    "cosmology": "#b08be8",
+    "history": "#8eabb0"
+  },
+  "fallback": "#c8aa6a"
+}

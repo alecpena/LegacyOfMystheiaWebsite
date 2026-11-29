@@ -67,7 +67,7 @@ export function ImageRail({ article, kind }: { article: Article; kind: 'peoples'
   if (!hasImageRail(article)) return null;
 
   return (
-    <aside className="v2-irail" aria-label="Images">
+    <aside className="v2-irail" aria-label="Images" tabIndex={0}>
       {p?.portrait ? (
         <figure className="v2-ifig">
           <img className="v2-iportrait" src={p.portrait.src} alt={p.portrait.alt} loading="lazy" width={1200} height={1500} />
