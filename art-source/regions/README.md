@@ -20,3 +20,8 @@ python3 scripts/export-region-header.py "<file>" <article-id> <focal-x>
 | `kalaia` | Kalaia Overlook at Sunrise.png | 0.34 |
 
 The landing header original is `Stained-Glass Twilight of the Sacred Valley.png` (1738 × 905, 1.92:1), exported to `public/art/site/` with a 6:13 phone crop at focal x 0.31. The earlier `Stained-Glass Valley of the World Tree.png` is kept as an alternate.
+
+| Entry (article id) | File | Focal x |
+|---|---|---|
+| `voracins` | Voracin Overlook_ Citadel of Light.png | 0.25 |
+| `xoyari` | Elven Guardians of the Luminous Tree City.png | 0.24 |
