@@ -41,7 +41,7 @@ export function HeadingLink({ id, label }: { id: string; label: string }) {
       <button
         type="button"
         className={`v2-hlink${copied ? ' on' : ''}`}
-        aria-label={`Copy link to the section ${label}`}
+        aria-label={copied ? `Copied link to the section ${label}` : `Copy link to the section ${label}`}
         onClick={async () => {
           const ok = await copyText(pageUrl(window.location, id));
           setCopied(ok); clearTimeout(timer.current); timer.current = setTimeout(() => setCopied(false), 2000);

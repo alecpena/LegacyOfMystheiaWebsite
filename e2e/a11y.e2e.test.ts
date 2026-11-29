@@ -120,6 +120,7 @@ describe('axe: interactive states', () => {
     const copied = await axe(page);
     await page.locator('.v2-hlink').first().focus();
     await page.keyboard.press('Enter');
+    await page.waitForSelector('.v2-hlink.on'); // audit the "Copied" state itself, not a race with it
     const heading = await axe(page);
     await context.close();
     expect(copied, describeViolations(copied)).toEqual([]);

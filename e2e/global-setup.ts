@@ -5,7 +5,7 @@ import { preview, type PreviewServer } from 'vite';
 import type { GlobalSetupContext } from 'vitest/node';
 
 // Builds two copies of the site and serves them:
-//   preview: published + review entries (all 51 today), so every feature has content to test
+//   preview: published + review entries (every entry), so every feature has content to test
 //   public:  published only (today: nothing), to prove the public build has no preview banner and degrades cleanly
 // Set E2E_SKIP_BUILD=1 to reuse the last build while iterating.
 

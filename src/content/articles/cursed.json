@@ -1,0 +1,74 @@
+{
+  "id": "cursed",
+  "slug": "cursed",
+  "title": "The Cursed",
+  "type": "Condition",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "A condition, not a race. The best-known case is the Cursed Arohani, sea-dwellers now living in the depths, whom sailors' tales link to wrecks and maritime curses.",
+  "aliases": ["Cursed", "Cursed Arohani"],
+  "tags": ["condition", "arohani"],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "presentation": { "tone": "central", "placeholderArt": "mist" },
+  "infobox": [
+    { "label": "Classification", "value": "Condition, not a race" },
+    { "label": "Best-known case", "value": "The Cursed [[arohani|Arohani]]" },
+    { "label": "Where", "value": "The depths of the sea" },
+    { "label": "Known for", "value": "Wrecks and maritime curses, in popular accounts" }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **Cursed** are people marked by a curse. Like [[wights|Wights]] and [[infected|the Infected]], the Cursed are a **condition, not a race**: the curse does not make a new people, and whoever bears it keeps the people they came from. The best-known case is the Cursed [[arohani|Arohani]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "{{classic|The compendium records the Cursed Arohani as a cultural and historical grouping, not as a condition. Treating the Cursed as a condition that can mark any people is a proposal; the cause, nature and reach of the curse are undecided.}}"
+        }
+      ]
+    },
+    {
+      "id": "cursed-arohani",
+      "heading": "The Cursed Arohani",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The [[arohani|Arohani]] describe three groupings, none of them a separate race: the **Original Arohani**, the ancestral raiders who came from beyond [[mystheia|Mystheia]]; the **Modern Arohani**, island communities who chose peaceful lives and kept their seafaring traditions; and the **Cursed Arohani**."
+        },
+        {
+          "type": "paragraph",
+          "text": "The Cursed Arohani are sea-dwellers who now live in the depths. In popular accounts they are associated with shipwrecks and maritime curses. Accounts of the curse differ, and its cause is not established."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "A label, not a verdict",
+          "text": "\"Cursed\" may be a name given by outsiders, or an identity its bearers contest. It does not mean that every Cursed Arohani is evil or supernatural."
+        }
+      ]
+    },
+    {
+      "id": "names",
+      "heading": "Names",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Cursed Arohani names are Original names with the ending darkened: every *a* in the ending turns to *o*, and the last vowel to *u*, so *Tehorapo* becomes *Tehoropu*. The roots are unchanged, and the lineage ending darkens in the same way (*-ruvo* becomes *-ruvu*)."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": ["arohani", "wights", "infected", "unforgiving-west", "freefolks"],
+  "relationships": [{ "type": "related_to", "target": "arohani" }],
+  "updatedAt": "2026-11-29"
+}

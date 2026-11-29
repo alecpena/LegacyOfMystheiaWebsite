@@ -7,7 +7,9 @@ import { archive, articleBySlug, articles, buildInfo, v1Enabled } from '../data/
 import { slugFromPath, v2PathFor } from './config';
 import { CommandPalette } from './CommandPalette';
 import { LinkPreviewHost, previews } from './LinkPreview';
+import { Motes } from './Motes';
 import { reader, useReader } from './reader';
+import type { Tone } from '../types/article';
 import './v2.css';
 
 /**
@@ -26,8 +28,9 @@ export const v2UI: UIContextValue = {
 /**
  * Shared V2 frame: preview banner, sticky nav (overlaying the first section, or flowing above it), search,
  * mobile menu and footer. Provides the "public" audience so Classic-only text is hidden in everything below.
+ * `tone` tints the page backdrop (soft glow, tracery and drifting motes) to match the entry; without it the backdrop is neutral.
  */
-export function V2Shell({ children, overlay = true }: { children: React.ReactNode; overlay?: boolean }) {
+export function V2Shell({ children, overlay = true, tone }: { children: React.ReactNode; overlay?: boolean; tone?: Tone }) {
   const { pathname, hash } = useLocation();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -87,7 +90,8 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
 
   return (
     <UIContext.Provider value={ui}>
-      <div className="v2">
+      <div className="v2" data-atmos={tone}>
+        <Motes />
         <a className="skip-link" href="#v2-main">Skip to content</a>
         {buildInfo.mode !== 'public' && (
           <div className="preview-banner" role="region" aria-label="Preview build notice"><strong>Preview build</strong>Includes {pending} article{pending === 1 ? '' : 's'} pending canon and spoiler review. Not for public release.</div>

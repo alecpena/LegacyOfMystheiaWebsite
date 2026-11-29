@@ -48,7 +48,24 @@ export const FORCE_CARDS: { id: string; hue: 'ambrosia' | 'nectar' | 'ichor' }[]
 ];
 
 /** Peoples with a V2 profile page, in display order (the overview entries stay Classic for now). */
-export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'draconoblesse'];
+export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'infected', 'cursed', 'draconoblesse'];
+
+/**
+ * Entries the peoples index shows after the regional groups, because no region owns them. `role` replaces the card's
+ * kicker (the entry's own type) where a more precise label reads better. Entries that are not in the build are skipped.
+ */
+export const BEYOND_GROUPS: { id: string; eyebrow: string; title: string; lede: string; tone: Tone; entries: { id: string; role?: string }[] }[] = [
+  {
+    id: 'exceptional', eyebrow: 'Beyond the regions', title: 'Exceptional beings', tone: 'mist',
+    lede: 'Orders, bloodlines and visitors from beyond the world. They cut across the peoples rather than belonging to one.',
+    entries: [{ id: 'exalted', role: 'Order' }, { id: 'chasmics', role: 'Beings of the Nether' }, { id: 'draconoblesse', role: 'People and bloodline' }],
+  },
+  {
+    id: 'afflictions', eyebrow: 'Conditions', title: 'Afflictions', tone: 'nether',
+    lede: 'Not peoples: changes that can overtake a person of any people, through a hunger, a contagion or a curse.',
+    entries: [{ id: 'wights', role: 'Condition' }, { id: 'infected', role: 'Condition' }, { id: 'cursed', role: 'Condition' }],
+  },
+];
 
 /** Factions with a V2 profile page, grouped as in the Classic navigation. `overview` supplies the group's lede. */
 export const FACTION_GROUPS: { id: string; title: string; overview?: string; ids: string[] }[] = [

@@ -13,7 +13,7 @@ import type { Block } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
-/** Peoples of Mystheia, grouped by the region that names them, then conditions and bloodlines. */
+/** Peoples of Mystheia, grouped by the region that names them, then exceptional beings and afflictions. */
 export function V2PeoplesPage() {
   usePageTitle('Peoples of Mystheia');
   const groups = peopleGroups(get);
@@ -34,13 +34,14 @@ export function V2PeoplesPage() {
       {groups.length === 0 && <div className="v2-wrap"><div className="v2-empty"><h2>The peoples are being prepared</h2><p>No entries have been published yet.</p></div></div>}
 
       {groups.map((g) => (
-        <section key={g.title} className="v2-section v2-group" aria-labelledby={`g-${g.title.replace(/\W+/g, '-')}`}>
+        <section key={g.id} className="v2-section v2-group" aria-labelledby={`g-${g.id}`}>
           <div className="v2-wrap">
             <Reveal>
-              <div className="v2-eyebrow">{g.region ? 'Region' : 'Beyond the regions'}</div>
-              <h2 id={`g-${g.title.replace(/\W+/g, '-')}`} className="v2-grouptitle" data-tone={g.region ? presentationOf(g.region).tone : 'mist'}>
+              <div className="v2-eyebrow">{g.region ? 'Region' : g.eyebrow}</div>
+              <h2 id={`g-${g.id}`} className="v2-grouptitle" data-tone={g.region ? presentationOf(g.region).tone : g.tone ?? 'mist'}>
                 <i aria-hidden="true" />{g.title}
               </h2>
+              {!g.region && g.lede && <p className="v2-lede v2-lede-tight">{g.lede}</p>}
               {g.region && <p className="v2-lede v2-lede-tight"><Link className="v2-link" to={regionHref(g.region.slug)}>About {g.region.title.replace(/^The /, 'the ')} <ArrowRight size={13} aria-hidden="true" /></Link></p>}
             </Reveal>
             <Reveal><ul className="v2-pgrid">{g.entries.map((e) => <li key={e.article.id}><PeopleCard article={e.article} role={e.role} /></li>)}</ul></Reveal>

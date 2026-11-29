@@ -4,7 +4,7 @@
 import { plainText, applyAudience, parseInline, type InlineNode, type TextAudience } from '../data/inline';
 import type { Article, Block, Facet, PlaceholderArt, Tone } from '../types/article';
 import { RELATIONSHIP_LABELS } from '../types/relationship';
-import { FACTION_GROUPS, PEOPLE_IDS, REGIONS, type RegionDef } from './config';
+import { BEYOND_GROUPS, FACTION_GROUPS, PEOPLE_IDS, REGIONS, type RegionDef } from './config';
 
 export type Lookup = (id: string) => Article | undefined;
 
@@ -187,9 +187,21 @@ export function homeRegionsOf(article: Article, get: Lookup): Article[] {
   return REGIONS.filter((d) => ids.has(d.id)).map((d) => get(d.id)).filter((a): a is Article => !!a);
 }
 
-export interface PeopleGroup { region: Article | null; title: string; entries: PeopleEntry[] }
+export interface PeopleGroup {
+  id: string;
+  /** The region this group belongs to; null for the groups no region owns. */
+  region: Article | null;
+  title: string;
+  entries: PeopleEntry[];
+  eyebrow?: string;
+  lede?: string;
+  tone?: Tone;
+}
 
-/** Peoples grouped by the regions that name them; anything left over goes in a final "elsewhere" group. */
+/**
+ * Peoples grouped by the regions that name them, then the groups no region owns (exceptional beings, afflictions);
+ * any other people left over goes in a final group of its own.
+ */
 export function peopleGroups(get: Lookup): PeopleGroup[] {
   const shipped = new Set(PEOPLE_IDS.filter((id) => !!get(id)));
   const used = new Set<string>();
@@ -197,10 +209,15 @@ export function peopleGroups(get: Lookup): PeopleGroup[] {
   for (const { article } of shippedRegions(get).filter((r) => r.def.group === 'principal')) {
     const entries = peoplesOf(article, get).filter((e) => shipped.has(e.article.id) && !used.has(e.article.id));
     entries.forEach((e) => used.add(e.article.id));
-    if (entries.length) groups.push({ region: article, title: article.title, entries });
+    if (entries.length) groups.push({ id: article.id, region: article, title: article.title, entries });
+  }
+  for (const def of BEYOND_GROUPS) {
+    const entries = def.entries.flatMap((e) => { const article = get(e.id); return article && !used.has(article.id) ? [{ article, role: e.role ?? article.type }] : []; });
+    entries.forEach((e) => used.add(e.article.id));
+    if (entries.length) groups.push({ id: def.id, region: null, title: def.title, entries, eyebrow: def.eyebrow, lede: def.lede, tone: def.tone });
   }
   const rest = PEOPLE_IDS.filter((id) => shipped.has(id) && !used.has(id)).map((id) => ({ article: get(id)!, role: get(id)!.type }));
-  if (rest.length) groups.push({ region: null, title: 'Conditions and bloodlines', entries: rest });
+  if (rest.length) groups.push({ id: 'other', region: null, title: 'Other peoples', entries: rest, eyebrow: 'Beyond the regions' });
   return groups;
 }
 

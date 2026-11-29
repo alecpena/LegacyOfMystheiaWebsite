@@ -12,7 +12,7 @@ import { CanonBadge, SpoilerChip, canonHelp } from '../components/common/CanonBa
 import { articleById, v1Enabled } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
-import { connectionsOf, homeRegionsOf, isEmptyFor, visibleBlocks, withoutLeadingSummary } from '../v2/model';
+import { connectionsOf, homeRegionsOf, isEmptyFor, presentationOf, visibleBlocks, withoutLeadingSummary } from '../v2/model';
 import type { Article, Block } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
@@ -58,7 +58,7 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
   const eyebrow = eyebrowProp ?? `${entry.type}${homes.length === 1 ? ` · ${homes[0].title}` : ''}`;
 
   return (
-    <V2Shell>
+    <V2Shell tone={presentationOf(entry).tone}>
       <GlossaryScope selfId={entry.id} blocks={glossaryBlocks}>
       <EntryHero
         article={entry}

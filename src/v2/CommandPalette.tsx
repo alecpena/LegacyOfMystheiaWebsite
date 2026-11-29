@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CornerDownLeft, Search as SearchIcon, X } from 'lucide-react';
 import { archive, articleById, articles, categoryById } from '../data/archive';
@@ -46,17 +46,18 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     };
   }, [query, reading.recent, reading.bookmarks]);
 
-  // Reset on open; return focus to where it was on close.
-  useEffect(() => {
+  // Reset on open; return focus to where it was on close. A layout effect focuses the input in the same task as the
+  // keypress that opened the palette, so keys typed straight after Ctrl+K are not lost (a timer would let them past).
+  useLayoutEffect(() => {
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     setQuery(''); setActive(0);
     document.body.classList.add('v2-palette-open');
-    const t = setTimeout(() => inputRef.current?.focus(), 0);
+    inputRef.current?.focus();
     // Esc closes from anywhere, even before focus has reached the input.
     const onEsc = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.preventDefault(); onClose(); } };
     document.addEventListener('keydown', onEsc);
-    return () => { clearTimeout(t); document.removeEventListener('keydown', onEsc); document.body.classList.remove('v2-palette-open'); previous?.focus?.(); };
+    return () => { document.removeEventListener('keydown', onEsc); document.body.classList.remove('v2-palette-open'); previous?.focus?.(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 

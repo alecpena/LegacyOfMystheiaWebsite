@@ -92,6 +92,11 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "north",
-    "placeholderArt": "peaks"
+    "placeholderArt": "peaks",
+    "hero": {
+      "src": "/art/voracins/hero.webp",
+      "alt": "A horned Voracin couple in crimson and black cloaks sit on a rock beside a river, looking toward a vast white-spired citadel on a cliff with arched bridges, red banners and a golden halo.",
+      "mobileSrc": "/art/voracins/hero-mobile.webp"
+    }
   }
 }

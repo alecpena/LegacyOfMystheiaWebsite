@@ -80,6 +80,11 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "east",
-    "placeholderArt": "tree"
+    "placeholderArt": "tree",
+    "hero": {
+      "src": "/art/xoyari/hero.webp",
+      "alt": "Two green-and-gold robed Xoyari among wisteria and lilies look out over a forested valley of waterfalls, canopy pavilions and a lake toward a vast luminous tree.",
+      "mobileSrc": "/art/xoyari/hero-mobile.webp"
+    }
   }
 }

@@ -91,7 +91,7 @@ describe('saved entries and progress', () => {
     await open(page, previewUrl(), '/v2/regions/unforgiving-west');
     await open(page, previewUrl(), '/v2/journey');
     expect(await page.locator('.v2-jsaved').count()).toBe(1);
-    expect(await page.locator('.v2-meter-top b').first().innerText()).toBe('2 of 51');
+    expect(await page.locator('.v2-meter-top b').first().innerText()).toMatch(/^2 of \d+$/);
     await page.reload();
     await page.waitForSelector('body.v2-body');
     expect(await page.locator('.v2-jsaved').count()).toBe(1);
@@ -279,8 +279,8 @@ describe('public build', () => {
     }
     await open(page, publicUrl(), '/v2');
     await page.keyboard.press('Control+k');
+    await page.keyboard.type('kalaia'); // typed at once: no keystroke may be lost before the input has focus
     await page.waitForSelector('.v2-palette');
-    await page.keyboard.type('kalaia');
     // Nothing is published: only pages and actions may appear, never an entry.
     expect(await page.locator('.v2-palette-opt').count()).toBe(0);
     await context.close();

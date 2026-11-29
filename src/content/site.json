@@ -1,3 +1,8 @@
 {
-  "_comment": "Site-wide settings for V2. landingHero is the full-screen image on the V2 home page: {\"src\": \"/art/site/landing.webp\", \"alt\": \"...\", \"mobileSrc\": \"/art/site/landing-m.webp\"}. Sizes: see docs/IMAGE-SPECS.md."
+  "_comment": "Site-wide settings for V2. landingHero is the full-screen image on the V2 home page: {\"src\": \"/art/site/landing.webp\", \"alt\": \"...\", \"mobileSrc\": \"/art/site/landing-mobile.webp\"}. Sizes: see docs/IMAGE-SPECS.md.",
+  "landingHero": {
+    "src": "/art/site/landing.webp",
+    "alt": "A stained-glass valley at twilight: a river winds through misty hills and fireflies toward a glowing World Tree and distant pale spires, under a rising golden moon.",
+    "mobileSrc": "/art/site/landing-mobile.webp"
+  }
 }

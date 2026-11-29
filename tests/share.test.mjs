@@ -30,9 +30,12 @@ describe('build script stays in step with the app', () => {
 
   it('uses the same region, people and faction lists and the same colours', async () => {
     const routes = JSON.parse(fs.readFileSync(path.join(root, 'src/v2/entry-routes.json'), 'utf8'));
-    expect(routes.regions).toEqual(REGIONS.map((r) => r.id));
-    expect(routes.peoples).toEqual(PEOPLE_IDS);
-    expect(routes.factions).toEqual(FACTION_IDS);
+    // The build script cannot import config.ts, so it reads this JSON copy. If one of these fails, the lists in
+    // src/v2/config.ts changed: update src/v2/entry-routes.json to match, or the build will write the wrong page address.
+    const hint = 'src/v2/config.ts changed: update src/v2/entry-routes.json to match';
+    expect(routes.regions, hint).toEqual(REGIONS.map((r) => r.id));
+    expect(routes.peoples, hint).toEqual(PEOPLE_IDS);
+    expect(routes.factions, hint).toEqual(FACTION_IDS);
     const theme = JSON.parse(fs.readFileSync(path.join(root, 'src/v2/share-theme.json'), 'utf8'));
     expect(TONE_COLOR).toEqual(theme.tones);
   });

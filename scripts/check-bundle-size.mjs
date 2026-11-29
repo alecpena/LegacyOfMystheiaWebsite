@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 
-// Measured 2026-11: main JS 140.8 kB, CSS 16.5 kB gzipped, with 51 entries. Raise a budget on purpose, in the same change that needs it.
+// Measured 2026-11: main JS 147.4 kB, CSS 17.2 kB gzipped, with 53 entries. Raise a budget on purpose, in the same change that needs it.
 const BUDGET_KB = { js: 155, css: 20 };
 
 const dir = path.resolve(process.argv[2] ?? 'dist', 'assets');
