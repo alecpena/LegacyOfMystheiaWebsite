@@ -75,7 +75,7 @@ export function V2LandingPage() {
                 {people.map(({ id, tone, article }) => (
                   <li key={id}>
                     <Link className="v2-people-card" to={v2PathFor(article!)} data-tone={tone}>
-                      <span className="v2-people-art" aria-hidden="true" />
+                      <span className="v2-people-art" aria-hidden="true" style={article!.presentation?.portrait ? { backgroundImage: `url(${article!.presentation.portrait.src})` } : undefined} />
                       <span className="v2-people-body">
                         <span className="v2-kicker">{article!.type}</span>
                         <strong>{article!.title}</strong>

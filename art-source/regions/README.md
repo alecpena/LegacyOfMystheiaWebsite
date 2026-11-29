@@ -25,3 +25,14 @@ The landing header original is `Stained-Glass Twilight of the Sacred Valley.png`
 |---|---|---|
 | `voracins` | Voracin Overlook_ Citadel of Light.png | 0.25 |
 | `xoyari` | Elven Guardians of the Luminous Tree City.png | 0.24 |
+
+### People portraits (4:5, 1122 × 1402)
+
+Exported to `public/art/<article-id>/portrait.webp` (resized to 900 × 1125, WebP q75) and set as `presentation.portrait`. They show on the profile image column and as the people cards on the landing page (cropped from the top).
+
+| Entry (article id) | File |
+|---|---|
+| `humans` | Stained-Glass Heroes of the Sunlit Valley.png |
+| `kalaia` | Kalaia Warrior Beneath the Amber Sun.png |
+| `voracins` | Voracin Lords Beneath the Crimson Moon.png |
+| `xoyari` | Xoyari Stained-Glass Guardians.png |
