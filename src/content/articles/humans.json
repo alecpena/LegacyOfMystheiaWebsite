@@ -69,6 +69,11 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "south",
-    "placeholderArt": "sun"
+    "placeholderArt": "sun",
+    "hero": {
+      "src": "/art/humans/hero.webp",
+      "alt": "A human couple on a stone terrace overlooking a walled kingdom with a white-spired castle, harbour ships, farmland and a harvest in the foreground, under a stained-glass sun.",
+      "mobileSrc": "/art/humans/hero-mobile.webp"
+    }
   }
 }
