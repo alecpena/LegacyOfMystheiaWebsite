@@ -63,7 +63,7 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
 
   return (
     <svg
-      className={`wm${narrow && !bare ? ' wm-narrow' : ''}${bare ? ' wm-bare' : ''}`}
+      className={`wm${narrow && !bare ? ' wm-narrow' : ''}${bare ? ' wm-bare' : ''}${data.artwork ? ' wm-art' : ''}`}
       viewBox={`${vx} ${vy} ${vw} ${vh}`}
       role={interactive ? 'group' : 'img'}
       aria-label={label}

@@ -17,6 +17,14 @@
 .wm-shapes .wm-region:focus-visible > :first-child { stroke: #fff; stroke-width: 3; }
 .wm-shapes .wm-region.dim > :first-child { fill-opacity: .16; }
 
+/* with real artwork: the painting carries the coast, so the outline rings go, and regions are only a light tint until lit */
+.wm-art .wm-ring, .wm-art .wm-coast { display: none; }
+.wm-art .wm-shapes .wm-region > :first-child { fill-opacity: .07; stroke-opacity: .55; stroke-width: 1.6; }
+.wm-art .wm-shapes .wm-region.on > :first-child, .wm-art .wm-shapes .wm-region:focus-visible > :first-child { fill-opacity: .34; }
+.wm-art .wm-shapes .wm-region.picked > :first-child { fill-opacity: .42; }
+.wm-art .wm-shapes .wm-region.dim > :first-child { fill-opacity: .03; }
+.wm-art .wm-shapes .wm-over { display: none; }
+
 /* layers */
 .wm:not([data-layers*='r']) .wm-shapes .wm-region > * { fill-opacity: 0 !important; }
 .wm:not([data-layers*='b']) .wm-shapes .wm-region > * { stroke-opacity: 0 !important; }

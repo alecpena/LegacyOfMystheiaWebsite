@@ -35,7 +35,7 @@ function Detail({ e }: { e: Entry }) {
   );
 }
 
-/** The V2 map: a selectable schematic with layers and a list view. The outline is a stand-in until approved art exists. */
+/** The V2 map: the painted map with selectable regions, layers and a list view. */
 export function V2MapPage() {
   usePageTitle('Map of Mystheia');
   const map = archive.map;
@@ -102,7 +102,7 @@ export function V2MapPage() {
                 onHover={setHover}
                 onSelect={select}
               />
-              <div className="v2-mapcap"><span>Press Esc to clear the selection</span><span>Schematic · not canonical</span></div>
+              <div className="v2-mapcap"><span>Press Esc to clear the selection</span><span>Concept art · not canonical</span></div>
             </div>
             <div className="v2-mapside">
               <div className="v2-md-panel" aria-live="polite">
