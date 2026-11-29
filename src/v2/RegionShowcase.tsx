@@ -6,7 +6,8 @@ import { RegionArt } from './RegionArt';
 import { REGION_CARDS } from './config';
 import { getArticle } from '../data/articleRepository';
 import { plainText } from '../data/inline';
-import { articlePath } from '../app/paths';
+import { useUI } from '../data/audience';
+import { presentationOf } from './model';
 import type { Article } from '../types/article';
 
 const row = (a: Article, label: string): string | undefined => {
@@ -19,13 +20,15 @@ const row = (a: Article, label: string): string | undefined => {
  * The toggle is a real button (aria-expanded) so the pattern is keyboard- and screen-reader friendly.
  */
 export function RegionShowcase() {
+  const { hrefFor } = useUI();
   const cards = REGION_CARDS.map((c) => ({ ...c, article: getArticle(c.id) })).filter((c): c is typeof c & { article: Article } => !!c.article);
   const [open, setOpen] = useState(cards[0]?.id ?? '');
   if (cards.length === 0) return null;
 
   return (
     <div className="v2-regions" role="list">
-      {cards.map(({ id, tone, art, article }) => {
+      {cards.map(({ id, article, ...def }) => {
+        const { tone, art } = presentationOf(article, { id, ...def });
         const isOpen = open === id;
         const identity = row(article, 'Regional identity');
         const peoples = [row(article, 'Predominant people'), row(article, 'Notable minority')].filter(Boolean).join(' · ');
@@ -53,7 +56,7 @@ export function RegionShowcase() {
               <div className="v2-region-more" id={`v2-region-${id}`} hidden={!isOpen}>
                 <p><InlineText text={article.summary} /></p>
                 {peoples && <div className="v2-peoples-line">{peoples}</div>}
-                <Link className="v2-link" to={articlePath(article.slug)}>
+                <Link className="v2-link" to={hrefFor(article)}>
                   Explore {article.title.replace(/^The /, 'the ')} <ArrowRight size={14} aria-hidden="true" />
                 </Link>
               </div>

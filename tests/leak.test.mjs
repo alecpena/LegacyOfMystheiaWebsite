@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { buildPayload, loadContent } from '../scripts/lib/content.mjs';
+import { articleTexts, buildPayload, loadContent } from '../scripts/lib/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const real = loadContent(root);
@@ -66,5 +66,23 @@ describe('shipped payload', () => {
     const empty = buildPayload(withPublished([]));
     expect(empty.articles).toEqual([]);
     expect(empty.map).toBeNull();
+  });
+});
+
+// Decision: V2 is public-facing and omits real-world analogies; V1 (Classic) keeps them via {{classic|…}} spans.
+describe('public (V2) view of the real content', () => {
+  const FORBIDDEN = ['Venice', 'Genoa', 'Castile', 'Capetian', 'Holy Roman', 'Kievan', 'Hungary', 'Polynesian', 'Filipino', 'Scottish', 'Welsh', 'Visigothic', 'Dacian', 'Roman Empire-like'];
+  const publicText = (a) => [...articleTexts(a)].map(([, t]) => t.replace(/\{\{classic\|[\s\S]*?\}\}/g, '')).join('\n');
+
+  it('contains none of the real-world analogy terms', () => {
+    for (const a of real.articles) {
+      const blob = publicText(a);
+      for (const term of FORBIDDEN) expect(blob, `"${term}" visible to the public in ${a.id}`).not.toContain(term);
+    }
+  });
+
+  it('still contains them in the Classic view, so the compendium keeps the full material', () => {
+    const all = real.articles.map((a) => [...articleTexts(a)].map(([, t]) => t).join('\n')).join('\n');
+    for (const term of ['Venice', 'Kievan', 'Hungary', 'Polynesian', 'Welsh']) expect(all).toContain(term);
   });
 });

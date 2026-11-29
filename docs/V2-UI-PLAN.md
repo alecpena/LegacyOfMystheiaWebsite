@@ -18,8 +18,8 @@ V2 is a cinematic, region-led interface for the World Archive. It is **additive*
 | Route | Purpose | Template | Reads from | Phase |
 |---|---|---|---|---|
 | `/v2` | Cinematic landing | built | regions, peoples, forces | ✅ done |
-| `/v2/regions` | Region gateway: map + list + comparison table | **Regions index** (mockup) | the four regions' infoboxes, Central Lands, Forbidden Lands | **A** |
-| `/v2/regions/:slug` | One region as a destination | **Region page** (mockup) | the region article + everything it links to | **A** |
+| `/v2/regions` | Region gateway: map + list + comparison table | Regions index | the four regions' infoboxes and facets, Central Lands, Forbidden Lands | ✅ **A built** |
+| `/v2/regions/:slug` | One region as a destination | Region page | the region article + everything it links to | ✅ **A built** |
 | `/v2/peoples` | Peoples grouped by region | Index | peoples articles, `peoples-of-mystheia` table | B |
 | `/v2/peoples/:slug` | A people | **Profile** (region template, lighter) | people article, relationships | B |
 | `/v2/factions` / `:slug` | Identities, orders, organizations | Index + Profile | factions articles | B |
@@ -138,7 +138,7 @@ Rules for all art:
 
 | Phase | Deliverable | Exit criteria |
 |---|---|---|
-| **A: Regions** | Shared blocks, `/v2/regions`, `/v2/regions/:slug` for all six | Works with 0, 1 and all articles published; no dead cards; phone-width OK; leak test extended to V2 data |
+| **A: Regions** ✅ | Shared blocks, `/v2/regions`, `/v2/regions/:slug` for all six, plus `audience`, `presentation`, `facets` | Works with 0, 1 and all articles published; no dead cards; phone-width OK; leak test extended to V2 data |
 | B: Profiles | Peoples and factions indexes + profile template | Reuses A's blocks; relationship-driven |
 | C: Reader | `/v2/article/:slug` folio reader, Powers hub, search/browse/404 in V2 style | Every entry reachable in V2 |
 | D: Visual hubs | Layered V2 map, cosmology scale, timeline | Map has a list view; graph/timeline have text alternatives |
@@ -152,12 +152,28 @@ Rules for all art:
 - Accessibility: keyboard-only pass, focus order, reduced motion. A screen-reader pass and an automated audit remain open items from V1.
 - Preview and public builds both checked.
 
-## 10. Decisions
+## 10. Phase A: what was built
+
+- Shared V2 frame (`V2Shell`) and blocks (`EntryHero`, `FactStrip`, `SectionTabs`, `MiniMap`, `Constellation`, `RegionStrip`) in `src/v2/`; the landing page now uses the same shell.
+- Routes: `/v2/regions`, `/v2/regions/:slug` (six regions), and a V2 not-found page for any other `/v2/*`.
+- Content fields added: `presentation` (tone, placeholder art, tagline, real hero art), `facets` (strengths, flaws and Latticecraft tradition on the four regions), and `{{classic|…}}` inline spans for Classic-only text. The real-world analogies and a few author notes are now tagged this way; V1 shows them, V2 hides them (including in V2 search).
+- Validation covers the new fields; a test asserts that none of the real-world analogy terms are visible in the public view of any article, and that the Classic view still has them.
+- Links from V2 to entries that have no V2 page yet (peoples, factions, arts) open the Classic (V1) article.
+
+**Honest limits**
+
+- `audience` is a presentation filter, not a security boundary: V1 and V2 ship in one bundle, so Classic-only text is still present in the JavaScript. It is fine for editorial choices like the analogies; it must never be used for unpublished or secret material (that is what `publicationStatus` is for).
+- `npm run import:compendium -- --force` would overwrite hand edits such as `presentation`, `facets` and `{{classic|…}}` spans. It is a one-time seeding tool.
+- Region taglines are not written yet, so heroes show the entry summary.
+
+## 11. Decisions
 
 **Settled**
 
 - V2 omits real-world analogies; V1 (Classic) keeps them. V2 is public-facing, V1 is the compendium/bible.
 - No artwork yet: keep placeholders and art slots; the recommended image sizes are recorded in §7.
+- Phase A built, including `audience`, `presentation` and `facets`.
+- "Classic layout" links stay visible on V2 pages for now (accessibility and orientation are left as they are).
 
 **Still open**
 

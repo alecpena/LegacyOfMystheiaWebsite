@@ -1,8 +1,9 @@
-import type { RegionArt as Art } from './config';
+import type { PlaceholderArt as Art } from '../types/article';
 
 /** Decorative placeholder illustrations. Replace with commissioned art; they carry no meaning. */
 export function RegionArt({ art }: { art: Art }) {
-  if (art === 'none') return null;
+  // Crossroads and mist have hero scenes only; their cards stay plain gradients.
+  if (art === 'none' || art === 'crossroads' || art === 'mist') return null;
   return (
     <svg className="v2-region-art" viewBox="0 0 400 300" preserveAspectRatio={art === 'tree' ? 'xMidYMin slice' : 'xMidYMax slice'} aria-hidden="true" focusable="false">
       {art === 'sun' && (<><circle cx="290" cy="90" r="42" fill="#fbe6a8" opacity=".85" /><path d="M0 300V190L60 150 120 200 190 120 260 210 330 160 400 210V300Z" fill="#7a5a1c" opacity=".8" /><path d="M0 300V230L90 190 170 240 250 200 340 250 400 225V300Z" fill="#4a3510" /></>)}

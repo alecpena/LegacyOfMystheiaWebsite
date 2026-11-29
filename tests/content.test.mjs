@@ -86,4 +86,32 @@ describe('importer helpers', () => {
     expect(a).toBe('**Ambrosia** is core to [[ambrosial-arts|Ambrosial Arts]] and [[ambrosia|Ambrosia]].');
     expect(b).toBe('More Ambrosia and Ambrosial Arts.');
   });
+
+  it('validates facets, presentation and Classic-only spans', () => {
+    const bad = validateContent({ articles: [art({
+      facets: [{ id: 'a', label: 'A' }, { id: 'a', label: 'B', value: 'x', canonStatus: 'maybe' }],
+      presentation: { tone: 'purple', placeholderArt: 'castle', hero: { src: '/x.webp' } },
+      sections: [{ id: 'o', heading: 'O', audience: 'everyone', blocks: [{ type: 'paragraph', text: 'Open {{classic|span' }] }],
+    })], categories }).errors.join('\n');
+    expect(bad).toMatch(/needs a value or items/);
+    expect(bad).toMatch(/duplicate facet id/);
+    expect(bad).toMatch(/invalid canonStatus/);
+    expect(bad).toMatch(/presentation.tone/);
+    expect(bad).toMatch(/placeholderArt/);
+    expect(bad).toMatch(/hero needs both src and alt/);
+    expect(bad).toMatch(/invalid audience/);
+    expect(bad).toMatch(/unbalanced/);
+    const good = validateContent({ articles: [art({
+      facets: [{ id: 'tradition', label: 'Tradition', value: 'Inscribed', canonStatus: 'provisional' }, { id: 'strengths', label: 'Strengths', items: ['Craft'] }],
+      presentation: { tone: 'south', placeholderArt: 'sun', hero: { src: '/x.webp', alt: 'A sun over mountains', mobileSrc: '/x-m.webp' } },
+      sections: [{ id: 'o', heading: 'O', audience: 'classic', blocks: [{ type: 'paragraph', text: 'Fine {{classic|(Venice)}}.', audience: 'classic' }] }],
+    })], categories });
+    expect(good.errors).toEqual([]);
+  });
+  it('does not flag real-world analogies that are already marked Classic-only', () => {
+    const marked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A state{{classic|, inspired by a real kingdom}}.' }] }] })], categories });
+    const unmarked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A state, inspired by a real kingdom.' }] }] })], categories });
+    expect(marked.warnings.join()).not.toMatch(/inspiration/);
+    expect(unmarked.warnings.join()).toMatch(/inspiration/);
+  });
 });

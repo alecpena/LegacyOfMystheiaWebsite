@@ -1,0 +1,179 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { InlineText } from '../components/articles/InlineText';
+import { CanonBadge } from '../components/common/CanonBadge';
+import { HeroScene } from './HeroScene';
+import { articleById, archive } from '../data/archive';
+import { plainText } from '../data/inline';
+import { articlePath } from '../app/paths';
+import { regionHref, REGIONS } from './config';
+import { layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
+import type { Article, CanonStatus, Tone } from '../types/article';
+
+const get = (id: string) => articleById.get(id);
+
+/** Region hero: tone gradient, placeholder scene (or real art when supplied), title, lede, canon chip, actions. */
+export function EntryHero({ article, eyebrow, actions, crumbs }: {
+  article: Article; eyebrow: string; actions?: React.ReactNode; crumbs: { label: string; to?: string }[];
+}) {
+  const { tone, art } = presentationOf(article);
+  const hero = article.presentation?.hero;
+  return (
+    <section className="v2-ehero" data-tone={tone} aria-labelledby="v2-ehero-title">
+      <div className="v2-ehero-clip">
+        {hero ? (
+          <picture>
+            {hero.mobileSrc && <source media="(max-width: 760px)" srcSet={hero.mobileSrc} />}
+            <img className="v2-hero-img" src={hero.src} alt={hero.alt} />
+          </picture>
+        ) : <HeroScene art={art} />}
+      </div>
+      <div className="v2-ehero-copy">
+        <div className="v2-wrap">
+          <nav className="v2-crumb" aria-label="Breadcrumb">
+            <ol>{crumbs.map((c, i) => <li key={c.label} aria-current={i === crumbs.length - 1 ? 'page' : undefined}>{c.to && i < crumbs.length - 1 ? <Link to={c.to}>{c.label}</Link> : c.label}</li>)}</ol>
+          </nav>
+          <div className="v2-eyebrow v2-eyebrow-light">{eyebrow}</div>
+          <h1 id="v2-ehero-title">{article.title}</h1>
+          <p className="v2-ehero-lede"><InlineText text={article.presentation?.tagline ?? article.summary} /></p>
+          <CanonBadge status={article.canonStatus} />
+        </div>
+      </div>
+      {actions && <div className="v2-ehero-actions">{actions}</div>}
+    </section>
+  );
+}
+
+export function FactStrip({ rows }: { rows: { label: string; value: string }[] }) {
+  if (!rows.length) return null;
+  return (
+    <div className="v2-wrap v2-factwrap">
+      <dl className="v2-facts" style={{ ['--n' as string]: Math.min(rows.length, 5) }}>
+        {rows.map((r) => (
+          <div className="v2-fact" key={r.label}><dt>{r.label}</dt><dd><InlineText text={r.value} /></dd></div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** Sticky in-page tabs with a scroll-spy. Only sections that exist are listed. */
+export function SectionTabs({ items }: { items: { id: string; label: string }[] }) {
+  const [active, setActive] = useState(items[0]?.id ?? '');
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver((entries) => {
+      const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible[0]) setActive(visible[0].target.id);
+    }, { rootMargin: '-150px 0px -60% 0px' });
+    for (const { id } of items) { const el = document.getElementById(id); if (el) io.observe(el); }
+    return () => io.disconnect();
+  }, [items]);
+  if (items.length < 2) return null;
+  return (
+    <nav className="v2-tabs" aria-label="On this page">
+      <div className="v2-wrap">
+        {items.map((t) => <a key={t.id} href={`#${t.id}`} aria-current={active === t.id ? 'true' : undefined}>{t.label}</a>)}
+      </div>
+    </nav>
+  );
+}
+
+const TONE_VAR: Record<Tone, string> = { south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0' };
+
+/** The schematic with one region lit. Hidden when no map ships. Not a canonical map, and says so. */
+export function MiniMap({ highlightId }: { highlightId: string }) {
+  const map = archive.map;
+  if (!map) return null;
+  const [vx, vy, vw, vh] = map.viewBox;
+  return (
+    <div className="v2-mini">
+      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={`Schematic map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`}>
+        <path d={map.land} className="v2-mini-land" />
+        {map.regions.map((r) => {
+          const on = r.articleId === highlightId;
+          const { cx, cy, rx, ry } = r.shape;
+          return <ellipse key={r.id} cx={cx} cy={cy} rx={rx} ry={ry} fill={TONE_VAR[(r.tone as Tone)] ?? '#888'} fillOpacity={on ? 0.85 : 0.22} stroke={on ? '#f1dc9f' : 'none'} strokeWidth={on ? 0.8 : 0} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />;
+        })}
+      </svg>
+      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span><Link className="v2-link" to="/map">Open map <ArrowRight size={13} aria-hidden="true" /></Link></div>
+    </div>
+  );
+}
+
+/**
+ * Relationship graph. The SVG is decorative (aria-hidden); the same links are always present as a list,
+ * which is what screen readers and phone-width screens use.
+ */
+export function Constellation({ center, connections }: { center: Article; connections: Connection[] }) {
+  const nodes = layoutGraph(connections);
+  const href = (a: Article) => (REGIONS.some((r) => r.id === a.id) ? regionHref(a.slug) : articlePath(a.slug));
+  const groups = new Map<string, Article[]>();
+  for (const c of connections) groups.set(c.label, [...(groups.get(c.label) ?? []), c.article]);
+  return (
+    <div className="v2-constellation">
+      <svg viewBox="0 0 900 430" aria-hidden="true" focusable="false">
+        <g stroke="#c8aa6a" strokeOpacity=".4" strokeWidth="1.2" fill="none">{nodes.map((n) => <path key={n.id} d={`M450 215 L${n.x} ${n.y}`} />)}</g>
+        <circle cx="450" cy="215" r="54" fill="#c9962f" fillOpacity=".9" stroke="#f1dc9f" strokeWidth="2" />
+        <text x="450" y="219" className="v2-cn-center">{plainText(center.title, 'public').replace(/^The /, '')}</text>
+        {nodes.map((n) => {
+          const a = get(n.id)!;
+          return (
+            <Link key={n.id} to={href(a)} tabIndex={-1}>
+              <text className="v2-cn-rel" x={n.x} y={n.y - 26}>{n.label}</text>
+              <rect x={n.x - n.w / 2} y={n.y - 19} width={n.w} height={38} rx={19} className="v2-cn-pill" />
+              <text className="v2-cn-title" x={n.x} y={n.y + 5}>{n.title}</text>
+            </Link>
+          );
+        })}
+      </svg>
+      <div className="v2-cn-list">
+        {[...groups].map(([label, list]) => (
+          <div key={label}>
+            <h3>{label}</h3>
+            <ul className="v2-chips">{list.map((a) => <li key={a.id}><Link to={href(a)}>{a.title}</Link></li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** "Keep exploring": the other regions, with previous/next. */
+export function RegionStrip({ currentId }: { currentId?: string }) {
+  const regions = shippedRegions(get).filter((r) => r.article.id !== currentId);
+  const { prev, next } = currentId ? neighbours(currentId, get) : {};
+  if (!regions.length) return null;
+  return (
+    <>
+      <div className="v2-sechead">
+        <div><div className="v2-eyebrow">Keep exploring</div><h2>{currentId ? 'The other regions' : 'The regions'}</h2></div>
+        {prev && next && (
+          <div className="v2-arrows">
+            <Link to={regionHref(prev.slug)} aria-label={`Previous region: ${prev.title}`}><ArrowLeft size={18} aria-hidden="true" /></Link>
+            <Link to={regionHref(next.slug)} aria-label={`Next region: ${next.title}`}><ArrowRight size={18} aria-hidden="true" /></Link>
+          </div>
+        )}
+      </div>
+      <ul className="v2-others">
+        {regions.map(({ article }) => {
+          const { tone } = presentationOf(article);
+          const identity = article.infobox.find((r) => r.label === 'Regional identity');
+          return (
+            <li key={article.id}>
+              <Link className="v2-oc" to={regionHref(article.slug)} data-tone={tone}>
+                <span className="v2-kicker">{identity ? plainText(identity.value, 'public') : article.type}</span>
+                <strong>{article.title}</strong>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
+export function CanonNote({ status, children }: { status: CanonStatus; children: React.ReactNode }) {
+  return <div className="v2-note"><CanonBadge status={status} /> <span>{children}</span></div>;
+}

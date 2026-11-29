@@ -42,6 +42,39 @@ from navigation automatically (Characters and Stories are defined but empty for 
 `**bold**`, `*italic*`, `[[article-id]]` or `[[article-id|label]]`. Raw HTML is never rendered. A link to an article
 that is not in the current build renders as plain text, so you can link freely while drafting.
 
+## Classic-only text (`{{classic|…}}`)
+
+V1 (Classic) is the compendium and shows everything. V2 is public-facing and hides anything wrapped as `{{classic|text}}`:
+
+```json
+"**Bellacorte**{{classic| (Venice & Genoa)}}: coastal, the strongest navy."
+```
+
+V1 reads "Bellacorte (Venice & Genoa): coastal…"; V2 reads "Bellacorte: coastal…". Use it for real-world analogies and
+author notes. Sections and blocks can also carry `"audience": "classic"` to hide a whole section/block from V2. This is an
+editorial filter, **not** a privacy control: both UIs ship in one bundle, so never use it for unpublished or secret material.
+Classic-only text is hidden from V2 search results too. The validator checks spans are balanced and does not raise the
+"real-world inspiration" advisory for text already marked Classic-only.
+
+## `presentation` and `facets` (optional)
+
+```json
+"presentation": { "tone": "south", "placeholderArt": "sun", "tagline": "…",
+                  "hero": { "src": "/art/south.webp", "alt": "…", "mobileSrc": "/art/south-m.webp" } },
+"facets": [
+  { "id": "tendencies-strengths", "label": "Strengths", "items": ["Civilization", "Craft"], "canonStatus": "established" },
+  { "id": "latticecraft-tradition", "label": "Latticecraft tradition", "value": "Inscribed",
+    "detail": "**Precision & refinement.** …", "canonStatus": "provisional" }
+]
+```
+
+- `presentation` controls how V2 shows an entry: `tone` (south, west, east, north, central, mist), a built-in
+  `placeholderArt` (sun, dunes, tree, peaks, crossroads, mist, none) until real art exists, an optional one-line `tagline`
+  (replaces the summary in the hero), and `hero` art (alt text required; `mobileSrc` is an art-directed portrait crop).
+  Recommended image sizes are in `docs/V2-UI-PLAN.md` §7.
+- `facets` are structured facts with a stable id and their own canon status. V2 region pages read `tendencies-strengths`,
+  `tendencies-flaws` and `latticecraft-tradition`; the comparison table reads the last one. Each facet needs a `value` or `items`.
+
 ## Block types
 
 | Block | Fields |

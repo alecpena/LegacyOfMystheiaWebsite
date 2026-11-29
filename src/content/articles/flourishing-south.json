@@ -47,7 +47,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Home to roughly seven [[sovereign-states|Sovereign States]] bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. Final state names remain open; working tradition labels are recorded below."
+          "text": "Home to roughly seven [[sovereign-states|Sovereign States]] bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. {{classic|Final state names remain open; working tradition labels are recorded below.}}"
         }
       ]
     }
@@ -76,5 +76,38 @@
       "target": "diamachs"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "south",
+    "placeholderArt": "sun"
+  },
+  "facets": [
+    {
+      "id": "tendencies-strengths",
+      "label": "Strengths",
+      "items": [
+        "Civilization",
+        "Craft",
+        "Trade",
+        "Governance"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "tendencies-flaws",
+      "label": "Flaws",
+      "items": [
+        "Can be arrogant",
+        "Can be expansionist"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "latticecraft-tradition",
+      "label": "Latticecraft tradition",
+      "value": "Inscribed",
+      "detail": "**Precision & refinement.** Fine engraving onto [[orichalcum|Orichalcum]] plates; standardized, compact, modular, reproducible.",
+      "canonStatus": "provisional"
+    }
+  ]
 }

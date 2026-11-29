@@ -80,5 +80,35 @@
       "target": "wargrams"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "north",
+    "placeholderArt": "peaks"
+  },
+  "facets": [
+    {
+      "id": "tendencies-strengths",
+      "label": "Strengths",
+      "items": [
+        "Forbidden knowledge",
+        "Unusual technology"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "tendencies-flaws",
+      "label": "Flaws",
+      "items": [
+        "Can be oppressive yet productive"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "latticecraft-tradition",
+      "label": "Latticecraft tradition",
+      "value": "Living",
+      "detail": "**Experimentation.** Biological conduits and embedded Lattices; asymmetrical composites; stability and ethics suffer.",
+      "canonStatus": "provisional"
+    }
+  ]
 }

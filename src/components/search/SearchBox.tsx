@@ -4,7 +4,9 @@ import { Search as SearchIcon } from 'lucide-react';
 import { searchSite } from '../../data/searchIndex';
 import { featuredArticles, getCategory } from '../../data/articleRepository';
 import { articlePath, searchPath } from '../../app/paths';
+import type { Article } from '../../types/article';
 import { Highlight } from './Highlight';
+import { useUI } from '../../data/audience';
 
 /** Global search with combobox semantics: ↑/↓ to move, Enter to open, Esc to close, "/" to focus. */
 export function SearchBox() {
@@ -16,9 +18,10 @@ export function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const { audience, hrefFor } = useUI();
 
-  const hits = useMemo(() => (query.trim() ? searchSite(query, 6) : []), [query]);
-  const totalHits = useMemo(() => (query.trim() ? searchSite(query, 200).length : 0), [query]);
+  const hits = useMemo(() => (query.trim() ? searchSite(query, 6, audience) : []), [query, audience]);
+  const totalHits = useMemo(() => (query.trim() ? searchSite(query, 200, audience).length : 0), [query, audience]);
   const showPanel = open && query.trim().length > 0;
 
   useEffect(() => { setOpen(false); setQuery(''); setActive(-1); }, [location.pathname]);
@@ -35,7 +38,7 @@ export function SearchBox() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer); };
   }, []);
 
-  const go = (slug: string) => { navigate(articlePath(slug)); inputRef.current?.blur(); };
+  const go = (article: Article) => { navigate(hrefFor(article)); inputRef.current?.blur(); };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((i) => Math.min(i + 1, hits.length - 1)); }
@@ -43,7 +46,7 @@ export function SearchBox() {
     else if (e.key === 'Escape') { setOpen(false); setActive(-1); }
     else if (e.key === 'Enter' && query.trim()) {
       e.preventDefault();
-      if (active >= 0 && hits[active]) go(hits[active].article.slug);
+      if (active >= 0 && hits[active]) go(hits[active].article);
       else navigate(searchPath(query.trim()));
     }
   };
@@ -84,7 +87,7 @@ export function SearchBox() {
                   className="search-option"
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActive(i)}
-                  onClick={() => go(hit.article.slug)}
+                  onClick={() => go(hit.article)}
                 >
                   <span className="t"><Highlight text={hit.article.title} query={query} /></span>
                   <span className="m">

@@ -3,8 +3,18 @@ export type CanonStatus = 'established' | 'provisional' | 'rumored' | 'unconfirm
 export type SpoilerLevel = 'none' | 'minor' | 'major';
 
 /**
+ * Which interface may show a piece of content. Omitted/'all' = every UI. 'classic' = V1 (compendium) only.
+ * V2 (public-facing) hides 'classic' content. This is a presentation filter, not a security boundary:
+ * both UIs ship from the same bundle, so never use it for unpublished or secret material.
+ */
+export type Audience = 'all' | 'classic';
+export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist';
+export type PlaceholderArt = 'sun' | 'dunes' | 'tree' | 'peaks' | 'crossroads' | 'mist' | 'none';
+
+/**
  * Inline markup used inside any text field:
  *   **bold**   *italic*   [[article-id|label]]   (links use stable ids, never titles)
+ *   {{classic|text}}   shown in V1 (Classic) only; V2 hides it
  */
 export type InlineText = string;
 
@@ -19,7 +29,7 @@ export interface ImageRef {
   caption?: string;
 }
 
-export type Block =
+type BlockVariant =
   | { type: 'paragraph'; text: InlineText }
   | { type: 'heading'; text: string }
   | { type: 'quote'; text: InlineText; cite?: string }
@@ -32,11 +42,14 @@ export type Block =
   | { type: 'gallery'; images: ImageRef[] }
   | { type: 'relatedEntries'; ids: string[] };
 
+export type Block = BlockVariant & { audience?: Audience };
+
 export interface ArticleSection {
   id: string;
   heading: string;
   canonStatus?: CanonStatus;
   spoilerLevel?: SpoilerLevel;
+  audience?: Audience;
   blocks: Block[];
 }
 
@@ -47,6 +60,26 @@ export type RelationshipType =
 export interface Relationship {
   type: RelationshipType;
   target: string;
+}
+
+/** V2 presentation hints. Everything is optional; V2 falls back to its own defaults. */
+export interface Presentation {
+  tone?: Tone;
+  /** Built-in placeholder illustration used until real art is supplied. */
+  placeholderArt?: PlaceholderArt;
+  tagline?: string;
+  /** Real hero art. `mobileSrc` is an art-directed portrait crop. Alt text is required. */
+  hero?: { src: string; alt: string; mobileSrc?: string };
+}
+
+/** A structured, labelled fact (unlike an infobox row it has a stable id and its own canon status). */
+export interface Facet {
+  id: string;
+  label: string;
+  value?: string;
+  items?: string[];
+  detail?: InlineText;
+  canonStatus?: CanonStatus;
 }
 
 export interface Article {
@@ -67,6 +100,8 @@ export interface Article {
   /** True when canon currently supports only a brief entry; the page says so rather than padding. */
   stub?: boolean;
   heroImage: ImageRef | null;
+  presentation?: Presentation;
+  facets?: Facet[];
   infobox: InfoboxRow[];
   sections: ArticleSection[];
   relatedEntryIds: string[];

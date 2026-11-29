@@ -8,6 +8,9 @@ import { SearchPage } from '../pages/SearchPage';
 import { MapPage } from '../pages/MapPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { V2LandingPage } from '../pages/V2LandingPage';
+import { V2RegionsPage } from '../pages/V2RegionsPage';
+import { V2RegionPage } from '../pages/V2RegionPage';
+import { V2NotFoundPage } from '../pages/V2NotFoundPage';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -17,6 +20,9 @@ export function App() {
       <Routes>
         {/* V2 UI landing page: standalone shell, V1 routes below are unchanged. */}
         <Route path="v2" element={<V2LandingPage />} />
+        <Route path="v2/regions" element={<V2RegionsPage />} />
+        <Route path="v2/regions/:slug" element={<V2RegionPage />} />
+        <Route path="v2/*" element={<V2NotFoundPage />} />
         <Route element={<Layout />}>
           <Route index element={<HomePage />} />
           <Route path="article/:slug" element={<ArticlePage />} />

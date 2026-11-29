@@ -8,6 +8,9 @@ import path from 'node:path';
 export const PUBLICATION_STATUSES = ['draft', 'review', 'published', 'archived'];
 export const CANON_STATUSES = ['established', 'provisional', 'rumored', 'unconfirmed', 'deprecated'];
 export const SPOILER_LEVELS = ['none', 'minor', 'major'];
+export const AUDIENCES = ['all', 'classic'];
+export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist'];
+export const PLACEHOLDER_ARTS = ['sun', 'dunes', 'tree', 'peaks', 'crossroads', 'mist', 'none'];
 export const RELATIONSHIP_TYPES = [
   'related_to', 'located_in', 'inhabited_by', 'member_of', 'founded_by', 'practices',
   'uses', 'part_of', 'opposes', 'appears_in', 'occurred_at', 'caused_by',
@@ -50,6 +53,8 @@ export function* articleTexts(article) {
   yield ['title', article.title];
   yield ['summary', article.summary ?? ''];
   for (const row of article.infobox ?? []) yield [`infobox:${row.label}`, `${row.label} ${row.value}`];
+  for (const f of article.facets ?? []) yield [`facet:${f.id}`, [f.label, f.value, ...(f.items ?? []), f.detail].filter(Boolean).join(' ')];
+  if (article.presentation?.tagline) yield ['presentation:tagline', article.presentation.tagline];
   for (const section of article.sections ?? []) {
     yield [`section:${section.id}:heading`, section.heading];
     for (const [i, block] of (section.blocks ?? []).entries()) {
@@ -137,6 +142,7 @@ export function sanitizeShipped(shipped) {
     copy.relationships = (copy.relationships ?? []).filter((r) => ids.has(r.target));
     const mapText = (s) => fixText(s);
     copy.infobox = (copy.infobox ?? []).map((r) => ({ ...r, value: mapText(r.value) }));
+    if (copy.facets) copy.facets = copy.facets.map((f) => ({ ...f, ...(f.detail ? { detail: mapText(f.detail) } : {}), ...(f.value ? { value: mapText(f.value) } : {}) }));
     for (const section of copy.sections ?? []) {
       for (const b of section.blocks ?? []) {
         for (const key of ['text', 'title', 'note']) if (key in b) b[key] = mapText(b[key]);
@@ -209,8 +215,10 @@ export function validateContent({ articles, categories, map }) {
       sectionIds.add(s.id);
       if (s.canonStatus && !CANON_STATUSES.includes(s.canonStatus)) err(id, `section "${s.id}": invalid canonStatus`);
       if (s.spoilerLevel && !SPOILER_LEVELS.includes(s.spoilerLevel)) err(id, `section "${s.id}": invalid spoilerLevel`);
+      if (s.audience && !AUDIENCES.includes(s.audience)) err(id, `section "${s.id}": invalid audience "${s.audience}"`);
       for (const [i, b] of (s.blocks ?? []).entries()) {
         if (!BLOCK_TYPES.includes(b.type)) err(id, `section "${s.id}" block ${i}: unknown block type "${b.type}"`);
+        if (b.audience && !AUDIENCES.includes(b.audience)) err(id, `section "${s.id}" block ${i}: invalid audience "${b.audience}"`);
         if (b.type === 'image' && !b.alt) err(id, `section "${s.id}" block ${i}: image needs alt text`);
         if (b.type === 'table' && b.rows?.some((r) => r.length !== b.head.length)) err(id, `section "${s.id}" block ${i}: table row length mismatch`);
       }
@@ -219,13 +227,34 @@ export function validateContent({ articles, categories, map }) {
       if (!row.label || !row.value) err(id, 'infobox rows need a label and a value (omit the row rather than leaving it empty)');
       else if (/^(tbd|todo|n\/a|none|\?+|lorem.*)$/i.test(String(row.value).trim())) err(id, `infobox "${row.label}" contains a placeholder value`);
     }
+    const facetIds = new Set();
+    for (const f of a.facets ?? []) {
+      if (!f.id || !f.label) err(id, 'facet needs an id and a label');
+      else if (facetIds.has(f.id)) err(id, `duplicate facet id "${f.id}"`);
+      facetIds.add(f.id);
+      if (!f.value && !(f.items && f.items.length)) err(id, `facet "${f.id}" needs a value or items (omit the facet rather than leaving it empty)`);
+      if (f.canonStatus && !CANON_STATUSES.includes(f.canonStatus)) err(id, `facet "${f.id}": invalid canonStatus`);
+    }
+    if (a.presentation) {
+      const p = a.presentation;
+      if (p.tone && !TONES.includes(p.tone)) err(id, `presentation.tone "${p.tone}" is not one of ${TONES.join(', ')}`);
+      if (p.placeholderArt && !PLACEHOLDER_ARTS.includes(p.placeholderArt)) err(id, `presentation.placeholderArt "${p.placeholderArt}" is not recognised`);
+      if (p.hero && (!p.hero.src || !p.hero.alt)) err(id, 'presentation.hero needs both src and alt text');
+    }
+    for (const [loc, text] of articleTexts(a)) {
+      const opens = (text.match(/\{\{classic\|/g) ?? []).length;
+      const closes = (text.match(/\}\}/g) ?? []).length;
+      if (opens !== closes) err(id, `unbalanced {{classic|…}} span at ${loc}`);
+    }
     for (const rel of a.relationships ?? []) {
       if (!RELATIONSHIP_TYPES.includes(rel.type)) err(id, `invalid relationship type "${rel.type}"`);
     }
 
     // Advisory lint: always a warning.
     const advisorySeen = new Set();
-    for (const [loc, text] of articleTexts(a)) {
+    for (const [loc, rawText] of articleTexts(a)) {
+      // Material already marked Classic-only is a conscious choice, so it is not flagged.
+      const text = rawText.replace(/\{\{classic\|[\s\S]*?\}\}/g, '');
       for (const [re, label] of ADVISORY_PATTERNS) {
         if (re.test(text) && !advisorySeen.has(label)) { advisorySeen.add(label); warn(id, `advisory (${label}) at ${loc}`); }
       }
