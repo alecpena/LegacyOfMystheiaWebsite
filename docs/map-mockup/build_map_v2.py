@@ -10,7 +10,8 @@ What the red shapes become (their sizes and positions are the author's own, only
   forbidden-main     the big outline: the Forbidden Lands grow to the north and west and swallow the cloud islands beside them
   forbidden-islands  the cluster off the north-east
   outer-islands      small islets in the north-east and south-east seas
-  arohani-islands    the islands in the West (the Arohani are "the small fertile islands around Mystheia")
+  arohani-islands    the islands in the West (the Arohani are "the small fertile islands around Mystheia"); the islet off the
+                     Forbidden Lands' west coast is NOT one of them, it belongs to the Forbidden Lands
 
 Writes (all in docs/map-mockup/):
   silhouette-v2-1407x1804.png        white land on black sea, same format as the old guide
@@ -52,6 +53,41 @@ to_map = lambda x, y: (OLD_VB[0] + (x - OX) * OLD_VB[2] / SW, OLD_VB[1] + (y - O
 F = SW / OLD_VB[2]         # sketch px per map unit
 
 
+# ------------------------------------------------------------------ region borders changed for draft 2 (sketch pixels, as in build_map.py)
+FAR = bm.FAR
+_EAST_N = [(458, 295), (446, 302), (442, 330), (447, 365), (455, 395), (452, 418)]
+# the Ominous North now reaches up to the coast at its east end (that strip used to count as Forbidden Lands)
+FORBIDDEN2 = bm.region_path([
+    ('M', [(-FAR, 331), (237, 331)]),
+    ('S', [(300, 323), (358, 322), (380, 298), (392, 262)]),
+    ('L', [(392, 240), (470, 240), (470, 284), (FAR, 284), (FAR, -FAR), (-FAR, -FAR)]),
+])
+NORTH2 = bm.region_path([
+    ('M', [(237, 331)]),
+    ('S', [(300, 323), (358, 322), (380, 298), (392, 262)]),
+    ('L', [(392, 240), (470, 240), (463, 276)]),
+    ('S', _EAST_N),
+    ('S', [(443, 417), (413, 420), (397, 417), (377, 427), (360, 425), (347, 430), (340, 460), (320, 463), (307, 443), (290, 430), (280, 423), (260, 423),
+           (243, 422), (237, 415), (257, 400), (262, 387)]),
+])
+# one smooth West/South border: from the Central Lands' south-west edge down to the neck of the south peninsula, then straight across the bay
+WS_BORDER = [(296, 488), (289, 505), (278, 528), (247, 550)]
+WEST2 = bm.region_path([
+    ('M', [(-FAR, 380), (262, 380), (262, 387)]),
+    ('S', [(257, 400), (237, 415), (243, 422), (260, 423), (280, 423), (290, 430), (307, 443), (320, 458), (335, 466), (337, 478)]),
+    ('S', [(313, 480)] + WS_BORDER),
+    ('L', [(222, 556), (208, 566), (200, 580), (-FAR, 580)]),
+])
+SOUTH2 = bm.region_path([
+    ('M', [(247, 550)]),
+    ('S', list(reversed(WS_BORDER[:-1])) + [(305, 480), (305, 463), (313, 452), (323, 450), (332, 463), (343, 477), (350, 493), (367, 503), (377, 505), (388, 490),
+                                           (413, 488), (447, 497)]),
+    ('L', [(FAR, 497), (FAR, FAR), (-FAR, FAR), (-FAR, 580), (200, 580), (208, 566), (222, 556)]),
+])
+OVERRIDE = {'forbidden': FORBIDDEN2, 'north': NORTH2, 'west': WEST2, 'south': SOUTH2}
+bm.REGIONS = [t[:5] + ({'type': 'path', 'd': OVERRIDE[t[0]]},) + t[6:] if t[0] in OVERRIDE else t for t in bm.REGIONS]
+
+
 # ------------------------------------------------------------------ 1. trace the red sketch into shapes
 def trace_sketch(path):
     from PIL import Image
@@ -87,7 +123,7 @@ def trace_sketch(path):
         filled = cv2.morphologyEx(filled, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))  # drop pen ticks
         cx, cy = x + w / 2, y + h / 2
         group = ('forbidden-main' if w > 500 and h > 300 else
-                 'arohani-islands' if cx < 400 and cy > 900 else
+                 'arohani-islands' if cx < 400 and cy > 1000 else
                  'forbidden-islands' if cy < 520 else 'outer-islands')
         for cnt in cv2.findContours(filled, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)[0]:
             if cv2.contourArea(cnt) < 300:

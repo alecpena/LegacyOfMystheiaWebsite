@@ -35,7 +35,8 @@ It overwrites `schematic.json`. Once you edit the JSON by hand (or replace the a
 ## Draft 2: larger Forbidden Lands, Arohani islands
 
 `docs/map-mockup/build_map_v2.py` builds a second outline from the author's red sketch (`art-source/map/sketch-v2-forbidden-arohani.webp`) laid over the first outline, which is left as it was.
-The Forbidden Lands grow to the north and west and take in the cloud islands beside them; a cluster of islands sits off the north-east; the Arohani islands lie in the west sea.
+The Forbidden Lands grow to the north and west and take in the cloud islands beside them; a cluster of islands sits off the north-east; the Arohani islands lie in the west sea. The islet off the Forbidden Lands' west coast counts as Forbidden Lands, not Arohani.
+Region borders differ from the first outline in two places: the Ominous North reaches up to the coast at its east end, and the West/South border is one smooth line.
 The canvas is **1407 × 1804 px** (ratio 0.78), taller than the first map's 0.815, so new art needs that size. `src/content/map/schematic.json` still holds the first outline.
 
 | File (in `docs/map-mockup/`) | What it is |
