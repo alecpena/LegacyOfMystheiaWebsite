@@ -5,7 +5,9 @@ import { ImageRail, hasImageRail } from '../v2/ImageRail';
 import { EntryCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
-import { CanonBadge, canonHelp } from '../components/common/CanonBadge';
+import { SpoilerVeil } from '../v2/SpoilerVeil';
+import { GlossaryScope } from '../v2/glossaryContext';
+import { CanonBadge, SpoilerChip, canonHelp } from '../components/common/CanonBadge';
 import { articleById, v1Enabled } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
@@ -51,10 +53,12 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
     siblings.length > 0 && { id: 'siblings', label: 'More' },
   ].filter((x): x is { id: string; label: string } => !!x);
 
+  const glossaryBlocks = sections.flatMap((s) => s.blocks);
   const eyebrow = eyebrowProp ?? `${entry.type}${homes.length === 1 ? ` · ${homes[0].title}` : ''}`;
 
   return (
     <V2Shell>
+      <GlossaryScope selfId={entry.id} blocks={glossaryBlocks}>
       <EntryHero
         article={entry}
         eyebrow={eyebrow}
@@ -73,8 +77,10 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
         {sections.map((s) => (
           <section key={s.id} id={`sec-${s.id}`} className="v2-anchor v2-psection" aria-labelledby={`sec-${s.id}-h`}>
             <Reveal>
-              <h2 id={`sec-${s.id}-h`}>{s.heading}{s.canonStatus && s.canonStatus !== 'established' && <CanonBadge status={s.canonStatus} />}</h2>
-              <div className="v2-prose"><ProseBlocks blocks={s.blocks} /></div>
+              <h2 id={`sec-${s.id}-h`}>{s.heading}{s.canonStatus && s.canonStatus !== 'established' && <CanonBadge status={s.canonStatus} />}{s.spoilerLevel && s.spoilerLevel !== 'none' && <SpoilerChip level={s.spoilerLevel} />}</h2>
+              <SpoilerVeil articleId={entry.id} sectionId={s.id} level={s.spoilerLevel} title={s.heading}>
+                <div className="v2-prose"><ProseBlocks blocks={s.blocks} /></div>
+              </SpoilerVeil>
             </Reveal>
           </section>
         ))}
@@ -94,7 +100,7 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
       {connections.length > 0 && (
         <section className="v2-section v2-anchor" id="connections" aria-labelledby="connections-h">
           <div className="v2-wrap">
-            <Reveal><div className="v2-eyebrow">Connections</div><h2 id="connections-h">How {entry.title.replace(/^The /, 'the ')} connects</h2><p className="v2-lede">Built from this entry’s relationships.</p></Reveal>
+            <Reveal><div className="v2-eyebrow">Connections</div><h2 id="connections-h">How {entry.title.replace(/^The /, 'the ')} connects</h2><p className="v2-lede">Built from this entry’s relationships. <Link className="v2-inline" to={`/v2/web?focus=${entry.id}`}>Explore the web from here →</Link></p></Reveal>
             <Reveal><Constellation center={entry} connections={connections} /></Reveal>
           </div>
         </section>
@@ -105,6 +111,7 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
           <div className="v2-wrap"><Reveal><SiblingStrip entries={siblings} eyebrow="Keep exploring" title={siblingsTitle} /></Reveal></div>
         </section>
       )}
+      </GlossaryScope>
     </V2Shell>
   );
 }

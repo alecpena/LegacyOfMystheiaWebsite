@@ -95,3 +95,29 @@ export function slugFromPath(pathname: string): string | null {
   if (!m) return null;
   try { return decodeURIComponent(m[1]); } catch { return null; }
 }
+
+/**
+ * Lore terms that get a preview card on their first plain mention on a page. The definition is the entry's own
+ * summary, so nothing here is written separately from the canon. `forms` are the exact, case-sensitive spellings
+ * that count as a mention (lowercase "nectar" the common noun is deliberately not matched).
+ */
+export const GLOSSARY: { id: string; forms: string[] }[] = [
+  { id: 'ambrosia', forms: ['Ambrosia'] },
+  { id: 'nectar', forms: ['Nectar'] },
+  { id: 'ichor', forms: ['Ichor'] },
+  { id: 'ambrosial-arts', forms: ['Ambrosial Arts'] },
+  { id: 'nectarial-arts', forms: ['Nectarial Arts'] },
+  { id: 'ichorial-arts', forms: ['Ichorial Arts'] },
+  { id: 'latticecraft', forms: ['Latticecraft', 'Lattices', 'Lattice'] },
+  { id: 'orichalcum', forms: ['Orichalcum'] },
+  { id: 'syzygy', forms: ['Syzygy'] },
+  { id: 'miasma', forms: ['Miasma'] },
+  { id: 'chasmics', forms: ['Chasmics'] },
+  { id: 'nether-realm', forms: ['Nether Realm'] },
+];
+
+/** Dot colour per subject in the relationship web. Always paired with a text label, never colour alone. */
+export const CATEGORY_COLOR: Record<string, string> = {
+  world: '#c9962f', peoples: '#d9825a', factions: '#9b8bd0', arts: '#5b95dc', cosmology: '#b08be8', history: '#8eabb0',
+};
+export const categoryColor = (id: string): string => CATEGORY_COLOR[id] ?? '#c8aa6a';

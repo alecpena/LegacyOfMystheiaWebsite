@@ -50,6 +50,8 @@ export function indexArticle(article: Article, categoryTitle: string, audience: 
   for (const row of article.infobox) bodyParts.push(`${row.label}: ${pt(row.value)}`);
   for (const section of article.sections) {
     if (audience === 'public' && section.audience === 'classic') continue;
+    // V2 veils spoiler sections, so their text must not surface in search excerpts either.
+    if (audience === 'public' && section.spoilerLevel && section.spoilerLevel !== 'none') continue;
     bodyParts.push(section.heading);
     for (const block of section.blocks) {
       if (audience === 'public' && block.audience === 'classic') continue;

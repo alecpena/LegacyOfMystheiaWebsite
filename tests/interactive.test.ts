@@ -48,11 +48,29 @@ describe('typo-tolerant search', () => {
   });
 });
 
+describe('public search and spoilers', () => {
+  it('keeps veiled spoiler sections out of the public index, but not the Classic one', () => {
+    const a = make({
+      id: 'infected', title: 'Infected',
+      sections: [
+        { id: 'o', heading: 'Overview', blocks: [{ type: 'paragraph', text: 'Plain overview text.' }] },
+        { id: 's', heading: 'Twist', spoilerLevel: 'minor', blocks: [{ type: 'paragraph', text: 'The secret culprit is the herald.' }] },
+      ],
+    });
+    const pub = buildIndex([a], (id) => id, 'public');
+    const classic = buildIndex([a], (id) => id, 'classic');
+    expect(searchWithTypos(pub, 'culprit')).toEqual([]);
+    expect(searchWithTypos(pub, 'overview')).toHaveLength(1);
+    expect(searchWithTypos(classic, 'culprit')[0].excerpt).toContain('culprit');
+  });
+});
+
 describe('command palette model', () => {
   it('matches pages by the start of any word', () => {
     expect(matchPages('peo').map((p) => p.key)).toEqual(['page:peoples']);
     expect(matchPages('tech').map((p) => p.key)).toEqual(['page:powers']);
     expect(matchPages('JOUR').map((p) => p.key)).toEqual(['page:journey']);
+    expect(matchPages('web').map((p) => p.key)).toEqual(['page:web']);
     expect(matchPages('')).toEqual([]);
     expect(matchPages('zzz')).toEqual([]);
   });

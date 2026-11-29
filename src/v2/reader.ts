@@ -3,7 +3,7 @@
 // works the same without it: state then lasts for the page session only.
 
 import { useSyncExternalStore } from 'react';
-import { EMPTY_READER, parseReaderState, recordVisit, serializeReaderState, toggleBookmark, type ReaderState } from '../data/readerState';
+import { EMPTY_READER, parseReaderState, recordVisit, serializeReaderState, setRevealed, toggleBookmark, type ReaderState } from '../data/readerState';
 
 export const READER_KEY = 'mystheia.reader.v1';
 
@@ -37,6 +37,7 @@ const getSnapshot = (): ReaderState => { load(); return state; };
 export const reader = {
   get: getSnapshot,
   toggleBookmark: (id: string) => commit(toggleBookmark(getSnapshot(), id)),
+  setRevealed: (key: string, on: boolean) => commit(setRevealed(getSnapshot(), key, on)),
   visit: (id: string) => commit(recordVisit(getSnapshot(), id, Date.now())),
   clear: () => commit(EMPTY_READER),
 };

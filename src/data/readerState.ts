@@ -8,12 +8,15 @@ export interface ReaderState {
   visits: Record<string, number>;
   /** Most recently read article ids, newest first (no duplicates). */
   recent: string[];
+  /** Spoiler sections the reader chose to reveal, as "articleId#sectionId". */
+  revealed: string[];
 }
 
 export const RECENT_LIMIT = 8;
-export const EMPTY_READER: ReaderState = Object.freeze({ bookmarks: [], visits: {}, recent: [] }) as ReaderState;
+export const EMPTY_READER: ReaderState = Object.freeze({ bookmarks: [], visits: {}, recent: [], revealed: [] }) as ReaderState;
 
 const isId = (v: unknown): v is string => typeof v === 'string' && /^[a-z0-9-]{1,80}$/.test(v);
+const isSectionKey = (v: unknown): v is string => typeof v === 'string' && /^[a-z0-9-]{1,80}#[a-z0-9-]{1,80}$/.test(v);
 
 /** Reads whatever was stored, tolerating corrupt, hand-edited or older data. Unknown ids are kept (a build may add them later). */
 export function parseReaderState(raw: string | null | undefined): ReaderState {
@@ -30,7 +33,8 @@ export function parseReaderState(raw: string | null | undefined): ReaderState {
     }
   }
   const recent = Array.isArray(d.recent) ? [...new Set(d.recent.filter(isId))].slice(0, RECENT_LIMIT) : [];
-  return { bookmarks, visits, recent };
+  const revealed = Array.isArray(d.revealed) ? [...new Set(d.revealed.filter(isSectionKey))] : [];
+  return { bookmarks, visits, recent, revealed };
 }
 
 export const serializeReaderState = (s: ReaderState): string => JSON.stringify(s);
@@ -41,6 +45,14 @@ export function toggleBookmark(s: ReaderState, id: string): ReaderState {
   return isBookmarked(s, id)
     ? { ...s, bookmarks: s.bookmarks.filter((b) => b !== id) }
     : { ...s, bookmarks: [id, ...s.bookmarks] };
+}
+
+export const spoilerKey = (articleId: string, sectionId: string): string => `${articleId}#${sectionId}`;
+
+export function setRevealed(s: ReaderState, key: string, on: boolean): ReaderState {
+  const has = s.revealed.includes(key);
+  if (on === has) return s;
+  return { ...s, revealed: on ? [...s.revealed, key] : s.revealed.filter((k) => k !== key) };
 }
 
 export function recordVisit(s: ReaderState, id: string, now: number): ReaderState {

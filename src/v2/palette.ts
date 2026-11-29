@@ -21,6 +21,7 @@ export const PAGE_ITEMS: PaletteItem[] = [
   { key: 'page:cosmology', group: 'Go to', label: 'Cosmology', meta: 'The forces behind the world', to: '/v2/cosmology' },
   { key: 'page:history', group: 'Go to', label: 'History', meta: 'The ages of Mystheia', to: '/v2/history' },
   { key: 'page:map', group: 'Go to', label: 'Map', meta: 'Explore the island', to: '/v2/map' },
+  { key: 'page:web', group: 'Go to', label: 'Web of Mystheia', meta: 'Explore how entries connect', to: '/v2/web' },
   { key: 'page:browse', group: 'Go to', label: 'Browse all entries', meta: 'Filter by subject, type and canon', to: '/v2/browse' },
   { key: 'page:journey', group: 'Go to', label: 'Your journey', meta: 'Saved entries and progress', to: '/v2/journey' },
   { key: 'action:surprise', group: 'Go to', label: 'Surprise me', meta: 'Open an entry you have not read yet', action: 'surprise' },

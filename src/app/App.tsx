@@ -13,6 +13,7 @@ import { V2SearchPage } from '../pages/V2SearchPage';
 import { V2BrowsePage } from '../pages/V2BrowsePage';
 import { V2MapPage } from '../pages/V2MapPage';
 import { V2JourneyPage } from '../pages/V2JourneyPage';
+import { V2WebPage } from '../pages/V2WebPage';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -39,6 +40,7 @@ export function App() {
         <Route path="v2/search" element={<V2SearchPage />} />
         <Route path="v2/browse" element={<V2BrowsePage />} />
         <Route path="v2/journey" element={<V2JourneyPage />} />
+        <Route path="v2/web" element={<V2WebPage />} />
         <Route path="v2/*" element={<V2NotFoundPage />} />
         {V1Routes ? (
           <Route path="/*" element={<Suspense fallback={null}><V1Routes /></Suspense>} />

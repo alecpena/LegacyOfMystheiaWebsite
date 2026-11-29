@@ -135,6 +135,7 @@ export function V2LandingPage() {
               <Link className="v2-btn" to="/v2/regions">Explore the regions <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v2-btn ghost" to="/v2/peoples">Meet the peoples</Link>
               <Link className="v2-btn ghost" to="/v2/factions">Factions and organizations</Link>
+              <Link className="v2-btn ghost" to="/v2/web">Explore the web</Link>
               <Link className="v2-btn ghost" to="/v2/browse">Browse all entries</Link>
               {v1Enabled && archive.map && <Link className="v2-btn ghost" to="/map">Explore the map</Link>}
               {v1Enabled && <Link className="v2-btn ghost" to="/">Open the classic archive</Link>}
