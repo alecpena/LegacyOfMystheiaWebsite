@@ -33,6 +33,7 @@ export function archiveContentPlugin({ isDev }) {
         articles: built.articles,
         categories: built.categories,
         map: built.map,
+        site: built.site,
         build: {
           mode: includeDrafts ? 'drafts' : includeReview ? 'preview' : 'public',
           withheld: built.withheld,

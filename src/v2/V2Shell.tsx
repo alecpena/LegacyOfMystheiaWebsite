@@ -3,9 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { SearchBox } from '../components/search/SearchBox';
 import { UIContext, type UIContextValue } from '../data/audience';
-import { articlePath } from '../app/paths';
 import { archive, articles, buildInfo, v1Enabled } from '../data/archive';
-import { hasV2Page, v2PathFor } from './config';
+import { v2PathFor } from './config';
 import './v2.css';
 
 /**
@@ -15,7 +14,10 @@ import './v2.css';
 export const v2UI: UIContextValue = {
   audience: 'public',
   v1: v1Enabled,
-  hrefFor: (a) => (hasV2Page(a.id) ? v2PathFor(a) : v1Enabled ? articlePath(a.slug) : null),
+  // Every entry has a V2 page (dedicated, or the general reader), so V2 never needs to link into V1.
+  hrefFor: (a) => v2PathFor(a),
+  searchHref: (q) => `/v2/search?q=${encodeURIComponent(q)}`,
+  browseHref: '/v2/browse',
 };
 
 /**
@@ -76,9 +78,11 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
             <Link to="/v2/regions">Regions</Link>
             <Link to="/v2/peoples">Peoples</Link>
             <Link to="/v2/factions">Factions</Link>
-            <Link to="/v2#powers">Powers</Link>
+            <Link to="/v2/powers">Powers</Link>
+            <Link to="/v2/cosmology">Cosmology</Link>
+            <Link to="/v2/history">History</Link>
             {v1Enabled && archive.map && <Link to="/map">Map</Link>}
-            {v1Enabled && <Link to="/archive">Browse</Link>}
+            <Link to="/v2/browse">Browse</Link>
           </nav>
           <div className="v2-nav-right">
             <SearchBox />

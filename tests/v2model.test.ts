@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { concentrationOf, connectionsOf, factionGroups, homeRegionsOf, layoutGraph, neighbours, peopleGroups, peoplesOf, placesOf, presentationOf, siblingsOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../src/v2/model';
+import { categorySiblings, concentrationOf, connectionsOf, factionGroups, homeRegionsOf, layoutGraph, neighbours, peopleGroups, peoplesOf, placesOf, presentationOf, siblingsOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../src/v2/model';
 import { v2PathFor } from '../src/v2/config';
 import type { Article } from '../src/types/article';
 
@@ -157,11 +157,18 @@ describe('V2 peoples and factions', () => {
     expect(siblingsOf('freefolks', g).map((a) => a.id)).toEqual(['gnostics']);
   });
 
-  it('routes to V2 pages where they exist and to Classic otherwise', () => {
+  it('routes every entry to a V2 page: dedicated ones for regions, peoples and factions, the reader for the rest', () => {
     expect(v2PathFor({ id: 'flourishing-south', slug: 'flourishing-south' })).toBe('/v2/regions/flourishing-south');
     expect(v2PathFor({ id: 'kalaia', slug: 'kalaia' })).toBe('/v2/peoples/kalaia');
     expect(v2PathFor({ id: 'gnostics', slug: 'gnostics' })).toBe('/v2/factions/gnostics');
-    expect(v2PathFor({ id: 'ambrosia', slug: 'ambrosia' })).toBe('/article/ambrosia');
-    expect(v2PathFor({ id: 'identities', slug: 'identities' })).toBe('/article/identities');
+    expect(v2PathFor({ id: 'ambrosia', slug: 'ambrosia' })).toBe('/v2/article/ambrosia');
+    expect(v2PathFor({ id: 'identities', slug: 'identities' })).toBe('/v2/article/identities');
+  });
+
+  it('lists other entries of the same subject for the reader, excluding the entry itself, capped', () => {
+    const arts = ['a', 'b', 'c', 'd'].map((id) => make({ id, title: id.toUpperCase(), category: 'arts' }));
+    const other = make({ id: 'z', title: 'Z', category: 'cosmology' });
+    expect(categorySiblings(arts[0], [...arts, other]).map((a) => a.id)).toEqual(['b', 'c', 'd']);
+    expect(categorySiblings(arts[0], [...arts, other], 2).map((a) => a.id)).toEqual(['b', 'c']);
   });
 });

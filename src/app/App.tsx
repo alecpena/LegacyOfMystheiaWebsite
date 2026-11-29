@@ -7,6 +7,10 @@ import { V2NotFoundPage } from '../pages/V2NotFoundPage';
 import { V2PeoplesPage } from '../pages/V2PeoplesPage';
 import { V2FactionsPage } from '../pages/V2FactionsPage';
 import { V2ProfilePage } from '../pages/V2ProfilePage';
+import { V2ArticlePage } from '../pages/V2ArticlePage';
+import { V2CategoryPage } from '../pages/V2CategoryPage';
+import { V2SearchPage } from '../pages/V2SearchPage';
+import { V2BrowsePage } from '../pages/V2BrowsePage';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -25,6 +29,12 @@ export function App() {
         <Route path="v2/peoples/:slug" element={<V2ProfilePage kind="peoples" />} />
         <Route path="v2/factions" element={<V2FactionsPage />} />
         <Route path="v2/factions/:slug" element={<V2ProfilePage kind="factions" />} />
+        <Route path="v2/article/:slug" element={<V2ArticlePage />} />
+        <Route path="v2/powers" element={<V2CategoryPage category="arts" />} />
+        <Route path="v2/cosmology" element={<V2CategoryPage category="cosmology" />} />
+        <Route path="v2/history" element={<V2CategoryPage category="history" />} />
+        <Route path="v2/search" element={<V2SearchPage />} />
+        <Route path="v2/browse" element={<V2BrowsePage />} />
         <Route path="v2/*" element={<V2NotFoundPage />} />
         {V1Routes ? (
           <Route path="/*" element={<Suspense fallback={null}><V1Routes /></Suspense>} />

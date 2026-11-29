@@ -3,9 +3,10 @@ import { V2Shell } from '../v2/V2Shell';
 import { EntryCard } from '../v2/cards';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
-import { articleById, v1Enabled } from '../data/archive';
+import { articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { factionGroups, homeRegionsOf } from '../v2/model';
+import { v2PathFor } from '../v2/config';
 
 const get = (id: string) => articleById.get(id);
 
@@ -46,12 +47,12 @@ export function V2FactionsPage() {
         </section>
       ))}
 
-      {v1Enabled && overviews.length > 0 && (
+      {overviews.length > 0 && (
         <section className="v2-section"><div className="v2-wrap"><Reveal>
           <div className="v2-eyebrow">Go deeper</div>
           <h2>Identity is not affiliation</h2>
-          <p className="v2-lede">Regional identity says where someone belongs culturally; affiliation says whom they serve. The Classic archive has the full discussion.</p>
-          <div className="v2-cta-row v2-left">{overviews.map((a) => <Link key={a.id} className="v2-btn ghost" to={`/article/${a.slug}`}>{a.title} (Classic)</Link>)}</div>
+          <p className="v2-lede">Regional identity says where someone belongs culturally; affiliation says whom they serve. The full discussion is in the overview entries.</p>
+          <div className="v2-cta-row v2-left">{overviews.map((a) => <Link key={a.id} className="v2-btn ghost" to={v2PathFor(a)}>{a.title}</Link>)}</div>
         </Reveal></div></section>
       )}
     </V2Shell>

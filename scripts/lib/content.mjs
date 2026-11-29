@@ -9,8 +9,8 @@ export const PUBLICATION_STATUSES = ['draft', 'review', 'published', 'archived']
 export const CANON_STATUSES = ['established', 'provisional', 'rumored', 'unconfirmed', 'deprecated'];
 export const SPOILER_LEVELS = ['none', 'minor', 'major'];
 export const AUDIENCES = ['all', 'classic'];
-export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist'];
-export const PLACEHOLDER_ARTS = ['sun', 'dunes', 'tree', 'peaks', 'crossroads', 'mist', 'none'];
+export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist', 'ambrosia', 'nectar', 'ichor', 'nether'];
+export const PLACEHOLDER_ARTS = ['sun', 'dunes', 'tree', 'peaks', 'crossroads', 'mist', 'orbs', 'rift', 'none'];
 export const RELATIONSHIP_TYPES = [
   'related_to', 'located_in', 'inhabited_by', 'member_of', 'founded_by', 'practices',
   'uses', 'part_of', 'opposes', 'appears_in', 'occurred_at', 'caused_by',
@@ -104,7 +104,9 @@ export function loadContent(root) {
   const categories = readJson(path.join(contentDir, 'categories.json'));
   const mapFile = path.join(contentDir, 'map', 'schematic.json');
   const map = fs.existsSync(mapFile) ? readJson(mapFile) : null;
-  return { articles, categories, map };
+  const siteFile = path.join(contentDir, 'site.json');
+  const site = fs.existsSync(siteFile) ? readJson(siteFile) : {};
+  return { articles, categories, map, site };
 }
 
 /**
@@ -183,7 +185,7 @@ export function filterMap(map, shippedIds) {
 }
 
 /** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
-export function buildPayload({ articles, categories, map }, options = {}) {
+export function buildPayload({ articles, categories, map, site = {} }, options = {}) {
   let shipped = sanitizeShipped(filterPublic(articles, options));
   // Public builds are V2-only: Classic-only text is removed from the data itself.
   if (options.stripClassic) shipped = shipped.map(stripClassicContent);
@@ -192,12 +194,13 @@ export function buildPayload({ articles, categories, map }, options = {}) {
     articles: shipped,
     categories: categories.categories,
     map: filterMap(map, ids),
+    site: { ...(site.landingHero ? { landingHero: site.landingHero } : {}) },
     withheld: articles.length - shipped.length,
   };
 }
 
 /** Validate content. Returns { errors: string[], warnings: string[], stats }. */
-export function validateContent({ articles, categories, map }, { publicDir } = {}) {
+export function validateContent({ articles, categories, map, site = {} }, { publicDir } = {}) {
   const errors = [];
   const warnings = [];
   const err = (id, msg) => errors.push(`${id}: ${msg}`);
@@ -344,6 +347,15 @@ export function validateContent({ articles, categories, map }, { publicDir } = {
       const k = term.toLowerCase();
       if (aliasOwner.has(k) && aliasOwner.get(k) !== a.id) warn(a.id, `title/alias "${term}" also used by "${aliasOwner.get(k)}"`);
       else aliasOwner.set(k, a.id);
+    }
+  }
+
+  // Site settings: the landing header image.
+  if (site.landingHero) {
+    const h = site.landingHero;
+    if (!h.src || !h.alt) err('site.json', 'landingHero needs both src and alt text');
+    for (const [k, v] of [['src', h.src], ['mobileSrc', h.mobileSrc]]) {
+      if (publicDir && typeof v === 'string' && v.startsWith('/') && !fs.existsSync(path.join(publicDir, v))) err('site.json', `landingHero.${k}: file "${v}" not found in public/`);
     }
   }
 

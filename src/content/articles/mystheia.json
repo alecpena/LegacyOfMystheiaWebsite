@@ -127,5 +127,9 @@
       "target": "central-lands"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "central",
+    "placeholderArt": "crossroads"
+  }
 }

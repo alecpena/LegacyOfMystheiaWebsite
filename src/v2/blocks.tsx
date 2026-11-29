@@ -4,10 +4,11 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
-import { articleById, archive, v1Enabled } from '../data/archive';
+import { articleById, archive, buildInfo, v1Enabled } from '../data/archive';
+import { HEADER_SPECS } from './imageSlots';
 import { useUI } from '../data/audience';
 import { plainText } from '../data/inline';
-import { regionHref, v2PathFor } from './config';
+import { TONE_COLOR, regionHref, v2PathFor } from './config';
 import { layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
 import type { Article, CanonStatus, Tone } from '../types/article';
 
@@ -41,6 +42,9 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
         </div>
       </div>
       {actions && <div className="v2-ehero-actions">{actions}</div>}
+      {!hero && buildInfo.mode !== 'public' && (
+        <div className="v2-heroslot v2-heroslot-page" role="note">Header image slot · {HEADER_SPECS.page.desktop.size} desktop, {HEADER_SPECS.page.mobile.size} mobile · <code>{HEADER_SPECS.page.field}</code></div>
+      )}
     </section>
   );
 }
@@ -103,7 +107,6 @@ export function SideToc({ items, extra }: { items: { id: string; label: string }
   );
 }
 
-const TONE_VAR: Record<Tone, string> = { south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0' };
 
 /** The schematic with one region lit. Hidden when no map ships. Not a canonical map, and says so. */
 export function MiniMap({ highlightId, compact = false }: { highlightId: string; compact?: boolean }) {
@@ -117,7 +120,7 @@ export function MiniMap({ highlightId, compact = false }: { highlightId: string;
         {map.regions.map((r) => {
           const on = r.articleId === highlightId;
           const { cx, cy, rx, ry } = r.shape;
-          return <ellipse key={r.id} cx={cx} cy={cy} rx={rx} ry={ry} fill={TONE_VAR[(r.tone as Tone)] ?? '#888'} fillOpacity={on ? 0.85 : 0.22} stroke={on ? '#f1dc9f' : 'none'} strokeWidth={on ? 0.8 : 0} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />;
+          return <ellipse key={r.id} cx={cx} cy={cy} rx={rx} ry={ry} fill={TONE_COLOR[(r.tone as Tone)] ?? '#888'} fillOpacity={on ? 0.85 : 0.22} stroke={on ? '#f1dc9f' : 'none'} strokeWidth={on ? 0.8 : 0} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />;
         })}
       </svg>
       <div className="v2-mini-foot"><span>Schematic · not a canonical map</span>{v1Enabled && !compact && <Link className="v2-link" to="/map">Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>

@@ -8,8 +8,8 @@ export type SpoilerLevel = 'none' | 'minor' | 'major';
  * both UIs ship from the same bundle, so never use it for unpublished or secret material.
  */
 export type Audience = 'all' | 'classic';
-export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist';
-export type PlaceholderArt = 'sun' | 'dunes' | 'tree' | 'peaks' | 'crossroads' | 'mist' | 'none';
+export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist' | 'ambrosia' | 'nectar' | 'ichor' | 'nether';
+export type PlaceholderArt = 'sun' | 'dunes' | 'tree' | 'peaks' | 'crossroads' | 'mist' | 'orbs' | 'rift' | 'none';
 
 /**
  * Inline markup used inside any text field:
@@ -144,8 +144,14 @@ export interface SchematicMap {
   regions: MapRegion[];
 }
 
+/** Site-wide V2 settings (src/content/site.json). */
+export interface SiteConfig {
+  landingHero?: { src: string; alt: string; mobileSrc?: string };
+}
+
 export interface ArchivePayload {
   articles: Article[];
+  site: SiteConfig;
   categories: Category[];
   map: SchematicMap | null;
   build: { mode: 'public' | 'preview' | 'drafts'; withheld: number; generatedAt: string };

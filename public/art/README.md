@@ -3,12 +3,16 @@
 Put images for an entry in `public/art/<article-id>/` (for example `public/art/diamachs/portrait.webp`) and reference them
 from that article's JSON as `/art/<article-id>/portrait.webp`. The validator fails if a referenced file is missing.
 
+The full table, the screen-by-screen crop numbers and ready-made templates with the safe zones drawn on are in
+[`docs/IMAGE-SPECS.md`](../../docs/IMAGE-SPECS.md) and [`docs/image-templates/`](../../docs/image-templates/).
+
 Every V2 profile page has an image column on the right. Until an image exists, preview builds show a labelled slot with the
 size and field name; public builds show nothing for an empty slot.
 
 | Slot | Field | Ratio | Master size | Notes |
 |---|---|---|---|---|
-| Hero (page header) | `presentation.hero` (`src`, `alt`, optional `mobileSrc`) | about 21:9, mobile 2:3 | 2560 × 1080; mobile 1200 × 1800 | Keep the lower third quiet: the fact strip sits there. |
+| Page header | `presentation.hero` (`src`, `alt`, optional `mobileSrc`) | 3:1, mobile 3:5 | **2880 × 960**; mobile **1200 × 2000** | Full-width band, cropped differently per screen: keep the subject in the safe area. See `docs/IMAGE-SPECS.md`. |
+| Landing header | `landingHero` in `src/content/site.json` (`src`, `alt`, optional `mobileSrc`) | 1.92:1, mobile 6:13 | **2880 × 1500**; mobile **1200 × 2600** | Put its files in `public/art/site/`. |
 | Portrait | `presentation.portrait` (`src`, `alt`, optional `caption`, `credit`) | 4:5 | 1200 × 1500 | Also used as the card image on index pages (cropped from the top). |
 | Gallery | `presentation.gallery` (list of up to 6) | 3:2 | 1500 × 1000 each | Opens in a lightbox. |
 

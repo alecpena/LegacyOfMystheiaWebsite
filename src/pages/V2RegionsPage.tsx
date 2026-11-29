@@ -3,17 +3,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { V2Shell } from '../v2/V2Shell';
 import { RegionStrip } from '../v2/blocks';
+import { EntryCard } from '../v2/cards';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { archive, articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
-import { regionHref } from '../v2/config';
+import { TONE_COLOR, regionHref } from '../v2/config';
 import { facetOf, infoValue, presentationOf, shippedRegions } from '../v2/model';
 import type { Tone } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
-const TONE_VAR: Record<Tone, string> = { south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0' };
 
 function labelLines(label: string): string[] {
   const words = label.replace(/^The /, '').split(' ');
@@ -31,6 +31,7 @@ export function V2RegionsPage() {
   const principal = shipped.filter((r) => r.def.group === 'principal');
   const central = shipped.filter((r) => r.def.group === 'beyond');
   const map = archive.map;
+  const worldEntries = ['mystheia', 'sovereign-states', 'diamach-republic'].map(get).filter((a): a is NonNullable<typeof a> => !!a);
   const regionOfMap = (articleId?: string) => (articleId ? get(articleId) : undefined);
 
   return (
@@ -62,7 +63,7 @@ export function V2RegionsPage() {
                         role="link"
                         tabIndex={0}
                         aria-label={a.title}
-                        style={{ ['--c' as string]: TONE_VAR[r.tone as Tone] ?? '#888' }}
+                        style={{ ['--c' as string]: TONE_COLOR[r.tone as Tone] ?? '#888' }}
                         onMouseEnter={() => setHover(a.id)}
                         onMouseLeave={() => setHover(null)}
                         onFocus={() => setHover(a.id)}
@@ -157,6 +158,15 @@ export function V2RegionsPage() {
                 })}
               </ul>
             </Reveal>
+          </div>
+        </section>
+      )}
+
+      {worldEntries.length > 0 && (
+        <section className="v2-section" aria-labelledby="world-h">
+          <div className="v2-wrap">
+            <Reveal><div className="v2-eyebrow">The wider picture</div><h2 id="world-h">More about the world</h2></Reveal>
+            <Reveal><ul className="v2-egrid">{worldEntries.map((a) => <li key={a.id}><EntryCard article={a} /></li>)}</ul></Reveal>
           </div>
         </section>
       )}

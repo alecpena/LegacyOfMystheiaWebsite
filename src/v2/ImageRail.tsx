@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, ImagePlus, X } from 'lucide-react';
 import { buildInfo } from '../data/archive';
-import { GALLERY_HINT, HERO_HINT, PORTRAIT_HINT, SLOTS } from './imageSlots';
+import { GALLERY_HINT, HEADER_SPECS, HERO_HINT, PORTRAIT_HINT, SLOTS } from './imageSlots';
 import type { Article, ImageRef } from '../types/article';
 
 /** Whether this build shows author guidance for empty slots (never in a public build). */
@@ -59,7 +59,7 @@ function Lightbox({ images, index, onClose, onMove }: { images: ImageRef[]; inde
  * as soon as they exist. Empty slots show a labelled guide with the size and field name in preview builds, and
  * disappear in public builds so readers never see a placeholder.
  */
-export function ImageRail({ article, kind }: { article: Article; kind: 'peoples' | 'factions' | 'regions' }) {
+export function ImageRail({ article, kind }: { article: Article; kind: 'peoples' | 'factions' | 'regions' | 'articles' }) {
   const p = article.presentation;
   const guides = showSlotGuides();
   const gallery = p?.gallery ?? [];
@@ -98,7 +98,7 @@ export function ImageRail({ article, kind }: { article: Article; kind: 'peoples'
         <div className="v2-specs" role="note">
           <h2 className="v2-panel-title">Image guide (preview builds only)</h2>
           <dl>
-            <div><dt>Hero (page header)</dt><dd>{SLOTS.hero.size}<br /><small>{HERO_HINT}</small><br /><code>{SLOTS.hero.field}</code></dd></div>
+            <div><dt>Header image</dt><dd>{HEADER_SPECS.page.desktop.size} desktop, {HEADER_SPECS.page.mobile.size} mobile<br /><small>{HERO_HINT} Safe area: {HEADER_SPECS.page.desktop.safe}.</small><br /><code>{SLOTS.hero.field}</code></dd></div>
             <div><dt>Portrait</dt><dd>{SLOTS.portrait.size}<br /><code>{SLOTS.portrait.field}</code></dd></div>
             <div><dt>Gallery</dt><dd>{SLOTS.gallery.size}, up to {SLOTS.gallery.max}<br /><code>{SLOTS.gallery.field}</code></dd></div>
           </dl>

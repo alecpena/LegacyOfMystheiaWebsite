@@ -92,7 +92,8 @@ Every V2 people/faction profile has an image column on the right. Fill it from t
 
 | Slot | Field | Size |
 |---|---|---|
-| Hero | `presentation.hero` | 2560 × 1080 (mobile `mobileSrc` 1200 × 1800) |
+| Page header | `presentation.hero` | **2880 × 960** (mobile `mobileSrc` **1200 × 2000**), safe-area guidance in `docs/IMAGE-SPECS.md` |
+| Landing header | `landingHero` in `src/content/site.json` | **2880 × 1500** (mobile **1200 × 2600**) |
 | Portrait | `presentation.portrait` | 4:5, 1200 × 1500 |
 | Gallery | `presentation.gallery` (max 6) | 3:2, 1500 × 1000 each |
 

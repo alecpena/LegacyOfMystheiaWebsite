@@ -3,6 +3,12 @@
 
 import type { PlaceholderArt, Tone } from '../types/article';
 
+/** Accent colour per tone (map shapes, list markers, card edges). */
+export const TONE_COLOR: Record<Tone, string> = {
+  south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0',
+  ambrosia: '#4a7fc4', nectar: '#b5485f', ichor: '#8a6fd0', nether: '#5a3d7a',
+};
+
 export interface RegionDef {
   id: string;
   /** "principal" = one of the four regions; "beyond" = the Central Lands and the Forbidden Lands. */
@@ -55,13 +61,25 @@ export const isRegionId = (id: string): boolean => REGIONS.some((r) => r.id === 
 export const isPeopleId = (id: string): boolean => PEOPLE_IDS.includes(id);
 export const isFactionId = (id: string): boolean => FACTION_IDS.includes(id);
 
-/** True when the entry has its own V2 page. */
-export const hasV2Page = (id: string): boolean => isRegionId(id) || isPeopleId(id) || isFactionId(id);
+/** Every entry has a V2 page: dedicated ones for regions, peoples and factions, and the general reader for the rest. */
+export const hasV2Page = (_id: string): boolean => true;
 
-/** Where an article lives in V2; entries without a V2 page yet fall back to the Classic article. */
+export const articleHref = (slug: string): string => `/v2/article/${slug}`;
+
+/** Where an article lives in V2. */
 export function v2PathFor(article: { id: string; slug: string }): string {
   if (isRegionId(article.id)) return regionHref(article.slug);
   if (isPeopleId(article.id)) return peopleHref(article.slug);
   if (isFactionId(article.id)) return factionHref(article.slug);
-  return `/article/${article.slug}`;
+  return articleHref(article.slug);
 }
+
+/** The V2 hub page for a subject, used as the breadcrumb parent of an entry. */
+export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
+  world: { href: '/v2/regions', label: 'The World' },
+  peoples: { href: '/v2/peoples', label: 'Peoples' },
+  factions: { href: '/v2/factions', label: 'Factions' },
+  arts: { href: '/v2/powers', label: 'Powers and Technologies' },
+  cosmology: { href: '/v2/cosmology', label: 'Cosmology' },
+  history: { href: '/v2/history', label: 'History' },
+};

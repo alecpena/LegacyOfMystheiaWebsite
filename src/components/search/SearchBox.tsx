@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search as SearchIcon } from 'lucide-react';
 import { searchSite } from '../../data/searchIndex';
 import { featuredArticles, getCategory } from '../../data/articleRepository';
-import { searchPath } from '../../app/paths';
 import type { Article } from '../../types/article';
 import { Highlight } from './Highlight';
 import { useUI } from '../../data/audience';
@@ -18,7 +17,7 @@ export function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const { audience, hrefFor, v1 } = useUI();
+  const { audience, hrefFor, searchHref, browseHref } = useUI();
 
   // Only entries that have a page in this UI can be opened from it.
   const allHits = useMemo(() => (query.trim() ? searchSite(query, 200, audience).filter((h) => hrefFor(h.article) !== null) : []), [query, audience, hrefFor]);
@@ -49,7 +48,7 @@ export function SearchBox() {
     else if (e.key === 'Enter' && query.trim()) {
       e.preventDefault();
       if (active >= 0 && hits[active]) go(hits[active].article);
-      else if (v1) navigate(searchPath(query.trim()));
+      else navigate(searchHref(query.trim()));
     }
   };
 
@@ -99,18 +98,16 @@ export function SearchBox() {
                   <span className="x"><Highlight text={hit.excerpt.length > 150 ? `${hit.excerpt.slice(0, 150)}…` : hit.excerpt} query={query} /></span>
                 </div>
               ))}
-              {v1 && (
-                <div className="search-footer">
-                  <Link to={searchPath(query.trim())}>See all {totalHits} result{totalHits === 1 ? '' : 's'} →</Link>
-                </div>
-              )}
+              <div className="search-footer">
+                <Link to={searchHref(query.trim())}>See all {totalHits} result{totalHits === 1 ? '' : 's'} →</Link>
+              </div>
             </>
           ) : (
             <div className="search-empty" role="status">
               No entries match “{query.trim()}”. Try a shorter or alternate spelling, or explore:
               <ul>
                 {featuredArticles(8).filter((a) => hrefFor(a)).slice(0, 5).map((a) => <li key={a.id}><Link to={hrefFor(a)!}>{a.title}</Link></li>)}
-                {v1 && <li><Link to="/archive">Browse everything</Link></li>}
+                <li><Link to={browseHref}>Browse everything</Link></li>
               </ul>
             </div>
           )}

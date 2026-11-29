@@ -43,6 +43,20 @@ export function HeroScene({ art }: { art: PlaceholderArt }) {
         <path d="M0 500 L220 420 L360 480 L560 380 L760 470 L960 400 L1180 480 L1440 410 V610 H0Z" fill="#33403f" opacity=".85" />
         <path d="M0 570 L260 520 L560 575 L900 525 L1440 580 V610 H0Z" fill="#192322" />
       </>)}
+      {art === 'orbs' && (<>
+        <circle cx="720" cy="300" r="320" fill="url(#hs-cool)" opacity=".35" />
+        <g fill="none" stroke="#e6f4ff" strokeOpacity=".28"><circle cx="1000" cy="300" r="150" /><circle cx="1000" cy="300" r="230" /><circle cx="1000" cy="300" r="310" /></g>
+        <circle cx="1000" cy="300" r="64" fill="#e6f4ff" opacity=".85" /><circle cx="1000" cy="300" r="120" fill="url(#hs-cool)" />
+        <circle cx="1210" cy="190" r="26" fill="#e6f4ff" opacity=".6" /><circle cx="820" cy="420" r="18" fill="#e6f4ff" opacity=".5" /><circle cx="1130" cy="440" r="12" fill="#e6f4ff" opacity=".45" />
+        <path d="M0 560 Q360 520 720 560 T1440 550 V610 H0Z" fill="#0c1218" />
+      </>)}
+      {art === 'rift' && (<>
+        <g fill="#0b0813"><ellipse cx="900" cy="330" rx="520" ry="150" opacity=".55" /></g>
+        <path d="M1010 40 L970 180 L1040 260 L960 360 L1020 470 L990 610" stroke="#bda6ff" strokeOpacity=".75" strokeWidth="5" fill="none" />
+        <path d="M1010 40 L970 180 L1040 260 L960 360 L1020 470 L990 610" stroke="#bda6ff" strokeOpacity=".25" strokeWidth="26" fill="none" />
+        <path d="M0 520 L220 440 L420 500 L640 420 L860 510 L1140 430 L1440 500 V610 H0Z" fill="#1a1230" opacity=".9" />
+        <path d="M0 575 L320 540 L700 585 L1100 545 L1440 580 V610 H0Z" fill="#0d0919" />
+      </>)}
       {art === 'none' && <path d="M0 560 Q360 520 720 560 T1440 550 V610 H0Z" fill="#101814" />}
     </svg>
   );

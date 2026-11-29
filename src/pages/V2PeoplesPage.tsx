@@ -5,9 +5,9 @@ import { PeopleCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
-import { articleById, v1Enabled } from '../data/archive';
+import { articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
-import { regionHref } from '../v2/config';
+import { regionHref, v2PathFor } from '../v2/config';
 import { peopleGroups, presentationOf } from '../v2/model';
 import type { Block } from '../types/article';
 
@@ -48,14 +48,14 @@ export function V2PeoplesPage() {
         </section>
       ))}
 
-      {v1Enabled && (overview || cultural) && (
+      {(overview || cultural) && (
         <section className="v2-section"><div className="v2-wrap"><Reveal>
           <div className="v2-eyebrow">Go deeper</div>
           <h2>Culture, ancestry and region</h2>
-          <p className="v2-lede">The Classic archive has the full discussion of how these axes fit together.</p>
+          <p className="v2-lede">The full discussion of how these axes fit together.</p>
           <div className="v2-cta-row v2-left">
-            {overview && <Link className="v2-btn ghost" to={`/article/${overview.slug}`}>Peoples of Mystheia (Classic)</Link>}
-            {cultural && <Link className="v2-btn ghost" to={`/article/${cultural.slug}`}>Cultural Blending (Classic)</Link>}
+            {overview && <Link className="v2-btn ghost" to={v2PathFor(overview)}>Peoples of Mystheia</Link>}
+            {cultural && <Link className="v2-btn ghost" to={v2PathFor(cultural)}>Cultural Blending</Link>}
           </div>
         </Reveal></div></section>
       )}

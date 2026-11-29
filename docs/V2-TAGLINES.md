@@ -1,8 +1,7 @@
-# Draft region taglines (for approval)
+# Region taglines (approved and applied)
 
-Nothing here is applied yet. A tagline replaces the summary in the V2 hero (the full summary still appears on the Classic page
-and in cards). Each draft uses only wording or facts from established Compendium text. Approve, edit or reject each line;
-I will then add it as `presentation.tagline` on the region article.
+These six taglines were approved and are applied as `presentation.tagline` on the region articles. A tagline replaces the summary in the V2 hero (the full summary still appears on the Classic page
+and in cards). Each draft uses only wording or facts from established Compendium text. To change one, edit `presentation.tagline` in the region's JSON.
 
 | Region | Draft tagline | Drawn from |
 |---|---|---|

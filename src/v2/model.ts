@@ -220,3 +220,8 @@ export function siblingsOf(id: string, get: Lookup): Article[] {
   const list = PEOPLE_IDS.includes(id) ? PEOPLE_IDS : FACTION_GROUPS.flatMap((g) => g.ids);
   return list.map(get).filter((a): a is Article => !!a && a.id !== id);
 }
+
+/** Other entries in the same subject (for the general reader's "keep exploring"), capped. */
+export function categorySiblings(entry: Article, all: Article[], max = 12): Article[] {
+  return all.filter((a) => a.category === entry.category && a.id !== entry.id).slice(0, max);
+}

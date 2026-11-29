@@ -10,7 +10,7 @@ import { archive, articleById, v1Enabled } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
 import { usePageTitle } from '../app/usePageTitle';
-import { isRegionId } from '../v2/config';
+import { articleHref, isRegionId } from '../v2/config';
 import { MaybeLink, PeopleCard } from '../v2/cards';
 import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
 import { V2NotFoundPage } from './V2NotFoundPage';
@@ -171,7 +171,7 @@ export function V2RegionPage() {
                     <h3>{concentration.name}</h3>
                     {concentration.kind && <span className="v2-tag">{concentration.kind}</span>}
                     {concentration.note && <p><InlineText text={concentration.note} /></p>}
-                    {v1Enabled && get('ambrosial-concentrations') && <Link className="v2-link" to={articlePath('ambrosial-concentrations')}>Sources &amp; concentrations <ArrowRight size={13} aria-hidden="true" /></Link>}
+                    {get('ambrosial-concentrations') && <Link className="v2-link" to={articleHref('ambrosial-concentrations')}>Sources &amp; concentrations <ArrowRight size={13} aria-hidden="true" /></Link>}
                   </div>
                 )}
                 {craft && (
@@ -179,7 +179,7 @@ export function V2RegionPage() {
                     <span className="v2-kicker">{craft.label} {craft.canonStatus && craft.canonStatus !== 'established' && <CanonBadge status={craft.canonStatus} />}</span>
                     <h3>{craft.value}</h3>
                     {craft.detail && <p><InlineText text={craft.detail} /></p>}
-                    {v1Enabled && get('regional-latticecraft') && <Link className="v2-link" to={articlePath('regional-latticecraft')}>Regional Latticecraft <ArrowRight size={13} aria-hidden="true" /></Link>}
+                    {get('regional-latticecraft') && <Link className="v2-link" to={articleHref('regional-latticecraft')}>Regional Latticecraft <ArrowRight size={13} aria-hidden="true" /></Link>}
                   </div>
                 )}
               </div>

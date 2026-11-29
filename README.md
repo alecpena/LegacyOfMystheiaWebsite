@@ -24,12 +24,15 @@ npm run preview        # serve ./dist locally
 
 - **V1 (Classic)** is the private, author-facing compendium: the wiki-style home at `/`, with sidebar, articles, search and map. It exists only in **dev and preview builds**. A public build does not contain it.
 - **V2** is the **public** interface, under **`/v2`** (a public build redirects `/` there): the landing page, the regions index (`/v2/regions`,
-  with map, list and comparison table), a page for each of the six regions (`/v2/regions/:slug`), and peoples and factions (`/v2/peoples`, `/v2/factions`, each with a profile page per entry). It has its own shell,
-  and every page has a "Classic layout" way back to V1. Copy is read from the articles themselves; entries that aren't in
-  the current build are left out, and text marked `{{classic|…}}` (real-world analogies, author notes) is **removed from
-  the data in public builds**. The artwork is placeholder SVG/gradients. Entries without a V2 page yet (arts, cosmology,
-  history, the map, search and browse) are shown **unlinked** in a public build, and open in Classic in preview builds. Code lives
-  in `src/v2/` and `src/pages/V2*.tsx`; the plan for the remaining pages is in [`docs/V2-UI-PLAN.md`](docs/V2-UI-PLAN.md).
+  with map, list and comparison table), a page for each of the six regions (`/v2/regions/:slug`), peoples and factions (`/v2/peoples`, `/v2/factions`, each with a profile page per entry),
+  **every other entry** in a general reader (`/v2/article/:slug`), subject hubs (`/v2/powers`, `/v2/cosmology`, `/v2/history`), and V2 search and browse (`/v2/search`, `/v2/browse`). It has its own shell.
+  In preview builds each page has a "Classic layout" way back to V1 (public builds have none). Copy is read from the articles
+  themselves; entries that aren't in the current build are left out, and text marked `{{classic|…}}` (real-world analogies,
+  author notes) is **removed from the data in public builds**. Artwork is placeholder SVG/gradients until you supply images:
+  sizes and safe areas for every image slot, including the page and landing headers, are in
+  [`docs/IMAGE-SPECS.md`](docs/IMAGE-SPECS.md) with templates in `docs/image-templates/`. Every entry now has a V2 page, so a
+  public build has no dead links; the one V2 page still to come is the map (phase D). Code lives in `src/v2/` and
+  `src/pages/V2*.tsx`; the plan is in [`docs/V2-UI-PLAN.md`](docs/V2-UI-PLAN.md).
 
 ## The one rule that shapes everything: public vs. private
 

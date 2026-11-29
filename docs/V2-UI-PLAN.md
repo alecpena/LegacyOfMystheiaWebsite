@@ -23,13 +23,13 @@ V2 is a cinematic, region-led interface for the World Archive. It is **additive*
 | `/v2/peoples` | Peoples grouped by region, then conditions and bloodlines | Index | region relationships, `peoples-of-mystheia` | ✅ **B built** |
 | `/v2/peoples/:slug` | A people | Profile | people article, relationships | ✅ **B built** |
 | `/v2/factions` / `:slug` | Identities, orders, organizations | Index + Profile | factions articles | ✅ **B built** |
-| `/v2/powers` | Ambrosia / Nectar / Ichor hub | Hub (three-column, per-force hue) | arts articles | C |
-| `/v2/cosmology` | Nether Realm, Chasmics, five-stage influence scale as a visual | Hub + Profile | cosmology articles, `steps` blocks | D |
-| `/v2/history` | Timeline | Timeline | `history-of-mystheia` timeline block | D |
-| `/v2/article/:slug` | **Folio reader** for every other entry | Reader | any article | C |
+| `/v2/powers` | Powers and technologies: the three forces, then each discipline | Subject hub | arts articles | ✅ **C built** |
+| `/v2/cosmology` | Nether Realm, Chasmics, influence scale | Subject hub (+ reader) | cosmology articles, `steps` blocks | ✅ **C built** |
+| `/v2/history` | History | Subject hub (+ reader with the timeline block) | `history-of-mystheia` | ✅ **C built** |
+| `/v2/article/:slug` | General reader for every other entry | Reader (the profile layout) | any article | ✅ **C built** |
 | `/v2/map` | Layered, pannable map (regions, concentrations, influence) | Map | `map/schematic.json` + relationships | D |
-| `/v2/search`, `/v2/browse` | Search results and filterable list in V2 styling | Lists | existing search index | C |
-| `/v2/*` 404 | Not found | Simple | — | C |
+| `/v2/search`, `/v2/browse` | Search results and a filterable list in V2 styling | Lists | existing search index (public audience) | ✅ **C built** |
+| `/v2/*` 404 | Not found | Simple | — | ✅ |
 
 ## 3. Shared building blocks
 
@@ -113,9 +113,9 @@ No artwork exists yet, so everything uses placeholders. These are the recommende
 
 | Use | Display (desktop) | Ratio | Master size | Notes |
 |---|---|---|---|---|
-| Landing hero | 1440 × 820 | 16:9 | 2560 × 1440 | Keep the sun/focal point in the right 40%; title sits centre-left. |
-| Region page hero | 1440 × 610 | ~21:9 | 2560 × 1080 | Subject right of centre; **bottom 35% low-detail** (fact strip and a dark gradient overlay sit there). |
-| Landing / region **mobile hero** | 390 × 560–660 | 2:3 portrait | 1200 × 1800 | Art-directed crop, not an automatic crop of the desktop image. |
+| Landing header | full width × up to 900 | 1.92:1 | **2880 × 1500** | Slot: `landingHero` in `src/content/site.json`. |
+| Page header (region, people, faction, entry) | full width × 610 | 3:1 | **2880 × 960** | Cropped per screen; safe area and the screen-by-screen table are in `docs/IMAGE-SPECS.md`. Bottom quarter stays quiet. |
+| Mobile headers | 390 × 660 (page), 390 × 844 (landing) | 3:5 / 6:13 | **1200 × 2000** / **1200 × 2600** | Art-directed crops, not automatic crops of the desktop image. |
 | Region cards (landing) | 190–450 × 520 | 4:5 portrait | 1200 × 1500 | The same image is shown very narrow and wide: keep the subject in the **centre 40%** horizontally. |
 | Peoples cards | ~320 × 170 | 16:9 | 1280 × 720 | Bottom fades to the card colour; keep faces/subject in the upper 60%. |
 | Region page people cards | ~200 × 230 | 4:5 portrait | 1200 × 1500 | Can reuse the portrait master from the profile. |
@@ -140,7 +140,7 @@ Rules for all art:
 |---|---|---|
 | **A: Regions** ✅ | Shared blocks, `/v2/regions`, `/v2/regions/:slug` for all six, plus `audience`, `presentation`, `facets` | Works with 0, 1 and all articles published; no dead cards; phone-width OK; leak test extended to V2 data |
 | B: Profiles ✅ | Peoples and factions indexes + profile template (also the base for the general reader) | Reuses A's blocks; relationship-driven |
-| C: Reader | `/v2/article/:slug` folio reader, Powers hub, search/browse/404 in V2 style | Every entry reachable in V2 |
+| C: Reader ✅ | `/v2/article/:slug` reader, subject hubs, search and browse in V2 style | Every entry reachable in V2 |
 | D: Visual hubs | Layered V2 map, cosmology scale, timeline | Map has a list view; graph/timeline have text alternatives |
 | E: Cutover | V2 at `/`, V1 at `/classic`, redirects, SEO/social cards | Both UIs tested; no broken links |
 
@@ -196,18 +196,35 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 - **Author-side wording is now Classic-only.** The 19 remaining "is open", version-note and Naming Bible passages were tagged `{{classic|…}}`: V1 shows them, V2 hides them. A test fails if any author-side wording is visible in V2's view of any article.
 - Draft region taglines are in `docs/V2-TAGLINES.md`, awaiting approval (not applied).
 
-## 14. Decisions
+## 14. Phase C: what was built
+
+- **General reader** (`/v2/article/:slug`) for every entry without a dedicated page: the arts, cosmology, history, the world overviews and the
+  overview entries. It uses the same three-column layout, image column and lightbox as profiles (the shared `EntryView`). Regions, peoples and
+  factions are redirected to their own pages so each entry has one address.
+- **Subject hubs:** `/v2/powers` (the three forces, then the disciplines), `/v2/cosmology`, `/v2/history`; the regions index gains "More about the world".
+- **Search and browse in V2:** `/v2/search?q=` (highlighted matches; never matches Classic-only text) and `/v2/browse` (filter by keyword, subject, type and canon
+  status, kept in the URL). The header search now finds every entry and links to the V2 pages.
+- **Four new tones** (Ambrosia blue, Nectar crimson, Ichor violet, Nether) and two placeholder scenes (orbs, rift) for the arts and cosmology entries;
+  `presentation` added to the remaining 25 articles.
+- **Header images:** the correct master sizes (2880 × 960 page header, 2880 × 1500 landing header, with mobile masters), the screen-by-screen crop
+  numbers and template images are in `docs/IMAGE-SPECS.md` and `docs/image-templates/`. The landing header gained a slot (`landingHero` in `src/content/site.json`),
+  and preview builds show a note with the size in each empty header.
+- **Result:** with every article published, a public build crawls to **59 V2 pages** with no link leaving V2, no dead link, and no Classic-only text.
+- **Still to come:** the V2 map (phase D). Until then the Map link appears only in preview builds.
+
+## 15. Decisions
 
 **Settled**
 
 - V2 is the public interface; **V1 (Classic) is private** (author-facing compendium, dev and preview builds only). See §12.
 - V2 omits real-world analogies and author notes; V1 keeps them as `{{classic|…}}` text, which public builds strip from the data.
-- No artwork yet: V2 profile and region pages have an always-present image column with labelled slots in preview builds; sizes are in §7
-  and `public/art/README.md`.
-- Phases A (regions) and B (peoples and factions) are built, including `audience`, `presentation`, `facets`, the three-column layout and the lightbox.
+- No artwork yet: pages have an always-present image column and a header-image note in preview builds; the sizes, safe areas and templates
+  are in `docs/IMAGE-SPECS.md`.
+- The six region taglines are approved and applied.
+- Phases A (regions), B (peoples and factions) and C (general reader, subject hubs, search and browse) are built.
 
 **Still open**
 
-1. Approve, edit or reject the six draft region taglines in `docs/V2-TAGLINES.md` (and the Forbidden Lands summary rewrite).
-2. Phase C next: a general V2 reader for the remaining entries (arts, cosmology, history), the Powers hub, and search and browse in V2.
-   This is now the gate to a fully navigable public site.
+1. Rewrite the Forbidden Lands **summary** to match the Compendium wording (it still says "beyond the familiar northern reaches", a phrase from the original mockup).
+2. Phase D next: the V2 map (layered, with a list view). It needs the canonical map artwork and approved coordinates, otherwise it stays the labelled schematic.
+3. Before launch: the editorial pass (spoiler judgement, the real-world analogy and author-note tagging for any new text) and choosing which entries to publish.
