@@ -4,6 +4,8 @@ import { inject } from 'vitest';
 
 export const previewUrl = (): string => inject('previewUrl');
 export const publicUrl = (): string => inject('publicUrl');
+/** Origin the share tags were built with (see global-setup). */
+export const SITE_ORIGIN = 'https://archive.example.test';
 
 export const launch = (): Promise<Browser> => chromium.launch();
 

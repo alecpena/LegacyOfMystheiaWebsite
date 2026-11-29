@@ -10,14 +10,14 @@ import type { GlobalSetupContext } from 'vitest/node';
 // Set E2E_SKIP_BUILD=1 to reuse the last build while iterating.
 
 const root = process.cwd();
+export const SITE_URL = 'https://archive.example.test';
 const out = (name: string) => path.join(root, '.e2e', name);
 
 function build(name: string, includeReview: boolean): void {
-  execFileSync('npx', ['vite', 'build', '--outDir', out(name), '--emptyOutDir'], {
-    cwd: root,
-    stdio: 'ignore',
-    env: { ...process.env, ARCHIVE_INCLUDE_REVIEW: includeReview ? '1' : '0' },
-  });
+  const env = { ...process.env, ARCHIVE_INCLUDE_REVIEW: includeReview ? '1' : '0', SITE_URL: SITE_URL };
+  execFileSync('npx', ['vite', 'build', '--outDir', out(name), '--emptyOutDir'], { cwd: root, stdio: 'ignore', env });
+  // Static share pages and card images, exactly as `npm run build` produces them.
+  execFileSync('node', ['scripts/generate-share.mjs', '--dist', out(name)], { cwd: root, stdio: 'ignore', env });
 }
 
 async function serve(name: string, port: number): Promise<PreviewServer> {

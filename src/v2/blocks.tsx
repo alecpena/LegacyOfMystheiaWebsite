@@ -5,6 +5,7 @@ import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
 import { BookmarkButton } from './BookmarkButton';
+import { ShareButton } from './ShareButton';
 import { LazyMount } from './LazyMount';
 import { WorldMap } from './WorldMap';
 import { articleById, archive, buildInfo } from '../data/archive';
@@ -41,7 +42,7 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
           <div className="v2-eyebrow v2-eyebrow-light">{eyebrow}</div>
           <h1 id="v2-ehero-title">{article.title}</h1>
           <p className="v2-ehero-lede"><InlineText text={article.presentation?.tagline ?? article.summary} /></p>
-          <div className="v2-ehero-tools"><CanonBadge status={article.canonStatus} /><BookmarkButton id={article.id} title={article.title} /></div>
+          <div className="v2-ehero-tools"><CanonBadge status={article.canonStatus} /><BookmarkButton id={article.id} title={article.title} /><ShareButton title={article.title} text={plainText(article.summary, 'public')} /></div>
         </div>
       </div>
       {actions && <div className="v2-ehero-actions">{actions}</div>}

@@ -1,12 +1,15 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Browser } from 'playwright';
-import { launch, open, previewUrl, publicUrl, session } from './harness';
+import fs from 'node:fs';
+import path from 'node:path';
+import { launch, open, previewUrl, publicUrl, session, SITE_ORIGIN } from './harness';
 
 let browser: Browser;
 beforeAll(async () => { browser = await launch(); });
 afterAll(async () => { await browser.close(); });
 
 const motion = { reducedMotion: 'no-preference' as const };
+const clip = { permissions: ['clipboard-read', 'clipboard-write'] };
 
 describe('timeline', () => {
   it('walks through stages by keyboard and button, with a list view', async () => {
@@ -82,8 +85,8 @@ describe('saved entries and progress', () => {
   it('saves an entry, counts progress, persists across reload, and offers to continue', async () => {
     const { page, context, errors } = await session(browser, motion);
     await open(page, previewUrl(), '/v2/peoples/kalaia');
-    await page.locator('.v2-save').click();
-    expect(await page.locator('.v2-save').getAttribute('aria-pressed')).toBe('true');
+    await page.locator('.v2-save:not(.v2-share)').click();
+    expect(await page.locator('.v2-save:not(.v2-share)').getAttribute('aria-pressed')).toBe('true');
     expect(await page.locator('.v2-badge').innerText()).toBe('1');
     await open(page, previewUrl(), '/v2/regions/unforgiving-west');
     await open(page, previewUrl(), '/v2/journey');
@@ -109,8 +112,8 @@ describe('saved entries and progress', () => {
       Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } });
     });
     await open(page, previewUrl(), '/v2/peoples/kalaia');
-    await page.locator('.v2-save').click();
-    expect(await page.locator('.v2-save').getAttribute('aria-pressed')).toBe('true');
+    await page.locator('.v2-save:not(.v2-share)').click();
+    expect(await page.locator('.v2-save:not(.v2-share)').getAttribute('aria-pressed')).toBe('true');
     await context.close();
     expect(errors).toEqual([]);
   });
@@ -249,7 +252,7 @@ describe('keyboard and layout basics', () => {
 
   it('has no sideways page scroll on a phone', async () => {
     const { page, context } = await session(browser, { viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
-    for (const path of ['/v2', '/v2/regions', '/v2/regions/unforgiving-west', '/v2/peoples/kalaia', '/v2/article/history-of-mystheia', '/v2/web?focus=kalaia', '/v2/journey', '/v2/browse', '/v2/map']) {
+    for (const path of ['/v2', '/v2/regions', '/v2/regions/unforgiving-west', '/v2/peoples/kalaia', '/v2/article/history-of-mystheia', '/v2/web?focus=kalaia', '/v2/regions/compare?a=pristine-east&b=central-lands', '/v2/journey', '/v2/browse', '/v2/map']) {
       await open(page, previewUrl(), path);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
       expect(overflow, path).toBeLessThanOrEqual(0);
@@ -282,5 +285,143 @@ describe('public build', () => {
     expect(await page.locator('.v2-palette-opt').count()).toBe(0);
     await context.close();
     expect(errors).toEqual([]);
+  });
+});
+
+describe('region compare', () => {
+  it('compares two regions, swaps them, filters to differences, and keeps the pair in the address', async () => {
+    const { page, context, errors } = await session(browser, motion);
+    await open(page, previewUrl(), '/v2/regions/compare?a=unforgiving-west&b=ominous-north');
+    const heads = await page.locator('.v2-cmp-table thead th').allInnerTexts();
+    expect(heads).toEqual(['ASPECT', 'THE UNFORGIVING WEST', 'THE OMINOUS NORTH'].map((h) => expect.stringMatching(new RegExp(h, 'i'))));
+    expect(await page.locator('.v2-cmp-table tbody tr').count()).toBeGreaterThan(5);
+    expect(await page.locator('.v2-cmp-table tbody tr:first-child td').first().innerText()).toContain('Western');
+
+    await page.getByRole('button', { name: /Swap/ }).click();
+    expect(page.url()).toContain('a=ominous-north');
+    expect(await page.locator('.v2-cmp-table tbody tr:first-child td').first().innerText()).toContain('Northern');
+
+    // Choosing the region already on the other side swaps them instead of showing one region twice.
+    await page.getByLabel('First region').selectOption('unforgiving-west');
+    expect(await page.getByLabel('Second region').inputValue()).toBe('ominous-north');
+    await page.getByLabel('Second region').selectOption('unforgiving-west');
+    expect(await page.getByLabel('First region').inputValue()).toBe('ominous-north');
+
+    // A pair that shares something: only-differences hides the matching rows, and each row says Same or Differs in text.
+    await open(page, previewUrl(), '/v2/regions/compare?a=unforgiving-west&b=unforgiving-west');
+    expect(await page.getByLabel('First region').inputValue()).not.toBe(await page.getByLabel('Second region').inputValue());
+    const all = await page.locator('.v2-cmp-table tbody tr').count();
+    const flags = await page.locator('.v2-cmp-flag').allInnerTexts();
+    expect(flags.every((f) => /^(same|differs)$/i.test(f))).toBe(true);
+    await page.getByLabel('Only show differences').check();
+    expect(await page.locator('.v2-cmp-table tbody tr').count()).toBeLessThanOrEqual(all);
+    expect(await page.locator('.v2-cmp-table tbody tr.same').count()).toBe(0);
+    await context.close();
+    expect(errors).toEqual([]);
+  });
+
+  it('is reachable from the regions page and from a region page, and tolerates unknown regions', async () => {
+    const { page, context } = await session(browser, motion);
+    await open(page, previewUrl(), '/v2/regions');
+    await page.getByRole('link', { name: /Compare any two regions/ }).click();
+    await page.waitForSelector('.v2-cmp-table');
+    await open(page, previewUrl(), '/v2/regions/pristine-east');
+    await page.getByRole('link', { name: /Compare the Pristine East with another region/ }).click();
+    await page.waitForSelector('.v2-cmp-table');
+    expect(await page.getByLabel('First region').inputValue()).toBe('pristine-east');
+    await open(page, previewUrl(), '/v2/regions/compare?a=nope&b=also-nope');
+    expect(await page.locator('.v2-cmp-table tbody tr').count()).toBeGreaterThan(0);
+    await context.close();
+  });
+});
+
+describe('sharing', () => {
+  it('copies the page link from the Share button and says so', async () => {
+    const { page, context } = await session(browser, { ...motion, ...clip });
+    await open(page, previewUrl(), '/v2/article/ambrosia');
+    await page.getByRole('button', { name: /^Share/ }).click();
+    await page.getByText('Link copied', { exact: true }).first().waitFor();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`${previewUrl()}/v2/article/ambrosia`);
+    await context.close();
+  });
+
+  it('copies a link to a section from its heading', async () => {
+    const { page, context } = await session(browser, { ...motion, ...clip });
+    await open(page, previewUrl(), '/v2/article/history-of-mystheia');
+    const row = page.locator('.v2-h2row').first();
+    await row.hover();
+    await row.getByRole('button', { name: /Copy link to the section/ }).click();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(new RegExp(`^${previewUrl()}/v2/article/history-of-mystheia#sec-[a-z0-9-]+$`));
+    // The copied link lands on that section.
+    const hash = (await page.evaluate(() => navigator.clipboard.readText())).split('#')[1];
+    await page.goto(`${previewUrl()}/v2/article/history-of-mystheia#${hash}`);
+    await page.waitForSelector('body.v2-body');
+    expect(await page.evaluate((id) => !!document.getElementById(id), hash)).toBe(true);
+    await context.close();
+  });
+
+  it('still reports a failure when copying is blocked', async () => {
+    const { page, context } = await session(browser, motion);
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'clipboard', { get: () => ({ writeText: () => Promise.reject(new Error('denied')) }) });
+      document.execCommand = () => false;
+    });
+    await open(page, previewUrl(), '/v2/article/ambrosia');
+    await page.getByRole('button', { name: /^Share/ }).click();
+    await page.waitForFunction(() => /could not copy/i.test(document.body.innerText) || [...document.querySelectorAll('[role=status]')].some((e) => /could not copy/i.test(e.textContent ?? '')));
+    await context.close();
+  });
+});
+
+// Requested with a trailing slash: `vite preview` serves the generated page only for the directory form, while real static
+// hosts (GitHub Pages, Netlify, Cloudflare Pages, nginx try_files) resolve both. Without it the app's fallback page is served.
+describe('static share pages', () => {
+  const meta = (html: string, key: string) => new RegExp(`<meta (?:property|name)="${key}" content="([^"]*)"`).exec(html)?.[1];
+
+  it('gives each published entry its own title, description, card and canonical link without running any script', async () => {
+    const { context } = await session(browser);
+    const res = await context.request.get(`${previewUrl()}/v2/article/ambrosia/`);
+    const html = await res.text();
+    expect(res.status()).toBe(200);
+    expect(html).toContain('<title>Ambrosia · Legacy of Mystheia');
+    expect(meta(html, 'og:title')).toBe('Ambrosia');
+    expect(meta(html, 'og:description')).toMatch(/primordial essence/);
+    expect(meta(html, 'og:image')).toBe(`${SITE_ORIGIN}/share/ambrosia.jpg`);
+    expect(meta(html, 'twitter:card')).toBe('summary_large_image');
+    expect(html).toContain(`<link rel="canonical" href="${SITE_ORIGIN}/v2/article/ambrosia"`);
+    expect(html).toContain('name="robots" content="noindex'); // a preview build stays out of search engines
+
+    const img = await context.request.get(`${previewUrl()}/share/ambrosia.jpg`);
+    expect(img.status()).toBe(200);
+    expect(img.headers()['content-type']).toBe('image/jpeg');
+    expect((await img.body()).length).toBeGreaterThan(5000);
+
+    const person = await (await context.request.get(`${previewUrl()}/v2/peoples/kalaia/`)).text();
+    expect(meta(person, 'og:title')).toBe('Kalaia');
+    const hub = await (await context.request.get(`${previewUrl()}/v2/regions/`)).text();
+    expect(hub).toContain('<title>Regions of Mystheia ·');
+    expect(meta(hub, 'og:image')).toBe(`${SITE_ORIGIN}/share/default.jpg`);
+    const home = await (await context.request.get(`${previewUrl()}/`)).text();
+    expect(meta(home, 'og:title')).toBe('Legacy of Mystheia — The World Archive');
+    await context.close();
+  });
+
+  it('still boots the app from a static share page', async () => {
+    const { page, context, errors } = await session(browser, motion);
+    await open(page, previewUrl(), '/v2/article/ambrosia');
+    expect(await page.locator('h1').first().innerText()).toBe('Ambrosia');
+    await context.close();
+    expect(errors).toEqual([]);
+  });
+
+  it('publishes nothing about an entry that is not published', async () => {
+    const { context } = await session(browser);
+    const html = await (await context.request.get(`${publicUrl()}/v2/article/ambrosia/`)).text();
+    expect(html).not.toMatch(/primordial essence/i);
+    expect(meta(html, 'og:title')).toBe('Legacy of Mystheia — The World Archive');
+    const shareDir = path.join(process.cwd(), '.e2e', 'public', 'share');
+    expect(fs.readdirSync(shareDir).sort()).toEqual(['default.jpg']);
+    expect(fs.existsSync(path.join(process.cwd(), '.e2e', 'public', 'v2', 'article', 'ambrosia'))).toBe(false);
+    await context.close();
   });
 });

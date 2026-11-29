@@ -2,12 +2,11 @@
 // Entries that are not in the current build are skipped everywhere.
 
 import type { PlaceholderArt, Tone } from '../types/article';
+import theme from './share-theme.json';
 
+// Colours live in share-theme.json so the build script that renders share cards uses the very same values.
 /** Accent colour per tone (map shapes, list markers, card edges). */
-export const TONE_COLOR: Record<Tone, string> = {
-  south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0',
-  ambrosia: '#4a7fc4', nectar: '#b5485f', ichor: '#8a6fd0', nether: '#5a3d7a',
-};
+export const TONE_COLOR = theme.tones as Record<Tone, string>;
 
 export interface RegionDef {
   id: string;
@@ -116,8 +115,6 @@ export const GLOSSARY: { id: string; forms: string[] }[] = [
   { id: 'nether-realm', forms: ['Nether Realm'] },
 ];
 
-/** Dot colour per subject in the relationship web. Always paired with a text label, never colour alone. */
-export const CATEGORY_COLOR: Record<string, string> = {
-  world: '#c9962f', peoples: '#d9825a', factions: '#9b8bd0', arts: '#5b95dc', cosmology: '#b08be8', history: '#8eabb0',
-};
-export const categoryColor = (id: string): string => CATEGORY_COLOR[id] ?? '#c8aa6a';
+/** Dot colour per subject in the relationship web and on share cards. Always paired with a text label, never colour alone. */
+export const CATEGORY_COLOR: Record<string, string> = theme.categories;
+export const categoryColor = (id: string): string => CATEGORY_COLOR[id] ?? theme.fallback;

@@ -6,6 +6,7 @@ import { EntryCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
 import { SpoilerVeil } from '../v2/SpoilerVeil';
+import { HeadingLink } from '../v2/ShareButton';
 import { GlossaryScope } from '../v2/glossaryContext';
 import { CanonBadge, SpoilerChip, canonHelp } from '../components/common/CanonBadge';
 import { articleById, v1Enabled } from '../data/archive';
@@ -77,7 +78,10 @@ export function EntryView({ entry, crumbs, eyebrow: eyebrowProp, imageKind, sibl
         {sections.map((s) => (
           <section key={s.id} id={`sec-${s.id}`} className="v2-anchor v2-psection" aria-labelledby={`sec-${s.id}-h`}>
             <Reveal>
-              <h2 id={`sec-${s.id}-h`}>{s.heading}{s.canonStatus && s.canonStatus !== 'established' && <CanonBadge status={s.canonStatus} />}{s.spoilerLevel && s.spoilerLevel !== 'none' && <SpoilerChip level={s.spoilerLevel} />}</h2>
+              <div className="v2-h2row">
+                <h2 id={`sec-${s.id}-h`}>{s.heading}{s.canonStatus && s.canonStatus !== 'established' && <CanonBadge status={s.canonStatus} />}{s.spoilerLevel && s.spoilerLevel !== 'none' && <SpoilerChip level={s.spoilerLevel} />}</h2>
+                <HeadingLink id={`sec-${s.id}`} label={s.heading} />
+              </div>
               <SpoilerVeil articleId={entry.id} sectionId={s.id} level={s.spoilerLevel} title={s.heading}>
                 <div className="v2-prose"><ProseBlocks blocks={s.blocks} /></div>
               </SpoilerVeil>

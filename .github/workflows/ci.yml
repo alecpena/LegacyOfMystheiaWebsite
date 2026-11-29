@@ -21,7 +21,8 @@ jobs:
       # The public build validates content and must contain only published entries.
       - run: npm run build
       # The preview build holds every entry, so it is the largest: budget the bundle against it.
-      - run: npm run build:preview
+      # Card images need Chromium, which the browser job exercises; skip them here.
+      - run: SHARE_CARDS=0 npm run build:preview
       - run: npm run check:size
 
   browser:

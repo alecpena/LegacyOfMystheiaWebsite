@@ -562,6 +562,7 @@ body.v2-body { background: #10160f; }
 
 /* Link preview card */
 .v2-preview { position: fixed; z-index: 80; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 12px; background: #1b231cf5; backdrop-filter: blur(8px); border: 1px solid #ffffff26; border-top: 3px solid var(--v2-gold); border-radius: 6px; box-shadow: 0 18px 44px #000a; color: #f4ecd9; font-size: 14px; line-height: 1.5; opacity: 0; transform: translateY(4px); transition: opacity .14s ease, transform .14s ease; pointer-events: auto; }
+.v2-preview:not(.ready) { pointer-events: none; }
 .v2-preview.ready { opacity: 1; transform: none; }
 .v2-preview.above { transform: translateY(-4px); }
 .v2-preview.above.ready { transform: none; }
@@ -728,3 +729,46 @@ body.v2-palette-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .v2-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Region compare, share, heading links ---------- */
+.v2-cmp-controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px 18px; margin: 8px 0 24px; }
+.v2-cmp-pick { display: grid; gap: 6px; min-width: 220px; flex: 1 1 220px; max-width: 360px; }
+.v2-cmp-pick label { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--v2-gold); font-weight: 700; }
+.v2-cmp-pick select { height: 46px; background: #0a0f0b; color: #f4ecd9; border: 1px solid #ffffff3a; border-radius: 4px; padding: 0 12px; font: 16px var(--font-body); }
+.v2-cmp-pick select:hover { border-color: var(--v2-gold); }
+.v2-cmp-swap { padding: 12px 18px; height: 46px; }
+.v2-cmp-heads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 8px; }
+.v2-cmp-head { background: var(--v2-dark2); border: 1px solid #ffffff1a; border-top: 4px solid var(--tone, #c8aa6a); border-radius: 6px; padding: 18px 20px; }
+.v2-cmp-head[data-tone='south'] { --tone: #c9962f; } .v2-cmp-head[data-tone='west'] { --tone: #c2703d; } .v2-cmp-head[data-tone='east'] { --tone: #3f8f5a; }
+.v2-cmp-head[data-tone='north'] { --tone: #6b5b9a; } .v2-cmp-head[data-tone='central'] { --tone: #3d8a96; } .v2-cmp-head[data-tone='mist'] { --tone: #8eabb0; }
+.v2-cmp-head h2 { font-size: clamp(24px, 3vw, 32px); margin: 4px 0 6px; }
+.v2-cmp-head p { margin: 0 0 10px; color: #d6d3c3; font-size: 14.5px; }
+.v2-cmp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 22px 0 14px; }
+.v2-cmp-summary { margin: 0; font: 400 20px var(--font-display); color: #f7efd9; margin-right: auto; }
+.v2-cmp-table th[scope='row'] { white-space: normal; min-width: 150px; }
+.v2-cmp-flag { display: block; margin-top: 4px; font: 700 10px var(--font-body); letter-spacing: .18em; text-transform: uppercase; }
+.v2-cmp-flag.differs { color: var(--v2-gold2); }
+.v2-cmp-flag.same { color: #a9ad9d; }
+.v2-cmp-table tr.differs th[scope='row'] { box-shadow: inset 3px 0 0 var(--v2-gold); }
+.v2-cmp-table tr.same td { color: #c3c6b8; }
+.v2-cmp-items { margin: 0; padding-left: 18px; }
+.v2-cmp-items li { margin-bottom: 3px; }
+@media (max-width: 700px) {
+  .v2-cmp-heads { grid-template-columns: 1fr; }
+  .v2-cmp-pick { max-width: none; }
+  .v2-cmp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .v2-cmp-table, .v2-cmp-table tbody, .v2-cmp-table tr, .v2-cmp-table th, .v2-cmp-table td { display: block; width: 100%; }
+  .v2-cmp-table tr { border-bottom: 1px solid #ffffff1c; padding: 10px 0; }
+  .v2-cmp-table td { border: 0; padding: 6px 12px; }
+  .v2-cmp-table td::before { content: attr(data-region); display: block; font: 700 10px var(--font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--v2-gold); margin-bottom: 2px; }
+}
+
+.v2-share { white-space: nowrap; }
+.v2-h2row { display: flex; align-items: center; gap: 10px; }
+.v2-h2row h2 { margin-right: 0; }
+.v2-hlink { display: inline-flex; align-items: center; gap: 6px; min-width: 32px; height: 32px; justify-content: center; border: 1px solid transparent; border-radius: 16px; background: transparent; color: #aeb2a3; cursor: pointer; opacity: 0; transition: opacity .15s; padding: 0 8px; }
+.v2-h2row:hover .v2-hlink, .v2-h2row:focus-within .v2-hlink, .v2-hlink.on { opacity: 1; }
+.v2-hlink:hover { border-color: #ffffff3a; color: var(--v2-gold2); }
+.v2-hlink-note { font: 700 11px var(--font-body); letter-spacing: .08em; color: var(--v2-gold2); }
+@media (hover: none) { .v2-hlink { opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .v2-hlink { transition: none; } }

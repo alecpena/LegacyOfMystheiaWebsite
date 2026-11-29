@@ -71,17 +71,17 @@ export function LinkPreviewHost() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number; above: boolean } | null>(null);
 
-  // Place the card under the link (or above it when there is no room), kept inside the viewport. Returns false
-  // when the link itself has left the screen, so there is nothing left to point at.
-  const place = (): boolean => {
-    if (!open || !cardRef.current) return true;
+  // Place the card under the link (or above it when there is no room), kept inside the viewport. While the link is
+  // off screen (for instance during the smooth scroll that brings a keyboard-focused link into view) the card is
+  // hidden, not closed, and appears as soon as the link is back; blur, mouse-leave and Esc still close it.
+  const place = (): void => {
+    if (!open || !cardRef.current) return;
     const r = open.el.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > window.innerHeight) return false;
+    if (r.bottom < 0 || r.top > window.innerHeight) { setPos(null); return; }
     const h = cardRef.current.offsetHeight;
     const above = r.bottom + GAP + h > window.innerHeight && r.top - GAP - h > 0;
     const left = Math.min(Math.max(8, r.left + r.width / 2 - WIDTH / 2), window.innerWidth - WIDTH - 8);
     setPos({ left, top: above ? r.top - GAP - h : r.bottom + GAP, above });
-    return true;
   };
 
   useLayoutEffect(() => { if (!open) setPos(null); else place(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -89,9 +89,9 @@ export function LinkPreviewHost() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') previews.close(); };
-    // Keyboard focus scrolls the link into view; follow it instead of closing, and close only once it is off screen.
+    // Keyboard focus scrolls the link into view; the card follows it.
     let frame = 0;
-    const follow = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { if (!place()) previews.close(); }); };
+    const follow = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(place); };
     document.addEventListener('keydown', onKey);
     window.addEventListener('scroll', follow, { passive: true });
     window.addEventListener('resize', follow);

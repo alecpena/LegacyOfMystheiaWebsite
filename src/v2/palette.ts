@@ -15,6 +15,7 @@ export interface PaletteItem {
 
 export const PAGE_ITEMS: PaletteItem[] = [
   { key: 'page:regions', group: 'Go to', label: 'Regions', meta: 'The six regions of Mystheia', to: '/v2/regions' },
+  { key: 'page:compare', group: 'Go to', label: 'Compare regions', meta: 'Two regions side by side', to: '/v2/regions/compare' },
   { key: 'page:peoples', group: 'Go to', label: 'Peoples', meta: 'Who lives where', to: '/v2/peoples' },
   { key: 'page:factions', group: 'Go to', label: 'Factions', meta: 'States, orders and organizations', to: '/v2/factions' },
   { key: 'page:powers', group: 'Go to', label: 'Powers and Technologies', meta: 'Arts and Lattices', to: '/v2/powers' },

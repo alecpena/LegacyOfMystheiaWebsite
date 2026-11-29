@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { V2Shell, v2UI } from '../v2/V2Shell';
 import { GlossaryScope } from '../v2/glossaryContext';
+import { comparePath } from '../v2/compare';
 import { Constellation, EntryHero, FactStrip, MiniMap, RegionStrip, SectionTabs, SideToc, CanonNote } from '../v2/blocks';
 import { ImageRail, hasImageRail } from '../v2/ImageRail';
 import { Reveal } from '../v2/Reveal';
@@ -200,7 +201,7 @@ export function V2RegionPage() {
       )}
 
       <section className="v2-section v2-anchor" id="regions" aria-label="Other regions">
-        <div className="v2-wrap"><Reveal><RegionStrip currentId={region.id} /></Reveal></div>
+        <div className="v2-wrap"><Reveal><RegionStrip currentId={region.id} /><p className="v2-more"><Link className="v2-link" to={comparePath(region.id)}>Compare {region.title.replace(/^The /, 'the ')} with another region <ArrowRight size={13} aria-hidden="true" /></Link></p></Reveal></div>
       </section>
 
         </div>

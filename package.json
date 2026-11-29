@@ -6,7 +6,7 @@
   "description": "The World Archive: a reader-facing encyclopedia for the Legacy of Mystheia universe.",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && tsc --noEmit && vite build && node scripts/postbuild.mjs",
+    "build": "npm run validate && tsc --noEmit && vite build && node scripts/postbuild.mjs && node scripts/generate-share.mjs",
     "build:preview": "ARCHIVE_INCLUDE_REVIEW=1 npm run build",
     "preview": "vite preview",
     "validate": "node scripts/validate-content.mjs",
