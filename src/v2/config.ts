@@ -42,11 +42,17 @@ export const PEOPLE_CARDS: { id: string; tone: Tone }[] = [
   { id: 'porceelie', tone: 'east' },
 ];
 
-export const FORCE_CARDS: { id: string; hue: 'ambrosia' | 'nectar' | 'ichor' }[] = [
+export type ForceHue = 'ambrosia' | 'nectar' | 'ichor' | 'nether';
+
+/** The three fundamental forces. */
+export const FORCE_CARDS: { id: string; hue: ForceHue }[] = [
   { id: 'ambrosia', hue: 'ambrosia' },
   { id: 'nectar', hue: 'nectar' },
   { id: 'ichor', hue: 'ichor' },
 ];
+
+/** The energy of the Nether Realm. Shown with the fundamental forces but not counted among them. */
+export const NETHER_ENERGY_CARD: { id: string; hue: ForceHue } = { id: 'miasma', hue: 'nether' };
 
 /** Peoples with a V2 profile page, in display order (the overview entries stay Classic for now). */
 export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'infected', 'cursed', 'draconoblesse'];

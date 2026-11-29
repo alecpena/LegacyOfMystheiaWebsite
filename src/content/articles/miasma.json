@@ -3,9 +3,9 @@
   "slug": "miasma",
   "title": "Miasma",
   "type": "Phenomenon",
-  "category": "cosmology",
-  "subcategory": "nether",
-  "summary": "The Nether Realm’s counterpart of Ambrosia, described for convenience as corrupted Ambrosia.",
+  "category": "arts",
+  "subcategory": "miasmic",
+  "summary": "The energy that originates from the Nether Realm: its counterpart of Ambrosia, described for convenience as corrupted Ambrosia.",
   "aliases": [],
   "tags": [
     "phenomenon"
@@ -17,7 +17,15 @@
   "infobox": [
     {
       "label": "Classification",
-      "value": "Phenomenon"
+      "value": "Nether energy"
+    },
+    {
+      "label": "Domain",
+      "value": "The Nether Realm"
+    },
+    {
+      "label": "Used by",
+      "value": "[[chasmics|Chasmics]]"
     },
     {
       "label": "Linked to",
@@ -32,7 +40,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "**Miasma** is the [[nether-realm|Nether Realm]]'s counterpart of [[ambrosia|Ambrosia]], described for convenience as corrupted Ambrosia; its exact nature is undefined. [[chasmics|Chasmics]] eat Ambrosia for sustenance and use Miasma as their power: they convert Ambrosia into concentrated Miasmic energy, which is dangerous to living beings. Miasma is recorded here as provisional. {{classic|The compendium still counts three established fundamental forces (Ambrosia, [[nectar|Nectar]], [[ichor|Ichor]]), and whether Miasma becomes a fourth is not decided.}}"
+          "text": "**Miasma** is the energy that originates from the [[nether-realm|Nether Realm]]: its counterpart of [[ambrosia|Ambrosia]], described for convenience as corrupted Ambrosia; its exact nature is undefined. It is set beside the three fundamental forces ([[ambrosia|Ambrosia]], [[nectar|Nectar]] and [[ichor|Ichor]]) rather than counted among them. [[chasmics|Chasmics]] eat Ambrosia for sustenance and use Miasma as their power: they convert Ambrosia into concentrated Miasmic energy, which is dangerous to living beings. Miasma is recorded here as provisional. {{classic|The compendium still counts three established fundamental forces, and whether Miasma becomes a fourth is not decided.}}"
         }
       ]
     },
@@ -49,13 +57,15 @@
     }
   ],
   "relatedEntryIds": [
-    "chasmics",
+    "ambrosia",
     "nether-realm",
+    "chasmics",
     "chasmic-influence",
+    "infected",
     "ichor"
   ],
   "relationships": [],
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "presentation": {
     "tone": "nether",
     "placeholderArt": "rift"

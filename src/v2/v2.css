@@ -121,6 +121,10 @@ body.v2-body { background: #10160f; }
 .v2-forces [data-hue='ambrosia'] { --fg: linear-gradient(180deg, #1f3a63, #171d18); --fk: #9fb8e0; }
 .v2-forces [data-hue='nectar'] { --fg: linear-gradient(180deg, #5b2230, #171d18); --fk: #e8a1b0; }
 .v2-forces [data-hue='ichor'] { --fg: linear-gradient(180deg, #3a2a63, #171d18); --fk: #c4b3ee; }
+.v2-forces [data-hue='nether'] { --fg: linear-gradient(180deg, #2c1d4a, #120d1a); --fk: #b08fd8; }
+.v2-forces-nether { grid-template-columns: 1fr; margin-top: 16px; }
+.v2-forces-nether .v2-force { padding: 30px 34px; }
+.v2-forces-nether .v2-force-sum { max-width: 70ch; }
 .v2-force { display: flex; flex-direction: column; gap: 4px; padding: 38px 34px; height: 100%; text-decoration: none; }
 .v2-force:hover { background: #ffffff0a; }
 .v2-force strong { font: 400 42px/1.1 var(--font-display); margin-top: 6px; }

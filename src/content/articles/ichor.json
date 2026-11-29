@@ -115,7 +115,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The **Soul Realm** is the light. The **Physical Realm** is the world. The **Nether Realm** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses. [[chasmics|Chasmics]] originate from the [[nether-realm|Nether Realm]]; as its shadows, each Chasmic is the shadow of something in the world."
+          "text": "The **[[soul-realm|Soul Realm]]** is the light. The **[[physical-realm|Physical Realm]]** is the world. The **[[nether-realm|Nether Realm]]** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses. [[chasmics|Chasmics]] originate from the [[nether-realm|Nether Realm]]; as its shadows, each Chasmic is the shadow of something in the world."
         }
       ]
     }
@@ -125,7 +125,9 @@
     "gnostics",
     "ambrosia",
     "nectar",
-    "nether-realm"
+    "nether-realm",
+    "soul-realm",
+    "physical-realm"
   ],
   "relationships": [
     {

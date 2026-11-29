@@ -4,7 +4,7 @@
   "title": "The Nether Realm",
   "type": "Realm",
   "category": "cosmology",
-  "subcategory": "nether",
+  "subcategory": "realms",
   "summary": "The shadow cast by the physical world, and the realm from which Chasmics originate.",
   "aliases": [
     "Nether Realm",
@@ -30,8 +30,16 @@
       "value": "The shadow cast by the world"
     },
     {
+      "label": "Realm of",
+      "value": "Shadow"
+    },
+    {
       "label": "Associated beings",
       "value": "[[chasmics|Chasmics]]"
+    },
+    {
+      "label": "Energy",
+      "value": "[[miasma|Miasma]]"
     }
   ],
   "sections": [
@@ -42,7 +50,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The **Soul Realm** is the light. The **Physical Realm** is the world. The **Nether Realm** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses. [[chasmics|Chasmics]] originate from the Nether Realm; as its shadows, each Chasmic is the shadow of something in the world."
+          "text": "The **[[soul-realm|Soul Realm]]** is the light. The **[[physical-realm|Physical Realm]]** is the world. The **[[nether-realm|Nether Realm]]** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses. [[chasmics|Chasmics]] originate from the Nether Realm; as its shadows, each Chasmic is the shadow of something in the world."
         }
       ]
     },
@@ -81,6 +89,8 @@
     }
   ],
   "relatedEntryIds": [
+    "soul-realm",
+    "physical-realm",
     "chasmics",
     "chasmic-influence",
     "miasma",
@@ -93,7 +103,7 @@
       "target": "chasmics"
     }
   ],
-  "updatedAt": "2026-11-28",
+  "updatedAt": "2026-11-29",
   "presentation": {
     "tone": "nether",
     "placeholderArt": "rift"
