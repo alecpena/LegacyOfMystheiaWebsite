@@ -67,7 +67,7 @@ export function V2LandingPage() {
           <div className="v2-wrap">
             <Reveal>
               <div className="v2-eyebrow">The peoples</div>
-              <h2 id="v2-peoples-h">Who lives in Mystheia</h2>
+              <h2 id="v2-peoples-h">Meet the Peoples of Mystheia</h2>
               <p className="v2-lede">Ancestry, culture, region and allegiance are separate axes. Each region has one predominant and one notable minority people.</p>
             </Reveal>
             <Reveal>
