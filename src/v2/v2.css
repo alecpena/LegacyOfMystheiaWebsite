@@ -370,7 +370,7 @@ body.v2-body { background: #10160f; }
 .v2-grouptitle i { width: 12px; height: 12px; border-radius: 50%; background: #8eabb0; flex: none; }
 .v2-grouptitle[data-tone='south'] i { background: #c9962f; } .v2-grouptitle[data-tone='west'] i { background: #c2703d; }
 .v2-grouptitle[data-tone='east'] i { background: #3f8f5a; } .v2-grouptitle[data-tone='north'] i { background: #6b5b9a; }
-.v2-grouptitle[data-tone='central'] i { background: #3d8a96; }
+.v2-grouptitle[data-tone='central'] i { background: #3d8a96; } .v2-grouptitle[data-tone='nether'] i { background: #8a6fd0; }
 .v2-principle { max-width: 760px; margin-top: 8px; }
 
 /* Compact entry cards */

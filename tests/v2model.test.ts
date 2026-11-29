@@ -116,6 +116,9 @@ describe('V2 peoples and factions', () => {
   const kalaia = people('kalaia', 'Kalaia');
   const arohani = people('arohani', 'Arohani');
   const wights = people('wights', 'Wights', [{ type: 'caused_by', target: 'requiemzirkel' }]);
+  const infected = make({ id: 'infected', title: 'The Infected', category: 'peoples', subcategory: 'peoples', type: 'Condition' });
+  const exalted = make({ id: 'exalted', title: 'The Exalted', category: 'factions', subcategory: 'groups', type: 'Order' });
+  const draconoblesse = people('draconoblesse', 'Draconoblesse');
   const west = make({ id: 'unforgiving-west', title: 'The Unforgiving West',
     infobox: [{ label: 'Predominant people', value: '[[kalaia|Kalaia]]' }, { label: 'Notable minority', value: '[[arohani|Arohani]]' }],
     relationships: [{ type: 'inhabited_by', target: 'kalaia' }, { type: 'inhabited_by', target: 'arohani' }] });
@@ -123,7 +126,7 @@ describe('V2 peoples and factions', () => {
   const freefolks = make({ id: 'freefolks', title: 'Freefolks', category: 'factions', subcategory: 'identities', relationships: [{ type: 'located_in', target: 'unforgiving-west' }] });
   const gnostics = make({ id: 'gnostics', title: 'Gnostics', category: 'factions', subcategory: 'groups' });
   const identities = make({ id: 'identities', title: 'Identities', category: 'factions', subcategory: 'identities', summary: 'Many identities at once.' });
-  const world = [south, west, humans2, kalaia, arohani, wights, freefolks, gnostics, identities, diamachs];
+  const world = [south, west, humans2, kalaia, arohani, wights, infected, draconoblesse, freefolks, gnostics, identities, diamachs];
   const g = (id: string) => world.find((a) => a.id === id);
 
   it('finds home regions from both directions, and none for unbound entries', () => {
@@ -138,8 +141,13 @@ describe('V2 peoples and factions', () => {
     const groups = peopleGroups(g);
     const westGroup = groups.find((x) => x.region?.id === 'unforgiving-west')!;
     expect(westGroup.entries.map((e) => [e.article.id, e.role])).toEqual([['kalaia', 'Predominant people'], ['arohani', 'Notable minority']]);
-    expect(groups.at(-1)).toMatchObject({ region: null, title: 'Conditions and bloodlines' });
-    expect(groups.at(-1)!.entries.map((e) => e.article.id)).toContain('wights');
+    // After the regions come the groups no region owns, with the card label the config gives each entry,
+    // skipping entries that are not in the build (chasmics and cursed are missing here).
+    const beyond = peopleGroups((id) => (id === 'exalted' ? exalted : g(id))).filter((x) => !x.region);
+    expect(beyond.map((x) => [x.id, x.title])).toEqual([['exceptional', 'Exceptional beings'], ['afflictions', 'Afflictions']]);
+    expect(beyond[0].entries.map((e) => [e.article.id, e.role])).toEqual([['exalted', 'Order'], ['draconoblesse', 'People and bloodline']]);
+    expect(beyond[1].entries.map((e) => [e.article.id, e.role])).toEqual([['wights', 'Condition'], ['infected', 'Condition']]);
+    expect(peopleGroups(g).at(-1)!.id).toBe('afflictions');
     const all = groups.flatMap((x) => x.entries.map((e) => e.article.id));
     expect(new Set(all).size).toBe(all.length); // nobody listed twice
   });
@@ -153,7 +161,7 @@ describe('V2 peoples and factions', () => {
 
   it('lists siblings in the same V2 list, excluding the entry itself', () => {
     // PEOPLE_IDS order, minus the entry itself and anything not shipped
-    expect(siblingsOf('kalaia', g).map((a) => a.id)).toEqual(['humans', 'diamachs', 'arohani', 'wights']);
+    expect(siblingsOf('kalaia', g).map((a) => a.id)).toEqual(['humans', 'diamachs', 'arohani', 'wights', 'infected', 'draconoblesse']);
     expect(siblingsOf('freefolks', g).map((a) => a.id)).toEqual(['gnostics']);
   });
 

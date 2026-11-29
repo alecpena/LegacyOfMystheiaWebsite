@@ -1,0 +1,151 @@
+{
+  "id": "infected",
+  "slug": "infected",
+  "title": "The Infected",
+  "type": "Condition",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "summary": "A condition, not a race: people of any kind changed when Chasmic Miasma meets their Nectar. It can spread, and the outcome ranges from a mindless husk to a rare symbiosis.",
+  "aliases": [
+    "Infected"
+  ],
+  "tags": [
+    "condition",
+    "chasmics",
+    "miasma"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "provisional",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "presentation": {
+    "tone": "nether",
+    "placeholderArt": "rift"
+  },
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Condition, not a race"
+    },
+    {
+      "label": "Can affect",
+      "value": "Members of any people"
+    },
+    {
+      "label": "Cause",
+      "value": "[[miasma|Miasma]] meeting [[nectar|Nectar]]"
+    },
+    {
+      "label": "Source",
+      "value": "[[chasmics|Chasmics]] and the zones they leave behind"
+    }
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **Infected** are beings of other peoples whom [[chasmics|Chasmic]] influence has changed, the half-way figures between a native people and the things of the [[nether-realm|Nether Realm]]. Like [[wights|Wights]], the Infected are a **condition, not a race**: a person remains a member of the people they were born to, and the condition can reach anyone."
+        },
+        {
+          "type": "paragraph",
+          "text": "{{classic|The Infected merge two older compendium categories, the Chasmic-infested (another people's members invaded or altered) and the half-Chasmics (native and Chasmic traits integrated). How much agency and continuity of identity an Infected keeps is open.}}"
+        }
+      ]
+    },
+    {
+      "id": "how-it-happens",
+      "heading": "How infection happens",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Infection occurs when [[miasma|Miasma]], the Nether Realm's corrupted counterpart of [[ambrosia|Ambrosia]], meets a person's own [[nectar|Nectar]]. Because Miasma gathers in the Physical Realm wherever Chasmics have been, infection can **spread as contagion** through a place and the people living in it. The wider the Chasmic influence, the more people it can reach: see [[chasmic-influence|Chasmic Influence]]."
+        }
+      ]
+    },
+    {
+      "id": "outcomes",
+      "heading": "Outcomes",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Outcomes range widely. No one can say for certain what decides which one a person meets."
+        },
+        {
+          "type": "list",
+          "items": [
+            "**Lost.** Some of the Infected become mindless, like the Chasmics themselves.",
+            "**Horrific but aware.** Some are changed beyond recognition and yet remain themselves in mind.",
+            "**Symbiosis.** A rare few reach a symbiosis with the Miasma: they gain new power and are still themselves."
+          ]
+        },
+        {
+          "type": "paragraph",
+          "text": "{{classic|Deliberately left open: the rule that decides each outcome, and where the point of no return lies.}}"
+        }
+      ]
+    },
+    {
+      "id": "reversal",
+      "heading": "Can it be undone?",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Some infections can be reversed by **severing the Miasma**. Those that have fused permanently with the person can no longer be cured."
+        }
+      ]
+    },
+    {
+      "id": "in-records",
+      "heading": "In the records",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An Infected keeps their own people's name. A formal record adds which division of Chasmic touched them: *Eddric Ashford, touched by Umvraea*. The three divisions are described under [[chasmics|Chasmics]]."
+        },
+        {
+          "type": "paragraph",
+          "text": "{{classic|Naming Bible v3.15 records two proposals: the first doubles a consonant in the given name (*Edric* becomes *Eddric*); the second leaves the name unchanged. Which one is used is undecided, as are how the Infected are treated and whether they keep their place in society.}}"
+        }
+      ]
+    },
+    {
+      "id": "other-conditions",
+      "heading": "Not to be confused with",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "list",
+          "items": [
+            "**[[wights|Wights]]** hunger for life force like the [[voracins|Voracins]], a change that came from Voracin and [[requiemzirkel|Requiemzirkel]] experimentation rather than from Miasma.",
+            "**[[cursed|The Cursed]]** carry a curse, not a contagion; the best-known case is the Cursed Arohani."
+          ]
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "chasmics",
+    "miasma",
+    "nectar",
+    "nether-realm",
+    "chasmic-influence",
+    "wights",
+    "cursed",
+    "voracins"
+  ],
+  "relationships": [
+    {
+      "type": "caused_by",
+      "target": "miasma"
+    }
+  ],
+  "updatedAt": "2026-11-29"
+}

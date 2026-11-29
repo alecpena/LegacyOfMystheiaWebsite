@@ -7,9 +7,7 @@
   "subcategory": "nether",
   "summary": "Eldritch, alien beings from the Void/Nether, with bodies and forms unlike native life. They consume energy and matter and are tied to evolution, mutation, and directed, purposeful adaptation.",
   "aliases": [
-    "Chasmic",
-    "The Infected",
-    "Infected"
+    "Chasmic"
   ],
   "tags": [
     "entity"
@@ -95,7 +93,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Infection occurs when [[miasma|Miasma]] meets [[nectar|Nectar]], and it can spread as contagion. Outcomes range widely: some Infected become mindless, like Chasmics; some become horrific but remain aware; and a rare few reach a symbiosis in which the person gains new power while still being themselves. What decides the outcome is deliberately open. Some infections are reversible by severing the Miasma, while those permanently fused can no longer be cured. {{classic|The Naming Bible calls beings of other peoples changed this way **the Infected** (or Corrupted) and records which origin touched them.}}"
+          "text": "[[infected|The Infected]] have their own entry. Infection occurs when [[miasma|Miasma]] meets [[nectar|Nectar]], and it can spread as contagion. Outcomes range widely: some Infected become mindless, like Chasmics; some become horrific but remain aware; and a rare few reach a symbiosis in which the person gains new power while still being themselves. What decides the outcome is deliberately open. Some infections are reversible by severing the Miasma, while those permanently fused can no longer be cured. {{classic|The Naming Bible calls beings of other peoples changed this way **the Infected** (or Corrupted) and records which origin touched them.}}"
         }
       ],
       "spoilerLevel": "minor"
@@ -106,7 +104,8 @@
     "chasmic-influence",
     "miasma",
     "exalted",
-    "ambrosia"
+    "ambrosia",
+    "infected"
   ],
   "relationships": [
     {
