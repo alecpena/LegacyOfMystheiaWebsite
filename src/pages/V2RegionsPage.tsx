@@ -11,6 +11,7 @@ import { CanonBadge } from '../components/common/CanonBadge';
 import { archive, articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { regionHref } from '../v2/config';
+import { comparePath } from '../v2/compare';
 import { facetOf, infoValue, presentationOf, shippedRegions } from '../v2/model';
 
 const get = (id: string) => articleById.get(id);
@@ -87,7 +88,7 @@ export function V2RegionsPage() {
       {principal.length >= 2 && (
         <section className="v2-section" aria-labelledby="compare-h">
           <div className="v2-wrap">
-            <Reveal><div className="v2-eyebrow">Compare</div><h2 id="compare-h">The four regions side by side</h2><p className="v2-lede">Broad overviews, not a census.</p></Reveal>
+            <Reveal><div className="v2-eyebrow">Compare</div><h2 id="compare-h">The four regions side by side</h2><p className="v2-lede">Broad overviews, not a census. <Link className="v2-inline" to={comparePath(principal[0].article.id, principal[1].article.id)}>Compare any two regions in detail →</Link></p></Reveal>
             <Reveal>
               <div className="v2-tablewrap" role="region" aria-label="Region comparison, scrollable" tabIndex={0}>
                 <table className="v2-table">

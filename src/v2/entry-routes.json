@@ -1,0 +1,36 @@
+{
+  "regions": [
+    "flourishing-south",
+    "unforgiving-west",
+    "pristine-east",
+    "ominous-north",
+    "central-lands",
+    "forbidden-lands"
+  ],
+  "peoples": [
+    "humans",
+    "diamachs",
+    "kalaia",
+    "arohani",
+    "xoyari",
+    "porceelie",
+    "voracins",
+    "wargrams",
+    "wights",
+    "infected",
+    "cursed",
+    "draconoblesse"
+  ],
+  "factions": [
+    "sovereigns",
+    "freefolks",
+    "imperials",
+    "verdants",
+    "gnostics",
+    "exalted",
+    "requiemzirkel",
+    "ardenglades",
+    "orichalloy",
+    "featherites"
+  ]
+}

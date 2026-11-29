@@ -30,7 +30,7 @@ export function V2SearchPage() {
         <nav className="v2-crumb" aria-label="Breadcrumb"><ol><li>Search</li></ol></nav>
         <div className="v2-eyebrow">Search the archive</div>
         <h1 className="v2-h1">{q ? <>Results for “{q}”</> : 'Search'}</h1>
-        <p className="v2-lede" role="status" aria-live="polite">{q ? `${hits.length} ${hits.length === 1 ? 'entry' : 'entries'} found` : 'Use the search box above (press / to focus it).'}</p>
+        <p className="v2-lede" role="status" aria-live="polite">{q ? (hits[0]?.fuzzy ? `No exact match for “${q}”. ${hits.length} close ${hits.length === 1 ? 'match' : 'matches'} shown.` : `${hits.length} ${hits.length === 1 ? 'entry' : 'entries'} found`) : 'Use the search box above (press / to focus it).'}</p>
         <div className="v2-results">
           {hits.map((h) => (
             <V2Result key={h.article.id} title={h.article.title} to={v2UI.hrefFor(h.article)!} query={q}

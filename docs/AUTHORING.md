@@ -123,7 +123,7 @@ Sections can carry their own `canonStatus` and `spoilerLevel`; non-established s
 
 - `publicationStatus`: `draft` (private) → `review` → `published`; `archived` is kept but never shipped.
 - `canonStatus`: `established`, `provisional`, `rumored` (in-world rumor), `unconfirmed`, `deprecated`.
-- `spoilerLevel`: `none`, `minor`, `major` (major never ships in the public build).
+- `spoilerLevel`: `none`, `minor`, `major` (major never ships in the public build). In V2 a section marked `minor` is veiled (blurred, with a Reveal button) and left out of public search excerpts.
 
 ## Quality rules the validator enforces
 

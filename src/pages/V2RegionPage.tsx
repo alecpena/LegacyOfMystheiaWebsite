@@ -1,6 +1,8 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { V2Shell, v2UI } from '../v2/V2Shell';
+import { GlossaryScope } from '../v2/glossaryContext';
+import { comparePath } from '../v2/compare';
 import { Constellation, EntryHero, FactStrip, MiniMap, RegionStrip, SectionTabs, SideToc, CanonNote } from '../v2/blocks';
 import { ImageRail, hasImageRail } from '../v2/ImageRail';
 import { Reveal } from '../v2/Reveal';
@@ -63,6 +65,7 @@ export function V2RegionPage() {
 
   return (
     <V2Shell tone={presentationOf(region).tone}>
+      <GlossaryScope selfId={region.id} blocks={overview}>
       <EntryHero
         article={region}
         eyebrow={eyebrow}
@@ -191,19 +194,20 @@ export function V2RegionPage() {
       {connections.length > 0 && (
         <section className="v2-section v2-anchor" id="connections" aria-labelledby="connections-h">
           <div className="v2-wrap">
-            <Reveal><div className="v2-eyebrow">Connections</div><h2 id="connections-h">How {region.title.replace(/^The /, 'the ')} connects</h2><p className="v2-lede">Built from this entry’s relationships.</p></Reveal>
+            <Reveal><div className="v2-eyebrow">Connections</div><h2 id="connections-h">How {region.title.replace(/^The /, 'the ')} connects</h2><p className="v2-lede">Built from this entry’s relationships. <Link className="v2-inline" to={`/v2/web?focus=${region.id}`}>Explore the web from here →</Link></p></Reveal>
             <Reveal><Constellation center={region} connections={connections} /></Reveal>
           </div>
         </section>
       )}
 
       <section className="v2-section v2-anchor" id="regions" aria-label="Other regions">
-        <div className="v2-wrap"><Reveal><RegionStrip currentId={region.id} /></Reveal></div>
+        <div className="v2-wrap"><Reveal><RegionStrip currentId={region.id} /><p className="v2-more"><Link className="v2-link" to={comparePath(region.id)}>Compare {region.title.replace(/^The /, 'the ')} with another region <ArrowRight size={13} aria-hidden="true" /></Link></p></Reveal></div>
       </section>
 
         </div>
         <ImageRail article={region} kind="regions" />
       </div>
+      </GlossaryScope>
     </V2Shell>
   );
 }

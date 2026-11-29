@@ -4,6 +4,9 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
+import { BookmarkButton } from './BookmarkButton';
+import { ShareButton } from './ShareButton';
+import { LazyMount } from './LazyMount';
 import { WorldMap } from './WorldMap';
 import { articleById, archive, buildInfo } from '../data/archive';
 import { HEADER_SPECS } from './imageSlots';
@@ -27,7 +30,7 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
         {hero ? (
           <picture>
             {hero.mobileSrc && <source media="(max-width: 760px)" srcSet={hero.mobileSrc} />}
-            <img className="v2-hero-img" src={hero.src} alt={hero.alt} />
+            <img className="v2-hero-img" src={hero.src} alt={hero.alt} decoding="async" {...({ fetchpriority: 'high' } as object)} />
           </picture>
         ) : <HeroScene art={art} />}
       </div>
@@ -39,7 +42,7 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
           <div className="v2-eyebrow v2-eyebrow-light">{eyebrow}</div>
           <h1 id="v2-ehero-title">{article.title}</h1>
           <p className="v2-ehero-lede"><InlineText text={article.presentation?.tagline ?? article.summary} /></p>
-          <CanonBadge status={article.canonStatus} />
+          <div className="v2-ehero-tools"><CanonBadge status={article.canonStatus} /><BookmarkButton id={article.id} title={article.title} /><ShareButton title={article.title} text={plainText(article.summary, 'public')} /></div>
         </div>
       </div>
       {actions && <div className="v2-ehero-actions">{actions}</div>}
@@ -118,7 +121,9 @@ export function MiniMap({ highlightId, compact = false }: { highlightId: string;
   const region = map.regions.find((r) => r.articleId === highlightId);
   return (
     <div className="v2-mini">
-      <WorldMap data={map} mode="static" bare highlightArticleId={highlightId} label={`Map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`} />
+      <LazyMount ratio={map.viewBox[2] / map.viewBox[3]}>
+        <WorldMap data={map} mode="static" bare highlightArticleId={highlightId} label={`Map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`} />
+      </LazyMount>
       <div className="v2-mini-foot"><span>Concept art · not a canonical map</span>{!compact && <Link className="v2-link" to={`/v2/map${region ? `?region=${region.id}` : ''}`}>Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
     </div>
   );

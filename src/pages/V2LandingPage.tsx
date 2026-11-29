@@ -13,6 +13,7 @@ import { getArticle } from '../data/articleRepository';
 import { plainText } from '../data/inline';
 import { v2PathFor } from '../v2/config';
 import { MaybeLink } from '../v2/cards';
+import { ContinueStrip } from '../v2/Journey';
 import { usePageTitle } from '../app/usePageTitle';
 
 /**
@@ -30,7 +31,7 @@ export function V2LandingPage() {
         {site.landingHero ? (
           <picture>
             {site.landingHero.mobileSrc && <source media="(max-width: 860px)" srcSet={site.landingHero.mobileSrc} />}
-            <img className="v2-hero-img" src={site.landingHero.src} alt={site.landingHero.alt} />
+            <img className="v2-hero-img" src={site.landingHero.src} alt={site.landingHero.alt} decoding="async" {...({ fetchpriority: 'high' } as object)} />
           </picture>
         ) : <HeroArt />}
         {!site.landingHero && buildInfo.mode !== 'public' && (
@@ -45,6 +46,8 @@ export function V2LandingPage() {
         </div>
         <a className="v2-scroll" href="#regions" aria-label="Scroll to regions">SCROLL<i /></a>
       </section>
+
+      <ContinueStrip />
 
       {articles.length === 0 && (
         <section className="v2-section"><div className="v2-wrap"><div className="v2-empty"><h2>The archive is being prepared</h2><p>No entries have been published yet. Check back soon.</p></div></div></section>
@@ -132,6 +135,7 @@ export function V2LandingPage() {
               <Link className="v2-btn" to="/v2/regions">Explore the regions <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v2-btn ghost" to="/v2/peoples">Meet the peoples</Link>
               <Link className="v2-btn ghost" to="/v2/factions">Factions and organizations</Link>
+              <Link className="v2-btn ghost" to="/v2/web">Explore the web</Link>
               <Link className="v2-btn ghost" to="/v2/browse">Browse all entries</Link>
               {v1Enabled && archive.map && <Link className="v2-btn ghost" to="/map">Explore the map</Link>}
               {v1Enabled && <Link className="v2-btn ghost" to="/">Open the classic archive</Link>}
