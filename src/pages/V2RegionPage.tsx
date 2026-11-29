@@ -12,7 +12,7 @@ import { plainText } from '../data/inline';
 import { usePageTitle } from '../app/usePageTitle';
 import { articleHref, isRegionId } from '../v2/config';
 import { MaybeLink, PeopleCard } from '../v2/cards';
-import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
+import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, presentationOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
 import { V2NotFoundPage } from './V2NotFoundPage';
 import type { Article } from '../types/article';
 
@@ -62,7 +62,7 @@ export function V2RegionPage() {
   const tocWide = sections.filter((x) => hasProse || x.id !== 'overview');
 
   return (
-    <V2Shell>
+    <V2Shell tone={presentationOf(region).tone}>
       <EntryHero
         article={region}
         eyebrow={eyebrow}
