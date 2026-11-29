@@ -128,6 +128,7 @@ export interface Category {
 
 export type MapShape =
   | { type: 'polygon'; points: string }
+  | { type: 'path'; d: string }
   | { type: 'circle'; cx: number; cy: number; r: number };
 
 export interface MapRegion {

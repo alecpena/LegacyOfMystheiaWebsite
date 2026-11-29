@@ -64,7 +64,7 @@ describe('shipped payload', () => {
 
   it('a public (V2-only) build ships no real-world size comparison, anywhere', () => {
     const everything = buildPayload(withPublished(real.articles.map((a) => a.id)), { stripClassic: true });
-    expect(JSON.stringify(everything)).not.toMatch(/Great Britain/);
+    expect(JSON.stringify(everything)).not.toMatch(/Britain|British/);
     expect(everything.map?.regions).toHaveLength(6);
   });
 

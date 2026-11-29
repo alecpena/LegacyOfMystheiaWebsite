@@ -48,7 +48,7 @@ On desktop put the focal subject in the **centre-right**, away from the text. Th
 | Portrait | `presentation.portrait` | 4:5 | 1200 × 1500 | Right-hand column on profile and entry pages. Index cards show roughly the top 35%, so keep the subject high. Template: `portrait-1200x1500.png`. |
 | Gallery | `presentation.gallery` (up to 6) | 3:2 | 1500 × 1000 each | Thumbnails open in a lightbox and crop the edges slightly. Template: `gallery-1500x1000.png`. |
 | Social share image | (not wired up yet) | 1.91:1 | 1200 × 630 | Planned: one per region and a default. |
-| World map | `/v2/map` | 0.925 : 1 (740 × 800 view) | 1480 × 1600 | Replaces the placeholder fill; see `docs/MAP.md` for tracing the coastline and regions over it. |
+| World map | `/v2/map` | 0.815 : 1 (670 × 822 view) | 1340 × 1644 | Replaces the placeholder fill; see `docs/MAP.md` for tracing the coastline and regions over it. |
 
 ## Rules for every image
 

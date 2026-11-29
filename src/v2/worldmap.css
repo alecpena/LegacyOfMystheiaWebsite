@@ -25,18 +25,18 @@
 
 /* names */
 .wm-names .wm-region { transition: none; }
-.wm-name { font: 600 16px var(--font-display, Georgia, serif); letter-spacing: .14em; fill: #f2ead2; }
+.wm-name { font: 600 16px var(--font-display, Georgia, serif); letter-spacing: .14em; fill: #f2ead2; paint-order: stroke; stroke: #0b100d; stroke-opacity: .75; stroke-width: 4px; stroke-linejoin: round; }
 .wm-name.big { font-size: 20px; fill: #e6edf3; }
-.wm-sub { font: italic 13px var(--font-display, Georgia, serif); fill: #f2ead2; fill-opacity: .78; }
+.wm-sub { font: italic 13px var(--font-display, Georgia, serif); fill: #f2ead2; fill-opacity: .88; paint-order: stroke; stroke: #0b100d; stroke-opacity: .75; stroke-width: 3px; stroke-linejoin: round; }
 .wm-leader { stroke: #e3cd92; stroke-opacity: .6; stroke-width: 1; }
 .wm-pin { fill: #e3cd92; }
 .wm-names .on .wm-name, .wm-names .picked .wm-name { fill: #fff; }
 .wm-names .on .wm-leader, .wm-names .picked .wm-leader { stroke-opacity: 1; }
 .wm-names .wm-region { cursor: pointer; }
-.wm-names .wm-region.dim .wm-label { opacity: .6; }
+.wm-names .wm-region.dim .wm-label { opacity: .7; }
 .wm-bare .wm-names { display: none; }
 
-[data-tone='central'] .wm-name { font-size: 12.5px; letter-spacing: .1em; }
+[data-tone='central'] .wm-name { font-size: 12.5px; letter-spacing: .06em; }
 [data-tone='central'] .wm-sub { font-size: 11px; }
 
 /* phones: numbered pins instead of names */

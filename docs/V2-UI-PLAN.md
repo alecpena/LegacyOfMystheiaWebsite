@@ -216,6 +216,7 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 
 - **`/v2/map`:** the Great Britain-shaped schematic (north = Forbidden Lands, lower half = the four regions around the Central Lands), selectable by mouse, touch or keyboard,
   with a detail panel, a shareable `?region=` link, **layers** (Regions, Names, Borders), a **list view**, and numbered pins on phones. Map is in the public navigation.
+- **Map shape update:** the outline was redrawn from the author's sketch (extra landmass N-E, E, W and S, islands off the north coast, overlapping territories meeting in the Central Lands); shapes can now be smooth paths. The generator is `docs/map-mockup/build_map.py`.
 - **One renderer** (`src/v2/WorldMap.tsx`) now draws the map page, the regions index and the region pages' mini maps; map data is `src/content/map/schematic.json`
   (polygon/circle shapes clipped to the land, labels with leader lines, optional `artwork`). Details and the art swap-in steps are in `docs/MAP.md`.
 - The map notice states it is a schematic, not canonical. Regions whose article is not published are dropped from the shipped data (leak-tested).

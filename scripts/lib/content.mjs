@@ -368,7 +368,8 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
       if (r.articleId && !byId.has(r.articleId)) err(`map:${r.id}`, `links to missing article "${r.articleId}"`);
       const sh = r.shape;
       const finite = (...n) => n.every((x) => Number.isFinite(x));
-      if (!sh || !['polygon', 'circle'].includes(sh.type)) err(`map:${r.id}`, 'shape must be a polygon or a circle');
+      if (!sh || !['polygon', 'circle', 'path'].includes(sh.type)) err(`map:${r.id}`, 'shape must be a polygon, a path or a circle');
+      else if (sh.type === 'path' && !/^\s*M/.test(sh.d ?? '')) err(`map:${r.id}`, 'path shape needs an SVG path "d" starting with M');
       else if (sh.type === 'circle' && !finite(sh.cx, sh.cy, sh.r)) err(`map:${r.id}`, 'circle needs numeric cx, cy and r');
       else if (sh.type === 'polygon' && !/^\s*-?[\d.]+[, ]-?[\d.]+([ ,]+-?[\d.]+[, ]-?[\d.]+){2,}\s*$/.test(sh.points ?? '')) err(`map:${r.id}`, 'polygon needs at least three "x,y" points');
       const nm = r.name;

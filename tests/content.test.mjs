@@ -170,6 +170,10 @@ describe('importer helpers', () => {
     const map = (regions, over) => ({ title: 'M', notice: 'N', viewBox: [0, 0, 100, 100], land: 'M0 0 L10 0 L10 10 Z', regions, ...over });
     const run = (m) => validateContent({ articles: [art()], categories, map: m });
     it('accepts a well-formed map', () => expect(run(map([region({}), region({ id: 'c', shape: { type: 'circle', cx: 1, cy: 1, r: 2 } })])).errors).toEqual([]));
+    it('accepts a smooth path shape and rejects one that does not start with M', () => {
+      expect(run(map([region({ shape: { type: 'path', d: 'M0 0 C1 1 2 2 3 3 Z' } })])).errors).toEqual([]);
+      expect(run(map([region({ shape: { type: 'path', d: 'oops' } })])).errors.join()).toMatch(/path shape needs/);
+    });
     it('rejects bad shapes, missing names and a bad outline', () => {
       expect(run(map([region({ shape: { type: 'polygon', points: '0,0 1,1' } })])).errors.join()).toMatch(/polygon needs/);
       expect(run(map([region({ shape: { type: 'circle', cx: 1 } })])).errors.join()).toMatch(/circle needs/);

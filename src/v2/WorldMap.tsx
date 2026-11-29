@@ -42,7 +42,9 @@ interface Props {
 function Shape({ r, fill, className }: { r: MapRegion; fill?: string; className?: string }) {
   const s = r.shape;
   const style = fill ? { fill } : undefined;
-  return s.type === 'circle' ? <circle className={className} style={style} cx={s.cx} cy={s.cy} r={s.r} /> : <polygon className={className} style={style} points={s.points} />;
+  if (s.type === 'circle') return <circle className={className} style={style} cx={s.cx} cy={s.cy} r={s.r} />;
+  if (s.type === 'path') return <path className={className} style={style} d={s.d} />;
+  return <polygon className={className} style={style} points={s.points} />;
 }
 
 /** One map renderer for the V2 map page, the regions index and the region pages' mini maps. */

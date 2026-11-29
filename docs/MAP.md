@@ -14,9 +14,15 @@ data, as with every other page, so an unpublished region's name and blurb never 
 
 ## The placeholder map
 
-The outline is a hand-simplified silhouette (the map is based on Great Britain). It is labelled *schematic, not a canonical map*, and the notice is part of the data
-(`notice`). The Forbidden Lands fill the northern half; the lower half holds the Ominous North, Unforgiving West, Pristine East and Flourishing South around the
-Central Lands. The Compendium calls the whole island Mystheia and says the story centres on its lower half, so the halves are a layout choice, not a lore statement.
+The outline is **traced from the author's own sketch** (the earlier mockup with extra landmass drawn in red and the territories in colour). It is labelled
+*schematic, not a canonical map*, and the notice is part of the data (`notice`). What it shows:
+
+- the Forbidden Lands fill the north, including a group of islands off the northern coast;
+- extra landmass to the north-east, east, west and south, as sketched;
+- the Ominous North, Unforgiving West, Pristine East and Flourishing South are drawn as **overlapping territories**, and the Central Lands is the circle where they overlap.
+
+The Compendium calls the whole island Mystheia and says the story centres on its lower half, so the north/south split is a layout choice, not a lore statement.
+The map is inspired by Great Britain, but nothing in the shipped data says so: the public build contains no reference to it (a test checks).
 
 `docs/map-mockup/build_map.py` generates both the mockup picture and `schematic.json`:
 
@@ -34,7 +40,7 @@ It overwrites `schematic.json`. Once you edit the JSON by hand (or replace the a
 | `focus` | Optional tighter crop around the island (phones, mini maps). |
 | `land` | The island outline, an SVG path. |
 | `artwork` | Optional `{ src, alt }`. When set, the image replaces the flat land fill. `src` is a path under `public/`, like other images. |
-| `regions[].shape` | `{type:"polygon", points:"x,y x,y …"}` or `{type:"circle", cx, cy, r}`. Drawn in array order (last on top) and **clipped to the land**, so shapes may overshoot the coast. |
+| `regions[].shape` | `{type:"path", d}` (smooth curves, used now), `{type:"polygon", points:"x,y x,y …"}` or `{type:"circle", cx, cy, r}`. Drawn in array order (last on top) and **clipped to the land**, so shapes may overshoot the coast. |
 | `regions[].name` | `lines` (the label, one string per line), `sub` (small italic line), `x`/`y`/`anchor` (where it sits), `pin` (a point inside the region), `leader` (draw a line from the label to the pin). |
 | `regions[].articleId` | The article the region opens. |
 | `regions[].tone`, `dashed`, `blurb` | Colour, dashed outline, one-sentence description (used for the accessible name). |
@@ -43,9 +49,9 @@ It overwrites `schematic.json`. Once you edit the JSON by hand (or replace the a
 
 ## Replacing it with approved artwork
 
-1. Supply the artwork at **1480 × 1600 px** (2 × the 740 × 800 `viewBox`, ratio 0.925; PNG or JPG, WebP is fine), with the sea included to the edges.
+1. Supply the artwork at **1340 × 1644 px** (2 × the 670 × 822 `viewBox` currently in `schematic.json`, ratio 0.815; use the `viewBox` in the JSON if it has changed; PNG or JPG, WebP is fine), with the sea included to the edges.
 2. Put it in `public/art/` and set `"artwork": { "src": "/art/world-map.webp", "alt": "…" }`.
-3. Replace `land` with the real coastline (trace it over the art; it draws the gold outline and clips the regions).
+3. Replace `land` with the real coastline (trace it over the art; it draws the gold outline and clips the regions). It may hold several sub-paths, one per island.
 4. Redraw each region's `shape` over the art, and move `name.x/y` and `name.pin` to suit. If the art has its own lettering, turn off the Names layer by default
    or remove the labels you do not want.
 5. If the new map's proportions differ, change `viewBox` (and `focus`) to match; the page adapts.
