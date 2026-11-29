@@ -5,7 +5,7 @@
   "type": "Landmass",
   "category": "world",
   "subcategory": "island",
-  "summary": "An island landmass roughly the size of Great Britain, where four principal regions meet around the Central Lands.",
+  "summary": "An island landmass{{classic|, roughly the size of Great Britain,}} where four principal regions meet around the Central Lands.",
   "aliases": [
     "The World"
   ],
@@ -24,7 +24,7 @@
     },
     {
       "label": "Size",
-      "value": "Roughly the size of Great Britain"
+      "value": "{{classic|Roughly the size of Great Britain}}"
     },
     {
       "label": "Principal regions",
@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Mystheia is an island landmass roughly the size of Great Britain. The story centers on its lower half, the Southern Regions. Four principal regions meet around the [[central-lands|Central Lands]], which are **not** an official fifth region."
+          "text": "Mystheia is an island landmass{{classic| roughly the size of Great Britain}}. The story centers on its lower half, the Southern Regions. Four principal regions meet around the [[central-lands|Central Lands]], which are **not** an official fifth region."
         }
       ]
     },
@@ -127,5 +127,9 @@
       "target": "central-lands"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "central",
+    "placeholderArt": "crossroads"
+  }
 }

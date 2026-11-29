@@ -3,19 +3,13 @@ import { Link } from 'react-router-dom';
 import { articleById } from '../../data/archive';
 import { InlineText } from '../articles/InlineText';
 import { articlePath } from '../../app/paths';
+import { WorldMap } from '../../v2/WorldMap';
 import type { MapRegion, SchematicMap as SchematicMapData } from '../../types/article';
 
 const TONES: Record<string, string> = {
   south: 'var(--tone-south)', west: 'var(--tone-west)', east: 'var(--tone-east)',
   north: 'var(--tone-north)', central: 'var(--tone-central)', mist: 'var(--tone-mist)',
 };
-
-function labelLines(label: string): string[] {
-  const words = label.replace(/^The /, '').split(' ');
-  if (words.length < 2) return words;
-  const mid = Math.ceil(words.length / 2);
-  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
-}
 
 function RegionDetail({ region }: { region: MapRegion }) {
   const article = region.articleId ? articleById.get(region.articleId) : undefined;
@@ -41,7 +35,6 @@ export function SchematicMap({ data }: { data: SchematicMapData }) {
   const [view, setView] = useState<'map' | 'list'>('map');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = data.regions.find((r) => r.id === selectedId) ?? null;
-  const [vx, vy, vw, vh] = data.viewBox;
 
   return (
     <>
@@ -53,31 +46,13 @@ export function SchematicMap({ data }: { data: SchematicMapData }) {
       {view === 'map' ? (
         <div className="map-layout">
           <div className="map-frame">
-            <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} role="group" aria-label={`${data.title}. Select a region.`}>
-              <path className="map-land" d={data.land} />
-              {data.regions.map((r) => {
-                const { cx, cy, rx, ry } = r.shape;
-                const lines = labelLines(r.label);
-                return (
-                  <g
-                    key={r.id}
-                    className="map-region"
-                    style={{ ['--c' as string]: TONES[r.tone] ?? 'var(--tone-central)' }}
-                    role="button"
-                    tabIndex={0}
-                    aria-pressed={selectedId === r.id}
-                    aria-label={`${r.label}. ${r.blurb}`}
-                    onClick={() => setSelectedId(r.id)}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSelectedId(r.id); } }}
-                  >
-                    <ellipse className="shape" cx={cx} cy={cy} rx={rx} ry={ry} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />
-                    <text x={cx} y={cy - (lines.length - 1) * 1.7 + 1}>
-                      {lines.map((line, i) => <tspan key={line} x={cx} dy={i === 0 ? 0 : 3.4}>{line}</tspan>)}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
+            <WorldMap
+              data={data}
+              mode="select"
+              label={`${data.title}. Select a region.`}
+              activeId={selectedId}
+              onSelect={(r) => setSelectedId(r.id)}
+            />
             <p style={{ fontSize: 12, color: '#6c6858', margin: '8px 2px 0' }}>Illustrative arrangement only. Shapes and distances carry no meaning.</p>
           </div>
           <div aria-live="polite">

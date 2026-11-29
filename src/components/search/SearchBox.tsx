@@ -3,8 +3,9 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Search as SearchIcon } from 'lucide-react';
 import { searchSite } from '../../data/searchIndex';
 import { featuredArticles, getCategory } from '../../data/articleRepository';
-import { articlePath, searchPath } from '../../app/paths';
+import type { Article } from '../../types/article';
 import { Highlight } from './Highlight';
+import { useUI } from '../../data/audience';
 
 /** Global search with combobox semantics: ↑/↓ to move, Enter to open, Esc to close, "/" to focus. */
 export function SearchBox() {
@@ -16,9 +17,12 @@ export function SearchBox() {
   const inputRef = useRef<HTMLInputElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
+  const { audience, hrefFor, searchHref, browseHref } = useUI();
 
-  const hits = useMemo(() => (query.trim() ? searchSite(query, 6) : []), [query]);
-  const totalHits = useMemo(() => (query.trim() ? searchSite(query, 200).length : 0), [query]);
+  // Only entries that have a page in this UI can be opened from it.
+  const allHits = useMemo(() => (query.trim() ? searchSite(query, 200, audience).filter((h) => hrefFor(h.article) !== null) : []), [query, audience, hrefFor]);
+  const hits = allHits.slice(0, 6);
+  const totalHits = allHits.length;
   const showPanel = open && query.trim().length > 0;
 
   useEffect(() => { setOpen(false); setQuery(''); setActive(-1); }, [location.pathname]);
@@ -35,7 +39,7 @@ export function SearchBox() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer); };
   }, []);
 
-  const go = (slug: string) => { navigate(articlePath(slug)); inputRef.current?.blur(); };
+  const go = (article: Article) => { const to = hrefFor(article); if (to) navigate(to); inputRef.current?.blur(); };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
     if (e.key === 'ArrowDown') { e.preventDefault(); setOpen(true); setActive((i) => Math.min(i + 1, hits.length - 1)); }
@@ -43,8 +47,8 @@ export function SearchBox() {
     else if (e.key === 'Escape') { setOpen(false); setActive(-1); }
     else if (e.key === 'Enter' && query.trim()) {
       e.preventDefault();
-      if (active >= 0 && hits[active]) go(hits[active].article.slug);
-      else navigate(searchPath(query.trim()));
+      if (active >= 0 && hits[active]) go(hits[active].article);
+      else navigate(searchHref(query.trim()));
     }
   };
 
@@ -84,7 +88,7 @@ export function SearchBox() {
                   className="search-option"
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActive(i)}
-                  onClick={() => go(hit.article.slug)}
+                  onClick={() => go(hit.article)}
                 >
                   <span className="t"><Highlight text={hit.article.title} query={query} /></span>
                   <span className="m">
@@ -95,15 +99,15 @@ export function SearchBox() {
                 </div>
               ))}
               <div className="search-footer">
-                <Link to={searchPath(query.trim())}>See all {totalHits} result{totalHits === 1 ? '' : 's'} →</Link>
+                <Link to={searchHref(query.trim())}>See all {totalHits} result{totalHits === 1 ? '' : 's'} →</Link>
               </div>
             </>
           ) : (
             <div className="search-empty" role="status">
               No entries match “{query.trim()}”. Try a shorter or alternate spelling, or explore:
               <ul>
-                {featuredArticles(5).map((a) => <li key={a.id}><Link to={articlePath(a.slug)}>{a.title}</Link></li>)}
-                <li><Link to="/archive">Browse everything</Link></li>
+                {featuredArticles(8).filter((a) => hrefFor(a)).slice(0, 5).map((a) => <li key={a.id}><Link to={hrefFor(a)!}>{a.title}</Link></li>)}
+                <li><Link to={browseHref}>Browse everything</Link></li>
               </ul>
             </div>
           )}

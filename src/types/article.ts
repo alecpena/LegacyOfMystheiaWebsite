@@ -3,8 +3,18 @@ export type CanonStatus = 'established' | 'provisional' | 'rumored' | 'unconfirm
 export type SpoilerLevel = 'none' | 'minor' | 'major';
 
 /**
+ * Which interface may show a piece of content. Omitted/'all' = every UI. 'classic' = V1 (compendium) only.
+ * V2 (public-facing) hides 'classic' content. This is a presentation filter, not a security boundary:
+ * both UIs ship from the same bundle, so never use it for unpublished or secret material.
+ */
+export type Audience = 'all' | 'classic';
+export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist' | 'ambrosia' | 'nectar' | 'ichor' | 'nether';
+export type PlaceholderArt = 'sun' | 'dunes' | 'tree' | 'peaks' | 'crossroads' | 'mist' | 'orbs' | 'rift' | 'none';
+
+/**
  * Inline markup used inside any text field:
  *   **bold**   *italic*   [[article-id|label]]   (links use stable ids, never titles)
+ *   {{classic|text}}   shown in V1 (Classic) only; V2 hides it
  */
 export type InlineText = string;
 
@@ -17,9 +27,10 @@ export interface ImageRef {
   src: string;
   alt: string;
   caption?: string;
+  credit?: string;
 }
 
-export type Block =
+type BlockVariant =
   | { type: 'paragraph'; text: InlineText }
   | { type: 'heading'; text: string }
   | { type: 'quote'; text: InlineText; cite?: string }
@@ -32,11 +43,14 @@ export type Block =
   | { type: 'gallery'; images: ImageRef[] }
   | { type: 'relatedEntries'; ids: string[] };
 
+export type Block = BlockVariant & { audience?: Audience };
+
 export interface ArticleSection {
   id: string;
   heading: string;
   canonStatus?: CanonStatus;
   spoilerLevel?: SpoilerLevel;
+  audience?: Audience;
   blocks: Block[];
 }
 
@@ -47,6 +61,29 @@ export type RelationshipType =
 export interface Relationship {
   type: RelationshipType;
   target: string;
+}
+
+/** V2 presentation hints. Everything is optional; V2 falls back to its own defaults. */
+export interface Presentation {
+  tone?: Tone;
+  /** Built-in placeholder illustration used until real art is supplied. */
+  placeholderArt?: PlaceholderArt;
+  tagline?: string;
+  /** Real hero art. `mobileSrc` is an art-directed portrait crop. Alt text is required. */
+  hero?: { src: string; alt: string; mobileSrc?: string };
+  /** Right-hand image column on V2 profile pages: one 4:5 portrait and up to six 3:2 gallery images. */
+  portrait?: ImageRef;
+  gallery?: ImageRef[];
+}
+
+/** A structured, labelled fact (unlike an infobox row it has a stable id and its own canon status). */
+export interface Facet {
+  id: string;
+  label: string;
+  value?: string;
+  items?: string[];
+  detail?: InlineText;
+  canonStatus?: CanonStatus;
 }
 
 export interface Article {
@@ -67,6 +104,8 @@ export interface Article {
   /** True when canon currently supports only a brief entry; the page says so rather than padding. */
   stub?: boolean;
   heroImage: ImageRef | null;
+  presentation?: Presentation;
+  facets?: Facet[];
   infobox: InfoboxRow[];
   sections: ArticleSection[];
   relatedEntryIds: string[];
@@ -87,6 +126,11 @@ export interface Category {
   subcategories: Subcategory[];
 }
 
+export type MapShape =
+  | { type: 'polygon'; points: string }
+  | { type: 'path'; d: string }
+  | { type: 'circle'; cx: number; cy: number; r: number };
+
 export interface MapRegion {
   id: string;
   label: string;
@@ -94,19 +138,33 @@ export interface MapRegion {
   dashed?: boolean;
   tone: string;
   blurb: string;
-  shape: { type: 'ellipse'; cx: number; cy: number; rx: number; ry: number };
+  /** Drawn in array order and clipped to the land, so shapes may overshoot the coast. */
+  shape: MapShape;
+  /** The name on the map: lines, a short italic line, where it sits, and the point inside the region it refers to. */
+  name: { lines: string[]; sub?: string; x: number; y: number; anchor: 'start' | 'middle' | 'end'; pin: [number, number]; leader?: boolean };
 }
 
 export interface SchematicMap {
   title: string;
   notice: string;
   viewBox: [number, number, number, number];
+  /** Tighter crop around the island, used on phones and in small previews. Defaults to viewBox. */
+  focus?: [number, number, number, number];
+  /** Island outline (SVG path). */
   land: string;
+  /** Optional approved artwork, in viewBox units; when set it replaces the flat land fill. File lives in public/. */
+  artwork?: { src: string; alt: string };
   regions: MapRegion[];
+}
+
+/** Site-wide V2 settings (src/content/site.json). */
+export interface SiteConfig {
+  landingHero?: { src: string; alt: string; mobileSrc?: string };
 }
 
 export interface ArchivePayload {
   articles: Article[];
+  site: SiteConfig;
   categories: Category[];
   map: SchematicMap | null;
   build: { mode: 'public' | 'preview' | 'drafts'; withheld: number; generatedAt: string };

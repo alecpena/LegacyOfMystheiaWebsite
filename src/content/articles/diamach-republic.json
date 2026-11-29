@@ -63,7 +63,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Humans of the Diamach Republic, inspired by the medieval Kingdom of Hungary, whose chartered mining towns are a model for how these Humans hold their place within the Republic. They live around Aurora Mountain as miners, haulers, traders, and engineers. Family and workshop come before the self: Hajnalvár is the only tradition that writes the family name first. Masters **earn** a place predicate from their mine, workshop, or invention rather than inheriting land, so prestige comes from making, not birth. Names associated with Ambrosial concepts or with Eisenmark scholars are unfashionable or mildly insulting, implying a family that gave up on making things without Ambrosia. An older custom of naming a married woman after her husband may be fading, marking a generational divide."
+          "text": "The Humans of the Diamach Republic{{classic|, inspired by the medieval Kingdom of Hungary, whose chartered mining towns are a model for how these Humans hold their place within the Republic}}. They live around Aurora Mountain as miners, haulers, traders, and engineers. Family and workshop come before the self: Hajnalvár is the only tradition that writes the family name first. Masters **earn** a place predicate from their mine, workshop, or invention rather than inheriting land, so prestige comes from making, not birth. Names associated with Ambrosial concepts or with Eisenmark scholars are unfashionable or mildly insulting, implying a family that gave up on making things without Ambrosia. An older custom of naming a married woman after her husband may be fading, marking a generational divide."
         }
       ]
     }
@@ -93,5 +93,9 @@
       "target": "humans"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "south",
+    "placeholderArt": "sun"
+  }
 }

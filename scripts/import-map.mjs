@@ -111,7 +111,7 @@ export const ARTICLES = [
   }),
   A({
     id: 'forbidden-lands', title: 'The Forbidden Lands', type: 'Territory', category: 'world', subcategory: 'territories',
-    summary: 'A territory beyond the familiar northern reaches, closest to the Ominous North, and the place the Porceelies originated.',
+    summary: 'The territory closest to the Ominous North, where the Porceelies originated; the Empire and Requiemzirkel know more about the threats that come from it, but not everything.',
     aliases: ['Forbidden Lands', 'Forbidden North', 'The Forbidden North'], terms: ['Forbidden Lands', 'Forbidden North'],
     infobox: [
       ['Classification', 'Territory'],

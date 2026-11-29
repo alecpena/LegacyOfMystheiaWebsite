@@ -76,5 +76,38 @@
       "target": "arohani"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "west",
+    "placeholderArt": "dunes",
+    "tagline": "Harsh land, independent settlements, and the skill to adapt."
+  },
+  "facets": [
+    {
+      "id": "tendencies-strengths",
+      "label": "Strengths",
+      "items": [
+        "Adaptability",
+        "Survival",
+        "Specialized craft"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "tendencies-flaws",
+      "label": "Flaws",
+      "items": [
+        "Can be territorial",
+        "Can be suspicious"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "latticecraft-tradition",
+      "label": "Latticecraft tradition",
+      "value": "Woven",
+      "detail": "**Adaptation & improvisation.** Orichalcum wiring, salvage, external channels, repairable parts.",
+      "canonStatus": "provisional"
+    }
+  ]
 }

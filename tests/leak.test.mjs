@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { buildPayload, loadContent } from '../scripts/lib/content.mjs';
+import { AUTHOR_NOTE_PATTERNS, articleTexts, buildPayload, loadContent } from '../scripts/lib/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const real = loadContent(root);
@@ -62,9 +62,63 @@ describe('shipped payload', () => {
     }
   });
 
+  it('a public (V2-only) build ships no real-world size comparison, anywhere', () => {
+    const everything = buildPayload(withPublished(real.articles.map((a) => a.id)), { stripClassic: true });
+    expect(JSON.stringify(everything)).not.toMatch(/Britain|British/);
+    expect(everything.map?.regions).toHaveLength(6);
+  });
+
   it('ships nothing when nothing is published, and drops the map', () => {
     const empty = buildPayload(withPublished([]));
     expect(empty.articles).toEqual([]);
     expect(empty.map).toBeNull();
+  });
+});
+
+// Decision: V2 is public-facing and omits real-world analogies; V1 (Classic) keeps them via {{classic|…}} spans.
+describe('public (V2) view of the real content', () => {
+  const FORBIDDEN = ['Venice', 'Genoa', 'Castile', 'Capetian', 'Holy Roman', 'Kievan', 'Hungary', 'Polynesian', 'Filipino', 'Scottish', 'Welsh', 'Visigothic', 'Dacian', 'Roman Empire-like'];
+  const publicText = (a) => [...articleTexts(a)].map(([, t]) => t.replace(/\{\{classic\|[\s\S]*?\}\}/g, '')).join('\n');
+
+  it('contains none of the real-world analogy terms', () => {
+    for (const a of real.articles) {
+      const blob = publicText(a);
+      for (const term of FORBIDDEN) expect(blob, `"${term}" visible to the public in ${a.id}`).not.toContain(term);
+    }
+  });
+
+  it('still contains them in the Classic view, so the compendium keeps the full material', () => {
+    const all = real.articles.map((a) => [...articleTexts(a)].map(([, t]) => t).join('\n')).join('\n');
+    for (const term of ['Venice', 'Kievan', 'Hungary', 'Polynesian', 'Welsh']) expect(all).toContain(term);
+  });
+
+  it('contains no author-side wording ("is open", version notes, references to the Naming Bible/Compendium…)', () => {
+    for (const a of real.articles) {
+      for (const [loc, rawText] of articleTexts(a)) {
+        const text = rawText.replace(/\{\{classic\|[\s\S]*?\}\}/g, '');
+        for (const [re, label] of AUTHOR_NOTE_PATTERNS) expect(re.test(text), `${a.id} @ ${loc}: ${label}: "${text.slice(0, 120)}"`).toBe(false);
+      }
+    }
+  });
+
+  // V1 is the private, author-facing compendium. A public build is V2-only and must not contain Classic-only text at all.
+  describe('public build is V2-only', () => {
+    const allPublished = { ...real, articles: real.articles.map((a) => ({ ...a, publicationStatus: 'published' })) };
+    const publicBlob = JSON.stringify(buildPayload(allPublished, { stripClassic: true }));
+    const authorBlob = JSON.stringify(buildPayload(allPublished, { includeReview: true }));
+    const CLASSIC_ONLY = ['Venice', 'Genoa', 'Kievan', 'Hungary', 'Filipino', 'Polynesian', 'Visigothic', 'Dacian', 'Naming Bible', 'remain open', 'is undecided', 'the mechanism is open'];
+
+    it('contains none of the Classic-only text anywhere in the shipped data', () => {
+      for (const t of CLASSIC_ONLY) expect(publicBlob, `"${t}" shipped in a public build`).not.toContain(t);
+      expect(publicBlob).not.toContain('{{classic');
+    });
+    it('still contains it in preview/dev builds, where V1 exists', () => {
+      for (const t of ['Venice', 'Kievan', 'Naming Bible']) expect(authorBlob).toContain(t);
+    });
+    it('keeps every article and all of its public sections', () => {
+      const pub = JSON.parse(publicBlob);
+      expect(pub.articles).toHaveLength(real.articles.length);
+      for (const a of pub.articles) expect(a.sections.length).toBeGreaterThan(0);
+    });
   });
 });

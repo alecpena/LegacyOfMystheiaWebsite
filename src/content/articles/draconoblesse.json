@@ -64,7 +64,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Original Draconoblesse bear a **single name** with no family name, and **no name is ever passed down**. Names sound ancient and unfamiliar: Greek reaching back to a lost pre-Greek language (-nth-, -ss-, -mn-, the archaic W). Those seeking lost dominion may claim the title *Wanax* (“high king”). Half-bloods and the blooded follow their own people's naming, with at most an **echo** of the Draconoblesse sound, so a name alone never proves Draconoblesse blood."
+          "text": "Original Draconoblesse bear a **single name** with no family name, and **no name is ever passed down**. Names sound ancient and unfamiliar{{classic|: Greek reaching back to a lost pre-Greek language (-nth-, -ss-, -mn-, the archaic W)}}. Those seeking lost dominion may claim the title *Wanax* (“high king”). Half-bloods and the blooded follow their own people's naming, with at most an **echo** of the Draconoblesse sound, so a name alone never proves Draconoblesse blood."
         }
       ]
     },
@@ -100,5 +100,9 @@
     "peoples-of-mystheia"
   ],
   "relationships": [],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "mist",
+    "placeholderArt": "mist"
+  }
 }

@@ -1,6 +1,6 @@
 // Client-side search over the shipped (published) articles: title, aliases, summary, category, tags and body.
 import { articles, categoryById } from './archive';
-import { plainText } from './inline';
+import { plainText, type TextAudience } from './inline';
 import type { Article, Block } from '../types/article';
 
 export interface IndexedArticle {
@@ -42,12 +42,17 @@ function blockText(block: Block): string[] {
   }
 }
 
-export function indexArticle(article: Article, categoryTitle: string): IndexedArticle {
+export function indexArticle(article: Article, categoryTitle: string, audience: TextAudience = 'classic'): IndexedArticle {
+  const pt = (t: string) => plainText(t, audience);
   const bodyParts: string[] = [];
-  for (const row of article.infobox) bodyParts.push(`${row.label}: ${plainText(row.value)}`);
+  for (const row of article.infobox) bodyParts.push(`${row.label}: ${pt(row.value)}`);
   for (const section of article.sections) {
+    if (audience === 'public' && section.audience === 'classic') continue;
     bodyParts.push(section.heading);
-    for (const block of section.blocks) for (const t of blockText(block)) bodyParts.push(plainText(t));
+    for (const block of section.blocks) {
+      if (audience === 'public' && block.audience === 'classic') continue;
+      for (const t of blockText(block)) bodyParts.push(pt(t));
+    }
   }
   const bodyOriginal = bodyParts.join('. ');
   return {
@@ -56,14 +61,14 @@ export function indexArticle(article: Article, categoryTitle: string): IndexedAr
     aliases: article.aliases.map(fold),
     tags: fold(article.tags.join(' ')),
     category: fold(`${categoryTitle} ${article.type}`),
-    summary: fold(plainText(article.summary)),
+    summary: fold(pt(article.summary)),
     body: fold(bodyOriginal),
     bodyOriginal,
   };
 }
 
-export function buildIndex(list: Article[], categoryTitleOf: (id: string) => string): IndexedArticle[] {
-  return list.map((a) => indexArticle(a, categoryTitleOf(a.category)));
+export function buildIndex(list: Article[], categoryTitleOf: (id: string) => string, audience: TextAudience = 'classic'): IndexedArticle[] {
+  return list.map((a) => indexArticle(a, categoryTitleOf(a.category), audience));
 }
 
 const wordStarts = (haystack: string, token: string): boolean => new RegExp(`(?:^|[^a-z0-9])${token}`).test(haystack);
@@ -122,10 +127,12 @@ export function search(index: IndexedArticle[], query: string, limit = 20): Sear
   return hits.sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title)).slice(0, limit);
 }
 
-let cached: IndexedArticle[] | null = null;
-export function siteIndex(): IndexedArticle[] {
-  cached ??= buildIndex(articles, (id) => categoryById.get(id)?.title ?? id);
-  return cached;
+const cached: Partial<Record<TextAudience, IndexedArticle[]>> = {};
+export function siteIndex(audience: TextAudience = 'classic'): IndexedArticle[] {
+  cached[audience] ??= buildIndex(articles, (id) => categoryById.get(id)?.title ?? id, audience);
+  return cached[audience]!;
 }
 
-export const searchSite = (query: string, limit = 20): SearchHit[] => search(siteIndex(), query, limit);
+/** Search the shipped articles. The public (V2) view never matches or excerpts Classic-only text. */
+export const searchSite = (query: string, limit = 20, audience: TextAudience = 'classic'): SearchHit[] =>
+  search(siteIndex(audience), query, limit);

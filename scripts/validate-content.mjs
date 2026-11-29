@@ -7,9 +7,10 @@ import { loadContent, validateContent } from './lib/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
-const { errors, warnings, stats } = validateContent(loadContent(root));
+const { errors, warnings, stats } = validateContent(loadContent(root), { publicDir: path.join(root, 'public') });
 
 console.log(`Content: ${stats.total} articles — published ${stats.published}, review ${stats.review}, draft ${stats.draft}, archived ${stats.archived}`);
+if (stats.classicOnlyNotes) console.log(`${stats.classicOnlyNotes} author-side passage(s) are Classic-only: kept in preview builds, stripped from public builds.`);
 if (!quiet) {
   const grouped = new Map();
   for (const w of warnings) {

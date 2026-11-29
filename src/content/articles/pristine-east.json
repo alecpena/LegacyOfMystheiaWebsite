@@ -75,5 +75,38 @@
       "target": "porceelie"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "east",
+    "placeholderArt": "tree",
+    "tagline": "Rainforest, wetlands, and the World Tree."
+  },
+  "facets": [
+    {
+      "id": "tendencies-strengths",
+      "label": "Strengths",
+      "items": [
+        "Ecology",
+        "Medicine",
+        "Spiritual traditions"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "tendencies-flaws",
+      "label": "Flaws",
+      "items": [
+        "Can be dogmatic",
+        "Can be exclusionary"
+      ],
+      "canonStatus": "established"
+    },
+    {
+      "id": "latticecraft-tradition",
+      "label": "Latticecraft tradition",
+      "value": "Grown",
+      "detail": "**Natural integration.** Roots, fungi, living materials, wood and stone, wearable [[latticecraft|Lattices]]; [[xoyari|Xoyari]] plant-based Lattices and [[ambrosia|Ambrosia]]-imbued textiles.",
+      "canonStatus": "provisional"
+    }
+  ]
 }

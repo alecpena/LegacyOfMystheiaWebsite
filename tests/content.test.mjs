@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { filterPublic, sanitizeShipped, validateContent } from '../scripts/lib/content.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { filterPublic, sanitizeShipped, stripClassicContent, validateContent } from '../scripts/lib/content.mjs';
 import { cleanAuthorNotes, createLinker, splitOnBold } from '../scripts/lib/convert.mjs';
 
 const art = (over) => ({
@@ -85,5 +88,109 @@ describe('importer helpers', () => {
     const [a, b] = link('self', ['**Ambrosia** is core to Ambrosial Arts and Ambrosia.', 'More Ambrosia and Ambrosial Arts.']);
     expect(a).toBe('**Ambrosia** is core to [[ambrosial-arts|Ambrosial Arts]] and [[ambrosia|Ambrosia]].');
     expect(b).toBe('More Ambrosia and Ambrosial Arts.');
+  });
+
+  it('validates facets, presentation and Classic-only spans', () => {
+    const bad = validateContent({ articles: [art({
+      facets: [{ id: 'a', label: 'A' }, { id: 'a', label: 'B', value: 'x', canonStatus: 'maybe' }],
+      presentation: { tone: 'purple', placeholderArt: 'castle', hero: { src: '/x.webp' } },
+      sections: [{ id: 'o', heading: 'O', audience: 'everyone', blocks: [{ type: 'paragraph', text: 'Open {{classic|span' }] }],
+    })], categories }).errors.join('\n');
+    expect(bad).toMatch(/needs a value or items/);
+    expect(bad).toMatch(/duplicate facet id/);
+    expect(bad).toMatch(/invalid canonStatus/);
+    expect(bad).toMatch(/presentation.tone/);
+    expect(bad).toMatch(/placeholderArt/);
+    expect(bad).toMatch(/hero needs both src and alt/);
+    expect(bad).toMatch(/invalid audience/);
+    expect(bad).toMatch(/unbalanced/);
+    const good = validateContent({ articles: [art({
+      facets: [{ id: 'tradition', label: 'Tradition', value: 'Inscribed', canonStatus: 'provisional' }, { id: 'strengths', label: 'Strengths', items: ['Craft'] }],
+      presentation: { tone: 'south', placeholderArt: 'sun', hero: { src: '/x.webp', alt: 'A sun over mountains', mobileSrc: '/x-m.webp' } },
+      sections: [{ id: 'o', heading: 'O', audience: 'classic', blocks: [{ type: 'paragraph', text: 'Fine {{classic|(Venice)}}.', audience: 'classic' }] }],
+    })], categories });
+    expect(good.errors).toEqual([]);
+  });
+  it('does not flag real-world analogies that are already marked Classic-only', () => {
+    const marked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A state{{classic|, inspired by a real kingdom}}.' }] }] })], categories });
+    const unmarked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A state, inspired by a real kingdom.' }] }] })], categories });
+    expect(marked.warnings.join()).not.toMatch(/inspiration/);
+    expect(unmarked.warnings.join()).toMatch(/inspiration/);
+  });
+
+  it('validates portrait and gallery images: alt text, count, and that local files exist', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'art-'));
+    fs.mkdirSync(path.join(dir, 'art'));
+    fs.writeFileSync(path.join(dir, 'art', 'p.webp'), 'x');
+    const run = (presentation, publicDir) => validateContent({ articles: [art({ presentation })], categories }, { publicDir }).errors.join('\n');
+    expect(run({ portrait: { src: '/art/p.webp', alt: 'A Diamach Artificer' }, gallery: [{ src: '/art/p.webp', alt: 'A forge' }] }, dir)).toBe('');
+    expect(run({ portrait: { src: '/art/p.webp' } }, dir)).toMatch(/portrait needs both src and alt/);
+    expect(run({ gallery: [{ src: '/art/p.webp' }] }, dir)).toMatch(/gallery\[0\] needs both/);
+    expect(run({ gallery: Array.from({ length: 7 }, () => ({ src: '/art/p.webp', alt: 'x' })) }, dir)).toMatch(/more than 6/);
+    expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, dir)).toMatch(/file "\/art\/missing.webp" not found in public/);
+    expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, undefined)).toBe(''); // no public dir given: no file check
+    expect(run({ hero: { src: '/art/p.webp', alt: 'x', mobileSrc: '/art/nope.webp' } }, dir)).toMatch(/mobileSrc: file/);
+  });
+
+  it('strips Classic-only spans, blocks and sections for public builds, and tidies the spacing', () => {
+    const a = art({
+      summary: 'A state{{classic|, inspired by a real kingdom}}.',
+      infobox: [{ label: 'Name', value: 'Bellacorte{{classic| (Venice & Genoa)}}' }],
+      sections: [
+        { id: 'o', heading: 'O', blocks: [
+          { type: 'paragraph', text: 'Open facts. {{classic|Final names remain open.}} More facts.' },
+          { type: 'paragraph', text: 'Author-only block.', audience: 'classic' },
+          { type: 'list', items: ['**A**{{classic| (Venice)}}: first', 'B'] },
+        ] },
+        { id: 'c', heading: 'Notes', audience: 'classic', blocks: [{ type: 'paragraph', text: 'Whole section is Classic-only.' }] },
+      ],
+    });
+    const out = stripClassicContent(a);
+    expect(out.summary).toBe('A state.');
+    expect(out.infobox[0].value).toBe('Bellacorte');
+    expect(out.sections.map((s) => s.id)).toEqual(['o']);
+    expect(out.sections[0].blocks).toHaveLength(2);
+    expect(out.sections[0].blocks[0].text).toBe('Open facts. More facts.');
+    expect(out.sections[0].blocks[1].items).toEqual(['**A**: first', 'B']);
+    expect(JSON.stringify(out)).not.toMatch(/Venice|inspired|remain open|Classic-only/);
+    expect(JSON.stringify(a)).toMatch(/Venice/); // the source article is untouched
+  });
+  it('drops an infobox row whose whole value was Classic-only', () => {
+    const out = stripClassicContent(art({ infobox: [{ label: 'Size', value: '{{classic|Roughly the size of Somewhere}}' }, { label: 'Kind', value: 'Island' }] }));
+    expect(out.infobox).toEqual([{ label: 'Kind', value: 'Island' }]);
+  });
+  it('flags real-world size comparisons as an advisory, but not when Classic-only', () => {
+    const bad = validateContent({ articles: [art({ summary: 'An island the size of Great Britain.' })], categories });
+    expect(bad.warnings.join('\n')).toMatch(/real-world size comparison/);
+    const ok = validateContent({ articles: [art({ summary: 'An island{{classic| the size of Great Britain}}.' })], categories });
+    expect(ok.warnings.join('\n')).not.toMatch(/size comparison/);
+  });
+  describe('map data', () => {
+    const region = (over) => ({ id: 'r', label: 'R', articleId: 'a', tone: 'south', blurb: 'B', shape: { type: 'polygon', points: '0,0 10,0 10,10 0,10' }, name: { lines: ['R'], x: 1, y: 1, anchor: 'middle', pin: [2, 2] }, ...over });
+    const map = (regions, over) => ({ title: 'M', notice: 'N', viewBox: [0, 0, 100, 100], land: 'M0 0 L10 0 L10 10 Z', regions, ...over });
+    const run = (m) => validateContent({ articles: [art()], categories, map: m });
+    it('accepts a well-formed map', () => expect(run(map([region({}), region({ id: 'c', shape: { type: 'circle', cx: 1, cy: 1, r: 2 } })])).errors).toEqual([]));
+    it('accepts a smooth path shape and rejects one that does not start with M', () => {
+      expect(run(map([region({ shape: { type: 'path', d: 'M0 0 C1 1 2 2 3 3 Z' } })])).errors).toEqual([]);
+      expect(run(map([region({ shape: { type: 'path', d: 'oops' } })])).errors.join()).toMatch(/path shape needs/);
+    });
+    it('rejects bad shapes, missing names and a bad outline', () => {
+      expect(run(map([region({ shape: { type: 'polygon', points: '0,0 1,1' } })])).errors.join()).toMatch(/polygon needs/);
+      expect(run(map([region({ shape: { type: 'circle', cx: 1 } })])).errors.join()).toMatch(/circle needs/);
+      expect(run(map([region({ name: undefined })])).errors.join()).toMatch(/name needs/);
+      expect(run(map([region({})], { land: 'oops' })).errors.join()).toMatch(/land must be/);
+      expect(run(map([region({ articleId: 'nope' })])).errors.join()).toMatch(/missing article/);
+    });
+    it('requires alt text for map artwork', () => {
+      expect(run(map([region({})], { artwork: { src: '/art/map.png', alt: '' } })).errors.join()).toMatch(/artwork needs alt/);
+    });
+  });
+  it('lets a published article keep Classic-only author notes (they never ship publicly), and counts them', () => {
+    const sections = [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A fact.{{classic| Details remain open; see the Naming Bible v3.11.}}' }] }];
+    const ok = validateContent({ articles: [art({ sections })], categories });
+    expect(ok.errors).toEqual([]);
+    expect(ok.stats.classicOnlyNotes).toBeGreaterThan(0);
+    const leaked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A fact. Details remain open; see the Naming Bible v3.11.' }] }] })], categories });
+    expect(leaked.errors.length).toBeGreaterThan(0);
   });
 });

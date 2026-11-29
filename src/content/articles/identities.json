@@ -127,7 +127,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "[[kalaia|Wildfolks]], [[arohani|Islandfolks]], Forestmen, and Spiritkind are treated as human-facing exonyms or broad outsider classifications. Provisional endonyms: Kalaia, Arohani, [[xoyari|Xoyari]], [[porceelie|Porceelies]]. [[wights|Wight]] is an established condition that can affect any people; whether it is also used as a population label or outsider classification is open."
+          "text": "[[kalaia|Wildfolks]], [[arohani|Islandfolks]], Forestmen, and Spiritkind are treated as human-facing exonyms or broad outsider classifications. Provisional endonyms: Kalaia, Arohani, [[xoyari|Xoyari]], [[porceelie|Porceelies]]. [[wights|Wight]] is an established condition that can affect any people{{classic|; whether it is also used as a population label or outsider classification is open}}."
         }
       ]
     }
@@ -144,5 +144,9 @@
     "peoples-of-mystheia"
   ],
   "relationships": [],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "mist",
+    "placeholderArt": "mist"
+  }
 }

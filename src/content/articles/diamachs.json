@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Artificial, humanoid, semi-automaton beings (name from *diamond* + *machines*), conceptually akin to sophisticated synthetic beings. Master builders and Artificers, especially in mountains; associated with the South. They are persons, not mindless constructs. Do not rely heavily on [[ambrosia|Ambrosia]], though that does not mean they cannot use it. Their origin history is recorded below; reproduction and material composition remain open."
+          "text": "Artificial, humanoid, semi-automaton beings (name from *diamond* + *machines*), conceptually akin to sophisticated synthetic beings. Master builders and Artificers, especially in mountains; associated with the South. They are persons, not mindless constructs. Do not rely heavily on [[ambrosia|Ambrosia]], though that does not mean they cannot use it. Their origin history is recorded below{{classic|; reproduction and material composition remain open}}."
         }
       ]
     },
@@ -111,5 +111,9 @@
       "target": "diamach-republic"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "south",
+    "placeholderArt": "sun"
+  }
 }

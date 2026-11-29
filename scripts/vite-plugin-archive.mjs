@@ -27,11 +27,13 @@ export function archiveContentPlugin({ isDev }) {
     },
     load(id) {
       if (id !== RESOLVED_ID) return null;
-      const built = buildPayload(loadContent(root), { includeReview, includeDrafts });
+      // Public builds are V2-only, so Classic-only text is stripped from the data rather than merely hidden.
+      const built = buildPayload(loadContent(root), { includeReview, includeDrafts, stripClassic: !includeReview });
       const payload = {
         articles: built.articles,
         categories: built.categories,
         map: built.map,
+        site: built.site,
         build: {
           mode: includeDrafts ? 'drafts' : includeReview ? 'preview' : 'public',
           withheld: built.withheld,

@@ -41,12 +41,12 @@
             [
               "Aurora Mountain of the South",
               "Rocky peak",
-              "Highest point in [[mystheia|Mystheia]] from sea level. Geological or Ambrosial mechanism unspecified."
+              "Highest point in [[mystheia|Mystheia]] from sea level.{{classic| Geological or Ambrosial mechanism unspecified.}}"
             ],
             [
               "Clear Lake of the West",
               "Deep lake",
-              "Borders desert, rainforest, and steppe. Linked to [[kalaia|Wildfolk]] biome adaptation; mechanism open."
+              "Borders desert, rainforest, and steppe. Linked to [[kalaia|Wildfolk]] biome adaptation{{classic|; mechanism open}}."
             ],
             [
               "Abyssal Chasm of the North",
@@ -111,5 +111,9 @@
     "diamach-republic"
   ],
   "relationships": [],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "ambrosia",
+    "placeholderArt": "orbs"
+  }
 }

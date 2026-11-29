@@ -8,6 +8,9 @@ import path from 'node:path';
 export const PUBLICATION_STATUSES = ['draft', 'review', 'published', 'archived'];
 export const CANON_STATUSES = ['established', 'provisional', 'rumored', 'unconfirmed', 'deprecated'];
 export const SPOILER_LEVELS = ['none', 'minor', 'major'];
+export const AUDIENCES = ['all', 'classic'];
+export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist', 'ambrosia', 'nectar', 'ichor', 'nether'];
+export const PLACEHOLDER_ARTS = ['sun', 'dunes', 'tree', 'peaks', 'crossroads', 'mist', 'orbs', 'rift', 'none'];
 export const RELATIONSHIP_TYPES = [
   'related_to', 'located_in', 'inhabited_by', 'member_of', 'founded_by', 'practices',
   'uses', 'part_of', 'opposes', 'appears_in', 'occurred_at', 'caused_by',
@@ -43,6 +46,7 @@ export const AUTHOR_NOTE_PATTERNS = [
 export const ADVISORY_PATTERNS = [
   [/\b(?:cultural inspiration|inspired by|is inspired)\b/i, 'real-world inspiration note'],
   [/\bProtoss\b/, 'pop-culture reference'],
+  [/\b(?:the )?size of (?:Great Britain|Britain|England|Scotland|Wales|Ireland|Japan|Texas|Australia)\b/i, 'real-world size comparison'],
 ];
 
 /** Walk every piece of reader-visible text in an article: [location, text]. */
@@ -50,6 +54,8 @@ export function* articleTexts(article) {
   yield ['title', article.title];
   yield ['summary', article.summary ?? ''];
   for (const row of article.infobox ?? []) yield [`infobox:${row.label}`, `${row.label} ${row.value}`];
+  for (const f of article.facets ?? []) yield [`facet:${f.id}`, [f.label, f.value, ...(f.items ?? []), f.detail].filter(Boolean).join(' ')];
+  if (article.presentation?.tagline) yield ['presentation:tagline', article.presentation.tagline];
   for (const section of article.sections ?? []) {
     yield [`section:${section.id}:heading`, section.heading];
     for (const [i, block] of (section.blocks ?? []).entries()) {
@@ -99,7 +105,9 @@ export function loadContent(root) {
   const categories = readJson(path.join(contentDir, 'categories.json'));
   const mapFile = path.join(contentDir, 'map', 'schematic.json');
   const map = fs.existsSync(mapFile) ? readJson(mapFile) : null;
-  return { articles, categories, map };
+  const siteFile = path.join(contentDir, 'site.json');
+  const site = fs.existsSync(siteFile) ? readJson(siteFile) : {};
+  return { articles, categories, map, site };
 }
 
 /**
@@ -120,6 +128,28 @@ export function filterPublic(articles, { includeReview = false, includeDrafts = 
   });
 }
 
+export const CLASSIC_RE = /\{\{classic\|[\s\S]*?\}\}/g;
+
+/**
+ * Remove Classic-only content from an article for a public build: {{classic|…}} spans are deleted and sections/blocks
+ * marked audience "classic" are dropped, so that text is genuinely absent from the shipped bundle (not merely hidden).
+ */
+export function stripClassicContent(article) {
+  const tidy = (v) => (typeof v === 'string' ? v.replace(CLASSIC_RE, '').replace(/ {2,}/g, ' ').trim() : v);
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return tidy(v);
+  };
+  const out = walk(article);
+  out.sections = (out.sections ?? [])
+    .filter((s) => s.audience !== 'classic')
+    .map((s) => ({ ...s, blocks: (s.blocks ?? []).filter((b) => b.audience !== 'classic') }));
+  // An infobox row whose whole value was Classic-only has nothing left to show.
+  out.infobox = (out.infobox ?? []).filter((r) => String(r.value ?? '').trim() !== '');
+  return out;
+}
+
 /**
  * Strip references that point at non-shipped articles, so the shipped dataset is self-consistent
  * and never leaks the existence of private entries through ids.
@@ -137,6 +167,7 @@ export function sanitizeShipped(shipped) {
     copy.relationships = (copy.relationships ?? []).filter((r) => ids.has(r.target));
     const mapText = (s) => fixText(s);
     copy.infobox = (copy.infobox ?? []).map((r) => ({ ...r, value: mapText(r.value) }));
+    if (copy.facets) copy.facets = copy.facets.map((f) => ({ ...f, ...(f.detail ? { detail: mapText(f.detail) } : {}), ...(f.value ? { value: mapText(f.value) } : {}) }));
     for (const section of copy.sections ?? []) {
       for (const b of section.blocks ?? []) {
         for (const key of ['text', 'title', 'note']) if (key in b) b[key] = mapText(b[key]);
@@ -157,19 +188,22 @@ export function filterMap(map, shippedIds) {
 }
 
 /** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
-export function buildPayload({ articles, categories, map }, options = {}) {
-  const shipped = sanitizeShipped(filterPublic(articles, options));
+export function buildPayload({ articles, categories, map, site = {} }, options = {}) {
+  let shipped = sanitizeShipped(filterPublic(articles, options));
+  // Public builds are V2-only: Classic-only text is removed from the data itself.
+  if (options.stripClassic) shipped = shipped.map(stripClassicContent);
   const ids = new Set(shipped.map((a) => a.id));
   return {
     articles: shipped,
     categories: categories.categories,
     map: filterMap(map, ids),
+    site: { ...(site.landingHero ? { landingHero: site.landingHero } : {}) },
     withheld: articles.length - shipped.length,
   };
 }
 
 /** Validate content. Returns { errors: string[], warnings: string[], stats }. */
-export function validateContent({ articles, categories, map }) {
+export function validateContent({ articles, categories, map, site = {} }, { publicDir } = {}) {
   const errors = [];
   const warnings = [];
   const err = (id, msg) => errors.push(`${id}: ${msg}`);
@@ -177,6 +211,7 @@ export function validateContent({ articles, categories, map }) {
 
   const byId = new Map();
   const slugs = new Map();
+  let classicOnlyNotes = 0;
   const categoryIds = new Set(categories.categories.map((c) => c.id));
   const subcategoryKeys = new Set(
     categories.categories.flatMap((c) => (c.subcategories ?? []).map((s) => `${c.id}/${s.id}`)),
@@ -209,8 +244,10 @@ export function validateContent({ articles, categories, map }) {
       sectionIds.add(s.id);
       if (s.canonStatus && !CANON_STATUSES.includes(s.canonStatus)) err(id, `section "${s.id}": invalid canonStatus`);
       if (s.spoilerLevel && !SPOILER_LEVELS.includes(s.spoilerLevel)) err(id, `section "${s.id}": invalid spoilerLevel`);
+      if (s.audience && !AUDIENCES.includes(s.audience)) err(id, `section "${s.id}": invalid audience "${s.audience}"`);
       for (const [i, b] of (s.blocks ?? []).entries()) {
         if (!BLOCK_TYPES.includes(b.type)) err(id, `section "${s.id}" block ${i}: unknown block type "${b.type}"`);
+        if (b.audience && !AUDIENCES.includes(b.audience)) err(id, `section "${s.id}" block ${i}: invalid audience "${b.audience}"`);
         if (b.type === 'image' && !b.alt) err(id, `section "${s.id}" block ${i}: image needs alt text`);
         if (b.type === 'table' && b.rows?.some((r) => r.length !== b.head.length)) err(id, `section "${s.id}" block ${i}: table row length mismatch`);
       }
@@ -219,13 +256,53 @@ export function validateContent({ articles, categories, map }) {
       if (!row.label || !row.value) err(id, 'infobox rows need a label and a value (omit the row rather than leaving it empty)');
       else if (/^(tbd|todo|n\/a|none|\?+|lorem.*)$/i.test(String(row.value).trim())) err(id, `infobox "${row.label}" contains a placeholder value`);
     }
+    const facetIds = new Set();
+    for (const f of a.facets ?? []) {
+      if (!f.id || !f.label) err(id, 'facet needs an id and a label');
+      else if (facetIds.has(f.id)) err(id, `duplicate facet id "${f.id}"`);
+      facetIds.add(f.id);
+      if (!f.value && !(f.items && f.items.length)) err(id, `facet "${f.id}" needs a value or items (omit the facet rather than leaving it empty)`);
+      if (f.canonStatus && !CANON_STATUSES.includes(f.canonStatus)) err(id, `facet "${f.id}": invalid canonStatus`);
+    }
+    if (a.presentation) {
+      const p = a.presentation;
+      if (p.tone && !TONES.includes(p.tone)) err(id, `presentation.tone "${p.tone}" is not one of ${TONES.join(', ')}`);
+      if (p.placeholderArt && !PLACEHOLDER_ARTS.includes(p.placeholderArt)) err(id, `presentation.placeholderArt "${p.placeholderArt}" is not recognised`);
+      if (p.hero && (!p.hero.src || !p.hero.alt)) err(id, 'presentation.hero needs both src and alt text');
+      const checkFile = (src, what) => {
+        // Local images must exist under public/ so a typo cannot ship a broken picture.
+        if (publicDir && typeof src === 'string' && src.startsWith('/') && !fs.existsSync(path.join(publicDir, src))) err(id, `${what}: file "${src}" not found in public/`);
+      };
+      if (p.hero) { checkFile(p.hero.src, 'presentation.hero'); if (p.hero.mobileSrc) checkFile(p.hero.mobileSrc, 'presentation.hero.mobileSrc'); }
+      if (p.portrait) {
+        if (!p.portrait.src || !p.portrait.alt) err(id, 'presentation.portrait needs both src and alt text');
+        else checkFile(p.portrait.src, 'presentation.portrait');
+      }
+      if (p.gallery !== undefined) {
+        if (!Array.isArray(p.gallery)) err(id, 'presentation.gallery must be a list');
+        else {
+          if (p.gallery.length > 6) err(id, 'presentation.gallery has more than 6 images');
+          for (const [i, g] of p.gallery.entries()) {
+            if (!g.src || !g.alt) err(id, `presentation.gallery[${i}] needs both src and alt text`);
+            else checkFile(g.src, `presentation.gallery[${i}]`);
+          }
+        }
+      }
+    }
+    for (const [loc, text] of articleTexts(a)) {
+      const opens = (text.match(/\{\{classic\|/g) ?? []).length;
+      const closes = (text.match(/\}\}/g) ?? []).length;
+      if (opens !== closes) err(id, `unbalanced {{classic|…}} span at ${loc}`);
+    }
     for (const rel of a.relationships ?? []) {
       if (!RELATIONSHIP_TYPES.includes(rel.type)) err(id, `invalid relationship type "${rel.type}"`);
     }
 
     // Advisory lint: always a warning.
     const advisorySeen = new Set();
-    for (const [loc, text] of articleTexts(a)) {
+    for (const [loc, rawText] of articleTexts(a)) {
+      // Material already marked Classic-only is a conscious choice, so it is not flagged.
+      const text = rawText.replace(/\{\{classic\|[\s\S]*?\}\}/g, '');
       for (const [re, label] of ADVISORY_PATTERNS) {
         if (re.test(text) && !advisorySeen.has(label)) { advisorySeen.add(label); warn(id, `advisory (${label}) at ${loc}`); }
       }
@@ -234,12 +311,15 @@ export function validateContent({ articles, categories, map }) {
     // Author-note lint: error when publishing, warning while in review.
     const lintSeverity = a.publicationStatus === 'published' ? err : warn;
     const seen = new Set();
-    for (const [loc, text] of articleTexts(a)) {
+    for (const [loc, rawText] of articleTexts(a)) {
+      // Classic-only text is stripped from public builds, so it cannot leak author notes to readers.
+      const text = rawText.replace(CLASSIC_RE, '');
       for (const [re, label] of AUTHOR_NOTE_PATTERNS) {
         if (re.test(text) && !seen.has(`${label}`)) {
           seen.add(label);
           lintSeverity(id, `author-side wording at ${loc}: ${label}`);
         }
+        if (re.test(rawText) && !re.test(text)) classicOnlyNotes++;
       }
     }
   }
@@ -273,14 +353,40 @@ export function validateContent({ articles, categories, map }) {
     }
   }
 
+  // Site settings: the landing header image.
+  if (site.landingHero) {
+    const h = site.landingHero;
+    if (!h.src || !h.alt) err('site.json', 'landingHero needs both src and alt text');
+    for (const [k, v] of [['src', h.src], ['mobileSrc', h.mobileSrc]]) {
+      if (publicDir && typeof v === 'string' && v.startsWith('/') && !fs.existsSync(path.join(publicDir, v))) err('site.json', `landingHero.${k}: file "${v}" not found in public/`);
+    }
+  }
+
   // Map data.
   if (map) {
     for (const r of map.regions ?? []) {
       if (r.articleId && !byId.has(r.articleId)) err(`map:${r.id}`, `links to missing article "${r.articleId}"`);
+      const sh = r.shape;
+      const finite = (...n) => n.every((x) => Number.isFinite(x));
+      if (!sh || !['polygon', 'circle', 'path'].includes(sh.type)) err(`map:${r.id}`, 'shape must be a polygon, a path or a circle');
+      else if (sh.type === 'path' && !/^\s*M/.test(sh.d ?? '')) err(`map:${r.id}`, 'path shape needs an SVG path "d" starting with M');
+      else if (sh.type === 'circle' && !finite(sh.cx, sh.cy, sh.r)) err(`map:${r.id}`, 'circle needs numeric cx, cy and r');
+      else if (sh.type === 'polygon' && !/^\s*-?[\d.]+[, ]-?[\d.]+([ ,]+-?[\d.]+[, ]-?[\d.]+){2,}\s*$/.test(sh.points ?? '')) err(`map:${r.id}`, 'polygon needs at least three "x,y" points');
+      const nm = r.name;
+      if (!nm || !Array.isArray(nm.lines) || nm.lines.length === 0 || !finite(nm.x, nm.y) || !Array.isArray(nm.pin) || !finite(...nm.pin) || !['start', 'middle', 'end'].includes(nm.anchor)) {
+        err(`map:${r.id}`, 'name needs lines, x, y, anchor (start|middle|end) and a numeric pin [x, y]');
+      }
+      if (!r.blurb) err(`map:${r.id}`, 'blurb is required');
+    }
+    if (!map.land || !/^M/.test(map.land)) err('map', 'land must be an SVG path starting with M');
+    if (!Array.isArray(map.viewBox) || map.viewBox.length !== 4 || !map.viewBox.every(Number.isFinite)) err('map', 'viewBox must be four numbers');
+    if (map.artwork) {
+      if (!map.artwork.alt) err('map', 'artwork needs alt text');
+      if (publicDir && map.artwork.src && !fs.existsSync(path.join(publicDir, map.artwork.src))) err('map', `artwork file not found in public/: ${map.artwork.src}`);
     }
   }
 
-  const stats = { total: byId.size };
+  const stats = { total: byId.size, classicOnlyNotes };
   for (const s of PUBLICATION_STATUSES) stats[s] = [...byId.values()].filter((a) => a.publicationStatus === s).length;
   return { errors, warnings, stats };
 }

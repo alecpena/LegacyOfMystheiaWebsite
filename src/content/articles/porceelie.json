@@ -70,7 +70,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The porcelain-like vessel is the Porceelie physical body. At least once in their lives, a Porceelie may break that physical form and release their true **Nectarial form**, understood as a form composed of pure [[nectar|Nectar]], in which they are at their most powerful. The release steadily uses up their Nectar until they slowly dissipate. Whether a release can ever be survived, stopped, or reversed is still being explored. Consequences worth developing: the release makes a Porceelie the most concentrated Nectar in the world, which bears on [[voracins|Voracins]] as their natural predators, and a power that costs one's life helps explain a historically pacifist culture. The vessel is what allows a Porceelie to use [[ichor|Ichor]]. Porceelies are contained in their vessels, but originally their Nectarial forms could survive without vessels; when and why that changed is open."
+          "text": "The porcelain-like vessel is the Porceelie physical body. At least once in their lives, a Porceelie may break that physical form and release their true **Nectarial form**, understood as a form composed of pure [[nectar|Nectar]], in which they are at their most powerful. The release steadily uses up their Nectar until they slowly dissipate. Whether a release can ever be survived, stopped, or reversed is still being explored. Consequences worth developing: the release makes a Porceelie the most concentrated Nectar in the world, which bears on [[voracins|Voracins]] as their natural predators, and a power that costs one's life helps explain a historically pacifist culture. The vessel is what allows a Porceelie to use [[ichor|Ichor]]. Porceelies are contained in their vessels, but originally their Nectarial forms could survive without vessels{{classic|; when and why that changed is open}}."
         }
       ]
     },
@@ -81,7 +81,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Porceelie are the Scottish, Irish, and Welsh of [[mystheia|Mystheia]]. In the Forbidden North their language had three homeland branches, agreed labels **Isle** (Irish-inspired), **Glen** (Scottish-inspired), and **Vale** (Welsh-inspired), whose names differ mainly in spelling and softened sounds. After displacement into the East, all three converged into one shared Adapted form, so only Ancestral names still reveal which homeland a family came from."
+          "text": "{{classic|The Porceelie are the Scottish, Irish, and Welsh of [[mystheia|Mystheia]].}} In the Forbidden North their language had three homeland branches, agreed labels **Isle**{{classic| (Irish-inspired)}}, **Glen**{{classic| (Scottish-inspired)}}, and **Vale**{{classic| (Welsh-inspired)}}, whose names differ mainly in spelling and softened sounds. After displacement into the East, all three converged into one shared Adapted form, so only Ancestral names still reveal which homeland a family came from."
         }
       ]
     },
@@ -92,7 +92,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Historically pacifist; some have learned to fight, but the culture is not uniformly militarized. Hunted by Voracins (natural predators) and by humans. Accepted in Xoyaria for their non-destructive way of life; free to travel but live mainly in their own communities. They hold an **honorary seat on the Xoyari council**; selection method is open. Protection and coexistence, not absorption."
+          "text": "Historically pacifist; some have learned to fight, but the culture is not uniformly militarized. Hunted by Voracins (natural predators) and by humans. Accepted in Xoyaria for their non-destructive way of life; free to travel but live mainly in their own communities. They hold an **honorary seat on the Xoyari council**{{classic|; selection method is open}}. Protection and coexistence, not absorption."
         }
       ]
     }
@@ -114,5 +114,9 @@
       "target": "forbidden-lands"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "east",
+    "placeholderArt": "tree"
+  }
 }

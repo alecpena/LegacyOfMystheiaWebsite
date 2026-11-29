@@ -116,5 +116,9 @@
       "target": "nectarial-arts"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "nectar",
+    "placeholderArt": "orbs"
+  }
 }

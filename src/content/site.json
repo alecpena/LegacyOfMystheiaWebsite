@@ -1,0 +1,3 @@
+{
+  "_comment": "Site-wide settings for V2. landingHero is the full-screen image on the V2 home page: {\"src\": \"/art/site/landing.webp\", \"alt\": \"...\", \"mobileSrc\": \"/art/site/landing-m.webp\"}. Sizes: see docs/IMAGE-SPECS.md."
+}

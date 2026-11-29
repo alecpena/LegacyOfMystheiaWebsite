@@ -39,7 +39,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Home to roughly seven Sovereign States bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. Final state names remain open; working tradition labels are recorded below."
+          "text": "Home to roughly seven Sovereign States bound by a mutual-defense alliance against Northern threats. Developed infrastructure, formal education, medicine, trade, and professional militaries. Rivalries among states persist; arrogance and expansionism are real flaws. {{classic|Final state names remain open; working tradition labels are recorded below.}}"
         }
       ]
     },
@@ -50,18 +50,18 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Each state has a distinct Human culture inspired by a real medieval kingdom, plus a Mystheian layer. Working labels:"
+          "text": "Each state has a distinct Human culture{{classic| inspired by a real medieval kingdom,}} plus a Mystheian layer. Working labels:"
         },
         {
           "type": "list",
           "items": [
-            "**Bellacorte** (Venice & Genoa): coastal, the strongest navy, built on foreign trade.",
-            "**Castilia** (Castile): purist, near-isolationist, long dynastic lineages, hostile to other races.",
-            "**Valois** (Capetian France): ruled by the Holy Church; [[ambrosial-arts|Ambrosial Arts]] heavily restricted and policed by the Holy Army.",
-            "**Albion** (England): border state, most open to outsiders and other races; royal head of state with a council of ministers; adventurers and traders; open to Ambrosial Arts, some familiarity with [[nectarial-arts|Nectarial Arts]].",
-            "**Eisenmark** (German lands of the Holy Roman Empire): arcane centre of innovation and learning, near-dependent on Ambrosial Arts.",
-            "**Medovia** (Kievan Rus' & Poland; from Slavic *med*, “honey”): neutral breadbasket supplying other states; its Nectarial reputation may come from [[gnostics|Gnostic]] communities sheltering in its countryside.",
-            "**The Diamach Republic.** Described in [[diamach-republic|its own article]]."
+            "**Bellacorte**{{classic| (Venice & Genoa)}}: coastal, the strongest navy, built on foreign trade.",
+            "**Castilia**{{classic| (Castile)}}: purist, near-isolationist, long dynastic lineages, hostile to other races.",
+            "**Valois**{{classic| (Capetian France)}}: ruled by the Holy Church; [[ambrosial-arts|Ambrosial Arts]] heavily restricted and policed by the Holy Army.",
+            "**Albion**{{classic| (England)}}: border state, most open to outsiders and other races; royal head of state with a council of ministers; adventurers and traders; open to Ambrosial Arts, some familiarity with [[nectarial-arts|Nectarial Arts]].",
+            "**Eisenmark**{{classic| (German lands of the Holy Roman Empire)}}: arcane centre of innovation and learning, near-dependent on Ambrosial Arts.",
+            "**Medovia**{{classic| (Kievan Rus' & Poland; from Slavic *med*, “honey”)}}: neutral breadbasket supplying other states; its Nectarial reputation may come from [[gnostics|Gnostic]] communities sheltering in its countryside.",
+            "**The Diamach Republic.** {{classic|Described in [[diamach-republic|its own article]].}}"
           ]
         }
       ]
@@ -80,5 +80,9 @@
       "target": "flourishing-south"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "south",
+    "placeholderArt": "sun"
+  }
 }

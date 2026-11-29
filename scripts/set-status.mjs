@@ -38,7 +38,7 @@ for (const a of selected) {
   fs.writeFileSync(file, JSON.stringify(raw, null, 2) + '\n');
 }
 console.log(`Set ${selected.length} article(s) to "${status}".`);
-const { errors } = validateContent(loadContent(root));
+const { errors } = validateContent(loadContent(root), { publicDir: path.join(root, 'public') });
 if (errors.length) {
   console.error(`\nValidation now reports ${errors.length} error(s):`);
   for (const e of errors.slice(0, 40)) console.error(`  ✗ ${e}`);

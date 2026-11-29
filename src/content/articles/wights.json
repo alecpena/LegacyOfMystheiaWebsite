@@ -55,5 +55,9 @@
       "target": "requiemzirkel"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "north",
+    "placeholderArt": "peaks"
+  }
 }

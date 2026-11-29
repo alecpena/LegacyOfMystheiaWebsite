@@ -13,6 +13,8 @@ const articles: Article[] = [
     sections: [{ id: 'o', heading: 'Overview', blocks: [{ type: 'paragraph', text: 'Proud hunting and warrior traditions.' }] }] }),
   make({ id: 'diamach-republic', title: 'The Diamach Republic', aliases: ['Hajnalvár'], category: 'world', type: 'State',
     summary: 'A republic around Aurora Mountain.' }),
+  make({ id: 'sovereign-states', title: 'The Sovereign States', category: 'world', summary: 'Seven states.',
+    sections: [{ id: 'o', heading: 'States', blocks: [{ type: 'paragraph', text: 'Bellacorte{{classic| (Venice & Genoa)}} is coastal.' }] }] }),
   make({ id: 'ambrosia', title: 'Ambrosia', aliases: ['Veyra'], category: 'arts', type: 'Substance',
     summary: 'A primordial essence.',
     sections: [{ id: 'o', heading: 'Overview', blocks: [{ type: 'paragraph', text: 'Wildfolks collect Ambrosia near Clear Lake.' }] }] }),
@@ -48,5 +50,13 @@ describe('search', () => {
   it('returns an excerpt around the match and nothing for empty queries', () => {
     expect(search(index, 'clear lake')[0].excerpt).toMatch(/Clear Lake/);
     expect(search(index, '   ')).toEqual([]);
+  });
+
+  it('the public (V2) index neither matches nor excerpts Classic-only text', () => {
+    const classic = buildIndex(articles, (id) => id, 'classic');
+    const pub = buildIndex(articles, (id) => id, 'public');
+    expect(search(classic, 'venice')[0]?.article.id).toBe('sovereign-states');
+    expect(search(pub, 'venice')).toEqual([]);
+    expect(search(pub, 'bellacorte')[0].excerpt).not.toMatch(/Venice/);
   });
 });
