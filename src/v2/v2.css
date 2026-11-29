@@ -485,3 +485,24 @@ body.v2-body { background: #10160f; }
   .v2-slot.r45 { aspect-ratio: auto; min-height: 220px; }
   .v2-lb-prev { left: 4px; } .v2-lb-next { right: 4px; } .v2-lb-close { top: -50px; right: 4px; }
 }
+
+/* Region pages use the same three columns, with every section inside the centre column */
+.v2-p3-region { max-width: 1600px; }
+.v2-pmain.wide { max-width: none; }
+.v2-pmain .v2-wrap { padding: 0; margin: 0; max-width: none; }
+.v2-pmain .v2-section { padding: 56px 0 0; }
+.v2-pmain .v2-section:first-child { padding-top: 0; }
+.v2-pmain .v2-one { max-width: none; }
+.v2-railmap .v2-mini { margin: 0; }
+.v2-railmap .v2-mini-foot { padding: 10px 12px; font-size: 11.5px; }
+.v2-narrow-only { display: block; }
+@media (min-width: 1501px) {
+  .v2-narrow-only { display: none; }
+  .v2-pmain .v2-pgrid { grid-template-columns: minmax(0, 1fr); }
+  .v2-pmain .v2-states, .v2-pmain .v2-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v2-pmain .v2-pw { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* The prose heading/paragraph rules must not enlarge the tendencies panel */
+.v2-prose .v2-tend h3 { font: 700 11px/1.4 var(--font-body); letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold); margin: 0 0 8px; }
+.v2-prose .v2-tend p { font-size: 12.5px; color: #a9ad9d; max-width: none; margin: 0; }

@@ -3,14 +3,19 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X } from 'lucide-react';
 import { SearchBox } from '../components/search/SearchBox';
 import { UIContext, type UIContextValue } from '../data/audience';
-import { archive, articles, buildInfo } from '../data/archive';
-import { v2PathFor } from './config';
+import { articlePath } from '../app/paths';
+import { archive, articles, buildInfo, v1Enabled } from '../data/archive';
+import { hasV2Page, v2PathFor } from './config';
 import './v2.css';
 
-/** In V2, articles that have a V2 page link there; everything else still opens the Classic (V1) article. */
-const v2UI: UIContextValue = {
+/**
+ * In V2, articles that have a V2 page link there. Everything else opens the Classic (V1) article in dev and preview
+ * builds, and has no link at all in a public build (V1 is the author-facing compendium and is not shipped).
+ */
+export const v2UI: UIContextValue = {
   audience: 'public',
-  hrefFor: (a) => v2PathFor(a),
+  v1: v1Enabled,
+  hrefFor: (a) => (hasV2Page(a.id) ? v2PathFor(a) : v1Enabled ? articlePath(a.slug) : null),
 };
 
 /**
@@ -72,8 +77,8 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
             <Link to="/v2/peoples">Peoples</Link>
             <Link to="/v2/factions">Factions</Link>
             <Link to="/v2#powers">Powers</Link>
-            {archive.map && <Link to="/map">Map</Link>}
-            <Link to="/archive">Browse</Link>
+            {v1Enabled && archive.map && <Link to="/map">Map</Link>}
+            {v1Enabled && <Link to="/archive">Browse</Link>}
           </nav>
           <div className="v2-nav-right">
             <SearchBox />
@@ -85,7 +90,7 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
         <main id="v2-main" tabIndex={-1}>{children}</main>
         <footer className="v2-footer">
           <span>LEGACY OF MYSTHEIA · THE WORLD ARCHIVE</span>
-          <span><Link to="/">Classic archive</Link> · V2 · Content last built {buildInfo.generatedAt}</span>
+          <span>{v1Enabled && <><Link to="/">Classic archive</Link> · V2 · </>}Content last built {buildInfo.generatedAt}</span>
         </footer>
       </div>
     </UIContext.Provider>

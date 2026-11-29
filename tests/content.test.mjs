@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { filterPublic, sanitizeShipped, validateContent } from '../scripts/lib/content.mjs';
+import { filterPublic, sanitizeShipped, stripClassicContent, validateContent } from '../scripts/lib/content.mjs';
 import { cleanAuthorNotes, createLinker, splitOnBold } from '../scripts/lib/convert.mjs';
 
 const art = (over) => ({
@@ -130,5 +130,37 @@ describe('importer helpers', () => {
     expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, dir)).toMatch(/file "\/art\/missing.webp" not found in public/);
     expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, undefined)).toBe(''); // no public dir given: no file check
     expect(run({ hero: { src: '/art/p.webp', alt: 'x', mobileSrc: '/art/nope.webp' } }, dir)).toMatch(/mobileSrc: file/);
+  });
+
+  it('strips Classic-only spans, blocks and sections for public builds, and tidies the spacing', () => {
+    const a = art({
+      summary: 'A state{{classic|, inspired by a real kingdom}}.',
+      infobox: [{ label: 'Name', value: 'Bellacorte{{classic| (Venice & Genoa)}}' }],
+      sections: [
+        { id: 'o', heading: 'O', blocks: [
+          { type: 'paragraph', text: 'Open facts. {{classic|Final names remain open.}} More facts.' },
+          { type: 'paragraph', text: 'Author-only block.', audience: 'classic' },
+          { type: 'list', items: ['**A**{{classic| (Venice)}}: first', 'B'] },
+        ] },
+        { id: 'c', heading: 'Notes', audience: 'classic', blocks: [{ type: 'paragraph', text: 'Whole section is Classic-only.' }] },
+      ],
+    });
+    const out = stripClassicContent(a);
+    expect(out.summary).toBe('A state.');
+    expect(out.infobox[0].value).toBe('Bellacorte');
+    expect(out.sections.map((s) => s.id)).toEqual(['o']);
+    expect(out.sections[0].blocks).toHaveLength(2);
+    expect(out.sections[0].blocks[0].text).toBe('Open facts. More facts.');
+    expect(out.sections[0].blocks[1].items).toEqual(['**A**: first', 'B']);
+    expect(JSON.stringify(out)).not.toMatch(/Venice|inspired|remain open|Classic-only/);
+    expect(JSON.stringify(a)).toMatch(/Venice/); // the source article is untouched
+  });
+  it('lets a published article keep Classic-only author notes (they never ship publicly), and counts them', () => {
+    const sections = [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A fact.{{classic| Details remain open; see the Naming Bible v3.11.}}' }] }];
+    const ok = validateContent({ articles: [art({ sections })], categories });
+    expect(ok.errors).toEqual([]);
+    expect(ok.stats.classicOnlyNotes).toBeGreaterThan(0);
+    const leaked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A fact. Details remain open; see the Naming Bible v3.11.' }] }] })], categories });
+    expect(leaked.errors.length).toBeGreaterThan(0);
   });
 });

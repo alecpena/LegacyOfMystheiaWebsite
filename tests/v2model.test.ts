@@ -15,7 +15,7 @@ const states = make({ id: 'sovereign-states', title: 'The Sovereign States', sub
   sections: [{ id: 's', heading: 'The seven states', blocks: [{ type: 'list', items: [
     '**Bellacorte**{{classic| (Venice & Genoa)}}: coastal, the strongest navy.',
     '**Medovia**{{classic| (Kievan Rus\' & Poland; from Slavic *med*, “honey”)}}: neutral breadbasket.',
-    '**The Diamach Republic.** Described in [[diamach-republic|its own article]].',
+    '**The Diamach Republic.** {{classic|Described in [[diamach-republic|its own article]].}}',
   ] }] }] });
 const sovereigns = make({ id: 'sovereigns', title: 'Sovereigns', category: 'factions', subcategory: 'identities', type: 'Regional identity' });
 const conc = make({ id: 'ambrosial-concentrations', title: 'Sources and Concentrations of Ambrosia', category: 'arts', subcategory: 'ambrosial',
@@ -51,8 +51,10 @@ describe('V2 region model', () => {
     const pub = stateTiles(states, 'public');
     expect(pub[0]).toEqual({ name: 'Bellacorte', text: 'coastal, the strongest navy.' });
     expect(pub[1].text).toBe('neutral breadbasket.');
+    expect(pub).toHaveLength(2); // the Diamach Republic tile has no public text, so it is omitted
     expect(JSON.stringify(pub)).not.toMatch(/Venice|Kievan|Slavic/);
     expect(stateTiles(states, 'classic')[0].text).toMatch(/Venice & Genoa/);
+    expect(stateTiles(states, 'classic')).toHaveLength(3);
   });
 
   it('does not repeat the summary in the overview', () => {

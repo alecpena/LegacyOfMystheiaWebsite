@@ -6,7 +6,7 @@ import { EntryCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
 import { CanonBadge, canonHelp } from '../components/common/CanonBadge';
-import { articleById } from '../data/archive';
+import { articleById, v1Enabled } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
 import { usePageTitle } from '../app/usePageTitle';
@@ -62,13 +62,13 @@ export function V2ProfilePage({ kind }: { kind: keyof typeof KIND }) {
         article={entry}
         eyebrow={eyebrow}
         crumbs={[{ label: cfg.label, to: cfg.index }, { label: entry.title }]}
-        actions={<Link className="v2-btn ghost" to={articlePath(entry.slug)}>Classic layout</Link>}
+        actions={v1Enabled ? <Link className="v2-btn ghost" to={articlePath(entry.slug)}>Classic layout</Link> : undefined}
       />
       <FactStrip rows={entry.infobox.map((r) => ({ label: r.label, value: r.value }))} />
       <SectionTabs items={tabs} className="v2-tabs-narrow" />
 
       <div className={`v2-wrap v2-p3${hasImageRail(entry) ? '' : ' no-rail'}`}>
-        <div className="v2-lrail"><SideToc items={tabs} extra={<Link className="v2-btn ghost v2-classic" to={articlePath(entry.slug)}>Classic layout</Link>} /></div>
+        <div className="v2-lrail"><SideToc items={tabs} extra={v1Enabled ? <Link className="v2-btn ghost v2-classic" to={articlePath(entry.slug)}>Classic layout</Link> : undefined} /></div>
         <div className="v2-pmain">
         {entry.canonStatus !== 'established' && <CanonNote status={entry.canonStatus}>{canonHelp(entry.canonStatus)} Details may change as canon develops.</CanonNote>}
         {entry.stub && <CanonNote status="established">A short entry: the established lore doesn’t yet support more, so this page isn’t padded.</CanonNote>}

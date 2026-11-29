@@ -1,4 +1,9 @@
 import { Link } from 'react-router-dom';
+
+/** A link when the target exists in this build; otherwise the same box without being clickable. */
+export function MaybeLink({ to, className, tone, children }: { to: string | null; className: string; tone?: string; children: React.ReactNode }) {
+  return to ? <Link className={className} to={to} data-tone={tone}>{children}</Link> : <div className={`${className} unlinked`} data-tone={tone}>{children}</div>;
+}
 import { ArrowRight } from 'lucide-react';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
@@ -10,16 +15,17 @@ import type { Article } from '../types/article';
 export function PeopleCard({ article, role }: { article: Article; role?: string }) {
   const { hrefFor } = useUI();
   const { tone } = presentationOf(article);
+  const href = hrefFor(article);
   return (
-    <Link className="v2-pcard" to={hrefFor(article)} data-tone={tone}>
+    <MaybeLink className="v2-pcard" to={href} tone={tone}>
       <span className="v2-pcard-art" aria-hidden="true" style={article.presentation?.portrait ? { backgroundImage: `url(${article.presentation.portrait.src})`, backgroundSize: 'cover', backgroundPosition: 'center top' } : undefined} />
       <span className="v2-pcard-body">
         <span className="v2-kicker">{role ?? article.type}</span>
         <strong>{article.title}</strong>
         <span className="v2-pcard-sum"><InlineText text={article.summary} /></span>
-        <span className="v2-pcard-foot"><CanonBadge status={article.canonStatus} /><span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span></span>
+        <span className="v2-pcard-foot"><CanonBadge status={article.canonStatus} />{href && <span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span>}</span>
       </span>
-    </Link>
+    </MaybeLink>
   );
 }
 
@@ -27,12 +33,13 @@ export function PeopleCard({ article, role }: { article: Article; role?: string 
 export function EntryCard({ article, kicker }: { article: Article; kicker?: string }) {
   const { hrefFor } = useUI();
   const { tone } = presentationOf(article);
+  const href = hrefFor(article);
   return (
-    <Link className="v2-ecard" to={hrefFor(article)} data-tone={tone}>
+    <MaybeLink className="v2-ecard" to={href} tone={tone}>
       <span className="v2-kicker">{kicker ?? article.type}</span>
       <strong>{article.title}</strong>
       <span className="v2-ecard-sum"><InlineText text={article.summary} /></span>
-      <span className="v2-ecard-foot"><CanonBadge status={article.canonStatus} /><span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span></span>
-    </Link>
+      <span className="v2-ecard-foot"><CanonBadge status={article.canonStatus} />{href && <span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span>}</span>
+    </MaybeLink>
   );
 }

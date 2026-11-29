@@ -94,4 +94,25 @@ describe('public (V2) view of the real content', () => {
       }
     }
   });
+
+  // V1 is the private, author-facing compendium. A public build is V2-only and must not contain Classic-only text at all.
+  describe('public build is V2-only', () => {
+    const allPublished = { ...real, articles: real.articles.map((a) => ({ ...a, publicationStatus: 'published' })) };
+    const publicBlob = JSON.stringify(buildPayload(allPublished, { stripClassic: true }));
+    const authorBlob = JSON.stringify(buildPayload(allPublished, { includeReview: true }));
+    const CLASSIC_ONLY = ['Venice', 'Genoa', 'Kievan', 'Hungary', 'Filipino', 'Polynesian', 'Visigothic', 'Dacian', 'Naming Bible', 'remain open', 'is undecided', 'the mechanism is open'];
+
+    it('contains none of the Classic-only text anywhere in the shipped data', () => {
+      for (const t of CLASSIC_ONLY) expect(publicBlob, `"${t}" shipped in a public build`).not.toContain(t);
+      expect(publicBlob).not.toContain('{{classic');
+    });
+    it('still contains it in preview/dev builds, where V1 exists', () => {
+      for (const t of ['Venice', 'Kievan', 'Naming Bible']) expect(authorBlob).toContain(t);
+    });
+    it('keeps every article and all of its public sections', () => {
+      const pub = JSON.parse(publicBlob);
+      expect(pub.articles).toHaveLength(real.articles.length);
+      for (const a of pub.articles) expect(a.sections.length).toBeGreaterThan(0);
+    });
+  });
 });

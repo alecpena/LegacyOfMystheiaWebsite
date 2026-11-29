@@ -55,6 +55,9 @@ export const isRegionId = (id: string): boolean => REGIONS.some((r) => r.id === 
 export const isPeopleId = (id: string): boolean => PEOPLE_IDS.includes(id);
 export const isFactionId = (id: string): boolean => FACTION_IDS.includes(id);
 
+/** True when the entry has its own V2 page. */
+export const hasV2Page = (id: string): boolean => isRegionId(id) || isPeopleId(id) || isFactionId(id);
+
 /** Where an article lives in V2; entries without a V2 page yet fall back to the Classic article. */
 export function v2PathFor(article: { id: string; slug: string }): string {
   if (isRegionId(article.id)) return regionHref(article.slug);

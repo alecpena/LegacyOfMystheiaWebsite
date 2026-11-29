@@ -56,9 +56,11 @@ export function RegionShowcase() {
               <div className="v2-region-more" id={`v2-region-${id}`} hidden={!isOpen}>
                 <p><InlineText text={article.summary} /></p>
                 {peoples && <div className="v2-peoples-line">{peoples}</div>}
-                <Link className="v2-link" to={hrefFor(article)}>
-                  Explore {article.title.replace(/^The /, 'the ')} <ArrowRight size={14} aria-hidden="true" />
-                </Link>
+                {hrefFor(article) && (
+                  <Link className="v2-link" to={hrefFor(article)!}>
+                    Explore {article.title.replace(/^The /, 'the ')} <ArrowRight size={14} aria-hidden="true" />
+                  </Link>
+                )}
               </div>
             </div>
           </article>

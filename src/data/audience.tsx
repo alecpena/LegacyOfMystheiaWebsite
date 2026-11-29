@@ -9,10 +9,13 @@ import type { TextAudience } from './inline';
  */
 export interface UIContextValue {
   audience: TextAudience;
-  hrefFor: (article: Article) => string;
+  /** Where an article lives in this UI, or null when it has no page here (the link is then shown as plain text). */
+  hrefFor: (article: Article) => string | null;
+  /** Whether V1 (Classic) pages exist in this build, so V2 may link to them. */
+  v1: boolean;
 }
 
-export const classicUI: UIContextValue = { audience: 'classic', hrefFor: (a) => articlePath(a.slug) };
+export const classicUI: UIContextValue = { audience: 'classic', hrefFor: (a) => articlePath(a.slug), v1: true };
 
 export const UIContext = createContext<UIContextValue>(classicUI);
 export const useUI = (): UIContextValue => useContext(UIContext);

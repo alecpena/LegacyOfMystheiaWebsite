@@ -59,7 +59,7 @@ function Lightbox({ images, index, onClose, onMove }: { images: ImageRef[]; inde
  * as soon as they exist. Empty slots show a labelled guide with the size and field name in preview builds, and
  * disappear in public builds so readers never see a placeholder.
  */
-export function ImageRail({ article, kind }: { article: Article; kind: 'peoples' | 'factions' }) {
+export function ImageRail({ article, kind }: { article: Article; kind: 'peoples' | 'factions' | 'regions' }) {
   const p = article.presentation;
   const guides = showSlotGuides();
   const gallery = p?.gallery ?? [];

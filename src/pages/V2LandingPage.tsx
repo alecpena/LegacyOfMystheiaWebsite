@@ -7,17 +7,21 @@ import { Reveal } from '../v2/Reveal';
 import { FORCE_CARDS, PEOPLE_CARDS } from '../v2/config';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { InlineText } from '../components/articles/InlineText';
-import { articles, archive } from '../data/archive';
+import { articles, archive, v1Enabled } from '../data/archive';
 import { getArticle } from '../data/articleRepository';
 import { plainText } from '../data/inline';
 import { articlePath } from '../app/paths';
-import { v2PathFor } from '../v2/config';
+import { hasV2Page, v2PathFor } from '../v2/config';
+import { MaybeLink } from '../v2/cards';
 import { usePageTitle } from '../app/usePageTitle';
 
 /**
  * V2 UI landing page (route: /v2). Copy is read from the articles, so the public/private rules still apply.
  * Region cards and their links go to the V2 region pages; other entries open in Classic (V1) until they get V2 pages.
  */
+/** Forces have no V2 page yet: they open in Classic where it exists, and are plain cards in a public build. */
+const forceHref = (a: { id: string; slug: string }): string | null => (hasV2Page(a.id) ? v2PathFor(a) : v1Enabled ? articlePath(a.slug) : null);
+
 export function V2LandingPage() {
   usePageTitle();
   const people = PEOPLE_CARDS.map((c) => ({ ...c, article: getArticle(c.id) })).filter((c) => c.article);
@@ -27,7 +31,7 @@ export function V2LandingPage() {
     <V2Shell>
       <section className="v2-hero" aria-labelledby="v2-title">
         <HeroArt />
-        <Link className="v2-skip-archive" to="/">Skip to the archive <ArrowRight size={13} aria-hidden="true" /></Link>
+        {v1Enabled && <Link className="v2-skip-archive" to="/">Skip to the archive <ArrowRight size={13} aria-hidden="true" /></Link>}
         <div className="v2-hero-copy">
           <div className="v2-eyebrow">An encyclopedia of a world yet to be discovered</div>
           <h1 id="v2-title">LEGACY OF<br />MYSTHEIA</h1>
@@ -98,12 +102,12 @@ export function V2LandingPage() {
                   const kind = article!.infobox.find((r) => r.label === 'Classification');
                   return (
                     <li key={id} data-hue={hue}>
-                      <Link className="v2-force" to={articlePath(article!.slug)}>
+                      <MaybeLink className="v2-force" to={forceHref(article!)}>
                         {domain && <span className="v2-kicker">Domain · {plainText(domain.value, 'public')}</span>}
                         <strong>{article!.title}</strong>
                         {kind && <span className="v2-force-kind">{plainText(kind.value, 'public').replace(/^Fundamental force \((.*)\)$/i, '$1')}</span>}
                         <span className="v2-force-sum"><InlineText text={article!.summary} /></span>
-                      </Link>
+                      </MaybeLink>
                     </li>
                   );
                 })}
@@ -121,9 +125,10 @@ export function V2LandingPage() {
             <div className="v2-cta-row">
               <Link className="v2-btn" to="/v2/regions">Explore the regions <ArrowRight size={16} aria-hidden="true" /></Link>
               <Link className="v2-btn ghost" to="/v2/peoples">Meet the peoples</Link>
-              <Link className="v2-btn ghost" to="/archive">Browse all entries</Link>
-              {archive.map && <Link className="v2-btn ghost" to="/map">Explore the map</Link>}
-              <Link className="v2-btn ghost" to="/">Open the classic archive</Link>
+              <Link className="v2-btn ghost" to="/v2/factions">Factions and organizations</Link>
+              {v1Enabled && <Link className="v2-btn ghost" to="/archive">Browse all entries</Link>}
+              {v1Enabled && archive.map && <Link className="v2-btn ghost" to="/map">Explore the map</Link>}
+              {v1Enabled && <Link className="v2-btn ghost" to="/">Open the classic archive</Link>}
             </div>
           </Reveal>
         </div>

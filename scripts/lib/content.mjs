@@ -125,6 +125,26 @@ export function filterPublic(articles, { includeReview = false, includeDrafts = 
   });
 }
 
+export const CLASSIC_RE = /\{\{classic\|[\s\S]*?\}\}/g;
+
+/**
+ * Remove Classic-only content from an article for a public build: {{classic|…}} spans are deleted and sections/blocks
+ * marked audience "classic" are dropped, so that text is genuinely absent from the shipped bundle (not merely hidden).
+ */
+export function stripClassicContent(article) {
+  const tidy = (v) => (typeof v === 'string' ? v.replace(CLASSIC_RE, '').replace(/ {2,}/g, ' ').trim() : v);
+  const walk = (v) => {
+    if (Array.isArray(v)) return v.map(walk);
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
+    return tidy(v);
+  };
+  const out = walk(article);
+  out.sections = (out.sections ?? [])
+    .filter((s) => s.audience !== 'classic')
+    .map((s) => ({ ...s, blocks: (s.blocks ?? []).filter((b) => b.audience !== 'classic') }));
+  return out;
+}
+
 /**
  * Strip references that point at non-shipped articles, so the shipped dataset is self-consistent
  * and never leaks the existence of private entries through ids.
@@ -164,7 +184,9 @@ export function filterMap(map, shippedIds) {
 
 /** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
 export function buildPayload({ articles, categories, map }, options = {}) {
-  const shipped = sanitizeShipped(filterPublic(articles, options));
+  let shipped = sanitizeShipped(filterPublic(articles, options));
+  // Public builds are V2-only: Classic-only text is removed from the data itself.
+  if (options.stripClassic) shipped = shipped.map(stripClassicContent);
   const ids = new Set(shipped.map((a) => a.id));
   return {
     articles: shipped,
@@ -183,6 +205,7 @@ export function validateContent({ articles, categories, map }, { publicDir } = {
 
   const byId = new Map();
   const slugs = new Map();
+  let classicOnlyNotes = 0;
   const categoryIds = new Set(categories.categories.map((c) => c.id));
   const subcategoryKeys = new Set(
     categories.categories.flatMap((c) => (c.subcategories ?? []).map((s) => `${c.id}/${s.id}`)),
@@ -282,12 +305,15 @@ export function validateContent({ articles, categories, map }, { publicDir } = {
     // Author-note lint: error when publishing, warning while in review.
     const lintSeverity = a.publicationStatus === 'published' ? err : warn;
     const seen = new Set();
-    for (const [loc, text] of articleTexts(a)) {
+    for (const [loc, rawText] of articleTexts(a)) {
+      // Classic-only text is stripped from public builds, so it cannot leak author notes to readers.
+      const text = rawText.replace(CLASSIC_RE, '');
       for (const [re, label] of AUTHOR_NOTE_PATTERNS) {
         if (re.test(text) && !seen.has(`${label}`)) {
           seen.add(label);
           lintSeverity(id, `author-side wording at ${loc}: ${label}`);
         }
+        if (re.test(rawText) && !re.test(text)) classicOnlyNotes++;
       }
     }
   }
@@ -328,7 +354,7 @@ export function validateContent({ articles, categories, map }, { publicDir } = {
     }
   }
 
-  const stats = { total: byId.size };
+  const stats = { total: byId.size, classicOnlyNotes };
   for (const s of PUBLICATION_STATUSES) stats[s] = [...byId.values()].filter((a) => a.publicationStatus === s).length;
   return { errors, warnings, stats };
 }

@@ -18,8 +18,9 @@ function renderNodes(nodes: InlineNode[], ui: UIContextValue, keyPrefix = ''): R
         // Links only render for articles that ship; anything else degrades to plain text,
         // so a reader can never be sent to (or learn about) an unpublished entry.
         const target = articleById.get(node.id);
-        return target
-          ? <Link key={key} className="article-link" to={ui.hrefFor(target)}>{node.label}</Link>
+        const href = target ? ui.hrefFor(target) : null;
+        return href
+          ? <Link key={key} className="article-link" to={href}>{node.label}</Link>
           : <Fragment key={key}>{node.label}</Fragment>;
       }
     }

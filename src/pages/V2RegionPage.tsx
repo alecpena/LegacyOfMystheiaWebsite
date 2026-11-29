@@ -1,24 +1,25 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
-import { V2Shell } from '../v2/V2Shell';
-import { Constellation, EntryHero, FactStrip, MiniMap, RegionStrip, SectionTabs, CanonNote } from '../v2/blocks';
+import { V2Shell, v2UI } from '../v2/V2Shell';
+import { Constellation, EntryHero, FactStrip, MiniMap, RegionStrip, SectionTabs, SideToc, CanonNote } from '../v2/blocks';
+import { ImageRail, hasImageRail } from '../v2/ImageRail';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
-import { archive, articleById } from '../data/archive';
+import { archive, articleById, v1Enabled } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
 import { usePageTitle } from '../app/usePageTitle';
-import { isRegionId, v2PathFor } from '../v2/config';
-import { PeopleCard } from '../v2/cards';
+import { isRegionId } from '../v2/config';
+import { MaybeLink, PeopleCard } from '../v2/cards';
 import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
 import { V2NotFoundPage } from './V2NotFoundPage';
 import type { Article } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
-/** Entries that have no V2 page yet open in Classic (V1). */
-const hrefFor = (a: Article) => v2PathFor(a);
+/** Same resolver the shell provides: V2 page if there is one, Classic in preview builds, otherwise no link. */
+const hrefFor = (a: Article): string | null => v2UI.hrefFor(a);
 
 export function V2RegionPage() {
   const { slug } = useParams();
@@ -57,6 +58,8 @@ export function V2RegionPage() {
     connections.length > 0 && { id: 'connections', label: 'Connections' },
     { id: 'regions', label: 'Other regions' },
   ].filter((x): x is { id: string; label: string } => !!x);
+  // On wide screens the mini map lives in the left column, so an overview with no prose has nothing left to show.
+  const tocWide = sections.filter((x) => hasProse || x.id !== 'overview');
 
   return (
     <V2Shell>
@@ -65,16 +68,28 @@ export function V2RegionPage() {
         eyebrow={eyebrow}
         crumbs={[{ label: 'Regions', to: '/v2/regions' }, { label: region.title }]}
         actions={<>
-          {archive.map && <Link className="v2-btn ghost" to="/map">Open on the map</Link>}
-          <Link className="v2-btn ghost" to={articlePath(region.slug)}>Classic layout</Link>
+          {v1Enabled && archive.map && <Link className="v2-btn ghost" to="/map">Open on the map</Link>}
+          {v1Enabled && <Link className="v2-btn ghost" to={articlePath(region.slug)}>Classic layout</Link>}
         </>}
       />
       <FactStrip rows={region.infobox.map((r) => ({ label: r.label, value: r.value }))} />
-      <SectionTabs items={sections} />
+      <SectionTabs items={sections} className="v2-tabs-narrow" />
+
+      <div className={`v2-wrap v2-p3 v2-p3-region${hasImageRail(region) ? '' : ' no-rail'}`}>
+        <div className="v2-lrail">
+          <SideToc
+            items={tocWide}
+            extra={<>
+              {archive.map && <div className="v2-railmap"><MiniMap highlightId={region.id} compact /></div>}
+              {v1Enabled && <Link className="v2-btn ghost v2-classic" to={articlePath(region.slug)}>Classic layout</Link>}
+            </>}
+          />
+        </div>
+        <div className="v2-pmain wide">
 
       {hasOverview && (
-        <section className="v2-section v2-anchor" id="overview" aria-labelledby="overview-h">
-          <div className={`v2-wrap ${hasProse ? 'v2-two' : 'v2-one'}`}>
+        <section className={`v2-section v2-anchor${hasProse ? '' : ' v2-narrow-only'}`} id="overview" aria-labelledby="overview-h">
+          <div className="v2-wrap v2-one">
             {hasProse ? (
               <Reveal className="v2-prose">
                 <div className="v2-eyebrow">Overview</div>
@@ -91,7 +106,7 @@ export function V2RegionPage() {
             ) : (
               <Reveal><div className="v2-eyebrow">On the map</div><h2 id="overview-h">Where {region.title.replace(/^The /, 'the ')} sits</h2></Reveal>
             )}
-            {archive.map && <Reveal><MiniMap highlightId={region.id} /></Reveal>}
+            {archive.map && <Reveal className="v2-narrow-only"><MiniMap highlightId={region.id} /></Reveal>}
           </div>
         </section>
       )}
@@ -121,7 +136,7 @@ export function V2RegionPage() {
                     <li key={t.name} className="v2-state"><strong>{t.name}</strong>{t.text && <span><InlineText text={t.text} /></span>}</li>
                   ))}
                 </ul>
-                <p className="v2-more"><Link className="v2-link" to={hrefFor(stateList)}>Read the Sovereign States entry <ArrowRight size={13} aria-hidden="true" /></Link></p>
+                {hrefFor(stateList) && <p className="v2-more"><Link className="v2-link" to={hrefFor(stateList)!}>Read the Sovereign States entry <ArrowRight size={13} aria-hidden="true" /></Link></p>}
               </Reveal>
             )}
             {places.length > 0 && (
@@ -129,12 +144,12 @@ export function V2RegionPage() {
                 <ul className="v2-places">
                   {places.map((a) => (
                     <li key={a.id}>
-                      <Link className="v2-place" to={hrefFor(a)}>
+                      <MaybeLink className="v2-place" to={hrefFor(a)}>
                         <span className="v2-kicker">{a.type}</span>
                         <strong>{a.title}</strong>
                         <span className="v2-place-sum"><InlineText text={a.summary} /></span>
-                        <span className="v2-link">Read the entry <ArrowRight size={13} aria-hidden="true" /></span>
-                      </Link>
+                        {hrefFor(a) && <span className="v2-link">Read the entry <ArrowRight size={13} aria-hidden="true" /></span>}
+                      </MaybeLink>
                     </li>
                   ))}
                 </ul>
@@ -156,7 +171,7 @@ export function V2RegionPage() {
                     <h3>{concentration.name}</h3>
                     {concentration.kind && <span className="v2-tag">{concentration.kind}</span>}
                     {concentration.note && <p><InlineText text={concentration.note} /></p>}
-                    {get('ambrosial-concentrations') && <Link className="v2-link" to={articlePath('ambrosial-concentrations')}>Sources &amp; concentrations <ArrowRight size={13} aria-hidden="true" /></Link>}
+                    {v1Enabled && get('ambrosial-concentrations') && <Link className="v2-link" to={articlePath('ambrosial-concentrations')}>Sources &amp; concentrations <ArrowRight size={13} aria-hidden="true" /></Link>}
                   </div>
                 )}
                 {craft && (
@@ -164,7 +179,7 @@ export function V2RegionPage() {
                     <span className="v2-kicker">{craft.label} {craft.canonStatus && craft.canonStatus !== 'established' && <CanonBadge status={craft.canonStatus} />}</span>
                     <h3>{craft.value}</h3>
                     {craft.detail && <p><InlineText text={craft.detail} /></p>}
-                    {get('regional-latticecraft') && <Link className="v2-link" to={articlePath('regional-latticecraft')}>Regional Latticecraft <ArrowRight size={13} aria-hidden="true" /></Link>}
+                    {v1Enabled && get('regional-latticecraft') && <Link className="v2-link" to={articlePath('regional-latticecraft')}>Regional Latticecraft <ArrowRight size={13} aria-hidden="true" /></Link>}
                   </div>
                 )}
               </div>
@@ -185,6 +200,10 @@ export function V2RegionPage() {
       <section className="v2-section v2-anchor" id="regions" aria-label="Other regions">
         <div className="v2-wrap"><Reveal><RegionStrip currentId={region.id} /></Reveal></div>
       </section>
+
+        </div>
+        <ImageRail article={region} kind="regions" />
+      </div>
     </V2Shell>
   );
 }

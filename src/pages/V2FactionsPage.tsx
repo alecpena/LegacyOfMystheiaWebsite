@@ -3,7 +3,7 @@ import { V2Shell } from '../v2/V2Shell';
 import { EntryCard } from '../v2/cards';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
-import { articleById } from '../data/archive';
+import { articleById, v1Enabled } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { factionGroups, homeRegionsOf } from '../v2/model';
 
@@ -46,7 +46,7 @@ export function V2FactionsPage() {
         </section>
       ))}
 
-      {overviews.length > 0 && (
+      {v1Enabled && overviews.length > 0 && (
         <section className="v2-section"><div className="v2-wrap"><Reveal>
           <div className="v2-eyebrow">Go deeper</div>
           <h2>Identity is not affiliation</h2>

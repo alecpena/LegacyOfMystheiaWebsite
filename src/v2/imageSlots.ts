@@ -17,9 +17,10 @@ export const SLOTS: Record<SlotSpec['id'], SlotSpec> = {
 };
 
 /** What belongs in the portrait slot, by kind of entry. */
-export const PORTRAIT_HINT: Record<'peoples' | 'factions', string> = {
+export const PORTRAIT_HINT: Record<'peoples' | 'factions' | 'regions', string> = {
   peoples: 'A representative member of this people, shown in their setting. No text in the image.',
   factions: 'The emblem or insignia, or a representative member or place. No text in the image.',
+  regions: 'A defining view of the region: a landscape, landmark or emblem. No text in the image.',
 };
 
 export const GALLERY_HINT = 'Scenes, artefacts, architecture or maps connected to this entry. Each image needs alt text and may carry a caption and credit.';

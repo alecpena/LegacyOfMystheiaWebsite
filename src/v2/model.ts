@@ -112,7 +112,7 @@ export function stateTiles(article: Article, audience: TextAudience): StateTile[
     const text = applyAudience(item, audience).replace(/\s+/g, ' ');
     const m = text.match(/^\*\*(.+?)\.?\*\*\s*:?\s*(.*)$/);
     return m ? { name: m[1].trim(), text: m[2].replace(/^[:.\s]+/, '').trim() } : { name: plainText(text, audience).slice(0, 24), text: '' };
-  });
+  }).filter((tile) => audience === 'classic' || tile.text !== ''); // a tile with nothing to say is just a name: omit it publicly
 }
 
 // ---------------------------------------------------------------------------------------------

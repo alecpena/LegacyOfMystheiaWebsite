@@ -175,7 +175,19 @@ column always exists: preview builds show labelled slots (what to place, size, f
 goes, and public builds hide empty slots. Real images replace slots automatically, open in a lightbox, and the portrait also
 appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in `public/art/README.md`.
 
-## 12. Phase B: what was built
+## 12. V1 is private; the public site is V2 only (decided)
+
+- **V1 (Classic) is the author-facing compendium** and is available only in dev and preview builds. **A public build is V2-only**: `/` redirects
+  to `/v2`, every V1 URL shows the V2 not-found page, and the V1 pages are not part of the bundle.
+- **Classic-only text is removed from the data** in public builds (not merely hidden), and author notes tagged Classic-only no longer block publishing.
+- **No V2 link may lead to V1 in a public build.** Entries without a V2 page yet are shown unlinked (inline links become plain text, cards become
+  non-clickable, graph nodes are static, search skips them), and the Map, Browse, "Classic layout" and "See all results" links are hidden.
+- **Consequence for the roadmap:** a public site is only fully navigable once every entry has a V2 page. Phase C (a general reader for the
+  arts, cosmology and history entries, the Powers hub, and search and browse in V2) and phase D (the V2 map) are now the gate to launch.
+- **Region pages use the same three-column layout** as profiles (sticky "On this page" with the mini map on the left, all sections in the centre,
+  image column on the right with a region-specific portrait hint).
+
+## 13. Phase B: what was built
 
 - `/v2/peoples` (grouped by the region that names each people, with predominant/minority roles, then "Conditions and bloodlines") and `/v2/factions` (regional identities, groups and orders, organizations), each with a "go deeper" link to the Classic overview.
 - A shared profile page for every people and faction (`/v2/peoples/:slug`, `/v2/factions/:slug`): hero, fact strip, tabs, **every section of the article** in the V2 style (with Provisional chips), home-region cards, a connections graph and a "keep exploring" strip. This is the template the general reader (phase C) will reuse.
@@ -184,17 +196,18 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 - **Author-side wording is now Classic-only.** The 19 remaining "is open", version-note and Naming Bible passages were tagged `{{classic|…}}`: V1 shows them, V2 hides them. A test fails if any author-side wording is visible in V2's view of any article.
 - Draft region taglines are in `docs/V2-TAGLINES.md`, awaiting approval (not applied).
 
-## 13. Decisions
+## 14. Decisions
 
 **Settled**
 
-- V2 omits real-world analogies; V1 (Classic) keeps them. V2 is public-facing, V1 is the compendium/bible.
-- No artwork yet: keep placeholders and art slots; the recommended image sizes are recorded in §7.
-- Phase A built, including `audience`, `presentation` and `facets`.
-- "Classic layout" links stay visible on V2 pages for now (accessibility and orientation are left as they are).
+- V2 is the public interface; **V1 (Classic) is private** (author-facing compendium, dev and preview builds only). See §12.
+- V2 omits real-world analogies and author notes; V1 keeps them as `{{classic|…}}` text, which public builds strip from the data.
+- No artwork yet: V2 profile and region pages have an always-present image column with labelled slots in preview builds; sizes are in §7
+  and `public/art/README.md`.
+- Phases A (regions) and B (peoples and factions) are built, including `audience`, `presentation`, `facets`, the three-column layout and the lightbox.
 
 **Still open**
 
-1. Build phase A next (regions index plus all six region pages)?
-2. Add the optional `presentation` and `facets` fields now, or keep V2's configuration in code for the moment? (And add `audience`, which the V1/V2 decision now makes necessary.)
-3. Should "Classic layout" links stay visible permanently, or only until V2 becomes the default?
+1. Approve, edit or reject the six draft region taglines in `docs/V2-TAGLINES.md` (and the Forbidden Lands summary rewrite).
+2. Phase C next: a general V2 reader for the remaining entries (arts, cosmology, history), the Powers hub, and search and browse in V2.
+   This is now the gate to a fully navigable public site.

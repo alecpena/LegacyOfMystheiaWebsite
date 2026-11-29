@@ -5,7 +5,7 @@ import { PeopleCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
-import { articleById } from '../data/archive';
+import { articleById, v1Enabled } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { regionHref } from '../v2/config';
 import { peopleGroups, presentationOf } from '../v2/model';
@@ -48,7 +48,7 @@ export function V2PeoplesPage() {
         </section>
       ))}
 
-      {(overview || cultural) && (
+      {v1Enabled && (overview || cultural) && (
         <section className="v2-section"><div className="v2-wrap"><Reveal>
           <div className="v2-eyebrow">Go deeper</div>
           <h2>Culture, ancestry and region</h2>

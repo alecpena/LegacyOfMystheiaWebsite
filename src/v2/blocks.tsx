@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
-import { articleById, archive } from '../data/archive';
+import { articleById, archive, v1Enabled } from '../data/archive';
+import { useUI } from '../data/audience';
 import { plainText } from '../data/inline';
 import { regionHref, v2PathFor } from './config';
 import { layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
@@ -105,7 +106,7 @@ export function SideToc({ items, extra }: { items: { id: string; label: string }
 const TONE_VAR: Record<Tone, string> = { south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0' };
 
 /** The schematic with one region lit. Hidden when no map ships. Not a canonical map, and says so. */
-export function MiniMap({ highlightId }: { highlightId: string }) {
+export function MiniMap({ highlightId, compact = false }: { highlightId: string; compact?: boolean }) {
   const map = archive.map;
   if (!map) return null;
   const [vx, vy, vw, vh] = map.viewBox;
@@ -119,7 +120,7 @@ export function MiniMap({ highlightId }: { highlightId: string }) {
           return <ellipse key={r.id} cx={cx} cy={cy} rx={rx} ry={ry} fill={TONE_VAR[(r.tone as Tone)] ?? '#888'} fillOpacity={on ? 0.85 : 0.22} stroke={on ? '#f1dc9f' : 'none'} strokeWidth={on ? 0.8 : 0} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />;
         })}
       </svg>
-      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span><Link className="v2-link" to="/map">Open map <ArrowRight size={13} aria-hidden="true" /></Link></div>
+      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span>{v1Enabled && !compact && <Link className="v2-link" to="/map">Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
     </div>
   );
 }
@@ -130,7 +131,8 @@ export function MiniMap({ highlightId }: { highlightId: string }) {
  */
 export function Constellation({ center, connections }: { center: Article; connections: Connection[] }) {
   const nodes = layoutGraph(connections);
-  const href = (a: Article) => v2PathFor(a);
+  const { hrefFor } = useUI();
+  const href = (a: Article) => hrefFor(a);
   const groups = new Map<string, Article[]>();
   for (const c of connections) groups.set(c.label, [...(groups.get(c.label) ?? []), c.article]);
   return (
@@ -141,20 +143,22 @@ export function Constellation({ center, connections }: { center: Article; connec
         <text x="450" y="219" className="v2-cn-center">{plainText(center.title, 'public').replace(/^The /, '')}</text>
         {nodes.map((n) => {
           const a = get(n.id)!;
-          return (
-            <Link key={n.id} to={href(a)} tabIndex={-1}>
+          const to = href(a);
+          const body = (
+            <>
               <text className="v2-cn-rel" x={n.x} y={n.y - 26}>{n.label}</text>
               <rect x={n.x - n.w / 2} y={n.y - 19} width={n.w} height={38} rx={19} className="v2-cn-pill" />
               <text className="v2-cn-title" x={n.x} y={n.y + 5}>{n.title}</text>
-            </Link>
+            </>
           );
+          return to ? <Link key={n.id} to={to} tabIndex={-1}>{body}</Link> : <g key={n.id} className="v2-cn-static">{body}</g>;
         })}
       </svg>
       <div className="v2-cn-list">
         {[...groups].map(([label, list]) => (
           <div key={label}>
             <h3>{label}</h3>
-            <ul className="v2-chips">{list.map((a) => <li key={a.id}><Link to={href(a)}>{a.title}</Link></li>)}</ul>
+            <ul className="v2-chips">{list.map((a) => <li key={a.id}>{href(a) ? <Link to={href(a)!}>{a.title}</Link> : <span className="v2-chip-static">{a.title}</span>}</li>)}</ul>
           </div>
         ))}
       </div>

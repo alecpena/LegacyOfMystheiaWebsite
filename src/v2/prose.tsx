@@ -57,12 +57,12 @@ export function ProseBlocks({ blocks }: { blocks: Block[] }) {
           case 'gallery':
             return <div key={i} className="v2-gallery">{block.images.map((img) => <figure key={img.src} className="v2-figure"><img src={img.src} alt={img.alt} loading="lazy" />{img.caption && <figcaption>{img.caption}</figcaption>}</figure>)}</div>;
           case 'relatedEntries': {
-            const items = block.ids.map((id) => articleById.get(id)).filter((a): a is NonNullable<typeof a> => !!a);
+            const items = block.ids.map((id) => articleById.get(id)).filter((a): a is NonNullable<typeof a> => !!a && !!hrefFor(a));
             return items.length ? (
               <ul key={i} className="v2-places">
                 {items.map((a) => (
                   <li key={a.id}>
-                    <Link className="v2-place" to={hrefFor(a)} data-tone={presentationOf(a).tone}>
+                    <Link className="v2-place" to={hrefFor(a)!} data-tone={presentationOf(a).tone}>
                       <span className="v2-kicker">{a.type}</span><strong>{a.title}</strong>
                       <span className="v2-place-sum"><InlineText text={a.summary} /></span>
                       <span className="v2-link">Read the entry <ArrowRight size={13} aria-hidden="true" /></span>

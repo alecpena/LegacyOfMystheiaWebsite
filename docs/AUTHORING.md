@@ -44,17 +44,21 @@ that is not in the current build renders as plain text, so you can link freely w
 
 ## Classic-only text (`{{classic|…}}`)
 
-V1 (Classic) is the compendium and shows everything. V2 is public-facing and hides anything wrapped as `{{classic|text}}`:
+V1 (Classic) is the private compendium and shows everything. V2 is the public interface and never shows anything wrapped as `{{classic|text}}`:
 
 ```json
 "**Bellacorte**{{classic| (Venice & Genoa)}}: coastal, the strongest navy."
 ```
 
 V1 reads "Bellacorte (Venice & Genoa): coastal…"; V2 reads "Bellacorte: coastal…". Use it for real-world analogies and
-author notes. Sections and blocks can also carry `"audience": "classic"` to hide a whole section/block from V2. This is an
-editorial filter, **not** a privacy control: both UIs ship in one bundle, so never use it for unpublished or secret material.
-Classic-only text is hidden from V2 search results too. The validator checks spans are balanced and does not raise the
-"real-world inspiration" advisory for text already marked Classic-only.
+author notes. Sections and blocks can also carry `"audience": "classic"` to drop a whole section/block from V2.
+
+- **Preview and dev builds** (which include V1) keep Classic-only text, and V2 hides it at render time.
+- **Public builds** are V2-only and **remove Classic-only text from the shipped data itself**, so it is not in the bundle at all.
+  (`publicationStatus` still decides *which entries* ship; this decides which *text* inside a shipped entry does.)
+- Because it never ships publicly, **author notes inside a `{{classic|…}}` span do not block publishing**; the same wording
+  outside a span still does. `npm run validate` reports how many such passages exist.
+- The validator checks spans are balanced and skips the "real-world inspiration" advisory for text already marked Classic-only.
 
 ## `presentation` and `facets` (optional)
 
