@@ -47,13 +47,13 @@ export function V2RegionsPage() {
                 <WorldMap
                   data={map}
                   mode="link"
-                  label="Schematic map of Mystheia. Each region links to its page."
+                  label="Map of Mystheia. Each region links to its page."
                   hoverId={mapHover}
                   numbers={numbers}
                   onHover={(id) => setHover(id ? (map.regions.find((r) => r.id === id)?.articleId ?? null) : null)}
                   onSelect={(r) => { const a = regionOfMap(r.articleId); if (a) navigate(regionHref(a.slug)); }}
                 />
-                <div className="v2-mapcap"><span>Hover or focus a region to light it up · <Link className="v2-link" to="/v2/map">Open the full map</Link></span><span>Schematic · not canonical</span></div>
+                <div className="v2-mapcap"><span>Hover or focus a region to light it up · <Link className="v2-link" to="/v2/map">Open the full map</Link></span><span>Concept art · not canonical</span></div>
               </div>
             )}
             <ol className="v2-rlist">

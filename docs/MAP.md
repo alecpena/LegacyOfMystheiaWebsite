@@ -12,32 +12,48 @@ data, as with every other page, so an unpublished region's name and blurb never 
 - **Phones:** the map crops to the island and labels become numbered pins; the numbered list under the map carries the names.
 - The regions index (`/v2/regions`) and each region page (mini map) use the same renderer (`src/v2/WorldMap.tsx`).
 
-## The placeholder map
+## The current map
 
-The outline is **traced from the author's own sketch** (the earlier mockup with extra landmass drawn in red and the territories in colour). It is labelled
-*schematic, not a canonical map*, and the notice is part of the data (`notice`). What it shows:
+`/v2/map` shows the painted map (**Stormbound Forbidden Lands Map**, 1108 × 1420 px). The original is kept in
+`art-source/map/world-map-stormbound-1108x1420.png`; the published copy is `public/art/map/world-map.webp`.
 
-- the Forbidden Lands fill the north, including a group of islands off the northern coast;
-- extra landmass to the north-east, east, west and south, as sketched;
-- the Ominous North, Unforgiving West, Pristine East and Flourishing South are drawn as **overlapping territories**, and the Central Lands is the circle where they overlap.
+`src/content/map/schematic.json` holds, in map units (viewBox 670 × 859, so 1 unit = 1.654 art pixels):
 
-The Compendium calls the whole island Mystheia and says the story centres on its lower half, so the north/south split is a layout choice, not a lore statement.
-The map is inspired by Great Britain, but nothing in the shipped data says so: the public build contains no reference to it (a test checks).
+- `land`: the coastline traced over the art, which clips the region shapes. The lower island, the islets and the east are found by colour;
+  the storm over the Forbidden Lands and the floating rocks beside it have no coast, so they are traced by eye.
+- six regions drawn **over the art's landmarks** (the lava chasm, the World Tree, Clear Lake, Aurora Mountain, the central city). The borders are approximate:
+  the Compendium gives none. The Central Lands is the circle where the four principal regions meet.
+- `artwork` (picture and alt text) and `notice` ("concept art, not a canonical map").
 
-`docs/map-mockup/build_map.py` generates both the mockup picture and `schematic.json`:
+The Arohani islands are in the art (four islets in the west sea) but are **not a region**: the map page lists the six region articles, so a seventh clickable
+shape would have no entry beside it. The small green islets north-east of the East and the brown islet off the Forbidden Lands' west coast count as Forbidden Lands.
+
+With artwork, the renderer hides the gold coast rings and draws region fills as a light tint until a region is hovered or selected (`.wm-art` in `worldmap.css`).
+
+`docs/map-mockup/build_site_map.py` regenerates the picture and `schematic.json` from the original. Once you edit the JSON by hand, stop using it: it overwrites the file.
+Do not run `build_map.py`: it writes the *first* outline back over `schematic.json`.
 
 ```bash
-python3 docs/map-mockup/build_map.py
+python3 docs/map-mockup/build_site_map.py
 ```
 
-It overwrites `schematic.json`. Once you edit the JSON by hand (or replace the art), stop using the script.
+### Replacing the art
+
+1. Put the original in `art-source/map/`, export a WebP to `public/art/map/world-map.webp` (keep the same ratio, or change `viewBox` and `focus`).
+2. Re-trace in `build_site_map.py`: the storm and rock outlines, the region borders and the label points are lists in art pixels at the top of the script.
+3. `npm run validate` checks the shapes, names, outline, alt text and that the file exists.
+
+## Guides used to make the art (not used by the site)
+
+The files below were made to steer the image generator and to show the layout; nothing under `src/` reads them. They are kept as provenance. The first
+outline's generator is `build_map.py`; the second is `build_map_v2.py`.
 
 ## Draft 2: larger Forbidden Lands, Arohani islands
 
 `docs/map-mockup/build_map_v2.py` builds a second outline from the author's red sketch (`art-source/map/sketch-v2-forbidden-arohani.webp`) laid over the first outline, which is left as it was.
 The Forbidden Lands grow to the north and west and take in the cloud islands beside them; a cluster of islands sits off the north-east; the Arohani islands lie in the west sea. The islet off the Forbidden Lands' west coast counts as Forbidden Lands, not Arohani.
 Region borders differ from the first outline in two places: the Ominous North reaches up to the coast at its east end, and the West/South border is one smooth line.
-The canvas is **1407 × 1804 px** (ratio 0.78), taller than the first map's 0.815, so new art needs that size. `src/content/map/schematic.json` still holds the first outline.
+The canvas is **1407 × 1804 px** (ratio 0.78), taller than the first map's 0.815, so new art needs that size. `src/content/map/schematic.json` now holds the traced version of the painted map instead (see above).
 
 | File (in `docs/map-mockup/`) | What it is |
 |---|---|
@@ -67,16 +83,6 @@ python3 docs/map-mockup/build_map_v2.py            # add --retrace to re-read th
 
 `npm run validate` checks the shapes, names, outline, artwork alt text and that the file exists.
 
-## Replacing it with approved artwork
-
-1. Supply the artwork at **1340 × 1644 px** (2 × the 670 × 822 `viewBox` currently in `schematic.json`, ratio 0.815; use the `viewBox` in the JSON if it has changed; PNG or JPG, WebP is fine), with the sea included to the edges.
-2. Put it in `public/art/` and set `"artwork": { "src": "/art/world-map.webp", "alt": "…" }`.
-3. Replace `land` with the real coastline (trace it over the art; it draws the gold outline and clips the regions). It may hold several sub-paths, one per island.
-4. Redraw each region's `shape` over the art, and move `name.x/y` and `name.pin` to suit. If the art has its own lettering, turn off the Names layer by default
-   or remove the labels you do not want.
-5. If the new map's proportions differ, change `viewBox` (and `focus`) to match; the page adapts.
-6. Update or remove `notice` once the map is canonical.
-
 Do not add places, distances or scale until they are canon; the map shows only what the Compendium states.
 
-To generate the art with an image AI, see [`MAP-ART-PROMPT.md`](MAP-ART-PROMPT.md) (prompt, size and guide images).
+To generate art with an image AI, see [`MAP-ART-PROMPT.md`](MAP-ART-PROMPT.md) (prompt, size and guide images).

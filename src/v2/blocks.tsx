@@ -118,8 +118,8 @@ export function MiniMap({ highlightId, compact = false }: { highlightId: string;
   const region = map.regions.find((r) => r.articleId === highlightId);
   return (
     <div className="v2-mini">
-      <WorldMap data={map} mode="static" bare highlightArticleId={highlightId} label={`Schematic map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`} />
-      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span>{!compact && <Link className="v2-link" to={`/v2/map${region ? `?region=${region.id}` : ''}`}>Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
+      <WorldMap data={map} mode="static" bare highlightArticleId={highlightId} label={`Map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`} />
+      <div className="v2-mini-foot"><span>Concept art · not a canonical map</span>{!compact && <Link className="v2-link" to={`/v2/map${region ? `?region=${region.id}` : ''}`}>Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
     </div>
   );
 }
