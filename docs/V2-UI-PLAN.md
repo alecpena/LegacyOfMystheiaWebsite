@@ -11,6 +11,8 @@ V2 is a cinematic, region-led interface for the World Archive. It is **additive*
 5. **Art is a slot.** Hero and card art are placeholder SVG/gradients behind one `art` field per entry, so commissioned illustrations can be dropped in without layout changes.
 6. **Accessible by construction.** Real buttons and links, `aria-expanded` on toggles, visible focus, reduced-motion support, list alternatives for every visual (map, graph).
 
+7. **Two audiences (decided).** V2 is the **public-facing** experience; V1 (Classic) is the **compendium / bible** and keeps the fuller material, including real-world analogies such as the inspirations behind the Sovereign States. V2 must therefore be able to leave such material out without anyone editing the shared article text (see §6, "audience").
+
 ## 2. Page inventory
 
 | Route | Purpose | Template | Reads from | Phase |
@@ -81,7 +83,7 @@ South gold + sun and mountains; West copper + dunes; East green + World Tree; No
 These are editorial, not engineering, and they gate what V2 can honestly show:
 
 1. **Author-side wording.** The South overview still contains "Final state names remain open…". V2 must not display it, and the V1 validator already blocks publishing it. A rewrite pass is needed on ~25 flagged passages.
-2. **Real-world analogies.** The Sovereign States entry pairs each state with a real kingdom ("Venice & Genoa", …). The mockup omits them. Decide whether the public site shows them.
+2. **Real-world analogies (decided: Classic only).** The Sovereign States entry pairs each state with a real kingdom ("Venice & Genoa", …). V1 keeps these; V2 omits them. This needs a way to mark such text as Classic-only (see §6, "audience") rather than deleting it.
 3. **Craft tradition and tendencies are extracted from tables/entries today.** If you want them editable, add optional structured fields (see §6) instead of parsing prose.
 4. **Region taglines.** The landing page uses each region's summary. A one-line tagline per region would read better; I would draft them from established text for approval.
 5. **Art.** Region heroes, peoples portraits and the map need commissioned or chosen artwork. Everything works with placeholders until then.
@@ -97,7 +99,42 @@ Only if you want V2-specific control. Without them V2 uses `src/v2/config.ts` an
 
 The validator would check `tone` against the known set and require alt text for any art.
 
-## 7. Phasing
+**`audience` (recommended, follows from the V1/V2 decision).** An optional marker on a section, block or list item, so one source can serve both UIs:
+
+```json
+{ "type": "paragraph", "text": "…(Venice & Genoa)…", "audience": "classic" }
+```
+
+Values: omitted/`all` (both UIs), `classic` (V1 only). V2 filters out `classic` content at render time. For the Sovereign States list, the real-world parentheticals would be split from the descriptions so V2 shows "Bellacorte: coastal, the strongest navy" and V1 shows the full text. The leak test would be extended so `classic` content never appears in V2 output.
+
+## 7. Art specifications
+
+No artwork exists yet, so everything uses placeholders. These are the recommended master sizes, derived from the layouts in the mockups. Deliver masters at 2x the largest display size; the build can produce smaller sizes later.
+
+| Use | Display (desktop) | Ratio | Master size | Notes |
+|---|---|---|---|---|
+| Landing hero | 1440 × 820 | 16:9 | 2560 × 1440 | Keep the sun/focal point in the right 40%; title sits centre-left. |
+| Region page hero | 1440 × 610 | ~21:9 | 2560 × 1080 | Subject right of centre; **bottom 35% low-detail** (fact strip and a dark gradient overlay sit there). |
+| Landing / region **mobile hero** | 390 × 560–660 | 2:3 portrait | 1200 × 1800 | Art-directed crop, not an automatic crop of the desktop image. |
+| Region cards (landing) | 190–450 × 520 | 4:5 portrait | 1200 × 1500 | The same image is shown very narrow and wide: keep the subject in the **centre 40%** horizontally. |
+| Peoples cards | ~320 × 170 | 16:9 | 1280 × 720 | Bottom fades to the card colour; keep faces/subject in the upper 60%. |
+| Region page people cards | ~200 × 230 | 4:5 portrait | 1200 × 1500 | Can reuse the portrait master from the profile. |
+| People / faction **profile portrait** | ~480 × 600 | 4:5 portrait | 1200 × 1500 | |
+| Article hero (V1 `heroImage`, V2 reader) | 1120 × ~270–630 | 16:9 | 1600 × 900 | |
+| Gallery images | 3-up grid | 3:2 | 1500 × 1000 | Each needs alt text and an optional caption. |
+| Social share image (Open Graph) | 1200 × 630 | 1.91:1 | 1200 × 630 | One per region and one default. |
+| World map artwork | pan/zoom viewport | 1:1 | 4096 × 4096 | Needs the canonical map and approved coordinates; to be tiled later if file size demands it. |
+
+Rules for all art:
+
+- **No text baked into images.** Titles, labels and fact strips are live text (accessibility, translation, contrast).
+- **Alt text is required** (the validator already enforces it for image blocks; it would extend to hero/card art).
+- **Format and weight:** AVIF or WebP with a JPEG fallback, sRGB. Targets: desktop hero ≤ 400 KB, mobile hero ≤ 200 KB, cards ≤ 120 KB. Provide 1x and 2x widths for `srcset`.
+- **Overlays:** the UI adds dark gradients under text, so leave the lower third quiet rather than relying on the image for contrast.
+- **Tone:** each region keeps its colour identity (South gold, West copper, East green, North violet, Central teal, Forbidden mist-grey) so the art and the interface tint agree.
+- **Placeholders stay valid:** if an image is missing, the gradient + SVG fallback renders as today.
+
+## 8. Phasing
 
 | Phase | Deliverable | Exit criteria |
 |---|---|---|
@@ -107,7 +144,7 @@ The validator would check `tone` against the known set and require alt text for 
 | D: Visual hubs | Layered V2 map, cosmology scale, timeline | Map has a list view; graph/timeline have text alternatives |
 | E: Cutover | V2 at `/`, V1 at `/classic`, redirects, SEO/social cards | Both UIs tested; no broken links |
 
-## 8. Quality bar for every phase
+## 9. Quality bar for every phase
 
 - Scripted browser run on desktop and phone-width: interactions, anchors, keyboard, no horizontal scroll, no console errors.
 - The existing 28 tests plus new tests that V2 pages never render unpublished entries.
@@ -115,10 +152,15 @@ The validator would check `tone` against the known set and require alt text for 
 - Accessibility: keyboard-only pass, focus order, reduced motion. A screen-reader pass and an automated audit remain open items from V1.
 - Preview and public builds both checked.
 
-## 9. Decisions needed
+## 10. Decisions
 
-1. Phase A as the next build: region index plus all six region pages?
-2. Show real-world analogies for the Sovereign States, or omit?
-3. Do you want the optional `presentation` / `facets` fields now, or keep config-based for the moment?
-4. Is there artwork, or should I keep placeholders and leave art slots?
-5. Should "Classic layout" links stay visible permanently, or only until V2 becomes the default?
+**Settled**
+
+- V2 omits real-world analogies; V1 (Classic) keeps them. V2 is public-facing, V1 is the compendium/bible.
+- No artwork yet: keep placeholders and art slots; the recommended image sizes are recorded in §7.
+
+**Still open**
+
+1. Build phase A next (regions index plus all six region pages)?
+2. Add the optional `presentation` and `facets` fields now, or keep V2's configuration in code for the moment? (And add `audience`, which the V1/V2 decision now makes necessary.)
+3. Should "Classic layout" links stay visible permanently, or only until V2 becomes the default?
