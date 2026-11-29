@@ -46,6 +46,7 @@ export const AUTHOR_NOTE_PATTERNS = [
 export const ADVISORY_PATTERNS = [
   [/\b(?:cultural inspiration|inspired by|is inspired)\b/i, 'real-world inspiration note'],
   [/\bProtoss\b/, 'pop-culture reference'],
+  [/\b(?:the )?size of (?:Great Britain|Britain|England|Scotland|Wales|Ireland|Japan|Texas|Australia)\b/i, 'real-world size comparison'],
 ];
 
 /** Walk every piece of reader-visible text in an article: [location, text]. */
@@ -144,6 +145,8 @@ export function stripClassicContent(article) {
   out.sections = (out.sections ?? [])
     .filter((s) => s.audience !== 'classic')
     .map((s) => ({ ...s, blocks: (s.blocks ?? []).filter((b) => b.audience !== 'classic') }));
+  // An infobox row whose whole value was Classic-only has nothing left to show.
+  out.infobox = (out.infobox ?? []).filter((r) => String(r.value ?? '').trim() !== '');
   return out;
 }
 
@@ -363,6 +366,22 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
   if (map) {
     for (const r of map.regions ?? []) {
       if (r.articleId && !byId.has(r.articleId)) err(`map:${r.id}`, `links to missing article "${r.articleId}"`);
+      const sh = r.shape;
+      const finite = (...n) => n.every((x) => Number.isFinite(x));
+      if (!sh || !['polygon', 'circle'].includes(sh.type)) err(`map:${r.id}`, 'shape must be a polygon or a circle');
+      else if (sh.type === 'circle' && !finite(sh.cx, sh.cy, sh.r)) err(`map:${r.id}`, 'circle needs numeric cx, cy and r');
+      else if (sh.type === 'polygon' && !/^\s*-?[\d.]+[, ]-?[\d.]+([ ,]+-?[\d.]+[, ]-?[\d.]+){2,}\s*$/.test(sh.points ?? '')) err(`map:${r.id}`, 'polygon needs at least three "x,y" points');
+      const nm = r.name;
+      if (!nm || !Array.isArray(nm.lines) || nm.lines.length === 0 || !finite(nm.x, nm.y) || !Array.isArray(nm.pin) || !finite(...nm.pin) || !['start', 'middle', 'end'].includes(nm.anchor)) {
+        err(`map:${r.id}`, 'name needs lines, x, y, anchor (start|middle|end) and a numeric pin [x, y]');
+      }
+      if (!r.blurb) err(`map:${r.id}`, 'blurb is required');
+    }
+    if (!map.land || !/^M/.test(map.land)) err('map', 'land must be an SVG path starting with M');
+    if (!Array.isArray(map.viewBox) || map.viewBox.length !== 4 || !map.viewBox.every(Number.isFinite)) err('map', 'viewBox must be four numbers');
+    if (map.artwork) {
+      if (!map.artwork.alt) err('map', 'artwork needs alt text');
+      if (publicDir && map.artwork.src && !fs.existsSync(path.join(publicDir, map.artwork.src))) err('map', `artwork file not found in public/: ${map.artwork.src}`);
     }
   }
 

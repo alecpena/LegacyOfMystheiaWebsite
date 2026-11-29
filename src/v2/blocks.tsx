@@ -4,13 +4,14 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
-import { articleById, archive, buildInfo, v1Enabled } from '../data/archive';
+import { WorldMap } from './WorldMap';
+import { articleById, archive, buildInfo } from '../data/archive';
 import { HEADER_SPECS } from './imageSlots';
 import { useUI } from '../data/audience';
 import { plainText } from '../data/inline';
-import { TONE_COLOR, regionHref, v2PathFor } from './config';
-import { layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
-import type { Article, CanonStatus, Tone } from '../types/article';
+import { regionHref, v2PathFor } from './config';
+import { isEmptyFor, layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
+import type { Article, CanonStatus } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
@@ -49,7 +50,9 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
   );
 }
 
-export function FactStrip({ rows }: { rows: { label: string; value: string }[] }) {
+export function FactStrip({ rows: all }: { rows: { label: string; value: string }[] }) {
+  // A row whose value is Classic-only (V1 shows it, V2 does not) is left out here too.
+  const rows = all.filter((r) => !isEmptyFor(r.value, 'public'));
   if (!rows.length) return null;
   return (
     <div className="v2-wrap v2-factwrap">
@@ -108,22 +111,15 @@ export function SideToc({ items, extra }: { items: { id: string; label: string }
 }
 
 
-/** The schematic with one region lit. Hidden when no map ships. Not a canonical map, and says so. */
+/** The map with one region lit. Hidden when no map ships. Not a canonical map, and says so. */
 export function MiniMap({ highlightId, compact = false }: { highlightId: string; compact?: boolean }) {
   const map = archive.map;
   if (!map) return null;
-  const [vx, vy, vw, vh] = map.viewBox;
+  const region = map.regions.find((r) => r.articleId === highlightId);
   return (
     <div className="v2-mini">
-      <svg viewBox={`${vx} ${vy} ${vw} ${vh}`} role="img" aria-label={`Schematic map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`}>
-        <path d={map.land} className="v2-mini-land" />
-        {map.regions.map((r) => {
-          const on = r.articleId === highlightId;
-          const { cx, cy, rx, ry } = r.shape;
-          return <ellipse key={r.id} cx={cx} cy={cy} rx={rx} ry={ry} fill={TONE_COLOR[(r.tone as Tone)] ?? '#888'} fillOpacity={on ? 0.85 : 0.22} stroke={on ? '#f1dc9f' : 'none'} strokeWidth={on ? 0.8 : 0} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />;
-        })}
-      </svg>
-      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span>{v1Enabled && !compact && <Link className="v2-link" to="/map">Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
+      <WorldMap data={map} mode="static" bare highlightArticleId={highlightId} label={`Schematic map with ${articleById.get(highlightId)?.title ?? 'the region'} highlighted`} />
+      <div className="v2-mini-foot"><span>Schematic · not a canonical map</span>{!compact && <Link className="v2-link" to={`/v2/map${region ? `?region=${region.id}` : ''}`}>Open map <ArrowRight size={13} aria-hidden="true" /></Link>}</div>
     </div>
   );
 }

@@ -155,6 +155,32 @@ describe('importer helpers', () => {
     expect(JSON.stringify(out)).not.toMatch(/Venice|inspired|remain open|Classic-only/);
     expect(JSON.stringify(a)).toMatch(/Venice/); // the source article is untouched
   });
+  it('drops an infobox row whose whole value was Classic-only', () => {
+    const out = stripClassicContent(art({ infobox: [{ label: 'Size', value: '{{classic|Roughly the size of Somewhere}}' }, { label: 'Kind', value: 'Island' }] }));
+    expect(out.infobox).toEqual([{ label: 'Kind', value: 'Island' }]);
+  });
+  it('flags real-world size comparisons as an advisory, but not when Classic-only', () => {
+    const bad = validateContent({ articles: [art({ summary: 'An island the size of Great Britain.' })], categories });
+    expect(bad.warnings.join('\n')).toMatch(/real-world size comparison/);
+    const ok = validateContent({ articles: [art({ summary: 'An island{{classic| the size of Great Britain}}.' })], categories });
+    expect(ok.warnings.join('\n')).not.toMatch(/size comparison/);
+  });
+  describe('map data', () => {
+    const region = (over) => ({ id: 'r', label: 'R', articleId: 'a', tone: 'south', blurb: 'B', shape: { type: 'polygon', points: '0,0 10,0 10,10 0,10' }, name: { lines: ['R'], x: 1, y: 1, anchor: 'middle', pin: [2, 2] }, ...over });
+    const map = (regions, over) => ({ title: 'M', notice: 'N', viewBox: [0, 0, 100, 100], land: 'M0 0 L10 0 L10 10 Z', regions, ...over });
+    const run = (m) => validateContent({ articles: [art()], categories, map: m });
+    it('accepts a well-formed map', () => expect(run(map([region({}), region({ id: 'c', shape: { type: 'circle', cx: 1, cy: 1, r: 2 } })])).errors).toEqual([]));
+    it('rejects bad shapes, missing names and a bad outline', () => {
+      expect(run(map([region({ shape: { type: 'polygon', points: '0,0 1,1' } })])).errors.join()).toMatch(/polygon needs/);
+      expect(run(map([region({ shape: { type: 'circle', cx: 1 } })])).errors.join()).toMatch(/circle needs/);
+      expect(run(map([region({ name: undefined })])).errors.join()).toMatch(/name needs/);
+      expect(run(map([region({})], { land: 'oops' })).errors.join()).toMatch(/land must be/);
+      expect(run(map([region({ articleId: 'nope' })])).errors.join()).toMatch(/missing article/);
+    });
+    it('requires alt text for map artwork', () => {
+      expect(run(map([region({})], { artwork: { src: '/art/map.png', alt: '' } })).errors.join()).toMatch(/artwork needs alt/);
+    });
+  });
   it('lets a published article keep Classic-only author notes (they never ship publicly), and counts them', () => {
     const sections = [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A fact.{{classic| Details remain open; see the Naming Bible v3.11.}}' }] }];
     const ok = validateContent({ articles: [art({ sections })], categories });

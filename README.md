@@ -30,8 +30,9 @@ npm run preview        # serve ./dist locally
   themselves; entries that aren't in the current build are left out, and text marked `{{classic|…}}` (real-world analogies,
   author notes) is **removed from the data in public builds**. Artwork is placeholder SVG/gradients until you supply images:
   sizes and safe areas for every image slot, including the page and landing headers, are in
-  [`docs/IMAGE-SPECS.md`](docs/IMAGE-SPECS.md) with templates in `docs/image-templates/`. Every entry now has a V2 page, so a
-  public build has no dead links; the one V2 page still to come is the map (phase D; a layout mockup is in [`docs/map-mockup/`](docs/map-mockup/)). Code lives in `src/v2/` and
+  [`docs/IMAGE-SPECS.md`](docs/IMAGE-SPECS.md) with templates in `docs/image-templates/`. Every entry has a V2 page, so a
+  public build has no dead links. The **map** (`/v2/map`, phase D) is a selectable schematic with layers and a list view; its outline is a placeholder until approved
+  art exists (see [`docs/MAP.md`](docs/MAP.md)). Code lives in `src/v2/` and
   `src/pages/V2*.tsx`; the plan is in [`docs/V2-UI-PLAN.md`](docs/V2-UI-PLAN.md).
 
 ## The one rule that shapes everything: public vs. private
@@ -93,4 +94,4 @@ GitHub Pages, Netlify and Cloudflare Pages. Under a sub-path (e.g. GitHub Pages 
 - **Canon, publication and spoiler level are separate fields**, per the plan. Canon is always shown as icon + text, never colour alone.
 - **Open questions are not content.** Compendium entries marked *open*, plus all story/narrative and reference parts, were not imported.
 - **Nothing was invented.** Gaps in the plan (Calamities, Greater Chasmics, Characters, timeline, map coordinates) have no source canon yet and are not faked. The Compendium retired "Veyra" for "Ambrosia"; it remains only as a search alias.
-- **The map is a labelled schematic**, not a canonical map: regions are selectable and there is a list alternative. Swap in approved artwork and coordinates when they exist.
+- **The map is a labelled schematic**, not a canonical map: regions are selectable and there is a list alternative. Swap in approved artwork and coordinates when they exist ([`docs/MAP.md`](docs/MAP.md)).

@@ -3,24 +3,17 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { V2Shell } from '../v2/V2Shell';
 import { RegionStrip } from '../v2/blocks';
+import { WorldMap } from '../v2/WorldMap';
 import { EntryCard } from '../v2/cards';
 import { Reveal } from '../v2/Reveal';
 import { InlineText } from '../components/articles/InlineText';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { archive, articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
-import { TONE_COLOR, regionHref } from '../v2/config';
+import { regionHref } from '../v2/config';
 import { facetOf, infoValue, presentationOf, shippedRegions } from '../v2/model';
-import type { Tone } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
-
-function labelLines(label: string): string[] {
-  const words = label.replace(/^The /, '').split(' ');
-  if (words.length < 2) return words;
-  const mid = Math.ceil(words.length / 2);
-  return [words.slice(0, mid).join(' '), words.slice(mid).join(' ')];
-}
 
 /** Regions of Mystheia: an interactive schematic, a numbered list, a comparison table, and the territories beyond. */
 export function V2RegionsPage() {
@@ -33,6 +26,9 @@ export function V2RegionsPage() {
   const map = archive.map;
   const worldEntries = ['mystheia', 'sovereign-states', 'diamach-republic'].map(get).filter((a): a is NonNullable<typeof a> => !!a);
   const regionOfMap = (articleId?: string) => (articleId ? get(articleId) : undefined);
+  const listed = shipped.filter((r) => r.def.id !== 'forbidden-lands');
+  const numbers = map ? Object.fromEntries(listed.flatMap((r, i) => { const m = map.regions.find((x) => x.articleId === r.article.id); return m ? [[m.id, i + 1]] : []; })) : {};
+  const mapHover = map?.regions.find((r) => r.articleId === hover)?.id ?? null;
 
   return (
     <V2Shell overlay={false}>
@@ -48,36 +44,16 @@ export function V2RegionsPage() {
           <div className={`v2-explore${map ? '' : ' no-map'}`}>
             {map && (
               <div className="v2-mapcard">
-                <svg viewBox={map.viewBox.join(' ')} role="group" aria-label="Schematic map of Mystheia. Each region links to its page.">
-                  <path d={map.land} className="v2-map-land" />
-                  {map.regions.map((r) => {
-                    const a = regionOfMap(r.articleId);
-                    if (!a) return null;
-                    const on = hover === a.id;
-                    const { cx, cy, rx, ry } = r.shape;
-                    const lines = labelLines(r.label);
-                    return (
-                      <g
-                        key={r.id}
-                        className={`v2-map-region${on ? ' on' : ''}`}
-                        role="link"
-                        tabIndex={0}
-                        aria-label={a.title}
-                        style={{ ['--c' as string]: TONE_COLOR[r.tone as Tone] ?? '#888' }}
-                        onMouseEnter={() => setHover(a.id)}
-                        onMouseLeave={() => setHover(null)}
-                        onFocus={() => setHover(a.id)}
-                        onBlur={() => setHover(null)}
-                        onClick={() => navigate(regionHref(a.slug))}
-                        onKeyDown={(e) => { if (e.key === 'Enter') navigate(regionHref(a.slug)); }}
-                      >
-                        <ellipse cx={cx} cy={cy} rx={rx} ry={ry} strokeDasharray={r.dashed ? '1.6 1.1' : undefined} />
-                        <text x={cx} y={cy - (lines.length - 1) * 1.7 + 1}>{lines.map((l, i) => <tspan key={l} x={cx} dy={i === 0 ? 0 : 3.4}>{l}</tspan>)}</text>
-                      </g>
-                    );
-                  })}
-                </svg>
-                <div className="v2-mapcap"><span>Hover or focus a region to light it up</span><span>Schematic · not canonical</span></div>
+                <WorldMap
+                  data={map}
+                  mode="link"
+                  label="Schematic map of Mystheia. Each region links to its page."
+                  hoverId={mapHover}
+                  numbers={numbers}
+                  onHover={(id) => setHover(id ? (map.regions.find((r) => r.id === id)?.articleId ?? null) : null)}
+                  onSelect={(r) => { const a = regionOfMap(r.articleId); if (a) navigate(regionHref(a.slug)); }}
+                />
+                <div className="v2-mapcap"><span>Hover or focus a region to light it up · <Link className="v2-link" to="/v2/map">Open the full map</Link></span><span>Schematic · not canonical</span></div>
               </div>
             )}
             <ol className="v2-rlist">

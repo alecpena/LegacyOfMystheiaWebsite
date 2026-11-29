@@ -81,7 +81,7 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
             <Link to="/v2/powers">Powers</Link>
             <Link to="/v2/cosmology">Cosmology</Link>
             <Link to="/v2/history">History</Link>
-            {v1Enabled && archive.map && <Link to="/map">Map</Link>}
+            {archive.map && <Link to="/v2/map">Map</Link>}
             <Link to="/v2/browse">Browse</Link>
           </nav>
           <div className="v2-nav-right">

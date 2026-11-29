@@ -210,9 +210,19 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
   numbers and template images are in `docs/IMAGE-SPECS.md` and `docs/image-templates/`. The landing header gained a slot (`landingHero` in `src/content/site.json`),
   and preview builds show a note with the size in each empty header.
 - **Result:** with every article published, a public build crawls to **59 V2 pages** with no link leaving V2, no dead link, and no Classic-only text.
-- **Still to come:** the V2 map (phase D). Until then the Map link appears only in preview builds.
+- **Still to come at the time:** the V2 map (phase D), built afterwards (see §15).
 
-## 15. Decisions
+## 15. Phase D: what was built
+
+- **`/v2/map`:** the Great Britain-shaped schematic (north = Forbidden Lands, lower half = the four regions around the Central Lands), selectable by mouse, touch or keyboard,
+  with a detail panel, a shareable `?region=` link, **layers** (Regions, Names, Borders), a **list view**, and numbered pins on phones. Map is in the public navigation.
+- **One renderer** (`src/v2/WorldMap.tsx`) now draws the map page, the regions index and the region pages' mini maps; map data is `src/content/map/schematic.json`
+  (polygon/circle shapes clipped to the land, labels with leader lines, optional `artwork`). Details and the art swap-in steps are in `docs/MAP.md`.
+- The map notice states it is a schematic, not canonical. Regions whose article is not published are dropped from the shipped data (leak-tested).
+- **Editorial catch:** "roughly the size of Great Britain" in the Mystheia entry was a real-world analogy that had not been tagged, so it appeared in V2. It is now `{{classic|…}}`
+  (V1 keeps it); a new advisory lint flags real-world size comparisons, and infobox rows left empty by the strip are dropped.
+
+## 16. Decisions
 
 **Settled**
 
@@ -223,13 +233,14 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 - The six region taglines are approved and applied.
 - Phases A (regions), B (peoples and factions) and C (general reader, subject hubs, search and browse) are built.
 
+- Phase D (the map) is built on the placeholder silhouette.
 - The Forbidden Lands summary now follows the Compendium wording (closest to the Ominous North, origin of the Porceelies).
 - An **editorial pass** (spoiler judgement, analogy and author-note tagging for new text, choosing what to publish) happens **before launch**. There is no launch date yet.
 - No map art or coordinates exist yet. The map is based on Great Britain, so a **mockup** is kept in `docs/map-mockup/` (`mystheia-map-mockup.svg`, a PNG preview and the generator `build_map.py`): the Forbidden Lands fill the northern half; the lower half holds the Ominous North, the Unforgiving West, the Pristine East and the Flourishing South around the Central Lands. It is a hand-simplified silhouette and labelled "not a canonical map". Canon note: the Compendium calls the whole island Mystheia and says the story centres on its lower half, with the Forbidden Lands as a notable territory, so the northern/southern labels are a layout choice, not a lore statement.
 
 **Remaining phases**
 
-1. **Phase D: the V2 map.** Layered map with a list alternative, built on the approved art or, until then, on the mockup silhouette (replace the schematic in `src/content/map/schematic.json`). Needs the outline, approved region shapes and any place coordinates.
+1. **Map art (when available):** swap in the approved outline, region shapes and artwork (`docs/MAP.md`).
 2. **Launch preparation** (no date set): serve V2 at the site root rather than `/v2`; page titles, descriptions, social cards (1200 × 630), sitemap and robots; an accessibility audit (keyboard, screen reader, contrast); performance and an image pipeline once artwork arrives; hosting, CI and a deploy; optional privacy-friendly analytics.
 3. **Editorial pass and publishing:** review each entry, promote with `npm run set-status`, then build publicly.
 4. **Artwork:** page and landing headers, portraits and galleries to the sizes in `docs/IMAGE-SPECS.md`.

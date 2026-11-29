@@ -90,3 +90,36 @@ w(f'<text x="{W/2}" y="{H-24}" fill-opacity=".7">Shapes, sizes and borders carry
 w('</svg>')
 out=os.path.join(os.path.dirname(os.path.abspath(__file__)),'mystheia-map-mockup.svg')
 open(out,'w').write('\n'.join(o)+'\n'); print('wrote',out)
+
+# ---- The same geometry as site data: src/content/map/schematic.json (read by the V2 map page) ----
+import json
+REGIONS=[ # id, label, articleId, tone, blurb, shape, dashed
+ ('forbidden','The Forbidden Lands','forbidden-lands','mist','The territory closest to the Ominous North, where the Porceelies originated.',{'type':'polygon','points':f"0,0 {W},0 {W},{SPLIT} 0,{SPLIT}"},True),
+ ('south','The Flourishing South','flourishing-south','south','Home to the Sovereign States, with developed infrastructure, formal education and trade.',{'type':'polygon','points':POLY['south']},False),
+ ('west','The Unforgiving West','unforgiving-west','west','Independent settlements, clan and nomadic groups, with strong survival and navigation skills.',{'type':'polygon','points':POLY['west']},False),
+ ('east','The Pristine East','pristine-east','east','Rainforest, jungle, wetlands, grassland and the World Tree.',{'type':'polygon','points':POLY['east']},False),
+ ('north','The Ominous North','ominous-north','north','Home of the Voracin Empire, annexed settlements and Wargram communities.',{'type':'polygon','points':POLY['north']},False),
+ ('central','The Central Lands','central-lands','central','A crossroads where the four regions meet; no single power controls them.',{'type':'circle','cx':CX,'cy':CY,'r':CR},False),
+]
+LABELS={ # lines, sub, x, y, anchor, pin (a point inside the region; also where the leader line ends)
+ 'forbidden':(['THE FORBIDDEN','LANDS'],'closest to the Ominous North',480,185,'start',(385,230)),
+ 'north':(['THE OMINOUS','NORTH'],'Voracin Empire',560,452,'start',(415,450)),
+ 'west':(['THE UNFORGIVING','WEST'],'clans · nomads',250,560,'end',(330,575)),
+ 'east':(['THE PRISTINE','EAST'],'rainforest · World Tree',640,575,'start',(540,580)),
+ 'south':(['THE FLOURISHING','SOUTH'],'Sovereign States',480,676,'middle',(480,705)),
+ 'central':(['THE CENTRAL','LANDS'],'crossroads',CX,CY-4,'middle',(CX,CY+36)),
+}
+def site_json():
+    regs=[]
+    for rid,label,aid,tone,blurb,shape,dashed in REGIONS:
+        lines,sub,x,y,anchor,pin=LABELS[rid]
+        r={'id':rid,'label':label,'articleId':aid,'tone':tone,'blurb':blurb,'shape':shape,
+           'name':{'lines':lines,'sub':sub,'x':x,'y':y,'anchor':anchor,'pin':list(pin),'leader':rid not in ('south','central')}}
+        if dashed: r['dashed']=True
+        regs.append(r)
+    return {'title':'Schematic map of Mystheia',
+     'notice':'This is a schematic of how the regions relate, not a canonical map. The island outline is a hand-simplified silhouette used as a stand-in; shapes, sizes and borders carry no lore meaning. It follows the Compendium: the Forbidden Lands lie in the north, closest to the Ominous North, and the four principal regions meet around the Central Lands. Replace it with the approved world map once one exists.',
+     'viewBox':[60,20,740,800],'focus':[190,20,440,810],'land':LAND,'regions':regs}
+if __name__=='__main__' and os.environ.get('WRITE_SITE_JSON','1')=='1':
+    target=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','src','content','map','schematic.json')
+    open(target,'w').write(json.dumps(site_json(),indent=2,ensure_ascii=False)+'\n'); print('wrote',os.path.normpath(target))

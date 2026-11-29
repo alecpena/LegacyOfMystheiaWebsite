@@ -68,7 +68,7 @@ export function V2RegionPage() {
         eyebrow={eyebrow}
         crumbs={[{ label: 'Regions', to: '/v2/regions' }, { label: region.title }]}
         actions={<>
-          {v1Enabled && archive.map && <Link className="v2-btn ghost" to="/map">Open on the map</Link>}
+          {archive.map && <Link className="v2-btn ghost" to={`/v2/map?region=${archive.map.regions.find((r) => r.articleId === region.id)?.id ?? ''}`}>Open on the map</Link>}
           {v1Enabled && <Link className="v2-btn ghost" to={articlePath(region.slug)}>Classic layout</Link>}
         </>}
       />

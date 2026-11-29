@@ -126,6 +126,10 @@ export interface Category {
   subcategories: Subcategory[];
 }
 
+export type MapShape =
+  | { type: 'polygon'; points: string }
+  | { type: 'circle'; cx: number; cy: number; r: number };
+
 export interface MapRegion {
   id: string;
   label: string;
@@ -133,14 +137,22 @@ export interface MapRegion {
   dashed?: boolean;
   tone: string;
   blurb: string;
-  shape: { type: 'ellipse'; cx: number; cy: number; rx: number; ry: number };
+  /** Drawn in array order and clipped to the land, so shapes may overshoot the coast. */
+  shape: MapShape;
+  /** The name on the map: lines, a short italic line, where it sits, and the point inside the region it refers to. */
+  name: { lines: string[]; sub?: string; x: number; y: number; anchor: 'start' | 'middle' | 'end'; pin: [number, number]; leader?: boolean };
 }
 
 export interface SchematicMap {
   title: string;
   notice: string;
   viewBox: [number, number, number, number];
+  /** Tighter crop around the island, used on phones and in small previews. Defaults to viewBox. */
+  focus?: [number, number, number, number];
+  /** Island outline (SVG path). */
   land: string;
+  /** Optional approved artwork, in viewBox units; when set it replaces the flat land fill. File lives in public/. */
+  artwork?: { src: string; alt: string };
   regions: MapRegion[];
 }
 

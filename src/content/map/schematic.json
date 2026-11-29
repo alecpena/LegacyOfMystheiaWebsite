@@ -1,57 +1,178 @@
 {
   "title": "Schematic map of Mystheia",
-  "notice": "This is a schematic of how the regions relate, not a canonical map. It follows the Compendium's provisional layout (South at the bottom, North at the top, West on the left, East on the right, the Central Lands where the four meet). Shapes, sizes and distances carry no meaning. Replace it with the approved world map once one exists.",
-  "viewBox": [0, 0, 100, 100],
-  "land": "M50 10 C60 8 72 16 80 26 C90 36 88 48 84 56 C92 64 86 76 74 82 C66 90 56 94 48 90 C40 96 30 90 24 80 C14 74 10 62 14 52 C6 42 14 30 22 24 C28 14 38 12 50 10 Z",
+  "notice": "This is a schematic of how the regions relate, not a canonical map. The island outline is a hand-simplified silhouette used as a stand-in; shapes, sizes and borders carry no lore meaning. It follows the Compendium: the Forbidden Lands lie in the north, closest to the Ominous North, and the four principal regions meet around the Central Lands. Replace it with the approved world map once one exists.",
+  "viewBox": [
+    60,
+    20,
+    740,
+    800
+  ],
+  "focus": [
+    190,
+    20,
+    440,
+    810
+  ],
+  "land": "M216.6 776.1 C214.9 784.3 234.4 788.5 247.8 784.6 C261.2 780.6 284.6 755.8 297.2 752.3 C309.8 748.7 313.2 767.6 323.2 763.3 C333.2 759.1 346.6 731.4 357.0 726.8 C367.4 722.1 376.5 736.0 385.6 735.3 C394.7 734.5 399.9 725.8 411.6 722.5 C423.3 719.2 436.7 716.1 455.8 715.7 C474.9 715.3 508.1 721.9 526.0 720.0 C543.9 718.0 553.5 709.8 563.4 703.8 C573.4 697.9 582.1 691.1 585.8 684.3 C589.5 677.5 591.9 668.0 585.8 663.0 C579.7 658.0 550.3 662.3 549.4 654.5 C548.5 646.7 571.5 630.1 580.6 616.2 C589.7 602.4 604.0 585.1 604.0 571.2 C604.0 557.3 592.3 538.2 580.6 533.0 C568.9 527.7 542.0 542.9 533.8 539.8 C525.6 536.6 533.8 524.6 531.2 514.3 C528.6 503.9 522.1 491.2 518.2 477.7 C514.3 464.2 513.9 446.3 507.8 433.5 C501.7 420.8 490.9 408.6 481.8 401.2 C472.7 393.8 460.1 396.7 453.2 389.3 C446.3 381.9 447.6 373.3 440.2 357.0 C432.8 340.7 419.4 306.4 409.0 291.5 C398.6 276.7 383.0 276.0 377.8 267.8 C372.6 259.5 377.8 250.0 377.8 242.3 C377.8 234.5 373.3 232.3 377.8 221.0 C382.3 209.7 397.7 187.0 404.8 174.3 C411.9 161.5 431.0 152.3 420.4 144.5 C409.9 136.7 359.8 132.5 341.4 127.5 C323.0 122.5 315.4 119.0 310.2 114.8 C305.0 110.5 302.8 110.5 310.2 102.0 C317.6 93.5 347.5 72.8 354.4 63.8 C361.3 54.7 354.8 50.6 351.8 47.6 C348.8 44.6 352.7 45.6 336.2 45.9 C319.7 46.2 268.6 38.5 253.0 49.3 C237.4 60.1 248.7 91.8 242.6 110.5 C236.5 129.2 224.4 144.5 216.6 161.5 C208.8 178.5 194.9 195.5 195.8 212.5 C196.7 229.5 219.2 243.7 221.8 263.5 C224.4 283.3 206.2 326.5 211.4 331.5 C216.6 336.5 243.5 295.4 253.0 293.3 C262.5 291.1 267.7 303.9 268.6 318.8 C269.5 333.6 248.7 374.0 258.2 382.5 C267.7 391.0 312.8 366.9 325.8 369.8 C338.8 372.6 330.1 388.9 336.2 399.5 C342.3 410.1 359.2 423.6 362.2 433.5 C365.2 443.4 355.3 449.1 354.4 459.0 C353.5 468.9 360.0 485.9 357.0 493.0 C354.0 500.1 350.1 501.5 336.2 501.5 C322.3 501.5 285.1 486.6 273.8 493.0 C262.5 499.4 264.3 527.0 268.6 539.8 C272.9 552.5 298.1 558.9 299.8 569.5 C301.5 580.1 289.4 594.7 279.0 603.5 C268.6 612.3 241.7 615.1 237.4 622.2 C233.1 629.3 241.7 642.0 253.0 646.0 C264.3 650.0 289.4 643.9 305.0 646.0 C320.6 648.1 335.3 658.0 346.6 658.8 C357.9 659.5 374.3 646.7 372.6 650.3 C370.9 653.8 351.8 672.5 336.2 680.0 C320.6 687.5 292.0 686.1 279.0 695.3 C266.0 704.5 268.6 721.8 258.2 735.3 C247.8 748.7 218.3 767.8 216.6 776.1 Z",
   "regions": [
     {
       "id": "forbidden",
       "label": "The Forbidden Lands",
       "articleId": "forbidden-lands",
-      "dashed": true,
-      "shape": { "type": "ellipse", "cx": 50, "cy": 8, "rx": 22, "ry": 6 },
       "tone": "mist",
-      "blurb": "The territory closest to the Ominous North, where the Porceelies originated."
-    },
-    {
-      "id": "north",
-      "label": "The Ominous North",
-      "articleId": "ominous-north",
-      "shape": { "type": "ellipse", "cx": 50, "cy": 24, "rx": 17, "ry": 11 },
-      "tone": "north",
-      "blurb": "Home of the Voracin Empire, annexed settlements and Wargram communities."
-    },
-    {
-      "id": "west",
-      "label": "The Unforgiving West",
-      "articleId": "unforgiving-west",
-      "shape": { "type": "ellipse", "cx": 27, "cy": 50, "rx": 14, "ry": 13 },
-      "tone": "west",
-      "blurb": "Independent settlements, clan and nomadic groups, with strong survival and navigation skills."
-    },
-    {
-      "id": "east",
-      "label": "The Pristine East",
-      "articleId": "pristine-east",
-      "shape": { "type": "ellipse", "cx": 73, "cy": 47, "rx": 14, "ry": 13 },
-      "tone": "east",
-      "blurb": "Rainforest, jungle, wetlands, grassland and the World Tree."
-    },
-    {
-      "id": "central",
-      "label": "The Central Lands",
-      "articleId": "central-lands",
-      "shape": { "type": "ellipse", "cx": 50, "cy": 49, "rx": 9, "ry": 8 },
-      "tone": "central",
-      "blurb": "A crossroads where the four regions meet; no single power controls them."
+      "blurb": "The territory closest to the Ominous North, where the Porceelies originated.",
+      "shape": {
+        "type": "polygon",
+        "points": "0,0 800,0 800,400 0,400"
+      },
+      "name": {
+        "lines": [
+          "THE FORBIDDEN",
+          "LANDS"
+        ],
+        "sub": "closest to the Ominous North",
+        "x": 480,
+        "y": 185,
+        "anchor": "start",
+        "pin": [
+          385,
+          230
+        ],
+        "leader": true
+      },
+      "dashed": true
     },
     {
       "id": "south",
       "label": "The Flourishing South",
       "articleId": "flourishing-south",
-      "shape": { "type": "ellipse", "cx": 50, "cy": 75, "rx": 18, "ry": 12 },
       "tone": "south",
-      "blurb": "Home to the Sovereign States, with developed infrastructure, formal education and trade."
+      "blurb": "Home to the Sovereign States, with developed infrastructure, formal education and trade.",
+      "shape": {
+        "type": "polygon",
+        "points": "0,655 800,655 800,880 0,880"
+      },
+      "name": {
+        "lines": [
+          "THE FLOURISHING",
+          "SOUTH"
+        ],
+        "sub": "Sovereign States",
+        "x": 480,
+        "y": 676,
+        "anchor": "middle",
+        "pin": [
+          480,
+          705
+        ],
+        "leader": false
+      }
+    },
+    {
+      "id": "west",
+      "label": "The Unforgiving West",
+      "articleId": "unforgiving-west",
+      "tone": "west",
+      "blurb": "Independent settlements, clan and nomadic groups, with strong survival and navigation skills.",
+      "shape": {
+        "type": "polygon",
+        "points": "0,505 420,505 420,655 0,655"
+      },
+      "name": {
+        "lines": [
+          "THE UNFORGIVING",
+          "WEST"
+        ],
+        "sub": "clans · nomads",
+        "x": 250,
+        "y": 560,
+        "anchor": "end",
+        "pin": [
+          330,
+          575
+        ],
+        "leader": true
+      }
+    },
+    {
+      "id": "east",
+      "label": "The Pristine East",
+      "articleId": "pristine-east",
+      "tone": "east",
+      "blurb": "Rainforest, jungle, wetlands, grassland and the World Tree.",
+      "shape": {
+        "type": "polygon",
+        "points": "420,505 800,505 800,655 420,655"
+      },
+      "name": {
+        "lines": [
+          "THE PRISTINE",
+          "EAST"
+        ],
+        "sub": "rainforest · World Tree",
+        "x": 640,
+        "y": 575,
+        "anchor": "start",
+        "pin": [
+          540,
+          580
+        ],
+        "leader": true
+      }
+    },
+    {
+      "id": "north",
+      "label": "The Ominous North",
+      "articleId": "ominous-north",
+      "tone": "north",
+      "blurb": "Home of the Voracin Empire, annexed settlements and Wargram communities.",
+      "shape": {
+        "type": "polygon",
+        "points": "0,400 800,400 800,505 0,505"
+      },
+      "name": {
+        "lines": [
+          "THE OMINOUS",
+          "NORTH"
+        ],
+        "sub": "Voracin Empire",
+        "x": 560,
+        "y": 452,
+        "anchor": "start",
+        "pin": [
+          415,
+          450
+        ],
+        "leader": true
+      }
+    },
+    {
+      "id": "central",
+      "label": "The Central Lands",
+      "articleId": "central-lands",
+      "tone": "central",
+      "blurb": "A crossroads where the four regions meet; no single power controls them.",
+      "shape": {
+        "type": "circle",
+        "cx": 425,
+        "cy": 565,
+        "r": 56
+      },
+      "name": {
+        "lines": [
+          "THE CENTRAL",
+          "LANDS"
+        ],
+        "sub": "crossroads",
+        "x": 425,
+        "y": 561,
+        "anchor": "middle",
+        "pin": [
+          425,
+          601
+        ],
+        "leader": false
+      }
     }
   ]
 }

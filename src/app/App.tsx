@@ -11,6 +11,7 @@ import { V2ArticlePage } from '../pages/V2ArticlePage';
 import { V2CategoryPage } from '../pages/V2CategoryPage';
 import { V2SearchPage } from '../pages/V2SearchPage';
 import { V2BrowsePage } from '../pages/V2BrowsePage';
+import { V2MapPage } from '../pages/V2MapPage';
 
 const basename = import.meta.env.BASE_URL.replace(/\/$/, '');
 
@@ -23,6 +24,7 @@ export function App() {
     <BrowserRouter basename={basename}>
       <Routes>
         <Route path="v2" element={<V2LandingPage />} />
+        <Route path="v2/map" element={<V2MapPage />} />
         <Route path="v2/regions" element={<V2RegionsPage />} />
         <Route path="v2/regions/:slug" element={<V2RegionPage />} />
         <Route path="v2/peoples" element={<V2PeoplesPage />} />
