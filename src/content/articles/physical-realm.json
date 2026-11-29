@@ -1,0 +1,109 @@
+{
+  "id": "physical-realm",
+  "slug": "physical-realm",
+  "title": "The Physical Realm",
+  "type": "Realm",
+  "category": "cosmology",
+  "subcategory": "realms",
+  "summary": "The world itself: the realm of matter, living beings and abstract concepts, whose shadow is the Nether Realm.",
+  "aliases": [
+    "Physical Realm",
+    "Physical Plane"
+  ],
+  "tags": [
+    "realm"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Realm"
+    },
+    {
+      "label": "Described as",
+      "value": "The world"
+    },
+    {
+      "label": "Force",
+      "value": "[[ambrosia|Ambrosia]], the fundamental energy of the world"
+    },
+    {
+      "label": "Holds",
+      "value": "Matter, living beings and abstract concepts"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-three-realms",
+      "heading": "The three realms",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **[[soul-realm|Soul Realm]]** is the light. The **[[physical-realm|Physical Realm]]** is the world. The **[[nether-realm|Nether Realm]]** is the shadow cast by the world. [[chasmics|Chasmics]] originate from the Nether Realm; as its shadows, each Chasmic is the shadow of something in the world."
+        }
+      ]
+    },
+    {
+      "id": "what-it-holds",
+      "heading": "What it holds",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Physical Realm holds matter, living beings, and abstract concepts, and its shadow reaches all three. [[ambrosia|Ambrosia]] is the fundamental energy of the world and [[nectar|Nectar]] the fundamental life force of the flesh. The world has a soul, as does every being; see the [[soul-realm|Soul Realm]]."
+        }
+      ]
+    },
+    {
+      "id": "shadow-and-reflection",
+      "heading": "Shadow and reflection",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The [[nether-realm|Nether Realm]] is the shadow the Physical Realm casts, and the [[chasmics|Chasmics]] are the shadows of its things. The [[exalted|Exalted]] are its reflection, but there is no Reflection Realm: they share the Physical plane. Neither shadow nor reflection implies a moral alignment."
+        }
+      ]
+    },
+    {
+      "id": "crossing-over",
+      "heading": "Crossing over",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ichor is the connection between the Physical and Nether Realms. Chasmics reach the Physical Realm through Ichorial bridges or portals, following the connection like salmon swimming upstream, because Ambrosia is there. Once here, a Chasmic takes a physical manifestation formed by the abundance of Ambrosia. [[miasma|Miasma]] can accumulate in the Physical Realm wherever Chasmics have been, and its spread is covered under [[chasmic-influence|Chasmic Influence]]. A Chasmic killed in the Physical Realm returns to the Nether Realm as a formless shadow."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "mystheia",
+    "soul-realm",
+    "nether-realm",
+    "ambrosia",
+    "nectar",
+    "chasmics",
+    "exalted",
+    "miasma"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "soul-realm"
+    },
+    {
+      "type": "related_to",
+      "target": "nether-realm"
+    }
+  ],
+  "updatedAt": "2026-11-29",
+  "presentation": {
+    "tone": "central",
+    "placeholderArt": "none"
+  }
+}

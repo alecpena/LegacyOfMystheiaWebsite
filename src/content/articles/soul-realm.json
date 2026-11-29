@@ -1,0 +1,117 @@
+{
+  "id": "soul-realm",
+  "slug": "soul-realm",
+  "title": "The Soul Realm",
+  "type": "Realm",
+  "category": "cosmology",
+  "subcategory": "realms",
+  "summary": "The light of the three realms: the spirit layer of the world, hidden from ordinary senses.",
+  "aliases": [
+    "Soul Realm"
+  ],
+  "tags": [
+    "realm"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "Realm"
+    },
+    {
+      "label": "Described as",
+      "value": "The light"
+    },
+    {
+      "label": "Force",
+      "value": "[[ichor|Ichor]], called the soul for now"
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-three-realms",
+      "heading": "The three realms",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The **[[soul-realm|Soul Realm]]** is the light. The **[[physical-realm|Physical Realm]]** is the world. The **[[nether-realm|Nether Realm]]** is the shadow cast by the world. The Soul Realm is the spirit layer of the world, hidden from ordinary senses."
+        }
+      ]
+    },
+    {
+      "id": "the-spirit-layer",
+      "heading": "The spirit layer of the world",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Soul Realm is where the world's spirit is found. [[ichor|Ichor]], the fundamental ethereal force, is for now called **the soul**: it is not the real-world understanding of a soul or spirit. The world itself has a soul, and so does every being, and Ichor is neither within nor without but the spirit that runs through both. Access to it is very difficult, like understanding another dimension."
+        },
+        {
+          "type": "paragraph",
+          "text": "Perceiving Ichor means seeing another side of the world: piercing the veil of reality and seeing the soul of the world itself, not only the souls of individual beings."
+        }
+      ]
+    },
+    {
+      "id": "light-and-shadow",
+      "heading": "Light and shadow as interpretation",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The light and shadow of the three-realm model are an **interpretation**, not a literal description: Ichor is not literally light, and the [[chasmics|Chasmics]] are not literally shadows. When the light, Ichor, meets the [[physical-realm|Physical Realm]], the [[nether-realm|Nether Realm]] exists. Light can still reach the Nether Realm: where it meets [[miasma|Miasma]], Ichor combines with it and gives Chasmics their form and essence."
+        }
+      ]
+    },
+    {
+      "id": "not-the-exalted",
+      "heading": "Not the Exalted",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The [[exalted|Exalted]] are the reflection of the Physical Realm, as the Chasmics are its shadow, but they are not necessarily the angels of the Soul Realm. There is no Reflection Realm: the Exalted share the Physical plane."
+        }
+      ]
+    },
+    {
+      "id": "open-questions",
+      "heading": "Open questions",
+      "canonStatus": "provisional",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Ichor's final nature beyond the working label “soul”, and whether ordinary items and man-made objects also have souls, are awaiting finalization."
+        }
+      ]
+    }
+  ],
+  "relatedEntryIds": [
+    "ichor",
+    "physical-realm",
+    "nether-realm",
+    "ichorial-arts",
+    "miasma",
+    "exalted"
+  ],
+  "relationships": [
+    {
+      "type": "related_to",
+      "target": "ichor"
+    },
+    {
+      "type": "related_to",
+      "target": "physical-realm"
+    }
+  ],
+  "updatedAt": "2026-11-29",
+  "presentation": {
+    "tone": "ichor",
+    "placeholderArt": "orbs"
+  }
+}

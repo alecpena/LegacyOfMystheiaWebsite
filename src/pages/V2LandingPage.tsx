@@ -4,15 +4,13 @@ import { V2Shell } from '../v2/V2Shell';
 import { HeroArt } from '../v2/HeroArt';
 import { RegionShowcase } from '../v2/RegionShowcase';
 import { Reveal } from '../v2/Reveal';
-import { FORCE_CARDS, PEOPLE_CARDS } from '../v2/config';
+import { PEOPLE_CARDS, v2PathFor } from '../v2/config';
+import { ForceCards, resolveForceCards } from '../v2/ForceCards';
 import { CanonBadge } from '../components/common/CanonBadge';
 import { InlineText } from '../components/articles/InlineText';
 import { articles, archive, buildInfo, site, v1Enabled } from '../data/archive';
 import { HEADER_SPECS } from '../v2/imageSlots';
 import { getArticle } from '../data/articleRepository';
-import { plainText } from '../data/inline';
-import { v2PathFor } from '../v2/config';
-import { MaybeLink } from '../v2/cards';
 import { ContinueStrip } from '../v2/Journey';
 import { usePageTitle } from '../app/usePageTitle';
 
@@ -23,7 +21,7 @@ import { usePageTitle } from '../app/usePageTitle';
 export function V2LandingPage() {
   usePageTitle();
   const people = PEOPLE_CARDS.map((c) => ({ ...c, article: getArticle(c.id) })).filter((c) => c.article);
-  const forces = FORCE_CARDS.map((c) => ({ ...c, article: getArticle(c.id) })).filter((c) => c.article);
+  const { forces, nether } = resolveForceCards(getArticle);
 
   return (
     <V2Shell>
@@ -95,31 +93,16 @@ export function V2LandingPage() {
         </section>
       )}
 
-      {forces.length > 0 && (
+      {(forces.length > 0 || nether) && (
         <section className="v2-section" id="powers" aria-labelledby="v2-powers-h">
           <div className="v2-wrap">
             <Reveal>
               <div className="v2-eyebrow">Powers</div>
-              <h2 id="v2-powers-h">Three fundamental forces</h2>
-              <p className="v2-lede">Ambrosia, Nectar and Ichor always exist and are independent of one another.</p>
+              <h2 id="v2-powers-h">The forces of Mystheia</h2>
+              <p className="v2-lede">Ambrosia, Nectar and Ichor are the three fundamental forces: they always exist and are independent of one another. Miasma is the energy that originates from the Nether Realm.</p>
             </Reveal>
             <Reveal>
-              <ul className="v2-forces">
-                {forces.map(({ id, hue, article }) => {
-                  const domain = article!.infobox.find((r) => r.label === 'Domain');
-                  const kind = article!.infobox.find((r) => r.label === 'Classification');
-                  return (
-                    <li key={id} data-hue={hue}>
-                      <MaybeLink className="v2-force" to={v2PathFor(article!)}>
-                        {domain && <span className="v2-kicker">Domain · {plainText(domain.value, 'public')}</span>}
-                        <strong>{article!.title}</strong>
-                        {kind && <span className="v2-force-kind">{plainText(kind.value, 'public').replace(/^Fundamental force \((.*)\)$/i, '$1')}</span>}
-                        <span className="v2-force-sum"><InlineText text={article!.summary} /></span>
-                      </MaybeLink>
-                    </li>
-                  );
-                })}
-              </ul>
+              <ForceCards forces={forces} nether={nether} />
               <p className="v2-more"><Link className="v2-link" to="/v2/powers">All powers and technologies <ArrowRight size={14} aria-hidden="true" /></Link></p>
             </Reveal>
           </div>

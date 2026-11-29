@@ -553,7 +553,7 @@ export const ARTICLES = [
     id: 'ambrosia', title: 'Ambrosia', type: 'Substance', category: 'arts', subcategory: 'ambrosial',
     aliases: ['Veyra'], terms: ['Ambrosia'],
     infobox: [
-      ['Classification', 'Fundamental force (energy)'],
+      ['Classification', 'Fundamental energy'],
       ['Domain', 'The world'],
       ['Associated discipline', '[[ambrosial-arts|Ambrosial Arts]]'],
     ],
@@ -670,7 +670,7 @@ export const ARTICLES = [
     id: 'nectar', title: 'Nectar', type: 'Substance', category: 'arts', subcategory: 'nectarial',
     aliases: ['Life force'], terms: ['Nectar'],
     infobox: [
-      ['Classification', 'Fundamental force (life force)'],
+      ['Classification', 'Fundamental life force'],
       ['Domain', 'Flesh'],
       ['Associated discipline', '[[nectarial-arts|Nectarial Arts]]'],
     ],
@@ -717,7 +717,7 @@ export const ARTICLES = [
     summary: 'The fundamental ethereal force of spirit, called the soul for now; the world itself has a soul.',
     aliases: ['Soul'], terms: ['Ichor'],
     infobox: [
-      ['Classification', 'Fundamental force (ethereal)'],
+      ['Classification', 'Fundamental ethereal force'],
       ['Domain', 'Spirit'],
       ['Called', 'The soul, for now'],
       ['Associated discipline', '[[ichorial-arts|Ichorial Arts]]'],

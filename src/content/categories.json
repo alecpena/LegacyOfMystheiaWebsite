@@ -36,11 +36,12 @@
       "id": "arts",
       "title": "Arts and Technologies",
       "icon": "sparkles",
-      "description": "Ambrosia, Nectar and Ichor, and the disciplines, materials and devices built on them.",
+      "description": "Ambrosia, Nectar and Ichor, the three fundamental forces; Miasma, the energy of the Nether Realm; and the disciplines, materials and devices built on them.",
       "subcategories": [
         { "id": "ambrosial", "title": "Ambrosia and Ambrosial Arts" },
         { "id": "nectarial", "title": "Nectar and Nectarial Arts" },
-        { "id": "ichorial", "title": "Ichor and Ichorial Arts" }
+        { "id": "ichorial", "title": "Ichor and Ichorial Arts" },
+        { "id": "miasmic", "title": "Miasma and the Nether Realm's energy" }
       ]
     },
     {
@@ -54,8 +55,11 @@
       "id": "cosmology",
       "title": "Cosmology and the Unnatural",
       "icon": "moon",
-      "description": "The realms of light and shadow, the Chasmics, and the phenomena that follow them.",
-      "subcategories": [{ "id": "nether", "title": "The Nether Realm" }]
+      "description": "The three realms of light, world and shadow, the Chasmics, and the phenomena that follow them.",
+      "subcategories": [
+        { "id": "realms", "title": "The Three Realms" },
+        { "id": "nether", "title": "The Nether Realm and its beings" }
+      ]
     },
     {
       "id": "characters",

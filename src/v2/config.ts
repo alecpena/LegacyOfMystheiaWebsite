@@ -41,11 +41,17 @@ export const PEOPLE_CARDS: { id: string; tone: Tone }[] = [
   { id: 'porceelie', tone: 'east' },
 ];
 
-export const FORCE_CARDS: { id: string; hue: 'ambrosia' | 'nectar' | 'ichor' }[] = [
+export type ForceHue = 'ambrosia' | 'nectar' | 'ichor' | 'nether';
+
+/** The three fundamental forces. */
+export const FORCE_CARDS: { id: string; hue: ForceHue }[] = [
   { id: 'ambrosia', hue: 'ambrosia' },
   { id: 'nectar', hue: 'nectar' },
   { id: 'ichor', hue: 'ichor' },
 ];
+
+/** The energy of the Nether Realm. Shown with the fundamental forces but not counted among them. */
+export const NETHER_ENERGY_CARD: { id: string; hue: ForceHue } = { id: 'miasma', hue: 'nether' };
 
 /** Peoples with a V2 profile page, in display order (the overview entries stay Classic for now). */
 export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'infected', 'cursed', 'draconoblesse'];
@@ -105,6 +111,11 @@ export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
   history: { href: '/v2/history', label: 'History' },
 };
 
+/** Explicit order for entries that read in sequence rather than alphabetically, keyed by subcategory id. */
+export const GROUP_ORDER: Record<string, string[]> = {
+  realms: ['soul-realm', 'physical-realm', 'nether-realm'],
+};
+
 /** The article slug a V2 path shows, or null for every other page (landing, hubs, search, map…). */
 export function slugFromPath(pathname: string): string | null {
   const m = /^\/v2\/(?:regions|peoples|factions|article)\/([^/]+)\/?$/.exec(pathname);
@@ -130,6 +141,8 @@ export const GLOSSARY: { id: string; forms: string[] }[] = [
   { id: 'miasma', forms: ['Miasma'] },
   { id: 'chasmics', forms: ['Chasmics'] },
   { id: 'nether-realm', forms: ['Nether Realm'] },
+  { id: 'soul-realm', forms: ['Soul Realm'] },
+  { id: 'physical-realm', forms: ['Physical Realm'] },
 ];
 
 /** Dot colour per subject in the relationship web and on share cards. Always paired with a text label, never colour alone. */
