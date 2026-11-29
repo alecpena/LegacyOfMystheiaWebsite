@@ -114,6 +114,10 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "south",
-    "placeholderArt": "sun"
+    "placeholderArt": "sun",
+    "portrait": {
+      "src": "/art/diamachs/portrait.webp",
+      "alt": "A Diamach with crystalline prismatic panels on the face and neck, a gold flower crown and a green leaf-embroidered cloak, before a golden halo and a terraced city of arches and waterfalls."
+    }
   }
 }
