@@ -70,7 +70,7 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
       data-layers={`${layers.regions ? 'r' : ''}${layers.names ? 'n' : ''}${layers.borders ? 'b' : ''}`}
     >
       <defs>
-        <clipPath id={`${uid}-land`}><path d={data.land} /></clipPath>
+        <clipPath id={`${uid}-land`}><path d={data.land} />{data.landPatch && <path d={data.landPatch} />}</clipPath>
         <linearGradient id={`${uid}-mist`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cfd8e0" stopOpacity=".42" /><stop offset="1" stopColor="#cfd8e0" stopOpacity=".08" /></linearGradient>
         <pattern id={`${uid}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#c8aa6a" strokeOpacity=".16" strokeWidth="1" /></pattern>
       </defs>
