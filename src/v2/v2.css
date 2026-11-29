@@ -67,6 +67,10 @@ body.v2-body { background: #10160f; }
 .v2-region { position: relative; flex: 1; border-radius: 4px; overflow: hidden; border: 1px solid #ffffff1c; background: var(--g); display: flex; flex-direction: column; justify-content: flex-end; transition: flex .45s ease, border-color .3s; min-width: 0; }
 .v2-region.open { flex: 2.3; border-color: var(--v2-gold); }
 .v2-region::before { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #0a0f0bee 8%, #0a0f0b55 52%, transparent); pointer-events: none; }
+.v2-region-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 38%; pointer-events: none; transition: transform .6s ease; }
+.v2-region.has-img::before { background: linear-gradient(0deg, #0a0f0bf5 6%, #0a0f0bc0 34%, #0a0f0b40 62%, #0a0f0b30 100%); z-index: 1; }
+.v2-region.has-img .v2-region-body { z-index: 2; }
+.v2-region.has-img.open .v2-region-img { transform: scale(1.04); }
 .v2-region-art { position: absolute; inset: 0 0 38% 0; width: 100%; height: 62%; opacity: .9; pointer-events: none; }
 .v2-region-body { position: relative; padding: 26px 22px; }
 .v2-region-toggle { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; display: block; width: 100%; background: none; border: 0; padding: 0; text-align: left; color: inherit; cursor: pointer; }

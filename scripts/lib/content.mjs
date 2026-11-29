@@ -274,6 +274,7 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
         if (publicDir && typeof src === 'string' && src.startsWith('/') && !fs.existsSync(path.join(publicDir, src))) err(id, `${what}: file "${src}" not found in public/`);
       };
       if (p.hero) { checkFile(p.hero.src, 'presentation.hero'); if (p.hero.mobileSrc) checkFile(p.hero.mobileSrc, 'presentation.hero.mobileSrc'); }
+      if (p.card) { if (!p.card.src) err(id, 'presentation.card needs a src'); else checkFile(p.card.src, 'presentation.card'); }
       if (p.portrait) {
         if (!p.portrait.src || !p.portrait.alt) err(id, 'presentation.portrait needs both src and alt text');
         else checkFile(p.portrait.src, 'presentation.portrait');

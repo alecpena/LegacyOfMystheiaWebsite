@@ -46,6 +46,7 @@ On desktop put the focal subject in the **centre-right**, away from the text. Th
 | Slot | Field | Ratio | Master size | Notes |
 |---|---|---|---|---|
 | Portrait | `presentation.portrait` | 4:5 | 1200 × 1500 | Right-hand column on profile and entry pages. Index cards show roughly the top 35%, so keep the subject high. Template: `portrait-1200x1500.png`. |
+| Landing region card | `presentation.card` (`src` only, decorative) | 3:5 | 900 × 1500 | The tall cards in "The regions" on the landing page. **Optional:** with no card image the page uses the entry's header phone crop (`hero.mobileSrc`), then the built-in placeholder. A closed card shows only the central ~40% of the width (about 163 × 520 px on desktop), an open one about 372 × 520, and on phones a 354 × 190 strip. So put the subject in the **middle 40% of the width and the upper 60% of the height**; the lower 40% sits under the title and text. Under 150 KB. |
 | Gallery | `presentation.gallery` (up to 6) | 3:2 | 1500 × 1000 each | Thumbnails open in a lightbox and crop the edges slightly. Template: `gallery-1500x1000.png`. |
 | Social share image | (not wired up yet) | 1.91:1 | 1200 × 630 | Planned: one per region and a default. |
 | World map | `/v2/map` | 0.815 : 1 (670 × 822 view) | 1340 × 1644 | Replaces the placeholder fill; see `docs/MAP.md` for tracing the coastline and regions over it. |

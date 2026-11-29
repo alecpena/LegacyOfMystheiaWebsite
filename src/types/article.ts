@@ -71,6 +71,8 @@ export interface Presentation {
   tagline?: string;
   /** Real hero art. `mobileSrc` is an art-directed portrait crop. Alt text is required. */
   hero?: { src: string; alt: string; mobileSrc?: string };
+  /** Tall card on the landing page (decorative, so no alt text). Falls back to `hero.mobileSrc`, then the built-in placeholder. */
+  card?: { src: string };
   /** Right-hand image column on V2 profile pages: one 4:5 portrait and up to six 3:2 gallery images. */
   portrait?: ImageRef;
   gallery?: ImageRef[];
