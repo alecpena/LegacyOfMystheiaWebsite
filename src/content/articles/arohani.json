@@ -86,7 +86,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "{{classic|Cultural inspiration is **Polynesian**: open-ocean voyaging, star-guided wayfinding, island life, and strong warrior traditions.}} Historically warlike and still feared and respected; some still hunt sea monsters. Three cultural and historical groupings, not separate races: **Original Arohani**, the ancestral raiders who came from beyond Mystheia; **Cursed Arohani**, sea-dwellers associated in popular accounts with wreckages and maritime curses; and **Modern Arohani**, island communities who choose peaceful lives while keeping seafaring traditions. {{classic|Their own names for the groupings and a collective endonym are open, as is whether to keep the echo of Māori *aroha* in the race name.}}"
+          "text": "{{classic|Cultural inspiration is **Polynesian**: open-ocean voyaging, star-guided wayfinding, island life, and strong warrior traditions.}} Historically warlike and still feared and respected; some still hunt sea monsters. Three cultural and historical groupings, not separate races: **Original Arohani**, the ancestral raiders who came from beyond Mystheia; **Cursed Arohani** (see [[cursed|The Cursed]]), sea-dwellers associated in popular accounts with wreckages and maritime curses; and **Modern Arohani**, island communities who choose peaceful lives while keeping seafaring traditions. {{classic|Their own names for the groupings and a collective endonym are open, as is whether to keep the echo of Māori *aroha* in the race name.}}"
         }
       ]
     }
@@ -95,7 +95,8 @@
     "unforgiving-west",
     "freefolks",
     "kalaia",
-    "ambrosia"
+    "ambrosia",
+    "cursed"
   ],
   "relationships": [
     {
