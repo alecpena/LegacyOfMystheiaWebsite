@@ -25,7 +25,7 @@ npm run preview        # serve ./dist locally
 - **V1 (Classic)** is the private, author-facing compendium: the wiki-style home at `/`, with sidebar, articles, search and map. It exists only in **dev and preview builds**. A public build does not contain it.
 - **V2** is the **public** interface, under **`/v2`** (a public build redirects `/` there): the landing page, the regions index (`/v2/regions`,
   with map, list and comparison table), a page for each of the six regions (`/v2/regions/:slug`), peoples and factions (`/v2/peoples`, `/v2/factions`, each with a profile page per entry),
-  **every other entry** in a general reader (`/v2/article/:slug`), subject hubs (`/v2/powers`, `/v2/cosmology`, `/v2/history`), and V2 search and browse (`/v2/search`, `/v2/browse`). It has its own shell.
+  **every other entry** in a general reader (`/v2/article/:slug`), subject hubs (`/v2/powers`, `/v2/cosmology`, `/v2/history`), and V2 search and browse (`/v2/search`, `/v2/browse`), plus **`/v2/journey`** (saved entries and reading progress, kept in the reader's own browser). It has its own shell, with hover link previews and a command palette (Ctrl/Cmd+K).
   In preview builds each page has a "Classic layout" way back to V1 (public builds have none). Copy is read from the articles
   themselves; entries that aren't in the current build are left out, and text marked `{{classic|…}}` (real-world analogies,
   author notes) is **removed from the data in public builds**. Artwork is placeholder SVG/gradients until you supply images:

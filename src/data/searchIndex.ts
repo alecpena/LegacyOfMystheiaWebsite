@@ -21,6 +21,8 @@ export interface SearchHit {
   excerpt: string;
   /** Alias that matched, when the query hit an alternate name rather than the title. */
   matchedAlias?: string;
+  /** True when this is a close (typo-tolerant) match rather than an exact one. */
+  fuzzy?: boolean;
 }
 
 /** Lowercase and strip diacritics so "Hajnalvar" finds "Hajnalvár". */
@@ -127,12 +129,71 @@ export function search(index: IndexedArticle[], query: string, limit = 20): Sear
   return hits.sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title)).slice(0, limit);
 }
 
+/** Edit distance (insert, delete, substitute, swap neighbours), giving up once it must exceed `max`. */
+export function editDistance(a: string, b: string, max = 2): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prev2: number[] = [];
+  let prev = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cur = [i];
+    let rowMin = i;
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      let v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) v = Math.min(v, prev2[j - 2] + 1);
+      cur[j] = v;
+      if (v < rowMin) rowMin = v;
+    }
+    if (rowMin > max) return max + 1;
+    prev2 = prev;
+    prev = cur;
+  }
+  return prev[b.length];
+}
+
+/** How many mistakes a word of this length may contain and still count as a match. */
+const allowedTypos = (len: number): number => (len <= 3 ? 0 : len <= 5 ? 1 : 2);
+
+/**
+ * Typo-tolerant search over names only (title, aliases, tags), for when nothing matches exactly: "Kalaya" finds Kalaia,
+ * "Ambrosa" finds Ambrosia. Every query word must be within a few edits of some word of the entry's name.
+ */
+export function fuzzySearch(index: IndexedArticle[], query: string, limit = 20): SearchHit[] {
+  const tokens = tokenize(query).filter((t) => t.length >= 4);
+  if (tokens.length === 0 || tokens.length !== tokenize(query).length) return [];
+  const hits: SearchHit[] = [];
+  for (const entry of index) {
+    const words = [...new Set([entry.title, ...entry.aliases, entry.tags].flatMap((s) => s.split(/[^a-z0-9]+/)).filter((w) => w.length >= 3))];
+    let total = 0;
+    let ok = true;
+    for (const token of tokens) {
+      const max = allowedTypos(token.length);
+      let best = max + 1;
+      for (const w of words) {
+        // Also compare against the same-length start of longer words, so a typo in a half-typed name still matches.
+        const d = Math.min(editDistance(token, w, max), w.length > token.length ? editDistance(token, w.slice(0, token.length), max) + 1 : max + 1);
+        if (d < best) best = d;
+      }
+      if (best > max) { ok = false; break; }
+      total += best;
+    }
+    if (ok) hits.push({ article: entry.article, score: 100 - total * 20, excerpt: entry.article.summary, fuzzy: true });
+  }
+  return hits.sort((a, b) => b.score - a.score || a.article.title.localeCompare(b.article.title)).slice(0, limit);
+}
+
+/** Exact search first; only when it finds nothing, fall back to close matches. */
+export function searchWithTypos(index: IndexedArticle[], query: string, limit = 20): SearchHit[] {
+  const exact = search(index, query, limit);
+  return exact.length > 0 ? exact : fuzzySearch(index, query, limit);
+}
+
 const cached: Partial<Record<TextAudience, IndexedArticle[]>> = {};
 export function siteIndex(audience: TextAudience = 'classic'): IndexedArticle[] {
   cached[audience] ??= buildIndex(articles, (id) => categoryById.get(id)?.title ?? id, audience);
   return cached[audience]!;
 }
 
-/** Search the shipped articles. The public (V2) view never matches or excerpts Classic-only text. */
+/** Search the shipped articles (close matches when there is no exact one). The public (V2) view never matches or excerpts Classic-only text. */
 export const searchSite = (query: string, limit = 20, audience: TextAudience = 'classic'): SearchHit[] =>
-  search(siteIndex(audience), query, limit);
+  searchWithTypos(siteIndex(audience), query, limit);

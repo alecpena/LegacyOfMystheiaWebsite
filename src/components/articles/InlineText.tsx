@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { articleById } from '../../data/archive';
 import { parseInline, type InlineNode } from '../../data/inline';
 import { useUI, type UIContextValue } from '../../data/audience';
+import { PreviewLink } from '../../v2/LinkPreview';
 
 function renderNodes(nodes: InlineNode[], ui: UIContextValue, keyPrefix = ''): React.ReactNode {
   return nodes.map((node, i) => {
@@ -19,9 +20,11 @@ function renderNodes(nodes: InlineNode[], ui: UIContextValue, keyPrefix = ''): R
         // so a reader can never be sent to (or learn about) an unpublished entry.
         const target = articleById.get(node.id);
         const href = target ? ui.hrefFor(target) : null;
-        return href
-          ? <Link key={key} className="article-link" to={href}>{node.label}</Link>
-          : <Fragment key={key}>{node.label}</Fragment>;
+        if (!href) return <Fragment key={key}>{node.label}</Fragment>;
+        // V2 (public) shows a preview card on hover/focus; Classic keeps plain links.
+        return target && ui.audience === 'public'
+          ? <PreviewLink key={key} className="article-link" to={href} article={target}>{node.label}</PreviewLink>
+          : <Link key={key} className="article-link" to={href}>{node.label}</Link>;
       }
     }
   });

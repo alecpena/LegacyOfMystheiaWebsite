@@ -1,7 +1,7 @@
 // Pure view-model logic for V2 region pages. It takes its article lookup as an argument (no imports of the
 // shipped dataset), so it is unit-testable and cannot reach anything that is not in the current build.
 
-import { plainText, applyAudience, type TextAudience } from '../data/inline';
+import { plainText, applyAudience, parseInline, type InlineNode, type TextAudience } from '../data/inline';
 import type { Article, Block, Facet, PlaceholderArt, Tone } from '../types/article';
 import { RELATIONSHIP_LABELS } from '../types/relationship';
 import { FACTION_GROUPS, PEOPLE_IDS, REGIONS, type RegionDef } from './config';
@@ -224,4 +224,17 @@ export function siblingsOf(id: string, get: Lookup): Article[] {
 /** Other entries in the same subject (for the general reader's "keep exploring"), capped. */
 export function categorySiblings(entry: Article, all: Article[], max = 12): Article[] {
   return all.filter((a) => a.category === entry.category && a.id !== entry.id).slice(0, max);
+}
+
+/** Ids of the entries a stage links to, in reading order, leaving out Classic-only spans. */
+export function linkedIds(text: string): string[] {
+  const out: string[] = [];
+  const walk = (nodes: InlineNode[]) => {
+    for (const n of nodes) {
+      if (n.kind === 'link' && !out.includes(n.id)) out.push(n.id);
+      else if (n.kind === 'bold' || n.kind === 'italic') walk(n.children);
+    }
+  };
+  walk(parseInline(text));
+  return out;
 }

@@ -5,6 +5,7 @@ import { CanonBadge } from '../components/common/CanonBadge';
 import { useUI } from '../data/audience';
 import { articleById } from '../data/archive';
 import { presentationOf, visibleBlocks } from './model';
+import { TimelineWalk } from './Timeline';
 import type { Block } from '../types/article';
 
 /** Renders article blocks in the V2 dark style. Classic-only blocks and spans are hidden for the public audience. */
@@ -43,7 +44,7 @@ export function ProseBlocks({ blocks }: { blocks: Block[] }) {
               </div>
             );
           case 'timeline':
-            return <ol key={i} className="v2-timeline">{block.items.map((t, j) => <li key={j}><strong>{t.title}</strong><p><InlineText text={t.text} /></p></li>)}</ol>;
+            return <TimelineWalk key={i} items={block.items} />;
           case 'steps':
             return (
               <figure key={i} className="v2-steps">

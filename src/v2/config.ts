@@ -88,3 +88,10 @@ export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
   cosmology: { href: '/v2/cosmology', label: 'Cosmology' },
   history: { href: '/v2/history', label: 'History' },
 };
+
+/** The article slug a V2 path shows, or null for every other page (landing, hubs, search, map…). */
+export function slugFromPath(pathname: string): string | null {
+  const m = /^\/v2\/(?:regions|peoples|factions|article)\/([^/]+)\/?$/.exec(pathname);
+  if (!m) return null;
+  try { return decodeURIComponent(m[1]); } catch { return null; }
+}

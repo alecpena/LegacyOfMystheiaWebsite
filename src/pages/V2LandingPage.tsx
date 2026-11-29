@@ -13,6 +13,7 @@ import { getArticle } from '../data/articleRepository';
 import { plainText } from '../data/inline';
 import { v2PathFor } from '../v2/config';
 import { MaybeLink } from '../v2/cards';
+import { ContinueStrip } from '../v2/Journey';
 import { usePageTitle } from '../app/usePageTitle';
 
 /**
@@ -45,6 +46,8 @@ export function V2LandingPage() {
         </div>
         <a className="v2-scroll" href="#regions" aria-label="Scroll to regions">SCROLL<i /></a>
       </section>
+
+      <ContinueStrip />
 
       {articles.length === 0 && (
         <section className="v2-section"><div className="v2-wrap"><div className="v2-empty"><h2>The archive is being prepared</h2><p>No entries have been published yet. Check back soon.</p></div></div></section>
