@@ -107,7 +107,8 @@ body.v2-body { background: #10160f; }
 .v2-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
 .v2-people-card { display: flex; flex-direction: column; height: 100%; background: var(--v2-dark2); border: 1px solid #ffffff18; border-radius: 4px; overflow: hidden; text-decoration: none; transition: transform .2s, border-color .2s; }
 .v2-people-card:hover { transform: translateY(-3px); border-color: var(--v2-gold); }
-.v2-people-art { display: block; height: 170px; background: var(--g); position: relative; }
+.v2-people-art { display: block; height: 170px; background: var(--g) center / cover; position: relative; }
+.v2-people-art[style*='url'] { background-position: center 12%; background-repeat: no-repeat; }
 .v2-people-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #171d18, transparent 70%); }
 .v2-people-body { display: flex; flex-direction: column; gap: 4px; padding: 16px 18px 20px; flex: 1; }
 .v2-people-body strong { font: 400 24px var(--font-display); }

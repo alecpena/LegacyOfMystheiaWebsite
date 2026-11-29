@@ -97,6 +97,10 @@
       "src": "/art/voracins/hero.webp",
       "alt": "A horned Voracin couple in crimson and black cloaks sit on a rock beside a river, looking toward a vast white-spired citadel on a cliff with arched bridges, red banners and a golden halo.",
       "mobileSrc": "/art/voracins/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/voracins/portrait.webp",
+      "alt": "A horned Voracin lord and lady in crimson and black armour under a purple stained-glass moon, a citadel on a cliff and red-sailed ships on the sea behind them."
     }
   }
 }
