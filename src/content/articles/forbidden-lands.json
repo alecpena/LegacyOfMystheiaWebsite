@@ -67,6 +67,11 @@
   "presentation": {
     "tone": "mist",
     "placeholderArt": "mist",
-    "tagline": "Origin of the Porceelies, and of threats the North only partly knows."
+    "tagline": "Origin of the Porceelies, and of threats the North only partly knows.",
+    "hero": {
+      "src": "/art/forbidden-lands/hero.webp",
+      "alt": "Ancient stone arches and ruins on floating cliffs among purple mist, crystals and glowing runes under a swirling violet sky.",
+      "mobileSrc": "/art/forbidden-lands/hero-mobile.webp"
+    }
   }
 }

@@ -30,11 +30,16 @@ export const REGIONS: RegionDef[] = [
 /** Back-compat alias used by the landing page. */
 export const REGION_CARDS = REGIONS;
 
+/** Landing-page people cards, in reading order: top row, then bottom row (four per row on desktop). */
 export const PEOPLE_CARDS: { id: string; tone: Tone }[] = [
-  { id: 'diamachs', tone: 'south' },
+  { id: 'humans', tone: 'south' },
   { id: 'kalaia', tone: 'west' },
-  { id: 'porceelie', tone: 'east' },
   { id: 'voracins', tone: 'north' },
+  { id: 'xoyari', tone: 'east' },
+  { id: 'diamachs', tone: 'south' },
+  { id: 'arohani', tone: 'west' },
+  { id: 'wargrams', tone: 'north' },
+  { id: 'porceelie', tone: 'east' },
 ];
 
 export const FORCE_CARDS: { id: string; hue: 'ambrosia' | 'nectar' | 'ichor' }[] = [

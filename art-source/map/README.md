@@ -7,3 +7,5 @@
 | `generation-2.png` | The second image, chosen as the base (see [`docs/MAP-ART-REVIEW-2.md`](../../docs/MAP-ART-REVIEW-2.md)). Still to fix: the West reads as desert, the Abyssal Chasm is missing, the landmarks are small. |
 
 Guides and inpainting masks are in `docs/map-mockup/`. The final export goes in `public/art/map/`.
+
+The region header illustrations are in `../regions/`.

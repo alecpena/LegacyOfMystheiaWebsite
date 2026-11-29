@@ -15,6 +15,9 @@ const row = (a: Article, label: string): string | undefined => {
   return found ? plainText(found.value) : undefined;
 };
 
+/** Landing-card picture: a dedicated card image if there is one, otherwise the header's phone crop (a tall 3:5 slice). */
+const cardSrc = (a: Article): string | undefined => a.presentation?.card?.src ?? a.presentation?.hero?.mobileSrc;
+
 /**
  * Tall region cards; one is open at a time. Hover/focus opens a card on desktop, tap/Enter on touch.
  * The toggle is a real button (aria-expanded) so the pattern is keyboard- and screen-reader friendly.
@@ -36,11 +39,11 @@ export function RegionShowcase() {
           <article
             key={id}
             role="listitem"
-            className={`v2-region${isOpen ? ' open' : ''}`}
+            className={`v2-region${isOpen ? ' open' : ''}${cardSrc(article) ? ' has-img' : ''}`}
             data-tone={tone}
             onMouseEnter={() => setOpen(id)}
           >
-            <RegionArt art={art} />
+            {cardSrc(article) ? <img className="v2-region-img" src={cardSrc(article)} alt="" loading="lazy" decoding="async" /> : <RegionArt art={art} />}
             <div className="v2-region-body">
               <button
                 type="button"

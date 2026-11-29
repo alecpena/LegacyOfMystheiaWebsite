@@ -5,6 +5,7 @@ Images here are **not published**: they are references, AI generations and origi
 | Folder | What goes in it |
 |---|---|
 | `art-source/map/` | AI generations and edits of the Mystheia map (`generation-N.png`), plus any masks or notes. |
+| `art-source/regions/` | Originals of the region header illustrations (3:1). |
 
 How an image gets onto the site: finish it, export it to the size in [`docs/IMAGE-SPECS.md`](../docs/IMAGE-SPECS.md) (WebP or AVIF, under the size limits there), and put the export in `public/art/` (the map goes in `public/art/map/`). Keep the original here.
 

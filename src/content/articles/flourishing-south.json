@@ -80,7 +80,12 @@
   "presentation": {
     "tone": "south",
     "placeholderArt": "sun",
-    "tagline": "Roughly seven states, bound by one mutual-defense alliance."
+    "tagline": "Roughly seven states, bound by one mutual-defense alliance.",
+    "hero": {
+      "src": "/art/flourishing-south/hero.webp",
+      "alt": "A white citadel with blue-and-gold banners above waterfalls, a stone bridge and golden farmland, seen from beneath an old tree, with snow-capped mountains behind.",
+      "mobileSrc": "/art/flourishing-south/hero-mobile.webp"
+    }
   },
   "facets": [
     {

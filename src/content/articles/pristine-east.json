@@ -79,7 +79,12 @@
   "presentation": {
     "tone": "east",
     "placeholderArt": "tree",
-    "tagline": "Rainforest, wetlands, and the World Tree."
+    "tagline": "Rainforest, wetlands, and the World Tree.",
+    "hero": {
+      "src": "/art/pristine-east/hero.webp",
+      "alt": "White-and-green arched halls among waterfalls and canopy, with a vast tree rising above the clouds.",
+      "mobileSrc": "/art/pristine-east/hero-mobile.webp"
+    }
   },
   "facets": [
     {

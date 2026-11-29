@@ -61,6 +61,11 @@
   "presentation": {
     "tone": "central",
     "placeholderArt": "crossroads",
-    "tagline": "Where the four regions meet."
+    "tagline": "Where the four regions meet.",
+    "hero": {
+      "src": "/art/central-lands/hero.webp",
+      "alt": "A busy cobbled street of timber-framed houses and a tavern, with a stone gate, a bridge, and a hillside town of spires and cliffs above.",
+      "mobileSrc": "/art/central-lands/hero-mobile.webp"
+    }
   }
 }

@@ -80,7 +80,12 @@
   "presentation": {
     "tone": "west",
     "placeholderArt": "dunes",
-    "tagline": "Harsh land, independent settlements, and the skill to adapt."
+    "tagline": "Harsh land, independent settlements, and the skill to adapt.",
+    "hero": {
+      "src": "/art/unforgiving-west/hero.webp",
+      "alt": "A rocky settlement of banners, tents and a stone gatehouse above waterfalls and a turquoise lake, with forested hills and a great tree on the horizon.",
+      "mobileSrc": "/art/unforgiving-west/hero-mobile.webp"
+    }
   },
   "facets": [
     {
