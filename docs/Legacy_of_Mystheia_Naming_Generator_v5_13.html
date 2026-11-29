@@ -1,0 +1,2207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legacy of Mystheia — Naming Generator v5.13</title>
+<style>
+:root{--bg:#10141d;--panel:#191f2b;--panel2:#202838;--line:#303b4e;--text:#edf1f7;--muted:#aab5c5;--accent:#c9a86a;--accent2:#e0c58f;--good:#91c7a2;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#293247 0,#10141d 40%);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1180px;margin:auto;padding:32px 22px 60px}.hero{padding:28px 0 22px}.eyebrow{color:var(--accent2);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-weight:700}.hero h1{font:600 clamp(28px,5vw,46px)/1.1 Georgia,serif;margin:10px 0}.hero p{max-width:760px;color:var(--muted);margin:0}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}.panel{background:linear-gradient(160deg,#1c2432,#171d28);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px}.panel h2{font:600 22px Georgia,serif;margin:0 0 16px}.field{margin:0 0 15px}.field label{display:block;font-size:12px;color:var(--muted);font-weight:700;margin:0 0 6px;letter-spacing:.04em}.field select,.field input{width:100%;background:#111722;border:1px solid #3a465a;color:var(--text);border-radius:9px;padding:11px 12px;font:inherit;outline:none}.field select:focus,.field input:focus{border-color:var(--accent)}.field label.check{display:flex;gap:9px;align-items:center;font-size:13px;font-weight:600;letter-spacing:0;color:var(--text);cursor:pointer}.field input[type=checkbox]{width:auto;accent-color:var(--accent);margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:12px;color:var(--muted);margin-top:6px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;padding:11px 15px;font-weight:700;font-size:13px;cursor:pointer}.primary{background:var(--accent);color:#1c1a15}.secondary{background:#2a3547;color:var(--text);border:1px solid #45536a}.ghost{background:transparent;color:var(--accent2);border:1px solid #66583f}.primary:hover{background:var(--accent2)}button:focus-visible{outline:2px solid white;outline-offset:2px}
+.results-head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:14px}.results-head h2{margin:0}.count{font-size:12px;color:var(--muted)}.structure{background:#121925;border:1px solid #354257;border-radius:12px;padding:13px 15px;margin-bottom:14px}.structure .kicker{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--accent2);font-weight:700}.structure strong{display:block;margin:4px 0;font-size:14px}.structure p{margin:0;color:var(--muted);font-size:12px}
+.cards{display:grid;gap:11px}.name-card{background:linear-gradient(120deg,#202a3a,#1a2230);border:1px solid #344155;border-radius:13px;padding:15px 16px;display:grid;gap:10px}.name-main{font:600 clamp(19px,2.5vw,25px) Georgia,serif;letter-spacing:.015em;overflow-wrap:anywhere}.name-meta{font-size:11px;color:var(--muted);margin-top:4px}.name-actions{display:flex;gap:6px;flex-wrap:wrap}.name-actions button[aria-pressed="true"]{background:#3b3220;border-color:var(--accent);color:var(--accent2)}.name-main[contenteditable="true"]{outline:1px dashed var(--accent);outline-offset:4px;border-radius:4px}.shortlist{margin-top:20px}.sl-actions{margin:0 0 14px}button:disabled{opacity:.45;cursor:default}.name-actions button{padding:8px 10px;font-size:11px}.name-say{font-size:12px;color:var(--accent2);margin-top:3px}.name-mean{font-size:12px;color:var(--muted);margin-top:2px;font-style:italic}.name-set{margin-top:9px;display:grid;gap:4px;font-size:12px;color:var(--muted)}.name-set b{color:var(--text);font-weight:600}.name-set i{color:var(--accent2);font-style:normal}.empty{border:1px dashed #45536a;border-radius:14px;padding:28px;text-align:center;color:var(--muted)}
+.guide{margin-top:20px}.guide-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.guide-item{background:#151c27;border:1px solid var(--line);border-radius:12px;padding:12px}.guide-item b{display:block;font:600 15px Georgia,serif;margin-bottom:5px}.guide-item span{display:block;color:var(--muted);font-size:11px}
+.qc-intro{color:var(--muted);font-size:13px;max-width:760px;margin:0}.qc .actions{align-items:center}.qc-note{color:var(--muted);font-size:12px;margin:14px 0 8px}.qc-table-wrap{overflow-x:auto}.qc-table{width:100%;border-collapse:collapse;font-size:12px}.qc-table th{text-align:left;color:var(--accent2);font-weight:700;padding:7px 9px;border-bottom:1px solid var(--line)}.qc-table td{padding:6px 9px;border-bottom:1px solid #263043;color:var(--text)}.qc-good{color:var(--good)}.qc-bad{color:#e58f7a;font-weight:700}.qc-issues{color:#e8b4a6;font-size:12px;margin:12px 0 0;padding-left:18px}
+footer{color:#778397;font-size:11px;text-align:center;margin-top:25px}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.guide-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.wrap{padding:20px 13px}.panel{padding:15px}.row{grid-template-columns:1fr}.guide-grid{grid-template-columns:1fr}.name-actions{justify-content:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="eyebrow">Legacy of Mystheia · Worldbuilding Tool</div>
+<h1>Naming Generator</h1>
+<div class="eyebrow">Version 5.13 · Constrained phonetic generation</div>
+<p>Generate culturally styled names using the Naming Bible's proposed structures. Choose a people and a cultural tradition (or, for the Xoyari, a name register). Xoyari, Kalaia, Porceelie, Arohani and Draconoblesse names are built by rule from sound patterns and working vocabularies; Exalted and Chasmic names are built by rule as well. Humans, Diamachs and Voracins combine curated naming banks with builders that follow each tradition’s naming patterns, and Wargram names are built from roots and endings.</p>
+</header>
+<div class="layout">
+<section class="panel">
+<h2>Generation settings</h2>
+<div class="field"><label for="race">PEOPLE</label><select id="race">
+<option value="human">Humans</option><option value="diamach">Diamachs</option><option value="xoyari">Xoyari</option><option value="porceelie">Porceelie</option><option value="voracin">Voracins</option><option value="draconoblesse">Draconoblesse</option><option value="wargram">Wargrams</option><option value="kalaia">Kalaia</option><option value="arohani">Arohani</option><option value="chasmic">Chasmics V1</option><option value="chasmic2">Chasmics V2</option><option value="exalted">Exalted (an order)</option>
+</select></div>
+<div class="field" id="subWrap"><label for="sub" id="subLabel">CULTURAL TRADITION</label><select id="sub"></select><div class="hint" id="subHint"></div><div class="hint" id="soundHint" style="color:var(--accent2);margin-top:8px"></div></div>
+<div class="field"><label for="mode">NAME FORMAT</label><select id="mode"><option value="standard">Standard name</option><option value="formal">Formal / expanded name</option><option value="personal">Personal name only</option></select></div>
+<div class="row">
+<div class="field"><label for="quantity">NUMBER OF NAMES</label><select id="quantity"><option>1</option><option selected>5</option><option>10</option><option>15</option></select></div>
+<div class="field"><label for="gender">NAME STYLE</label><select id="gender"><option value="any">Any</option><option value="f">Feminine-leaning</option><option value="m">Masculine-leaning</option><option value="n">Neutral</option></select></div>
+</div>
+<div class="field"><label for="custom">OPTIONAL CUSTOM ELEMENT</label><input id="custom" placeholder="e.g. House name, clan name, island..."><div class="hint">Overrides the generated affiliation element where the structure allows one.</div></div>
+<div class="field" id="contactWrap" style="display:none"><label class="check"><input type="checkbox" id="contact"> Contact names</label><div class="hint">Albion and Bellacorte sometimes give a child a name from another people, built by that people’s own rules.</div></div>
+<div class="field" id="uniqueWrap" style="display:none"><label class="check"><input type="checkbox" id="unique" checked> Never repeat an Original name this session</label><div class="hint">Follows the proposed rule that every Draconoblesse name is unique and dies with its bearer.</div></div>
+<div class="actions"><button class="primary" id="generate">Generate names</button><button class="secondary" id="clear">Clear results</button></div>
+</section>
+<section class="panel">
+<div class="results-head"><h2>Generated names</h2><span class="count" id="count">No results yet</span></div>
+<div class="structure" id="structure"><div class="kicker">Naming structure</div><strong id="structureText">Given Name + Family Name</strong><p id="structureDesc">Select a people to see its naming convention.</p></div>
+<div class="cards" id="results"><div class="empty">Your generated names will appear here.</div></div>
+</section>
+</div>
+<section class="panel shortlist" id="shortlistPanel">
+<div class="results-head"><h2>Shortlist</h2><span class="count" id="slCount" role="status">Nothing kept yet</span></div>
+<div class="actions sl-actions"><button class="secondary" id="slCopy">Copy all</button><button class="secondary" id="slTxt">Download text</button><button class="secondary" id="slCsv">Download spreadsheet (CSV)</button><button class="ghost" id="slClear">Clear shortlist</button></div>
+<div class="cards" id="slCards"></div>
+</section>
+<section class="panel guide">
+<h2>Structure guide</h2>
+<div class="guide-grid">
+<div class="guide-item"><b>Humans</b><span>Seven Southern traditions: Bellacorte sea-names, Castilian double surnames, Valois confirmation names, Albion by-names, Eisenmark scholarly names, Medovian patronymics, and Hajnalvár’s family-first names with earned predicates.</span></div>
+<div class="guide-item"><b>Diamachs</b><span>Synthid: trend name + chorus. Emethyst: given + foundry, called chosen name. Gearpunk: given + accumulated epithets. Designation stays separate.</span></div>
+<div class="guide-item"><b>Xoyari</b><span>One people, four name registers held by everyone. Every given name contains X (said “s”) or Y; lineage names never do. Strict consonant–vowel patterns; stress on the first syllable.</span></div>
+<div class="guide-item"><b>Porceelie</b><span>Given + kin name; optional homeland epithet. Three homeland branches (Isle, Glen, Vale) spell the soft sounds differently; all converge into one Adapted Eastern form.</span></div>
+<div class="guide-item"><b>Voracins</b><span>Given + family + House for nobility. Titles for nobles and the imperial family only; Imperator/Imperatrix (traditionalist) versus Princeps (reformist).</span></div><div class="guide-item"><b>Draconoblesse</b><span>A single ancient name, never inherited; Wanax or an epithet in formal use. The blooded carry at most an echo.</span></div>
+<div class="guide-item"><b>Wargrams</b><span>Birth name + clan; optional earned name. Highland: Scythian-Sarmatian. Lowland: Thracian-Dacian, with a Latinized imperial registry name.</span></div>
+<div class="guide-item"><b>Kalaia</b><span>Four clan dialects built from roots and affixes with meanings. Each clan has a signature (Desert AA/UU, Coastal AI/IA, Forest I/O/U, Steppe E pairs), and the signature syllable always carries the stress.</span></div>
+<div class="guide-item"><b>Exalted (an order)</b><span>Seven Generations, Aleph to Zain. A short root + a suffix marking the Series: Aureole (-ah, -eth, -on…), Iridescent (-iel, -iah, -im…), Empyrean (-aph, -rub, -thia…). Versions copy Iridescents and Empyreans; the proven earn a name from their own; the Fallen lose the suffix.</span></div>
+<div class="guide-item"><b>Chasmics V1</b><span>Beings of the Nether Realm, named by how well mortals understand them: crude names for the Named, Old English legend-names for the Storied, consonant skeletons for the Unspoken. Umbral, Penumbral and Antumbral divisions; Tenebral, Bathyal and Abyssal depths; formal names give the division as origin (of Umvraea). The Infected are half-Chasmics whose names gain a doubled consonant.</span></div><div class="guide-item"><b>Chasmics V2</b><span>A proposal beside V1. Chasmics are never named by themselves, so each name comes from outside: a label for how it looks or what it shadows, worn down and split by region. Rank decides how many names it carries (the Lesser a label, the Notable a regional name, the Ancient several names plus the call other Chasmics use). Formal names add the origin in its oldest rendering and an epithet.</span></div>
+<div class="guide-item"><b>Arohani</b><span>Polynesian-based. Root + ending from one invented vocabulary; Original keeps the old forms, Cursed darkens the ending to -u, Islander softens T, K, R and V. Stress on the second-to-last syllable.</span></div>
+</div>
+</section>
+<section class="panel guide qc" id="qc">
+<h2>Quality check</h2>
+<p class="qc-intro">Generates a sample from every people, tradition and format, then checks each name against that people’s naming rules and screens it for blocked words, established terms and names that belong to another people. Run it after any change to the generator.</p>
+<div class="actions"><button class="secondary" id="runQc">Run self-test</button><span class="count" id="qcStatus" role="status"></span></div>
+<div id="qcResults"></div>
+</section>
+<footer>Suggestions only · Generated names are not automatically canon · Naming Bible v3.15 · Generator v5.13</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const data={
+human:{label:"Humans",structure:"Given Name + Family Name",formal:"Given Name + Family Name + House / Title",desc:"Seven medieval-European-inspired traditions, one for each Sovereign State of the South. Each tradition has its own name structure as well as its own sound.",subs:{
+"Bellacorte":{structure:"Given Name + Family Name",formal:"Given + Family + detto/detta + Sea-name",hint:"Maritime trade state (Venice & Genoa). Surnames from ports, ships and trading houses; sailors gain a sea-name when they first ship out.",f:["Isabella","Fiorella","Lucia","Alessia","Gianna","Marina","Chiara","Serafina","Ottavia","Giulietta","Beatrice","Nicoletta","Bianca","Rosalba","Vittoria","Costanza"],m:["Lorenzo","Matteo","Dario","Raffaele","Alessio","Nico","Tommaso","Leandro","Fabrizio","Vittore","Orazio","Pietro","Bastiano","Ludovico","Jacopo","Filippo"],n:["Andrea","Elia","Neri","Simone","Fiore"],s:["Bellandi","Marcelli","Ventura","Rossetti","Valdoro","da Moresca","Galeotti","Capomare","Salvento","Portalba","Galleani","Remigi"],x:["Maestrale","Gabbiano","Scirocco","Delfino","Tramontana","Corallo","Libeccio","Grecale","Ostro","Polena","Bonaccia","Burrasca","Levante","Ponente","Murena","Timone","Ancora","Bussola","Nebbia","Tempesta","Sirena","Squalo"]},
+"Castilia":{structure:"Given + Paternal Surname + Maternal Surname",formal:"Given + Paternal + Maternal + de Lineage y Lineage",hint:"Purist dynastic state (Castile). Double surnames track descent; nobles recite older lineages. A Castilian surname cannot be gained by marriage or adoption.",f:["Elvira","Inés","Marisol","Catalina","Beatriz","Urraca","Leonor","Jimena","Mencía","Sancha","Teresa","Aldonza","Mayor","Toda","Constanza"],m:["Rodrigo","Mateo","Alonso","Diego","Rafael","Sancho","Fernán","Gonzalo","Íñigo","Velasco","Nuño","Garci","Martín","Lope","Tello","Bermudo"],n:["Cruz","Ángel","Noa","Reyes","Trinidad"],s:["Monteluz","Valcázar","Delmar","Serrano","Villareal","Altamira","Quiroga","Belmonte","Peñalta","Aldaravel","Rocaserena","Valdemora","Almirazul"]},
+"Valois":{structure:"Baptismal Name + Family Name",formal:"Baptismal + Confirmation Name + Family",hint:"Holy Church state (Capetian France). Personal names come from the Church registry of saints; names tied to notorious Ambrosial practitioners are struck from it.",f:["Amélie","Mirelle","Colette","Isabeau","Odette","Blanche","Solène","Ysabeau","Clotilde","Aude","Agnès","Marguerite","Perrine","Ermengarde","Jehanne","Guillemette","Sabine"],m:["Lucien","Étienne","Gaspard","Bastien","Rémy","Thibault","Aymeric","Florent","Gautier","Guilhem","Bertrand","Enguerrand","Arnaud","Renaud","Hugues","Jehan","Amaury","Gilles","Baudouin"],n:["Claude","Noël","Camille","Dominique","Ange"],s:["Beaumont","Duvall","Montclair","Bellamy","Rochefort","Valcourt","Montrevel","Saint-Aubrin","Chastelain","Bellerive"],x:["Anselme","Aubrin","Sévrin","Honorine","Célestin","Clémence","Ysolde","Maëlis","Aldric","Oriane","Évrard","Clarisse"]},
+"Albion":{structure:"Given Name + Family Name",formal:"Given + Family + called + By-name",hint:"Open border state (England). Constitutional monarchy, adventurers and traders. Occupational surnames; adventurers earn by-names that can replace the surname.",f:["Eleanor","Aveline","Rosamund","Elspeth","Matilda","Aldith","Winifred","Leofrun"],m:["Edric","Alden","Oswin","Cedric","Rowan","Godric","Wulfric","Osbert","Baldwin"],n:["Avery","Robin","Morgan","Ash","Wren"],s:["Ashford","Fletcher","Cooper","Thatcher","Whitcombe","Wetherby","Thornfield","Chandler","Sawyer","Draper","Wainwright","Hollins"],x:["Wyvernbane","Longstride","Ironwake","Brightshield","the Far-Gone","Oathkeeper","Stormwalker","Giantsfell","Mire-Walker","Oakenheart","Twice-Drowned","Lanternbearer","the Unlucky"]},
+"Eisenmark":{structure:"Given Name + Family Name",formal:"Given + Family + called + Scholarly name",hint:"Arcane state (Holy Roman Empire's German lands). Guild and workshop surnames; academy scholars and Artificers take a Latinized scholarly name.",f:["Adelheid","Greta","Liesel","Anika","Ottilie","Hedwig","Mechthild","Irmgard","Gisela"],m:["Albrecht","Konrad","Matthias","Rudolf","Friedrich","Wolfram","Lothar","Ekkehard","Burkhard"],n:["Sascha","Niklas","Eike","Toni","Kim"],s:["Falkenrath","Eisenwald","Kronberg","Vogelheim","Dornbach","Glasmacher","Goldhammer","Quellenbach","Rotenfels","Lichtwerk","Messinger"],x:["Ferrarius","Lucidus","Montanus","Aurifex","Vitreus","Silvanus","Fabricius","Lapidarius","Fontanus","Rubeus","Stellatus","Argentarius"]},
+"Medovia":{structure:"Given Name + Patronymic",formal:"Given + Patronymic + Family Name",hint:"Breadbasket state (Kievan Rus' & Poland). Patronymics in -ovich / -ovna; family names from farming and harvest.",f:["Mirela","Vesna","Radmila","Zoryana","Dobrava","Ludmila","Dobromila","Zlata","Bozhena","Milena","Kalina","Malina","Yagoda","Lipa","Snezhana"],m:["Bogdan","Radomir","Miroslav","Velimir","Stanislav","Yaroslav","Dobroslav","Vladan","Borislav","Zvonimir","Dubravko","Rastko","Gorazd"],n:["Slava","Rada","Sasha","Sava","Zhenya"],p:["Bogdan","Radomir","Miroslav","Velimir","Stanislav","Dragan","Yaroslav","Borislav","Dobroslav","Vladan","Zvonimir"],s:["Medovar","Kolosnik","Zlatopolsky","Ozimek","Serpov","Pasechnik","Zhitarev","Snopar","Zernov","Sadovar","Ovsyanik","Grushevar"]},
+"Hajnalvár":{structure:"Family Name + Given Name",formal:"predicate + Family Name + Given Name",hint:"Humans of the Diamach Republic (Kingdom of Hungary). Non-Ambrosial miners and engineers. The family name comes first; a master earns a predicate from their mine or workshop (rézhegyi, “of Copper Mountain”), written before the family name. Hungarian given names are gendered, so Neutral draws from both lists.",f:["Ilona","Zsófia","Orsolya","Borbála","Piroska","Dorottya","Hajnalka","Katalin","Margit","Ágnes","Judit","Klára","Veronika","Réka","Boglárka","Csenge","Jolán","Ibolya","Rozália","Magdolna","Kinga","Lenke","Etelka","Aranka","Gizella","Erzsébet","Ilka"],m:["Bence","Levente","Botond","Gergely","Bálint","Lőrinc","Ambrus","Márton","Dénes","Benedek","Zsolt","Csaba","Barnabás","Miklós","Tamás","Kristóf","Imre","Vince","Gáspár","Orbán","Bertalan","Ákos","Örs","Domokos","Lukács","Endre","Elemér","Szilárd","Kelemen","Fülöp"],n:[]}
+}},
+diamach:{label:"Diamachs",structure:"Personal Name + Affiliation",formal:"Expanded name [Manufacturing Designation]",desc:"Three philosophies of upgrade and identity on one spectrum: Synthids, Emethysts (the majority) and Gearpunks. Names are “modern, but not too modern”. The manufacturing designation is a registry identity, shown only in the formal form.",subs:{
+"Synthid":{structure:"Trend Name + Chorus Name",formal:"Trend + Chorus + Refinement [Designation]",hint:"Polished, trend-following, moving toward the hive-mind path. Art Deco-era names that change with fashion; linked Synthids share a chorus name; a refinement ordinal follows major upgrades.",f:["Opaline","Ondine","Aurelia","Coralie","Eulalie","Odile","Liliane","Rosalind","Philippa","Theodora","Celeste","Vivienne","Estelle","Solange","Zelda","Viveca","Paloma","Delphine","Josephine","Lucienne","Nadine","Gilda","Claudette","Loretta","Myrna","Carole","Hedy","Lorraine","Corinne","Joan","Ilse"],m:["Ambrose","Leopold","Thaddeus","Florian","Evander","Percival","Cornelius","Augustin","Sebastian","Ignatius","Lucian","Sterling","Dorian","Maxim","Octave","Valentin","Raoul","Emile","Lysander","Desmond","Errol","Leland","Sinclair","Royce","Lionel","Vernon","Laird","Gideon","Sheldon","Merritt"],n:["Sorrel","Ellery","Linden","Marlowe","Blair","Sable","Garnet","Halley","Lumen","Merle","Jory","Shale"],s:["Meridian","Zenith","Lumina","Solstice","Prism","Halcyon","Equinox","Parallax","Corona","Nocturne","Lustre","Cadence","Aphelion","Aria","Fugue","Sonata","Refrain","Overture","Apogee","Ellipse","Corolla","Filament","Mirage","Reverie","Vigil"],x:["Second","Third","Fourth","Fifth","Sixth","Seventh"],codes:["AUREL","VECTRA","NEXUS","CALDER"]},
+"Emethyst":{structure:"Given Name + Foundry Name",formal:"Given + Foundry, called + Chosen Name [Designation]",hint:"The majority: upgrade just right, keep your identity. Timeless names. Given and foundry name are the fixed core (the emeth); the chosen name changes only at major turning points.",f:["Clara","Iris","Nora","Edith","Margot","Hazel","Vera","Alice","Ruth","Lillian","Grace","Martha","Helen","Frances","Louisa","Dorothy","Evelyn","Mae","June","Irene","Adeline","Cora","Esther","Harriet","Rose"],m:["Felix","Walter","Henry","Julian","Clement","Orson","Arthur","Theodore","Leonard","Hugh","Bernard","Douglas","Frederick","George","Howard","Louis","Oliver","Raymond","Samuel","Victor","Warren"],n:["Jules","Sidney","Leslie","Marion","Francis","Lynn","Carroll","Vivian","Jean"],s:["Halbrook","Kettering","Ashby","Lockwood","Penhallow","Whitlock","Hartwell","Pemberton","Coldridge","Stanmore","Fairholt"],x:["Steadfast","Keystone","Lodestar","Even-Keel","Waymark","Plumbline","True-Measure","Lantern","Anchor","Compass","Mainspring","True-North","Cornerstone","Level","Flywheel","Ballast","Bellwether","Hearthstone","Tuning-Fork","Fulcrum","Balance-Wheel","Lintel","Benchmark","Sextant"],codes:["KEEL","PLUMB","TALLY","E"]},
+"Gearpunk":{structure:"Given Name + Favoured Epithet",formal:"Given + of Foundry + all Epithets [Designation]",hint:"Individualists who preserve their parts and wear their damage proudly. Sturdy, worn-in names; epithets accumulate over a lifetime, and no two living Gearpunks may share a full name.",f:["Mabel","Hettie","Ida","Winnie","Agnes","Dot","Nellie","Maggie","Elsie","Lottie","Pearl","Tilly","Bessie","Minnie","Gertie","Sadie","Flossie","Maude","Peg","Velma","Opal","Ruby"],m:["Otis","Clyde","Rufus","Amos","Barnaby","Gus","Wilbur","Jasper","Ned","Hank","Cyrus","Elmer","Floyd","Earl","Lyle","Ike","Abe","Mort","Roscoe","Buster","Cecil","Herb","Jethro","Silas","Zeke"],n:["Rook","Tinker","Kit","Flint","Patch","Rivet","Sprocket","Smudge","Tack","Spanner"],s:["Brasshaven","Foundry Seven","Old Gearworks","Iron Quarter","Cinderworks","Copper Row","Old Bellows","the Furnace Ward"],x:["Cracked-Lens","Twice-Welded","Rust-Proud","Old-Spring","Dent-Crowned","Iron-Patient","of the Third Rebuild","Who Walked Out of the Flood","Half-Gilded","Nine-Fingered","Bolt-Hearted","Never-Polished","Who Mended the Bridge","of the Long Repair"],codes:["BOLT","G","FERRUM","COG"]}
+}},
+xoyari:{label:"Xoyari",structure:"Given Name + Lineage Name",formal:"Given Name + Lineage Name + Community / Office",desc:"The Xoyari are one people. Instead of regional traditions, every Xoyari holds the same four name registers over a lifetime. Names strictly alternate consonants and vowels (no clusters, no touching vowels). X is said “s” and is how the Xoyari write that sound; stress falls on the first syllable. Lineage names never contain X or Y and always end in a vowel.",subs:{
+"Full Naming Set":{f:[],m:[],n:[],s:[]},
+"Birth Name":{f:[],m:[],n:[],s:[]},
+"Common Name":{f:[],m:[],n:[],s:[]},
+"Ceremonial Name":{f:[],m:[],n:[],s:[]},
+"Remembrance Name":{f:[],m:[],n:[],s:[]}
+}},
+porceelie:{label:"Porceelie",structure:"Given Name + Kin Name",formal:"Given Name + Kin Name + Homeland Epithet",desc:"Three homeland branches echo the Irish (Isle), Scottish (Glen) and Welsh (Vale). Each spells the softened sounds differently, but in the East all three converge into one Adapted form: BH/MH/F → V, DH/DD → TH, AE → E, doubled consonants simplify, final -ach → -a.",subs:{
+"Isle":{f:[],m:[],n:[],s:[]},
+"Glen":{f:[],m:[],n:[],s:[]},
+"Vale":{f:[],m:[],n:[],s:[]},
+"Adapted (Eastern)":{f:[],m:[],n:[],s:[]}
+}},
+draconoblesse:{label:"Draconoblesse",structure:"Single name",formal:"Name + Epithet, or Wanax + Name",desc:"Primordial dragonborn. Original Draconoblesse bear a single ancient name with no family name, and no name is ever passed down. Half-bloods and the blooded follow their own people's naming, with at most an echo of the Draconoblesse sound.",subs:{
+"Original":{structure:"Single name",formal:"Name + Epithet, or Wanax + Name",hint:"Greek base reaching back to a lost pre-Greek language: -nth-, -ss-, -mn-, PH/TH/KH, Pt-/Kt-/Ps-, the archaic W. Three to four syllables.",f:[],m:[],n:[],s:[]},
+"Half-blood (clear echo)":{structure:"Echo given name + family name of their own people",formal:"Echo given name + family name of their own people",hint:"Two syllables, one signature element (-nth-, -ss-, -mn-), no opening clusters or W. Paired with the naming of the person’s own people: most often Human, also Voracin, Wargram, Kalaia, Arohani or Porceelie.",f:[],m:[],n:[],s:[]},
+"Blooded (faint echo)":{structure:"Echo given name + family name of their own people",formal:"Echo given name + family name of their own people",hint:"A fainter echo, often only a Y vowel. Many of the distantly blooded carry no echo at all; a name alone never proves Draconoblesse blood.",f:[],m:[],n:[],s:[]}
+}},
+voracin:{label:"Voracins",structure:"Given Name + Family Name (+ House for nobility)",formal:"Title + Given + Family + House",desc:"Invaders from across the sea; their Latin-Gothic names sound foreign to every native people. Titles belong to nobles and the imperial family; the throne is split between the traditionalist Imperator/Imperatrix and the reformist Princeps.",subs:{
+"Commoner":{structure:"Given Name + Family Name",formal:"Military or civil rank + Given + Family",hint:"Commoners hold no noble title; in formal mode, some carry a military or civil rank.",f:["Marcella","Isadora","Valeria","Calistra","Vespera","Corvina","Velisa","Sabella","Nerissa","Quintessa"],m:["Cassian","Severan","Dravus","Lucerian","Aurel","Tiberan","Corvan","Maxen","Ostrian","Faustin","Draxan"],n:["Vesper","Cyran","Valen","Varen","Aeris","Sorel"],s:["Morcant","Veyr","Damaris","Corvane","Saler","Ostrag","Velder","Marrik","Sunvar","Calvane"]},
+"Noble":{structure:"Given + Family + House",formal:"Noble title + Given + Family + House",hint:"Patricius/Patricia, Dux/Ducissa, Comes/Comitissa, Eques, Gardingus/Gardinga; titles are shared by both sides of the civil war.",f:["Octavia","Seraphina","Valeria","Aureliana","Luceria","Claudessa","Vespasia","Corvinia","Severa"],m:["Aurelian","Cassian","Severan","Vesperian","Lucerian","Marcellian","Corvinian","Tiberian","Severinus","Valcian"],n:["Valerian","Caelis","Sorian","Caelian","Aurin","Solvian"],s:["Valcrest","Veyr","Morcant","Saler","Draven"],h:["Dravenor","Valtorius","Caelvaris","Morvayne","Velkarion","Aurelth","Corvaris","Ostravel","Vellanor","Malverine","Thorvane","Gildemar"]},
+"Imperial":{structure:"Given + Family + Dynasty",formal:"Imperial title + Given + Family + Dynasty",hint:"Imperator/Imperatrix (traditionalist throne), Princeps (reformist leader), Augustus/Augusta (consort), Nobilissimus/Nobilissima (heirs and kin).",f:["Octavia","Aureliana","Severina","Luceria","Valentia","Celestria","Aurenna","Valeriana","Severessa"],m:["Aurelian","Severan","Vesperian","Constantius","Lucerian","Constantian","Severius","Vespertin","Castorian"],n:["Valerian","Caelis","Sorian","Caelestin","Aurian"],s:[],h:["Dravenor","Valtorius","Caelvaris","Morvayne","Velkarion","Aurellane","Morgravian","Seraphon","Valdrecht","Castavane"]}
+}},
+
+wargram:{label:"Wargrams",structure:"Birth Name + of the Highlands / Lowlands",formal:"Birth Name + Branch + Earned Name",desc:"Two branches of one ancestral language: Lowland Wargrams under the Voracin Emperor (Thracian-Dacian sound) and Highland Wargrams of the cold grasslands (Scythian-Sarmatian sound). Until clan names are decided, Wargrams are identified by branch.",subs:{
+"Highland":{hint:"Cold-grassland hunters who range down into the East's forests. Scythian-Sarmatian sound: open, wide forms; endings like -thyr, -spar, -ak, -ra.",f:["Opaya","Satyra","Zaryna","Argima","Saumara","Ithaga","Arzena","Skyra","Tamyrsa"],m:["Saulak","Skolan","Spargan","Arthak","Spargoth","Dithyr","Saurak","Tharsak","Ithasar","Oktasar"],n:["Targis","Sauro","Arsa","Iskol"],s:["Highlands"]},
+"Lowland":{hint:"Wargrams under Voracin rule. Thracian-Dacian sound: settled, denser forms; endings like -por, -zen, -al, -ka. Formal names show the Latinized imperial registry form.",f:["Tiraza","Zurada","Dizaka","Mukala","Bethysa","Zeltha","Dizaba","Mukaza","Tarsila","Kotyra","Sibena"],m:["Dizal","Bithor","Mukapor","Durazen","Rheskor","Diegor","Zibor","Durpor","Sitazen","Kotar","Dalpor","Tirabal"],n:["Zibel","Daos","Tarsa","Dula","Biza","Kaso"],s:["Lowlands"]}
+}},
+
+kalaia:{label:"Kalaia",structure:"Given Name + Kin / Family Name + Clan",formal:"Given + Kin + Clan + Earned Epithet",desc:"Kalaia names are built from roots and affixes with meanings, and every name comes with a pronunciation guide. Each clan has its own signature sound, and in every clan the signature syllable carries the stress, which holds the four dialects together as one people. Roots, affixes and meanings are working drafts; clan labels are placeholders.",subs:{
+"Desert Clan":{f:[],m:[],n:[],s:[]},
+"Coastal Clan":{f:[],m:[],n:[],s:[]},
+"Steppe Clan":{f:[],m:[],n:[],s:[]},
+"Forest Clan":{f:[],m:[],n:[],s:[]}
+}},
+arohani:{label:"Arohani",structure:"Given Name + Family / Seafaring Lineage",formal:"Given + Lineage + Island / Vessel Affiliation",desc:"Polynesian-based naming. One invented vocabulary of roots and endings, pronounced three ways by regular sound shifts. Open syllables, vowel endings, stress on the second-to-last syllable. Island and vessel affiliations are contextual identities, not surnames.",subs:{
+"Original Arohani":{f:[],m:[],n:[],s:[]},
+"Cursed Arohani":{f:[],m:[],n:[],s:[]},
+"Islander Arohani":{f:[],m:[],n:[],s:[]}
+}},
+exalted:{label:"Exalted",structure:"Radiant Name (Version) + of Generation",formal:"Radiant Name + Generation + Series + Kindled mark + Epithet (+ once blueprint, + birth name)",desc:"An order, not a people: beings given the power to wield Ambrosia unlike anyone else, in seven Generations named in the Hebrew alphabet. Three Series run through every Generation: Aureole (basic units), Iridescent (more lattices) and Empyrean (specialized, with far more and smaller lattices). A short root + a suffix marking the Series: Sorah, Naviah, Velaph. Versions copy Iridescents and Empyreans from Generation Beth on; the Fallen lose their suffix.",subs:{
+"Generation Aleph (1st)":{structure:"Radiant Name (Version) + of Generation Aleph",formal:"Radiant Name + Generation Aleph + Series + Epithet",hint:"The first Exalted, artificially created. Almost outdated, yet still powerful. Each Empyrean is one of a kind.",f:[],m:[],n:[],s:[]},
+"Generation Beth (2nd)":{structure:"Radiant Name (Version) + of Generation Beth",formal:"Radiant Name + Generation Beth + Series + Epithet",hint:"Created by the Aleph Empyreans: stronger, and the blueprint to upgrade Generation Aleph. The first single-digit microlattices. Versions begin here, as copies of Iridescents and Empyreans.",f:[],m:[],n:[],s:[]},
+"Generation Gimel (3rd)":{structure:"Radiant Name (Version) + of Generation Gimel",formal:"Radiant Name + Generation Gimel + Series + Epithet",hint:"The first nanolattices, and the first Ambrosia absorption and storage systems. Created by the Empyreans to upgrade Generation Aleph again.",f:[],m:[],n:[],s:[]},
+"Generation Daleth (4th)":{structure:"Radiant Name (Version) + of Generation Daleth",formal:"Radiant Name + Generation Daleth + Series + Epithet + born (birth name)",hint:"The first single-digit nanolattices, with far more efficient absorption and compression. The first Exalted drawn from other peoples.",f:[],m:[],n:[],s:[]},
+"Generation He (5th)":{structure:"Radiant Name (Version) + of Generation He",formal:"Radiant Name + Generation He + Series + Epithet + born (birth name)",hint:"3nm lattices. No more artificial Exalted: selected people of many peoples. The first able to use Nectarial and Ambrosial Arts at once (not the Draconoblesse Syzygy).",f:[],m:[],n:[],s:[]},
+"Generation Vau (6th)":{structure:"Radiant Name (Version) + of Generation Vau",formal:"Radiant Name + Generation Vau + Series + Epithet + born (birth name)",hint:"2nm lattices, with far more efficient Ambrosia use and absorption. An amalgamation of peoples.",f:[],m:[],n:[],s:[]},
+"Generation Zain (7th)":{structure:"Radiant Name (Version) + of Generation Zain",formal:"Radiant Name + Generation Zain + Series + Epithet + born (birth name)",hint:"1nm lattices: the current Generation, and the strongest. A constant, remote flow of Ambrosia from a concentrated source. Some carry self-styled epithets.",f:[],m:[],n:[],s:[]},
+"The Fallen (struck from the records)":{structure:"Fallen name",formal:"Fallen name + Epithet",hint:"Exalted who changed far from their design, like jailbreaking. They lose their suffix, the divine mark (Velaph becomes Vel), and keep no Generation, Series or Version.",f:[],m:[],n:[],s:[]}
+}},
+chasmic:{label:"Chasmics V1",structure:"Name",formal:"Rendering + Origin + Epithet",desc:"Beings of the Nether Realm, the shadow cast by the world: each is the shadow of something, physical or not, and not all are evil. Mortals name them by how far their understanding reaches: the Named, the Storied and the Unspoken; the Infected are half-Chasmics of other peoples. Every name is heavy and guttural, built on doubled consonants and dark vowels, and stressed on every syllable. Divisions (Umbral, Penumbral, Antumbral) and depth (Tenebral, Bathyal, Abyssal) appear in the details.",subs:{
+"The Named (Tenevraea)":{structure:"Name",formal:"Rendering + Origin + Epithet",hint:"Crude renderings by people who have met them often enough to name them. Doubled consonants or heavy clusters, dark vowels. Tenebral in depth, usually.",f:[],m:[],n:[],s:[]},
+"The Storied (Vathyraea)":{structure:"Name",formal:"Rendering + Origin + Epithet",hint:"Legend-names from Old English monster-lore, reshaped and keeping a doubled consonant: Thurrsk, Niccor, Skaddugeng. Bathyal in depth, usually.",f:[],m:[],n:[],s:[]},
+"The Unspoken (Avysraea)":{structure:"Rendering + true name",formal:"Rendering + Origin + Epithet",hint:"The true name is a consonant skeleton no mortal can speak. Each people renders it with its own vowels; four renderings are shown. Abyssal in depth, usually.",f:[],m:[],n:[],s:[]},
+"The Infected (half-Chasmic)":{structure:"Corrupted name",formal:"Corrupted name + touched by + Origin",hint:"Beings of other peoples corrupted into half-Chasmics. They keep their own people’s name, but it takes on the Chasmic signature, a doubled consonant (Edric becomes Eddric).",f:[],m:[],n:[],s:[]}
+}},
+chasmic2:{label:"Chasmics V2",structure:"Label or name",formal:"Best-known name + Origin + Epithet",desc:"A proposal beside Chasmics V1. A spontaneously born creature never names itself, so every Chasmic name comes from outside: a label for how it looks or what it shadows, which wears down and splits by region. Rank sets how many names it carries: the Lesser only a label, the Notable a regional name, the Ancient several names and the call other Chasmics use for it. Origin (Umvraea, Penumvraea, Antumvraea) is a label beside the name, and depth is a status that can change.",subs:{
+"Lesser (a label)":{structure:"Label",formal:"Label + Origin",hint:"Most Chasmics are mindless and never get a proper name: a label for how they look or what they shadow (hollow hound, oak-shade). Formal adds the origin only.",f:[],m:[],n:[],s:[]},
+"Notable (a marked name)":{structure:"Marked name",formal:"Marked name + Origin + Epithet",hint:"One that people remember: a name from a deed, a place, or what it eats, in the habit of the region that coined it (Lamp-Snuffer), plus a second region's name. The folk label stays in use.",f:[],m:[],n:[],s:[]},
+"Ancient (many names)":{structure:"Best-known name + the other names",formal:"Best-known name + Origin + Epithet",hint:"A powerful or intelligent Chasmic that carries many names at once: one per region (registry, hunters, ecologists, researchers, travelers) and the call other Chasmics use for it, as each people heard and wrote it. The records disagree.",f:[],m:[],n:[],s:[]},
+"The Infected (half-Chasmic)":{structure:"Own name",formal:"Own name + touched by + Origin",hint:"Beings of other peoples changed by Miasma meeting their Nectar. In V2 they keep the name they had, with no mark added; formal adds the origin that touched them.",f:[],m:[],n:[],s:[]}
+}}
+};
+// ===== Quality filters (v5.3): every blocklist lives here =====
+// global.parts : never allowed inside any generated name or epithet.
+// global.whole : never allowed as a whole word (they sit innocently inside longer words,
+//                like "anus" in Fontanus, so they are only checked as whole words).
+// global.terms : established terms of Mystheia that no generated name may equal.
+// The per-people lists hold real words, real people and real places to keep out.
+const BLOCK={
+ global:{
+  parts:["fuck","fuk","shit","cunt","nigg","fag","porn","twat","wank","slut","whore","nazi","jizz","piss","dick","cock","tits","boob","turd"],
+  whole:["rape","cum","anus","anal","tit","poo","crap","sex","ass","dik","kum","nig"],
+  terms:["xoyari","xoyaria","kalaia","arohani","porceelie","voracin","voracins","wargram","wargrams","diamach","diamachs","draconoblesse","synthid","emethyst","gearpunk","mystheia","ambrosia","nectar","ichor","gnostic","gnostics","exalted","chasmic","chasmics","umvraea","penumvraea","antumvraea","tenevraea","vathyraea","avysraea","syzygy","requiemzirkel","orichalloy","orichalcum","freefolks","wildfolks","islandfolks","bellacorte","castilia","valois","albion","eisenmark","medovia","hajnalvár","nordheim","aurheim"]
+ },
+ xoyari:{parts:["tax", "sex", "box", "fox", "hex", "wax", "lax", "mix", "fix", "six", "nix", "lux", "tox", "dix", "yi", "wu", "fuk", "nig", "tit", "dik", "kum"],whole:["nora", "hakama", "maya", "kaya", "yuki", "yumi", "yuna", "yuri", "yoko", "yoda", "yeti", "yemen", "kenya", "xena", "xenu", "karate", "kimono", "tomato", "banana", "hakuna", "matata", "kahuna", "origami", "mikado", "tamale", "hamaki"]},
+ kalaia:{coastal:["lucia", "diane", "liane", "maine", "miami", "haile", "laine", "naia", "maia"],forest:["lone", "usa", "use", "ira", "alon"],steppe:["noele", "seule", "teemo", "jaen"],kin:["muurdum", "raagdum"]},
+ arohani:{sacred:["mana", "tapu", "kapu", "atua", "ariki", "marae", "aroha", "aloha", "tiki", "haka", "hula", "mahalo", "ohana", "kahuna", "wahine"],whole:["kainga"]},
+ draconoblesse:{parts:["corinth", "hyacinth", "labyrinth", "knoss", "parnass", "tiryn", "amaryn", "olynth", "zakynth", "mykon", "erymanth", "samoth", "thess", "aeth", "ptolem", "kleo", "phaeth", "psyche", "iolanth", "amaranth", "erythr", "medus", "perseph", "pegas", "icar", "daedal", "tantal", "sisyph", "pythi", "delph", "olymp", "athen", "spart", "kronos", "titan", "hydra", "cerber", "chimer", "sphinx"]},
+ wargram:{parts:["rebel", "idanthyr", "tomyr", "amag", "ariapeth", "oktam", "sitalk", "spargap", "targit", "decebal", "burebist", "zalmox", "rhes", "kotys", "seuth", "saulius", "scyl", "satyr", "anachar", "skilur", "dromich", "teres"]},
+ voracin:{whole:["tiberius", "claudius", "octavius", "octavian", "nero", "caligula", "severus", "augustus", "caesar", "maximus", "marcus", "aurelius", "cassius", "varus", "faustus", "vala", "lucia", "lucian", "hadrian", "trajan", "nerva", "galba", "otho", "domitian", "commodus", "caracalla", "diocletian", "constantine", "valens", "theodosius", "justinian"]},
+ albion:{whole:["alfred", "ethelred", "athelstan", "edward", "edmund", "oswald", "godwin", "ethelbert", "elfred", "cuthbert", "harold", "canute", "offa", "penda", "egbert", "edgar", "athelwulf", "ethelwulf"]},
+ eisenmark:{whole:["siegfried", "hildebrand", "adolf", "adalolf", "wolfolf"]},
+ exalted:{whole:["michael", "gabriel", "raphael", "uriel", "azrael", "azazel", "ariel", "samael", "raziel", "jophiel", "chamuel", "zadkiel", "haniel", "barachiel", "jegudiel", "selaphiel", "ramiel", "sariel", "remiel", "raguel", "phanuel", "cassiel", "zaphkiel", "ithuriel", "zophiel", "abdiel", "castiel", "lirazel", "daniel", "nathaniel", "israel", "samuel", "ezekiel", "muriel", "oriel", "emmanuel", "ravel", "revel", "level", "novel", "navel", "gravel", "marvel", "hovel", "hazel", "mazel", "hanzel", "hansel", "carvel", "travel", "bezel", "morsel", "tinsel", "diesel", "easel", "weasel", "label", "rebel", "camel", "bagel", "angel", "jewel", "model", "motel", "hotel", "panel", "pixel", "vowel", "towel", "bowel", "duel", "fuel", "gruel", "cruel", "barrel", "morel", "laurel", "sorrel", "squirrel", "quarrel","seraph","seraphim","cherub","cherubim","kerub","elohim","nephilim","lilith","beelzebub","micah","seth","joseph","aaron","sarah","noah","leah","hannah","judah","uriah","elijah","josiah","isaiah","jeremiah","zechariah","obadiah","messiah","pariah","mariah","selah","simon","solomon","zion","amos","eros","chaos","logos","melon","lemon","salmon","demon","canon","baron","talon","nylon","sermon","neon","eon","icon","moron","bacon","salon","colon","felon","meth","moth","sloth","math","bath","oath","heath","death","wrath","path","sabbath","beneath","zenith","smith","filth","him","rim","slim","whim","victim","purim","joachim","ephraim","graph","staph","club","shrub","scrub","rub","sub","grub","snub","nah","cynthia","parthia","goliath","japheth","ralph","aleph","beth","ramah","sinai","nimrod","lazarus","jonah","laban","levi","ruth","esther","miriam","naomi","sodom","moab","edom","seraphon","morph","vamp","lamb","mammon","zelos","kronos","eros"]},
+ chasmic:{parts:["baal", "belial", "beelzebub", "asmodeus", "astaroth", "azazel", "mammon", "moloch", "lilith", "mephisto", "abaddon", "apollyon", "belphegor", "leviathan", "behemoth", "baphomet", "dagon", "cthulhu", "nyarlath", "azathoth", "hastur", "shub", "morgoth", "gorgoroth", "sauron", "mordor", "krogan", "ganon", "dagoth", "azog", "grommash", "gozer", "gollum", "ugluk", "gorr", "dog", "mud", "hug", "mug", "dud", "gag", "kak", "dork", "dumm", "mumm", "mom", "dad", "nun", "gum"]},
+ hajnalvar:{places:["nagybánya", "felsőbánya", "alsóbánya", "rézbánya", "vasvár", "sóvár", "kisvár"]}
+};
+let generated=[];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function fillSub(){
+ const race=$("race").value, sel=$("sub"), subs=Object.keys(data[race].subs);
+ sel.innerHTML=subs.map(x=>`<option>${x}</option>`).join("");
+ $("subWrap").style.display="block";
+ $("subLabel").textContent=race==="xoyari"?"NAME REGISTER":race==="diamach"?"PHILOSOPHY":race==="exalted"?"GENERATION":race==="chasmic"?"MORTAL TIER":race==="chasmic2"?"RANK":"CULTURAL TRADITION";
+ const ungendered=["xoyari","kalaia","porceelie","arohani","exalted","chasmic","chasmic2"].includes(race);
+ $("uniqueWrap").style.display=race==="draconoblesse"?"block":"none";
+ $("contactWrap").style.display=race==="human"?"block":"none";
+ $("gender").disabled=ungendered;
+ if(ungendered) $("gender").value="any";
+ $("subHint").textContent=race==="human"?"Seven traditions, one per Sovereign State of the South.":race==="voracin"?"Commoners, nobles, or the imperial family; formal mode adds a title matched to the name.":race==="draconoblesse"?"Original Draconoblesse, or the echo names carried by half-bloods and the blooded.":race==="kalaia"?"Choose one of the four related Kalaian clan dialects.":race==="porceelie"?"Choose a homeland branch (shown with its Eastern form), or the Eastern form itself.":race==="arohani"?"One shared vocabulary, three pronunciations: the same name shifts from Original to Cursed to Islander.":race==="diamach"?"Choose a philosophy: Synthid, Emethyst (the majority) or Gearpunk.":race==="xoyari"?"Every Xoyari holds all four registers. Choose one, or generate a full set for one person.":race==="exalted"?"Seven Generations, from the first created Exalted to the current one; each has Aureole, Iridescent and Empyrean Series.":race==="chasmic"?"Mortals classify Chasmics by how much of a name they can say.":"Choose a naming register or regional style.";
+ updateStructure();
+}
+function updateStructure(){
+ const race=$("race").value, mode=$("mode").value, sub=$("sub").value, d=data[race];
+ const sb=d.subs[sub]||{};
+ let st=mode==="personal"?"Personal name only":mode==="formal"?(sb.formal||d.formal):(sb.structure||d.structure);
+ $("structureText").textContent=st;
+ $("structureDesc").textContent=d.desc;
+ const hints={
+  "xoyari":{
+   "Full Naming Set":"One person, four names: birth, common, ceremonial and remembrance. Names are shared across genders.",
+   "Birth Name":"Short and light, given in infancy. Mostly CVCV, VCVC and CVCVC; soft consonants.",
+   "Common Name":"The everyday name. Balanced across all six patterns.",
+   "Ceremonial Name":"Longer and measured, used at the World Tree or in council. Flow comes from Y and W between vowels, never from vowels touching.",
+   "Remembrance Name":"Older-sounding; honors an ancestor or past event. More textured consonants (K, T, H, and the rarer D, G, B)."
+  },
+  "kalaia":{
+   "Desert Clan":"Strong and rough. A long AA or UU in the stressed root. Sharp names are prefix + root (ta-RAAHG); round names are root + suffix (KAAH-zahn). BH and DH are B and D with a breath.",
+   "Coastal Clan":"Soft and flowing. AI (“eye”) or IA (“yah”) in the stressed root; names can take a prefix and a suffix at once (hah-HYAH-noh). C = “ch”.",
+   "Steppe Clan":"Wide and open. An E pair in the stressed root: AE, EA, EO, EU split in two (ah-eh); OE/UE = “weh”; EE = “ee”; EI = “ay”. J = “hy” at the start of a name, “y” elsewhere; Q = K. Names can stack two suffixes.",
+   "Forest Clan":"Open and airy. I, O or U in the stressed root, with A around it. Breathy SH, GH (“kh”, as in Scottish loch) and HM, at most one per name. Held consonants form where a root meets a suffix (khah-LOON-nah)."
+  },
+  "arohani":{
+   "Original Arohani":"The old forms of the shared vocabulary, unchanged (Nofemefa, star + great). Lineage names end in -ruvo.",
+   "Cursed Arohani":"The ending darkens: A becomes O and the final vowel becomes U (Nofemefu). Lineage names end in -ruvu.",
+   "Islander Arohani":"Softened consonants: T → K, K → H, R → L, V → W, NG → N (Tehoveru becomes Kehowelu). Lineage names end in -luwo."
+  }
+ };
+ let hint="";
+ if(race==="xoyari") hint=hints.xoyari[sub]||"";
+ if(race==="kalaia") hint=hints.kalaia[sub]||"";
+ if(race==="arohani") hint=hints.arohani[sub]||"";
+ if(race==="porceelie") hint={"Isle":"Irish-inspired branch. Soft sounds written BH (vh) and DH (dh); vowel pairs AE and IA; diminutive -een.","Glen":"Scottish-inspired branch. Soft sounds written MH (vh) and DH (dh); CH as in loch; diminutive -ie; the ending -chal (brave) is Glen-only.","Vale":"Welsh-inspired branch. Soft sounds written F (v) and DD (dh); a name-initial L is written LL (hl); endings take Y (ih); diminutive -yn.","Adapted (Eastern)":"The shared Eastern form: all three branches converge. Details show the homeland spellings it came from."}[sub]||"";
+ if(["human","diamach","wargram","voracin","draconoblesse","exalted","chasmic","chasmic2"].includes(race)) hint=sb.hint||"";
+ $("soundHint").textContent=hint;
+
+}
+function weightedPick(items){
+ const total=items.reduce((s,x)=>s+x[1],0);let n=Math.random()*total;
+ for(const [value,weight] of items){n-=weight;if(n<=0)return value}return items[items.length-1][0];
+}
+// ===== Arohani: one Polynesian-based vocabulary, three sound shifts (v5.0) =====
+// Every name is one root + one ending from a shared, invented vocabulary.
+// The three traditions pronounce the same parts differently:
+//  Original  - the old forms, unchanged.
+//  Cursed    - the ending darkens: A becomes O, and the final vowel becomes U.
+//  Islander  - consonants soften: T -> K, K -> H, R -> L, V -> W, NG -> N.
+// Shared rules: open syllables only, every name ends in a vowel, NG is the only
+// consonant pair, at most one vowel pair (AU, AO, OU, OI), three to four syllables,
+// stress on the second-to-last syllable. AI, IA, AE, EA, EO, EU and EI are left to
+// the Kalaia and Porceelie. Roots and endings are invented working drafts; none is
+// approved until checked against Maori, Hawaiian, Samoan and Tongan dictionaries.
+const arohaniRoots=[
+ {f:"vohe",g:"tide"},{f:"tefa",g:"reef"},{f:"nofe",g:"star"},{f:"mavo",g:"deep sea"},
+ {f:"feva",g:"current"},{f:"neho",g:"voyage"},{f:"paoki",g:"storm"},{f:"toufe",g:"wind"},
+ {f:"hengo",g:"horizon"},{f:"vorau",g:"hull"},{f:"kemu",g:"whale"},{f:"moru",g:"shark"},
+ {f:"penoi",g:"sea serpent"},{f:"huvo",g:"spear"},{f:"meho",g:"battle"},{f:"rovi",g:"courage"},
+ {f:"vemi",g:"ancestor"},{f:"mero",g:"song"},{f:"tave",g:"drum"},{f:"koufa",g:"carving"},
+ {f:"mofi",g:"island"},{f:"fera",g:"home"},{f:"huke",g:"moon"},{f:"teho",g:"sun"},
+ {f:"vauri",g:"dawn"},{f:"kepo",g:"night"},{f:"hefa",g:"coral"},{f:"ronu",g:"pearl"},
+ {f:"pemu",g:"gull"},{f:"nerou",g:"albatross"},{f:"tofe",g:"friend"},{f:"hame",g:"victory"},
+ {f:"veko",g:"cliff"},{f:"foha",g:"ice"},{f:"renu",g:"path"},{f:"ufe",g:"foam"},
+ {f:"ofe",g:"sail"},{f:"uvo",g:"flame"}
+];
+const arohaniEndings=[
+ {f:"mefa",g:"great"},{f:"feno",g:"bay"},{f:"pafe",g:"protector"},{f:"noka",g:"born of"},
+ {f:"feru",g:"keeper"},{f:"hovi",g:"singer"},{f:"rapo",g:"voice"},{f:"vene",g:"heart"},
+ {f:"tumo",g:"gift"},{f:"nafe",g:"light"},{f:"vou",g:"path"},{f:"tavo",g:"strength"},
+ {f:"nevo",g:"wanderer"},{f:"rofa",g:"grace"},{f:"meko",g:"hunter"},{f:"fiva",g:"sailor"},
+ {f:"noru",g:"dream"},{f:"pova",g:"flame-bearer"},{f:"tefu",g:"shield"},{f:"heri",g:"bright"},
+ {f:"ngavo",g:"child"},{f:"ngero",g:"guide"},{f:"nehu",g:"spirit"},{f:"peto",g:"stone"},
+ {f:"tauko",g:"returned"},{f:"kamo",g:"rule"},{f:"veru",g:"counsel"},{f:"pehu",g:"island-born"}
+];
+// Lineage ending, "of the line of", shifted like every other part: -ruvo / -ruvu / -luwo.
+const aroLineageEnd="ruvo";
+const aroPairs=["au","ao","ou","oi"];
+// Real words that must never appear inside a name (sacred or common Polynesian vocabulary),
+// and whole names that collide with real words. Expanded in Phase 4.
+const aroSacred=BLOCK.arohani.sacred;
+const aroBlocked=BLOCK.arohani.whole;
+const aroV="aeiou";
+// Syllables: an optional onset (NG counts as one sound) + one vowel or one vowel pair.
+function aroSyll(s){
+ const out=[];let i=0;
+ while(i<s.length){
+  let on="";
+  if(s.startsWith("ng",i)){on="ng";i+=2} else if(!aroV.includes(s[i])){on=s[i];i++}
+  let v=s[i]||"";i++;
+  if(aroPairs.includes(v+(s[i]||""))){v+=s[i];i++}
+  out.push({on,v});
+ }
+ return out;
+}
+function aroIslander(s){
+ let o="",i=0;
+ while(i<s.length){
+  if(s.startsWith("ng",i)){o+="n";i+=2;continue}
+  o+=({t:"k",k:"h",r:"l",v:"w"})[s[i]]||s[i];i++;
+ }
+ return o;
+}
+function aroCursed(e){
+ const o=e.replace(/a/g,"o");
+ return /(au|ao|ou|oi)$/.test(e)?o:o.replace(/[aeiou]$/,"u");
+}
+function aroForms(sub,root,end){
+ if(sub==="Islander Arohani") return aroIslander(root)+aroIslander(end);
+ if(sub==="Cursed Arohani") return root+aroCursed(end);
+ return root+end;
+}
+function aroOk(s){
+ s=s.toLowerCase();
+ const sy=aroSyll(s);
+ if(sy.length<3||sy.length>4) return false;                     // three to four syllables
+ if(sy.some(x=>!x.v)) return false;                               // every syllable has a vowel
+ if(sy.filter(x=>x.v.length===2).length>1) return false;           // one vowel pair at most
+ const keys=sy.map(x=>x.on+x.v); if(new Set(keys).size<keys.length) return false;  // no syllable twice ("Uwoluwo")
+ if(aroSacred.some(w=>s.includes(w))) return false;
+ if(aroBlocked.includes(s)) return false;
+ return true;
+}
+// Pronunciation: stress on the second-to-last syllable.
+function aroSay(name){
+ const V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo",au:"ow",ao:"ow",ou:"oh",oi:"oy"};
+ const sy=aroSyll(name.toLowerCase()), st=Math.max(0,sy.length-2);
+ return sy.map((x,k)=>{const t=x.on+(V[x.v]||x.v);return k===st?t.toUpperCase():t}).join("-");
+}
+const aroCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function makeArohaniName(sub,avoid){
+ for(let t=0;t<400;t++){
+  const r=pick(arohaniRoots), e=pick(arohaniEndings);
+  if(r.g===e.g) continue;
+  const n=aroCap(aroForms(sub,r.f,e.f));
+  if(n===avoid||!aroOk(n)) continue;
+  return {name:n,gloss:`${r.g} + ${e.g}`,say:aroSay(n),root:r};
+ }
+ return {name:"Nofemefa",gloss:"star + great",say:"noh-feh-MEH-fah",root:arohaniRoots[2]};
+}
+// Lineage names: an ancestral root + the lineage ending, shifted by tradition.
+function makeArohaniLineage(sub,avoidRoot){
+ for(let t=0;t<200;t++){
+  const r=pick(arohaniRoots); if(r===avoidRoot) continue;
+  const n=aroCap(aroForms(sub,r.f,aroLineageEnd));
+  if(!aroOk(n)) continue;
+  return {name:n,gloss:`line of the ${r.g}`,say:aroSay(n)};
+ }
+ return {name:"Vemiruvo",gloss:"line of the ancestor",say:"veh-mee-ROO-voh"};
+}
+// Formal affiliations: a home island or current, or a vessel named "creature's virtue".
+const aroIsles=["of the Outer Isles","of the Saltwind","of the Ninth Wave","of the Coral Reach","of the Driftward Isles","of the Blue Current","of the Starward Passage"];
+const aroVesselA=["Gull","Albatross","Whale","Heron","Tern","Turtle","Shark"], aroVesselB=["Oath","Promise","Patience","Answer","Return","Song","Lantern"];
+function aroAffiliation(){return Math.random()<.5?pick(aroIsles):`of the vessel ${pick(aroVesselA)}'s ${pick(aroVesselB)}`}
+// Xoyari: one unified people. Every given name contains X (pronounced "s")
+// or Y, strictly alternates consonants and vowels, and follows one of the six
+// permitted patterns. Registers change weighting only, never these rules.
+// S is omitted from the palette because X is how the Xoyari write that sound.
+const xoyariRegisters = {
+ "Birth Name":{
+  templates:[["CVCV",50],["VCVC",25],["CVCVC",25]],
+  consonants:[["L",12],["M",11],["N",11],["T",8],["K",7],["W",6],["H",5]]
+ },
+ "Common Name":{
+  templates:[["CVCVCV",20],["VCVCV",16],["CVCV",18],["CVCVC",18],["VCVC",12],["VCVCVC",16]],
+  consonants:[["K",10],["T",10],["L",10],["M",9],["N",10],["H",6],["W",5],["R",2],["B",1],["D",1],["G",1],["V",1],["F",1]]
+ },
+ "Ceremonial Name":{
+  templates:[["CVCVCV",45],["VCVCVC",35],["VCVCV",20]],
+  consonants:[["L",12],["M",11],["N",11],["W",8],["T",7],["K",6],["R",2]]
+ },
+ "Remembrance Name":{
+  templates:[["CVCVC",35],["CVCVCV",30],["VCVCVC",20],["VCVC",15]],
+  consonants:[["K",12],["T",11],["H",8],["D",5],["G",5],["B",4],["R",4],["N",5],["M",4],["L",4]]
+ }
+};
+const xoyariVowels=["A","E","I","O","U"];
+// Substrings that read as English words or awkward sounds on the page.
+const xoyariBlocked=BLOCK.xoyari.parts;
+// Whole names that already exist as real words or common names.
+const xoyariRealNames=BLOCK.xoyari.whole;
+function xoyariOk(name){
+ const s=name.toLowerCase();
+ if(xoyariRealNames.includes(s)) return false;
+ if(xoyariBlocked.some(b=>s.includes(b))) return false;
+ // No identical back-to-back syllables (e.g. "lala").
+ if(/([^aeiou][aeiou])\1/.test(s)) return false;
+ return true;
+}
+function buildXoyari(reg){
+ const profile=xoyariRegisters[reg];
+ const chars=weightedPick(profile.templates).split("");
+ const last=chars.length-1;
+ // Markers never sit in a final slot: final X reads as "ks", final Y reads oddly.
+ const slots=chars.map((ch,i)=>ch==="C"&&i!==last?i:-1).filter(i=>i>=0);
+ let marker=pick(["X","Y"]);
+ // English readers say a word-initial X as "s" but a medial X as "ks", so X begins
+ // the name. A vowel-initial name takes Y instead; a medial X is kept rare (v5.2).
+ let slot;
+ if(marker==="X"){
+  const medial=slots.filter(i=>i!==0);
+  if(chars[0]==="C"&&Math.random()<.95) slot=0;
+  else if(medial.length&&Math.random()<.1) slot=pick(medial);
+  else {marker="Y";slot=pick(slots)}
+ } else slot=pick(slots);
+ const placed={[slot]:marker};
+ // Occasionally a name carries both markers: an initial X with a Y later on.
+ const other=slots.filter(i=>i!==slot);
+ if(marker==="X"&&slot===0&&other.length&&Math.random()<.08) placed[pick(other)]="Y";
+ // Names end only in K, T, L, M, N or R: a final H, W, F, V, B, D or G reads awkwardly.
+ const endC=profile.consonants.filter(c=>"KTLMNR".includes(c[0]));
+ const name=chars.map((ch,i)=>ch==="V"?pick(xoyariVowels):(placed[i]||weightedPick(i===last?endC:profile.consonants))).join("");
+ return name.charAt(0)+name.slice(1).toLowerCase();
+}
+function makeXoyari(reg){
+ if(!xoyariRegisters[reg]) reg="Common Name";
+ for(let t=0;t<200;t++){const n=buildXoyari(reg);if(xoyariOk(n))return n}
+ return buildXoyari(reg);
+}
+// Lineage names keep the strict consonant-vowel shape but do not require X or Y.
+// The strict pattern also keeps out "-kai" and other Arohani-style vowel pairs.
+// Lineage names never contain X or Y (those mark given names), always end in a vowel,
+// and are mostly three syllables, so a lineage name is never mistaken for a given name.
+function makeXoyariLineage(){
+ const templates=[["CVCVCV",60],["VCVCV",25],["CVCV",15]];
+ const consonants=[["K",10],["T",10],["L",10],["M",9],["N",10],["H",5],["W",4],["R",3],["D",1],["G",1],["B",1]];
+ for(let t=0;t<200;t++){
+  const t2=weightedPick(templates).split(""), endC=consonants.filter(c=>"KTLMNR".includes(c[0]));
+  const n=t2.map((ch,i)=>ch==="V"?pick(xoyariVowels):weightedPick(i===t2.length-1?endC:consonants)).join("");
+  const name=n.charAt(0)+n.slice(1).toLowerCase();
+  if(xoyariOk(name)) return name;
+ }
+ return "Talomi";
+}
+// Pronunciation guide: X = s, vowels as in Spanish, stress on the first syllable.
+function xoyariSay(name){
+ const s=name.toLowerCase(), V="aeiou", vow={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo"};
+ const sayC=c=>c==="x"?"s":c;
+ const syl=[];let i=0;
+ while(i<s.length){
+  let chunk="";
+  if(!V.includes(s[i])){chunk+=sayC(s[i]);i++}
+  if(i<s.length&&V.includes(s[i])){chunk+=vow[s[i]];i++}
+  if(i===s.length-1&&!V.includes(s[i])){chunk+=sayC(s[i]);i++}
+  syl.push(chunk);
+ }
+ return syl.map((x,k)=>k===0?x.toUpperCase():x).join("-");
+}
+// Formal elements: an office (domain + role) or a community (of the + place).
+const xoyCurated=["of the Eastern Groves","Council Envoy","Grove Steward","Ambrosia-Weaver","World Tree Keeper","Root-Singer","Canopy Watcher","River Guide","Seed-Keeper","Lore-Speaker","of the Mist Terraces","of the Deep Canopy","of the Riverbend Hollows","of the Fallen Giants"];
+const xoyDomains=["Root","Seed","Canopy","River","Grove","Thread","Lattice","Bark","Spring","Lore","Mist","Pollen"], xoyRoles=["Keeper","Singer","Watcher","Guide","Speaker","Weaver","Steward","Mender","Warden"];
+const xoyPlaceA=["Mist","Deep","High","Sun","Red","Hollow","Silent","Green","Old"], xoyPlaceB=["Terraces","Canopy","Hollows","Falls","Groves","Steps","Pools","Giants","Bends"];
+function xoyariFormal(){
+ const k=Math.random();
+ if(k<.35) return pick(xoyCurated);
+ if(k<.7) return `${pick(xoyDomains)}-${pick(xoyRoles)}`;
+ return `of the ${pick(xoyPlaceA)} ${pick(xoyPlaceB)}`;
+}
+function makeXoyariSet(){
+ const regs=["Birth Name","Common Name","Ceremonial Name","Remembrance Name"], used=new Set(), set=[];
+ for(const r of regs){
+  let n;do{n=makeXoyari(r)}while(used.has(n));
+  used.add(n);set.push({reg:r.replace(" Name",""),name:n,say:xoyariSay(n)});
+ }
+ return set;
+}
+
+// ===== Porceelie: three homeland branches, one Eastern form (v4.5) =====
+// Names are built from a shared vocabulary in an abstract form, where V is the
+// softened "v" sound and D the softened "dh" sound. Each homeland branch spells
+// them differently (Isle BH/DH, Glen MH/DH, Vale F/DD); the Adapted (Eastern)
+// form is the same for all three branches: V -> v, D -> th, AE -> e, doubled
+// consonants simplify, final -ach -> -a, branch diminutives -> -en.
+// Every Ancestral name holds at least one softened sound, never at the start.
+// Elements and meanings are working drafts.
+const porFirst=[
+ {f:"maeD",g:"mist"},{f:"eilV",g:"birch"},{f:"taer",g:"frost"},{f:"riD",g:"river"},
+ {f:"caeV",g:"shelter"},{f:"naD",g:"thread"},{f:"seil",g:"willow"},{f:"morw",g:"sea"},
+ {f:"orl",g:"star"},{f:"saen",g:"dawn"},{f:"luV",g:"moon"},{f:"tioD",g:"hearth"},
+ {f:"corV",g:"raven"},{f:"teiV",g:"hill"},{f:"liaD",g:"dusk"},{f:"caV",g:"stream"},{f:"neth",g:"snow"},{f:"arl",g:"heather"},
+ {f:"criaV",g:"clay"},{f:"aeD",g:"ember"},{f:"loV",g:"lake"},{f:"selV",g:"seal"},{f:"cuV",g:"hound"},{f:"carn",g:"cairn"},
+ {f:"tor",g:"tower"},{f:"smiaD",g:"smoke"},{f:"niaD",g:"nest"},{f:"lias",g:"lament"},{f:"waeV",g:"wave"},{f:"sciaD",g:"shadow"}
+];
+const porEnd=[
+ {f:"Var",g:"keeper"},{f:"aDach",g:"wanderer"},{f:"rin",g:"child"},{f:"Vren",g:"voice"},
+ {f:"lis",g:"light"},{f:"Vael",g:"heart"},{f:"nach",g:"born of"},{f:"thel",g:"song"},
+ {f:"Dra",g:"dream"},{f:"ith",g:"path"},{f:"lin",g:"bright"},{f:"orra",g:"grace"},
+ {f:"iDe",g:"tide"},{f:"eVa",g:"hope"},{f:"aDan",g:"flame"},{f:"ena",g:"spring"},
+ {f:"Vel",g:"gift"},{f:"Dis",g:"rest"},{f:"ceil",g:"secret"},{f:"sen",g:"elder"},{f:"taen",g:"shield"},
+ {f:"Daer",g:"memory"},{f:"nara",g:"kindred"},{f:"ial",g:"far"},{f:"loth",g:"shore"},
+ {f:"DIM",g:"little",dim:true},
+ {f:"chal",g:"brave",only:"Glen"}
+];
+const porKin=[{f:"ach",g:"kin of the"},{f:"Vor",g:"hall of the"},{f:"Dun",g:"hold of the"},{f:"lan",g:"house of the"},{f:"oran",g:"homestead of the"},{f:"ros",g:"headland of the"}];
+const porDim={Isle:"een",Glen:"ie",Vale:"yn"};
+const porBranches=["Isle","Glen","Vale"];
+function porJoin(a,b){
+ if("aeiou".includes(a.slice(-1))&&"aeiou".includes(b[0])) return a.slice(0,-1)+b;
+ return a+b;
+}
+// Abstract tokens: V and D count as one consonant sound each; th and ch too.
+function porUnits(s){
+ const u=[];let i=0;
+ while(i<s.length){
+  const two=s.substr(i,2);
+  if(["ae","ei","ia","ee","ie"].includes(two)){u.push({v:true,x:two});i+=2;continue}
+  if(["th","ch","ll","dd","mh","bh","dh"].includes(two)){u.push({v:false,x:two});i+=2;continue}
+  u.push({v:"aeiouy".includes(s[i]),x:s[i]});i++;
+ }
+ return u;
+}
+function porAbstractOk(s){
+ const soft=s.match(/[VD]/g)||[];
+ if(soft.length<1||soft.length>2) return false;
+ if(soft.length===2&&soft[0]===soft[1]) return false;
+ if(/^[VD]/.test(s)) return false;
+ if(/Dth|thD/.test(s)) return false;
+ const u=porUnits(s);let run=0,vr=0;
+ for(const k of u){run=k.v?0:run+1;vr=k.v?vr+1:0;if(run>2||vr>1)return false}
+ if(/([a-z])\1(?=[^aeiou])/.test(s)) return false;
+ return true;
+}
+function porSpell(parts,branch){
+ // parts: [{f, end:bool}]
+ return parts.map(p=>{
+  let s=p.dim?porDim[branch]:p.f;
+  if(branch==="Isle") s=s.replace(/V/g,"bh").replace(/D/g,"dh");
+  else if(branch==="Glen") s=s.replace(/V/g,"mh").replace(/D/g,"dh");
+  else {
+   s=s.replace(/V/g,"f").replace(/D/g,"dd");
+   if(!p.end) s=s.replace(/^l/,"ll");                  // a name-initial L is written LL
+   else s=s.replace(/i(?![aeiou])/g,(m,o)=>(o>0&&"aeiou".includes(s[o-1]))?m:"y");
+  }
+  return s;
+ });
+}
+function porJoinSpelled(arr){let s=arr[0];for(let i=1;i<arr.length;i++)s=porJoin(s,arr[i]);return s.charAt(0).toUpperCase()+s.slice(1)}
+function porAdaptParts(parts){
+ const arr=parts.map(p=>p.dim?"en":p.f.replace(/V/g,"v").replace(/D/g,"th"));
+ let s=arr[0];for(let i=1;i<arr.length;i++)s=porJoin(s,arr[i]);
+ s=s.replace(/ae/g,"e").replace(/ach$/,"a").replace(/([bcdfglmnprstvw])\1/g,"$1");
+ return s.charAt(0).toUpperCase()+s.slice(1);
+}
+function porSay(name,kind){
+ // kind: "Isle" | "Glen" | "Vale" | "Adapted"
+ const u=porUnits(name.toLowerCase());
+ const V={a:"ah",e:"eh",i:"ih",o:"oh",u:"oo",y:"ih",ae:"ay",ei:"ay",ia:"ee-ah",ee:"ee",ie:"ee"};
+ const anc=kind!=="Adapted";
+ const C=x=>({mh:"vh",bh:"vh",dh:"dh",dd:"dh",th:"th",ch:"kh",ll:"hl",c:"k",f:kind==="Vale"?"v":"f"}[x]||x);
+ const vi=u.map((k,i)=>k.v?i:-1).filter(i=>i>=0), parts=[];let cur="";
+ for(let n=0;n<vi.length;n++){
+  const p=vi[n], prev=n===0?-1:vi[n-1], mid=u.slice(prev+1,p).map(k=>C(k.x));
+  if(n===0) cur=mid.join("");
+  else if(mid.length<=1){parts.push(cur);cur=mid.join("")}
+  else {parts.push(cur+mid.slice(0,-1).join(""));cur=mid.slice(-1).join("")}
+  cur+=V[u[p].x]||u[p].x;
+  if(n===vi.length-1){cur+=u.slice(p+1).map(k=>C(k.x)).join("");parts.push(cur)}
+ }
+ return parts.map((x,k)=>k===0?x.replace(/^[^-]+/,m=>m.toUpperCase()):x).join("-");
+}
+function porBuild(pool,secondPool,branchForOnly){
+ for(let t=0;t<500;t++){
+  const a=pick(porFirst), b=pick(secondPool);
+  if(b.only&&b.only!==branchForOnly) continue;
+  if(!b.dim&&a.f.slice(-1).toLowerCase()===b.f[0].toLowerCase()) continue;   // no "Liassen"
+  const parts=[{f:a.f},{f:b.f,end:true,dim:!!b.dim}];
+  const absFull=porJoin(a.f,b.dim?"in":b.f);
+  if(!porAbstractOk(absFull)) continue;
+  const forms={};for(const br of porBranches) forms[br]=porJoinSpelled(porSpell(parts,br));
+  return {forms,ad:porAdaptParts(parts),gloss:b.dim?`little ${a.g}`:`${a.g} + ${b.g}`,first:a.g,kin:b.g};
+ }
+ return null;
+}
+// Homeland epithets with landforms typical of each branch's homeland (v5.2).
+const porEpiAdj=["Starless","Moonless","Weeping","Silent","Hollow","Frost","Grey","Lost","Misted","Thorn","Northward","Sunken"];
+const porEpiPlace={Isle:["Strand","Lough","Bogs","Shore","Isles","Headland"],Glen:["Glens","Firth","Cairns","Moor","Fells","Loch"],Vale:["Vale","Cwm","Valleys","Hills","Llyn","Slopes"]};
+function porEpithet(br){return `of the ${pick(porEpiAdj)} ${pick(porEpiPlace[br])}`}
+function makePorceelieName(branch){return porBuild(porFirst,porEnd,branch)||{forms:{Isle:"Maedhrin",Glen:"Maedhrin",Vale:"Maeddryn"},ad:"Methrin",gloss:"mist + child",first:"mist"}}
+function makePorceelieKin(branch){
+ const r=porBuild(porFirst,porKin,branch)||{forms:{Isle:"Taerbhor",Glen:"Taermhor",Vale:"Taerfor"},ad:"Tervor",first:"frost",kin:"hall of the"};
+ r.gloss=`${r.kin} ${r.first}`;return r;
+}
+
+// ===== Draconoblesse: one ancient name; echo names for the blooded (v4.6) =====
+// Greek base reaching back to the lost pre-Greek language: -nth-, -ss-, -mn-,
+// aspirates PH/TH/KH, opening clusters Pt-/Kt-/Ps-, the archaic W, frequent Y.
+// Original names are single, three to four syllables, never inherited.
+// Echo names (half-bloods, the distantly blooded) are clipped: two syllables,
+// one signature element, no opening clusters, no W, no PH/KH.
+const dracOpen=["Pto","Kty","Psa","Wes","Ama","Aik","Khe","Iol","Okthy","Tha","Phae","Ery","Ithy","Kle","Wy","Ory","Pte","Mno","Sphy","Ekty","Wory","Thry","Ainy","Kory"];
+const dracMid=["ry","ly","me","ra","sy","la","ty","no","a","e",""];
+const dracEnd=[["nthos","nthe"],["ssos","ssa"],["ndos","ndra"],["mnos","mne"],["rax","rax"],["nthys","nthys"],["ssyn","ssyn"],["phon","phe"],["khos","khe"],["pteryx","pteryx"],["mnis","mnis"],["nthros","nthra"],["ssyr","ssyra"],["lax","lax"]];
+const dracReal=new RegExp(BLOCK.draconoblesse.parts.join("|"),"i");
+const dracV="aeiouy";
+function dracSyll(s){return (s.toLowerCase().match(/[aeiouy]+/g)||[]).length}
+function dracOk(s){
+ const l=s.toLowerCase();
+ if(dracReal.test(l)) return false;
+ if(/[aeiouy]{3}/.test(l)) return false;
+ if(/[^aeiouy]{4}/.test(l)) return false;
+ if(/(.)\1\1/.test(l)) return false;
+ if(/([^aeiouy][aeiouy])\1/.test(l)) return false;
+ if(/y[aeiou]/.test(l)) return false;                        // no "Ithyarax", "Korya-"
+ if(/([^aeiouy]y).*\1/.test(l)) return false;                // no repeated "sy...sy" (Korysyssyn)
+ if((l.match(/nth|ss|mn/g)||[]).length>2) return false;
+ const n=dracSyll(l); return n>=3&&n<=4;
+}
+// Names already used this session, for the optional uniqueness rule (bible 11.3).
+const dracUsed=new Set();
+function makeDracOriginal(gender,track){
+ const unique=track!==false&&!!(document.getElementById("unique")||{}).checked;   // the self-test never touches the session list
+ for(let t=0;t<800;t++){
+  const e=pick(dracEnd), g=gender==="any"?pick(["f","m","n"]):gender;
+  const end=g==="f"?e[1]:g==="m"?e[0]:pick(e);
+  let n=pick(dracOpen)+pick(dracMid)+end;
+  if(!dracOk(n)) continue;
+  n=n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();
+  if(unique&&dracUsed.has(n)&&t<700) continue;
+  if(track!==false) dracUsed.add(n);
+  return n;
+ }
+ return "Ptorynthos";
+}
+// Pronunciation: PH = f, KH = kh, X = ks, Y = "ih"; AE = "ay", AI = "eye".
+// Stress on the third-from-last syllable in names of three or more syllables (proposed).
+function dracSay(name){
+ const w=name.toLowerCase(), V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo",y:"ih",ae:"ay",ai:"eye"};
+ const u=[];let i=0;
+ while(i<w.length){const m=["ph","th","kh","ae","ai"].find(x=>w.startsWith(x,i))||w[i];u.push(m);i+=m.length}
+ const isV=x=>x in V, vi=u.map((x,k)=>isV(x)?k:-1).filter(k=>k>=0), parts=[];let cur="";
+ const C=x=>({ph:"f",x:"ks"})[x]||x;
+ for(let n=0;n<vi.length;n++){
+  const p=vi[n], prev=n?vi[n-1]:-1, mid=u.slice(prev+1,p).map(C);
+  if(n===0) cur=mid.join("");
+  else if(mid.length<=1){parts.push(cur);cur=mid.join("")}
+  else {parts.push(cur+mid.slice(0,-1).join(""));cur=mid.slice(-1).join("")}
+  cur+=V[u[p]];
+  if(n===vi.length-1){cur+=u.slice(p+1).map(C).join("");parts.push(cur)}
+ }
+ const st=parts.length>=3?parts.length-3:0;
+ return parts.map((x,k)=>k===st?x.toUpperCase():x).join("-");
+}
+// Echo names follow the naming of the person's own people (bible 11.4). Xoyari are left
+// out because every Xoyari given name must carry X or Y; Diamachs are not born.
+function dracHost(given){
+ const k=weightedPick([["human",50],["voracin",15],["wargram",10],["kalaia",10],["arohani",10],["porceelie",5]]);
+ if(k==="human"){const h=dracHostName(given);return h.famFirst?{before:h.fam,label:`raised in the ${h.tr} tradition (family name first)`}:{after:h.fam,label:`raised in the ${h.tr} tradition`}}
+ if(k==="voracin") return {after:mixPick(data.voracin.subs.Commoner.s,vorFamily),label:"raised among the Voracins"};
+ if(k==="wargram"){const br=pick(["Highland","Lowland"]);return {after:`of the ${br}s`,label:`raised among the ${br} Wargrams`}}
+ if(k==="kalaia"){const c=pick(Object.keys(kalaiaGen)),kn=kalaiaKin(c);return {after:`${kn.name} of the ${c}`,label:`raised among the Kalaia, ${c}`}}
+ if(k==="arohani"){const tr=pick(["Original Arohani","Cursed Arohani","Islander Arohani"]);return {after:makeArohaniLineage(tr).name,label:`raised among the ${tr}`}}
+ const br=pick(porBranches), kn=makePorceelieKin(br);return {after:kn.forms[br],label:`raised among the Porceelie, ${br} branch`};
+}
+const echoOpen=["To","Ry","Me","Ly","Ka","Se","Da","Ne","Ma","Lo","Ti","Ae","Io"];
+const echoClear=["rynthe","ryn","nthe","ssa","sse","mne","lynth","ssyn","nthos","ryth","lyss","nthra"];
+const echoFaint=["ryn","lyn","ssa","sse","nys","rys","mne","lys","mys"];
+function makeEcho(strength){
+ for(let t=0;t<300;t++){
+  let n=pick(echoOpen)+pick(strength==="clear"?echoClear:echoFaint);
+  const l=n.toLowerCase();
+  if(dracReal.test(l)||/[aeiouy]{3}/.test(l)||/([^aeiouy][aeiouy])\1/.test(l)) continue;
+  if(dracSyll(l)>2) continue;
+  if(((l.match(/nth|ss|mn/g))||[]).length>1) continue;
+  return n.charAt(0).toUpperCase()+n.slice(1).toLowerCase();
+ }
+ return "Toryn";
+}
+function dracHostName(given){
+ const trads=["Albion","Bellacorte","Valois","Eisenmark","Castilia","Medovia","Hajnalvár"];
+ const tr=pick(trads), b=data.human.subs[tr];
+ if(tr==="Medovia"){const fem=/[ae]$/.test(given||"")?true:/(s|n|r|os)$/.test(given||"")?false:Math.random()<.5;return {fam:pick(b.p)+(fem?"ovna":"ovich"),tr};}
+ if(tr==="Hajnalvár") return {fam:hunSurname().text,tr,famFirst:true};
+ if(tr==="Castilia"){const pool=[...b.s].sort(()=>Math.random()-.5);return {fam:pool[0]+" "+pool[1],tr};}  // paternal + maternal
+ return {fam:pick(b.s),tr};
+}
+
+// ===== Kalaia: four clan naming systems (v4) =====
+// Every clan builds names from roots and affixes with meanings. The clan's
+// signature always sits in the root, and the root always carries the stress.
+// Pronunciations are assembled from the pieces, so they always follow the rules.
+// All roots, affixes and meanings are working drafts.
+const kCap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function respell(s,map){
+ const keys=Object.keys(map).sort((x,y)=>y.length-x.length);let out="",i=0;
+ while(i<s.length){const k=keys.find(k=>s.startsWith(k,i));if(k){out+=map[k];i+=k.length}else{out+=s[i];i++}}
+ return out;
+}
+const onsetOf=f=>(f.match(/^(bh|dh|gh|hm|sh|[^aeiou])/)||[""])[0];
+
+// ---- Desert: long AA/UU roots; sharp (prefix + root) or round (root + suffix)
+const desertMap={aa:"aah",uu:"ooh",a:"ah",u:"oo",e:"eh",o:"oh",i:"ee"};
+const desertPrefixes=[
+ {f:"ka",g:n=>`bright ${n}`},{f:"ta",g:n=>`swift ${n}`},{f:"go",g:n=>`great ${n}`},
+ {f:"bha",g:n=>`bold ${n}`},{f:"dhe",g:n=>`deep ${n}`},{f:"da",g:n=>`of the ${n}`},
+ {f:"tal",g:n=>`oasis-born ${n}`,closed:true},{f:"zu",g:n=>`proud ${n}`},{f:"ha",g:n=>`high ${n}`}
+];
+const desertSuffixes=[
+ {f:"zan",g:n=>`keeper of the ${n}`},{f:"ram",g:n=>`beloved ${n}`},
+ {f:"ran",g:n=>`child of the ${n}`},{f:"zum",g:n=>`steadfast ${n}`},
+ {f:"gal",g:n=>`guardian of the ${n}`},{f:"dhan",g:n=>`born of the ${n}`}
+];
+// third value 0 = prefix-only root (it shares its open stem with another root)
+const desertRoots=[
+ ["aar","water",1],["laad","date fruit",1],["duur","palm",1],["kaan","shade",1],
+ ["daat","tent",1],["dhaaz","thread",1],["taak","caravan",1],["kuuz","riding beast",1],["baak","salt",1],
+ ["raag","dune",1],["guur","cliff",1],["ruuk","stone",1],["zuur","star",1],["muuz","night",1],["haad","wind",1],["bhuur","sandstorm",1],
+ ["maat","flame",1],["bhaaz","embers",1],["dhuuz","smoke",1],["zaar","hawk",1],["gaaz","gazelle",1],["tuuk","shield",1],["huuz","song",1],
+ ["raaz","dye",0],["zaad","spring",0],["taag","coin",0],["maaz","market",0],["zuun","moon",1],["gaal","rampart",1],["duun","rain",1],["haam","honey",1],["muur","silence",1],["daaz","heat",0],["kuur","horn",0],["gaar","cave",0]
+].map(([f,m,x])=>({f,m,sfx:!!x}));
+function desertName(avoid){
+ for(let t=0;t<500;t++){
+  const r=pick(desertRoots); if(r===avoid) continue;
+  const vInit="aeiou".includes(r.f[0]);
+  if(!r.sfx || weightedPick([["sharp",55],["round",45]])==="sharp"){
+   const p=pick(desertPrefixes);
+   if(vInit && !p.closed) continue;                    // no triple vowels
+   if(p.closed && r.f[0]==="r") continue;              // no "Talraag"
+   if(!vInit && onsetOf(p.f)===onsetOf(r.f)) continue; // no "Kakaan"
+   const pf=(p.closed && r.f.includes("uu"))?"tul":p.f; // Tal- harmonizes before UU
+   const say=vInit
+    ? respell(pf.slice(0,-1),desertMap)+"-"+respell(pf.slice(-1)+r.f,desertMap).toUpperCase()
+    : respell(pf,desertMap)+"-"+respell(r.f,desertMap).toUpperCase();
+   return {name:kCap(pf+r.f),say,gloss:p.g(r.m),root:r,pre:p.f};
+  }
+  const sx=pick(desertSuffixes);
+  if(r.f[0]==="r" && sx.f[0]==="r") continue;         // no "Raaram"
+  const stem=r.f.replace(/[^aeiou]+$/,"");            // final consonant drops: kaan → kaa-
+  return {name:kCap(stem+sx.f),say:respell(stem,desertMap).toUpperCase()+"-"+respell(sx.f,desertMap),gloss:sx.g(r.m),root:r,suf:sx.f};
+ }
+}
+
+// ---- Coastal: AI/IA roots; prefix and suffix can combine
+const coastalPrefixes=[{f:"so",say:"soh",g:"gentle"},{f:"su",say:"soo",g:"little"},{f:"ha",say:"hah",g:"honored"},
+ {f:"lu",say:"loo",g:"shining"},{f:"mo",say:"moh",g:"elder"},{f:"ho",say:"hoh",g:"quiet"},{f:"wa",say:"wah",g:"brave"},{f:"ne",say:"neh",g:"new"}];
+const coastalSuffixes=[{f:"mi",say:"mee",g:n=>`beloved ${n}`,adj:1},{f:"we",say:"weh",g:n=>`born of the ${n}`},
+ {f:"ne",say:"neh",g:n=>`keeper of the ${n}`},{f:"no",say:"noh",g:n=>`one of the ${n}`},
+ {f:"le",say:"leh",g:n=>`child of the ${n}`},{f:"sa",say:"sah",g:n=>`gift of the ${n}`},
+ {f:"hi",say:"hee",g:n=>`light of the ${n}`},{f:"ru",say:"roo",g:n=>`song of the ${n}`}];
+const coastalRoots=[
+ ["nai","fresh water","open"],["nia","river","open"],["wia","riverbank","open"],["mai","rain","open"],["mia","mist","open"],
+ ["dai","stilt house","open"],["cia","net","open"],["dia","spear","open"],["sai","fish","open"],["sia","snail shell","open"],
+ ["hai","grain","open"],["lai","reed","open"],["lia","water lily","open"],["hia","heron","open"],["wai","wave","open"],["naia","lagoon","aia"],["mian","pearl","closed"],["cian","current","closed"],["wial","foam","closed"],
+ ["daia","village","aia"],["haia","fishing line","aia"],["caia","dried fish","aia"],["waia","willow","aia"],
+ ["lail","delta","closed"],["sial","stone","closed"],["hial","timber","closed"],["lial","thatch","closed"],["cial","trap","closed"],
+ ["lian","raft","closed"],["hian","field","closed"],["nian","frog","closed"],["sian","kingfisher","closed"],["mial","egret","closed"]
+].map(([f,m,t])=>({f,m,t}));
+const coastalBlocked=BLOCK.kalaia.coastal;
+function coastalRootSay(f){
+ const c=f[0]==="c"?"ch":f[0];
+ if(f.endsWith("aia")) return (c+"ah").toUpperCase()+"-yah";
+ if(f.slice(1,3)==="ai") return (c+"ai"+f.slice(3)).toUpperCase();
+ return (c+"yah"+f.slice(3)).toUpperCase();
+}
+function coastalName(avoid){
+ for(let t=0;t<500;t++){
+  const r=pick(coastalRoots); if(r===avoid) continue;
+  const shapes=r.t==="closed"?[["p",1]]:r.t==="aia"?[["bare",15],["p",25],["s",30],["ps",30]]:[["p",25],["s",35],["ps",40]];
+  const sh=weightedPick(shapes);
+  const p=sh.includes("p")?pick(coastalPrefixes):null, sx=sh.includes("s")?pick(coastalSuffixes):null;
+  if(p&&sx&&p.f===sx.f) continue;
+  const name=(p?p.f:"")+r.f+(sx?sx.f:"");
+  if(coastalBlocked.includes(name)) continue;
+  const say=[p&&p.say,coastalRootSay(r.f),sx&&sx.say].filter(Boolean).join("-");
+  const gloss=p&&sx?(sx.adj?sx.g(`${p.g} ${r.m}`):`${p.g} ${sx.g(r.m)}`):p?`${p.g} ${r.m}`:sx?sx.g(r.m):r.m;
+  return {name:kCap(name),say,gloss,root:r,pre:p&&p.f,suf:sx&&sx.f};
+ }
+}
+
+// ---- Forest: I/O/U roots ending in a soft consonant; breathy digraphs (one max)
+const forestPrefixes=[{f:"a",say:"ah",g:"high"},{f:"ku",say:"koo",g:"swift"},{f:"gha",say:"khah",g:"silent",dg:1},
+ {f:"hmo",say:"hmoh",g:"elder",dg:1},{f:"ro",say:"roh",g:"brave"},{f:"ti",say:"tee",g:"bright"},{f:"na",say:"nah",g:"young"},{f:"ke",say:"keh",g:"keen"}];
+const forestSuffixes=[{f:"a",say:"ah",g:n=>`child of the ${n}`},{f:"i",say:"ee",g:n=>`little ${n}`,adj:1},
+ {f:"e",say:"eh",g:n=>`keeper of the ${n}`},{f:"an",say:"ahn",g:n=>`one of the ${n}`},
+ {f:"na",say:"nah",g:n=>`beloved ${n}`,adj:1},{f:"tam",say:"tahm",g:n=>`hunter of the ${n}`},
+ {f:"ul",say:"ool",g:n=>`watcher of the ${n}`},{f:"ro",say:"roh",g:n=>`friend of the ${n}`}];
+const forestRoots=[
+ ["lon","branch"],["lom","rope bridge"],["ruv","bark"],["tosh","canopy"],["hmur","treehouse"],
+ ["rov","leap"],["tuv","climb"],["us","shadow"],["hmis","silence"],["ghil","grapple line"],
+ ["sul","bow"],["kiv","arrow"],["vun","courage"],["shom","hunt"],
+ ["mun","moon"],["nuv","mist"],["ir","dawn"],["ul","light"],["ghon","wind"],["shil","star"],
+ ["nol","vine"],["sov","fruit"],["nim","seed"],["sur","tree root"],["nir","blossom"],["shov","leaf"],
+ ["tiv","tree-hopper companion"],["kol","prey"],["ghur","owl"],["hmun","kin"],["lun","moss"],["shor","fern"],["mir","deer"],["ghol","lynx"],["hmul","hollow"]
+].map(([f,m])=>({f,m,dg:/^(gh|hm|sh)|sh$/.test(f),v:"aeiou".includes(f[0])}));
+const forestBlocked=BLOCK.kalaia.forest;
+const forestVowel={i:"ee",o:"oh",u:"oo"};
+function forestSplit(f){
+ const m=f.match(/^(gh|hm|sh|[^aeiou]?)([iou])(sh|[^aeiou])$/);
+ return [((m[1]==="gh"?"kh":m[1])+forestVowel[m[2]]).toUpperCase(),m[3]];
+}
+function forestName(avoid){
+ for(let t=0;t<500;t++){
+  const r=pick(forestRoots); if(r===avoid) continue;
+  const sh=r.v?"s":weightedPick([["p",25],["s",30],["ps",45]]);
+  const p=sh.includes("p")?pick(forestPrefixes):null, sx=sh.includes("s")?pick(forestSuffixes):null;
+  if(p&&p.dg&&r.dg) continue;                        // at most one digraph
+  if(p&&onsetOf(p.f)===onsetOf(r.f)) continue;       // no "Kukiv"
+  if(sx&&sx.f==="tam"&&r.f.endsWith("v")) continue;  // no "rovtam"
+  const name=(p?p.f:"")+r.f+(sx?sx.f:"");
+  if(forestBlocked.includes(name)) continue;
+  const [head,coda]=forestSplit(r.f);
+  const parts=[]; if(p) parts.push(p.say);
+  if(sx && "aeiou".includes(sx.f[0])){parts.push(head);parts.push(coda+sx.say)}  // lon + e → LOH-neh
+  else {parts.push(head+coda.toUpperCase()); if(sx) parts.push(sx.say)}           // lon + na → LOHN-nah
+  const gloss=p&&sx?(sx.adj?sx.g(`${p.g} ${r.m}`):`${p.g} ${sx.g(r.m)}`):p?`${p.g} ${r.m}`:sx.g(r.m);
+  return {name:kCap(name),say:parts.join("-"),gloss,root:r,pre:p&&p.f,suf:sx&&sx.f};
+ }
+}
+
+// ---- Steppe: E-pair roots; suffix-heavy, up to two suffixes; honor prefixes rare
+const steppePairs={ae:["ah","eh"],ea:["eh","ah"],eo:["eh","oh"],eu:["eh","oo"],oe:["weh"],ue:["weh"],ee:["ee"],ei:["ay"]};
+const steppePrefixes=[{f:"a",say:"ah",g:"honored"},{f:"e",say:"eh",g:"elder"},{f:"na",say:"nah",g:"far-traveled"},{f:"ta",say:"tah",g:"first-born"}];
+const steppeSuffixes=[{f:"le",say:"leh",g:n=>`child of the ${n}`},{f:"mo",say:"moh",g:n=>`keeper of the ${n}`},
+ {f:"qa",say:"kah",g:n=>`born of the ${n}`},{f:"lam",say:"lahm",g:n=>`one who follows the ${n}`},
+ {f:"no",say:"noh",g:n=>`of the ${n}`,inner:n=>`one of the ${n}`},{f:"jo",say:"yoh",g:n=>`beloved ${n}`},
+ {f:"lea",say:"leh-ah",g:n=>`gift of the ${n}`},{f:"hun",say:"hoon",g:n=>`rider of the ${n}`},{f:"ra",say:"rah",g:n=>`singer of the ${n}`}];
+const steppeRoots=[
+ ["rae","horizon"],["hea","sky"],["seu","wind"],["teu","sun"],["jeo","dawn"],["nae","storm"],["qea","grass"],["hae","hill"],["sael","star"],
+ ["loe","steed"],["mue","herd"],["jae","flock"],["tei","goat"],["qoe","hound"],["ree","lark"],
+ ["oe","trail"],["ea","journey"],["tee","camp"],["mae","felt tent"],["sae","hearth fire"],["noe","river ford"],["qei","wool"],["mee","milk"],
+ ["jei","kin"],["meo","song"],["heo","courage"],["raem","freedom"],["naem","ancestor"],["qaen","oath"],["teom","lance"],["taen","stallion"],["neul","grassland"],["reom","highland"],["seo","cloud"],["jaen","eagle"]
+].map(([f,m])=>({f,m,closed:/[mnl]$/.test(f),v:"aeiou".includes(f[0])}));
+const steppeBlocked=BLOCK.kalaia.steppe;
+function steppeRootSay(f,initial){
+ const m=f.match(/^([^aeiou]?)(ae|ea|eo|eu|oe|ue|ee|ei)([^aeiou]?)$/);
+ let on=m[1]; if(on==="j") on=initial?"hy":"y"; if(on==="q") on="k";
+ const parts=[...steppePairs[m[2]]]; parts[0]=(on+parts[0]).toUpperCase(); parts[parts.length-1]+=m[3];
+ return parts.join("-");
+}
+function steppeName(avoid){
+ for(let t=0;t<500;t++){
+  const r=pick(steppeRoots); if(r===avoid) continue;
+  const sh=r.closed?weightedPick([["bare",80],["p",20]]):weightedPick([["s",72],["stack",13],["p",5],["ps",10]]);
+  const p=sh.includes("p")?pick(steppePrefixes):null;
+  if(p&&r.v) continue;                               // prefixes only before consonants
+  let sx=null,inner=null;
+  if(sh==="s"||sh==="ps") sx=pick(steppeSuffixes);
+  if(sh==="stack"){inner=pick(steppeSuffixes.filter(x=>x.f!=="jo"&&x.f!=="lam"));sx=steppeSuffixes.find(x=>x.f==="jo")}
+  const name=(p?p.f:"")+r.f+(inner?inner.f:"")+(sx?sx.f:"");
+  if(steppeBlocked.includes(name)) continue;
+  const parts=[]; if(p) parts.push(p.say);
+  parts.push(steppeRootSay(r.f,!p)); if(inner) parts.push(inner.say); if(sx) parts.push(sx.say);
+  let gloss;
+  if(inner) gloss=`beloved ${inner.inner?inner.inner(r.m):inner.g(r.m)}`;
+  else if(p&&sx) gloss=`${p.g}, ${sx.g(r.m)}`;
+  else if(p) gloss=`${p.g} ${r.m}`;
+  else if(sx) gloss=sx.g(r.m);
+  else gloss=r.m;
+  return {name:kCap(name),say:parts.join("-"),gloss,root:r,pre:p&&p.f,suf:sx&&sx.f};
+ }
+}
+
+const kalaiaEpithets={
+ shared:["Swift-of-Step","Beast-Kin","Apex-Hunter"],
+ "Desert Clan":["Dune-Strider","Salt-Bearer","Star-Reader"],
+ "Coastal Clan":["Wave-Caller","Net-Mender","Tide-Speaker","River-Watcher"],
+ "Steppe Clan":["Grass-Singer","Horse-Friend","Wind-Rider"],
+ "Forest Clan":["Bark-Mender","Owl-Eyed","Moss-Walker","Root-Keeper"]
+};
+const kalaiaGen={"Desert Clan":desertName,"Coastal Clan":coastalName,"Forest Clan":forestName,"Steppe Clan":steppeName};
+// A meaning that repeats itself ("hunter of the hunt") is rejected.
+function kalaiaTautology(gloss){
+ const w=(gloss.toLowerCase().match(/[a-z]+/g)||[]).filter(x=>x.length>=4).map(x=>({singer:"song"})[x]||x);   // "singer of the song"
+ for(let i=0;i<w.length;i++)for(let j=i+1;j<w.length;j++)if(w[i].startsWith(w[j])||w[j].startsWith(w[i]))return true;
+ return false;
+}
+// avoid = the given name: a kin name never shares its root, prefix or suffix.
+// Kin names (v5.2): a root, which keeps the clan signature and the stress, + a kin suffix.
+// Kin names never take a prefix or a personal suffix, so they read as family names.
+const kalaiaKinSuf={
+ "Desert Clan":[{f:"bhar",say:"bhahr",g:"house of the"},{f:"dum",say:"doom",g:"line of the"}],
+ "Coastal Clan":[{f:"nale",say:"nah-leh",g:"house of the"},{f:"mosa",say:"moh-sah",g:"kin of the"}],
+ "Steppe Clan":[{f:"tem",say:"tehm",g:"camp of the"},{f:"qor",say:"kohr",g:"line of the"}],
+ "Forest Clan":[{f:"ruk",say:"rook",g:"lodge of the"},{f:"sela",say:"seh-lah",g:"line of the"}]
+};
+const kalaiaKinBlocked=BLOCK.kalaia.kin;
+function kalaiaKin(sub,avoidRoot){
+ for(let t=0;t<120;t++){
+  const sx=pick(kalaiaKinSuf[sub]);let r,name,say;
+  if(sub==="Desert Clan"){
+   r=pick(desertRoots.filter(x=>x.sfx));if(r===avoidRoot)continue;
+   const stem=r.f.replace(/[^aeiou]+$/,"");                       // the final consonant drops: kaan -> kaa-
+   if(onsetOf(stem)===onsetOf(sx.f))continue;
+   name=stem+sx.f;say=respell(stem,desertMap).toUpperCase()+"-"+sx.say;
+  } else if(sub==="Coastal Clan"){
+   r=pick(coastalRoots.filter(x=>x.t!=="closed"));if(r===avoidRoot||r.f[0]===sx.f[0])continue;
+   name=r.f+sx.f;say=coastalRootSay(r.f)+"-"+sx.say;
+  } else if(sub==="Steppe Clan"){
+   r=pick(steppeRoots.filter(x=>!x.closed));if(r===avoidRoot)continue;
+   name=r.f+sx.f;say=steppeRootSay(r.f,true)+"-"+sx.say;
+  } else {
+   r=pick(forestRoots);if(r===avoidRoot||r.f.slice(-1)===sx.f[0])continue;
+   const [head,coda]=forestSplit(r.f);name=r.f+sx.f;say=head+coda.toUpperCase()+"-"+sx.say;
+  }
+  if(kalaiaKinBlocked.includes(name))continue;
+  return {name:kCap(name),say,gloss:`${sx.g} ${r.m}`,root:r};
+ }
+ return {name:"Kaabhar",say:"KAAH-bhahr",gloss:"house of the shade",root:null};
+}
+// Animal-bond epithets from each clan's own animals (bible 9.5).
+const kalaiaFauna={"Desert Clan":["Hawk","Gazelle","Dune-Wolf","Sand-Lion","Scorpion"],"Coastal Clan":["Heron","Otter","Crocodile","Kingfisher","Shark"],"Steppe Clan":["Eagle","Stallion","Hound","Wolf","Bison"],"Forest Clan":["Lynx","Owl","Deer","Bear","Tree-Hopper"]};
+function kalaiaBond(sub){const a=pick(kalaiaFauna[sub]);return a.includes("-")?`Friend of the ${a}`:`${a}-${pick(["Bonded","Caller","Kin","Tamer"])}`}
+function makeKalaiaName(sub,avoid){
+ let r=null;
+ for(let t=0;t<80;t++){
+  r=kalaiaGen[sub](avoid&&avoid.root);
+  if(kalaiaTautology(r.gloss)) continue;
+  if(avoid&&((r.pre&&r.pre===avoid.pre)||(r.suf&&r.suf===avoid.suf))) continue;
+  return r;
+ }
+ return r;
+}
+let lastKalaia=null;
+
+// ===== Hajnalvár: the Humans of the Diamach Republic (Kingdom of Hungary) (v5.0) =====
+// The family name comes first (Kovács Bence). A master earns a predicate from their
+// mine, workshop or invention, written in lower case before the family name
+// (rézhegyi Kovács Bence, "of Copper Mountain"). Surnames do not change by gender.
+// Surnames: real occupations, Mystheian trades in the same pattern, descriptions,
+// patronymics in -fi ("son of") and place names in -i ("of"). Working drafts.
+const hunOcc=[["Kovács","smith"],["Lakatos","locksmith"],["Kerekes","wheelwright"],["Esztergályos","lathe-turner"],["Bodnár","cooper"],["Ács","carpenter"],["Asztalos","joiner"],["Molnár","miller"],["Takács","weaver"],["Fazekas","potter"],["Szekeres","carter"],["Csiszár","armourer"],["Ötvös","goldsmith"],["Üveges","glazier"],["Bognár","cartwright"],["Kerékgyártó","wheel-maker"]];
+const hunTrade=[["Rugós","spring-maker"],["Szelepes","valve-maker"],["Gőzös","steam-worker"],["Kazános","boiler-tender"],["Szivattyús","pump-wright"],["Csavaros","screw-cutter"],["Láncos","chain-maker"],["Bányász","miner"]];
+const hunDesc=[["Fekete","black"],["Fehér","white"],["Nagy","big"],["Kis","small"],["Vörös","red"],["Barna","brown"],["Szép","fair"],["Hosszú","tall"],["Erdős","of the woods"]];
+const hunFathers=["Bálint","Péter","Gergely","Benedek","Márton","Lőrinc","Dénes","Ambrus","Tamás","Miklós","Kelemen","Fülöp"];
+// Place parts: [Hungarian, English]. Works (mine, forge...) take "the" in the gloss.
+const hunPlaceRoots=[["réz","Copper"],["vas","Iron"],["arany","Gold"],["ezüst","Silver"],["kő","Stone"],["szén","Coal"],["ón","Tin"],["só","Salt"],["fenyő","Pine"],["nyír","Birch"],["hajnal","Dawn"],["szél","Wind"],["hideg","Cold"],["fehér","White"],["fekete","Black"],["nagy","Great"],["kis","Little"],["felső","Upper"],["alsó","Lower"]];
+const hunPlaceEnds=[["bánya","Mine",1],["hegy","Mountain"],["völgy","Valley"],["patak","Brook"],["vár","Fort",1],["falva","Village"],["tető","Peak"],["szirt","Crag"],["akna","Shaft",1],["hámor","Forge",1],["kohó","Furnace",1],["műhely","Workshop",1]];
+const hunSimplePlaces=[["Hegyi","of the mountain"],["Bányai","of the mine"],["Pataki","of the brook"],["Vári","of the fort"],["Völgyi","of the valley"],["Hámori","of the forge"]];
+const hunRealPlaces=BLOCK.hajnalvar.places;
+function hunAdj(place){return place.endsWith("falva")?place.slice(0,-1)+"i":place+"i"}  // -falva -> -falvi
+function hunPlace(){
+ for(let t=0;t<100;t++){
+  const r=pick(hunPlaceRoots), e=pick(hunPlaceEnds);
+  if(r[0]===e[0]) continue;
+  const place=r[0]+e[0]; if(hunRealPlaces.includes(place)) continue;
+  return {adj:hunAdj(place),gloss:e[2]?`of the ${r[1]} ${e[1]}`:`of ${r[1]} ${e[1]}`};
+ }
+ return {adj:"rézhegyi",gloss:"of Copper Mountain"};
+}
+function hunSurname(noPlace){
+ for(let t=0;t<20;t++){const x=hunSurnameOnce();if(!(noPlace&&x.place))return x}
+ return hunSurnameOnce();
+}
+function hunSurnameOnce(){
+ const k=weightedPick([["occ",40],["trade",15],["desc",15],["fi",15],["place",15]]);
+ if(k==="occ"){const x=pick(hunOcc);return {text:x[0],gloss:x[1]}}
+ if(k==="trade"){const x=pick(hunTrade);return {text:x[0],gloss:x[1]}}
+ if(k==="desc"){const x=pick(hunDesc);return {text:x[0],gloss:x[1]}}
+ if(k==="fi"){const f=pick(hunFathers);return {text:f+"fi",gloss:`son of ${f}`}}
+ if(Math.random()<.5){const x=pick(hunSimplePlaces);return {text:x[0],gloss:x[1],place:true}}
+ const p=hunPlace();return {text:p.adj.charAt(0).toUpperCase()+p.adj.slice(1),gloss:p.gloss,place:true};
+}
+// Pronunciation for English readers. Stress on the first syllable of each word.
+// cs=ch, sz=s, s=sh, zs=zh, gy=dy, ly=y, c=ts, j=y; a sounds close to the o in "hot".
+const hunVowels={a:"o","á":"ah",e:"e","é":"ay",i:"i","í":"ee",o:"oh","ó":"oh","ö":"ur","ő":"ur",u:"u","ú":"oo","ü":"ew","ű":"ew"};
+const hunOpen={e:"eh",i:"ee",u:"oo"};   // how short e, i, u read at the end of a syllable
+const hunCons={dzs:"j",cs:"ch",dz:"dz",gy:"dy",ly:"y",ny:"ny",sz:"s",ty:"ty",zs:"zh",c:"ts",j:"y",s:"sh"};
+function hunWordSay(w){
+ const g=[];let i=0;w=w.toLowerCase();
+ while(i<w.length){const m=["dzs","cs","dz","gy","ly","ny","sz","ty","zs"].find(x=>w.startsWith(x,i))||w[i];g.push(m);i+=m.length}
+ const isV=x=>x in hunVowels, nuc=g.map((x,k)=>isV(x)?k:-1).filter(k=>k>=0);
+ if(!nuc.length) return w;
+ const syl=[];
+ for(let n=0;n<nuc.length;n++){
+  const p=nuc[n], prev=n?nuc[n-1]:-1, mid=g.slice(prev+1,p);
+  let onset=n===0?mid:mid.slice(-1);
+  if(n>0&&mid.length>1) syl[n-1].coda=syl[n-1].coda.concat(mid.slice(0,-1));
+  syl.push({onset,v:g[p],coda:[]});
+ }
+ syl[syl.length-1].coda=g.slice(nuc[nuc.length-1]+1);
+ return syl.map((s,k)=>{
+  const c=x=>hunCons[x]||x;
+  let v=(!s.coda.length&&hunOpen[s.v])?hunOpen[s.v]:hunVowels[s.v];
+  let coda=s.coda.map(c).join("");
+  if(v.endsWith("r")&&coda.startsWith("r")) coda=coda.slice(1);   // ö + r: "Örs" = URSH, not URRSH
+  if(coda.startsWith("y")){v=v==="o"||v==="oh"?"oy":v==="e"?"ay":v;coda=v.endsWith("y")?coda.slice(1):coda}
+  const t=s.onset.map(c).join("")+v+coda;
+  return k===0?t.toUpperCase():t;
+ }).join("-");
+}
+function hunSay(text){return text.split(" ").map(hunWordSay).join("  ")}
+
+// ===== Wargrams: root + ending, two branches of one language (v5.1) =====
+// Lowland (Thracian-Dacian sound, settled life) and Highland (Scythian-Sarmatian sound,
+// steppe and hunt) share one sound system but draw on their own roots and endings.
+// Palette: Z, TH, S, K, R, D, B, T, with M, L, N, P, G; vowels A, E, I, O, U and Y. No X.
+// Endings mark gender: feminine endings end in -a. A consonant ending meets a consonant
+// root through a linking vowel (Lowland -a-, Highland -y-) unless the pair is easy to say.
+// Two to three syllables, at most two consonants together (TH counts as one), stress on
+// the first syllable. Roots, endings and meanings are working drafts.
+const warRoots={
+ Lowland:[["diz","fortress"],["bith","field"],["muk","oak"],["dur","ford"],["sit","grain"],["tir","hearth"],["zib","bee"],["kot","herd"],["dal","valley"],["reb","iron"],["tar","stone"],["bur","bear"],["mez","horse"],["zel","meadow"],["bes","wall"],["rus","river"],["dor","gate"],["keth","kin"],["zur","wolf"],["gel","rain"],["sab","bread"],["pel","clay"],["seb","sheep"],["bol","bull"]],
+ Highland:[["idan","sky"],["saul","snow"],["skol","cliff"],["sparg","spear"],["arz","wolf"],["tom","night"],["ith","wind"],["okt","frost"],["tars","antler"],["ar","eagle"],["dith","grass"],["thar","horn"],["zar","gold"],["amar","moon"],["isk","ice"],["gath","elk"],["rem","herd"],["sath","ridge"],["opa","dawn"],["zor","star"],["bar","storm"],["kar","stallion"],["ul","bow"],["sem","steppe"]]
+};
+const warEnds={
+ Lowland:{m:[["por","son of the {r}"],["zen","born of the {r}"],["al","steadfast {r}"],["bal","strong {r}"],["or","keeper of the {r}"],["kor","spear-bearer of the {r}"]],
+          f:[["ka","daughter of the {r}"],["za","born of the {r}"],["la","steadfast {r}"],["ena","keeper of the {r}"],["ba","strong {r}"],["ysa","gift of the {r}"]],
+          n:[["el","kin of the {r}"],["o","little {r}"],["is","of the {r}"]]},
+ Highland:{m:[["thyr","{r} rider"],["spar","far-thrower of the {r}"],["ak","{r} hunter"],["an","child of the {r}"],["sar","chief of the {r}"],["oth","{r} fang"]],
+          f:[["ra","{r} rider"],["ga","{r} huntress"],["yra","far-runner of the {r}"],["ima","beloved of the {r}"],["esa","bright {r}"],["ma","keeper of the {r}"]],
+          n:[["is","of the {r}"],["ol","kin of the {r}"],["o","little {r}"]]}
+};
+// Real historical figures and real words kept out (bible 1.1: no famous figures).
+const warBlocked=BLOCK.wargram.parts;
+const warVow="aeiouy";
+function warUnits(s){const u=[];let i=0;while(i<s.length){if(s.startsWith("th",i)){u.push("th");i+=2}else{u.push(s[i]);i++}}return u}
+function warJoin(root,end,branch){
+ const rv=warVow.includes(root.slice(-1)), ev=warVow.includes(end[0]);
+ if(rv&&ev) return null;                                  // no touching vowels
+ if(!rv&&!ev){
+  const easy=/[rlns]$/.test(root)&&!/^th/.test(end)&&!/[rlns]$/.test(root.slice(-2,-1));
+  if(!easy) return root+(branch==="Lowland"?"a":"y")+end; // Muk + por -> Mukapor; Tom + ga -> Tomyga
+ }
+ return root+end;
+}
+function warOk(n){
+ const l=n.toLowerCase(), u=warUnits(l);
+ let run=0;for(const x of u){run=warVow.includes(x)?0:run+1;if(run>2)return false}
+ if(/([^aeiouy])\1/.test(l)) return false;               // no doubled consonants
+ const syl=(l.match(/[aeiouy]+/g)||[]).length; if(syl<2||syl>3) return false;
+ if(/([^aeiouy]+[aeiouy])\1/.test(l)||/([a-z]{2})\1/.test(l)) return false;  // no "zaza", no "Dalal"
+ if(warBlocked.some(b=>l.includes(b))) return false;
+ return true;
+}
+function warSay(name){
+ const V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo",y:"ih"};
+ const u=warUnits(name.toLowerCase()), vi=u.map((x,k)=>warVow.includes(x)?k:-1).filter(k=>k>=0), parts=[];let cur="";
+ for(let n=0;n<vi.length;n++){
+  const p=vi[n], prev=n?vi[n-1]:-1, mid=u.slice(prev+1,p);
+  if(n===0) cur=mid.join("");
+  else if(mid.length<=1){parts.push(cur);cur=mid.join("")}
+  else {parts.push(cur+mid.slice(0,-1).join(""));cur=mid.slice(-1).join("")}
+  cur+=V[u[p]];
+  if(n===vi.length-1){cur+=u.slice(p+1).join("");parts.push(cur)}
+ }
+ return parts.map((x,k)=>k===0?x.toUpperCase():x).join("-");
+}
+function makeWargramName(branch,g){
+ for(let t=0;t<300;t++){
+  const r=pick(warRoots[branch]), e=pick(warEnds[branch][g]);
+  const j=warJoin(r[0],e[0],branch); if(!j) continue;
+  const n=j.charAt(0).toUpperCase()+j.slice(1);
+  if(!warOk(n)) continue;
+  return {name:n,gloss:e[1].replace("{r}",r[1]),say:warSay(n),g};
+ }
+ return {name:branch==="Lowland"?"Dizal":"Saulak",gloss:branch==="Lowland"?"steadfast fortress":"snow hunter",say:branch==="Lowland"?"DEE-zahl":"SAHUL-ahk",g};
+}
+// Imperial registry form: Latin endings attached by Voracin clerks (bible 8.6).
+function warRegistry(name,g){
+ if(g==="f") return /ia$/.test(name)?name:name.replace(/a$/,"")+"ia";       // Dizaka -> Dizakia
+ if(g==="n") return /(is|us)$/.test(name)?name:name.replace(/[aeiouy]$/,"")+"ius"; // Kaso -> Kasius; Zibis stays
+ return /us$/.test(name)?name:name.replace(/[aeiouy]$/,"")+"us";            // Dizal -> Dizalus
+}
+// Earned names: a beast, weather or body word + a deed or trait, or a counted mark.
+const warEarnA=["Ice","Snow","Frost","Bone","Moon","Storm","Ash","Elk","Stone","Iron","Red","Long","Grey","Hollow","Thunder","Black","Far","Night"];
+const warEarnB=["Mane","Fang","Howl","Tooth","Claw","Tracker","Reader","Runner","Caller","Warden","Strider","Hand","Eye","Hide","Tail"];
+const warEarnCount=["Three-Scars","One-Ear","Twice-Bitten","Seven-Winters","Nine-Kills","Half-Tail"];
+const warEarnOld=["Stonefang","Storm-Born","Red-Hand","Hearth-Keeper","Far-Runner","Frost-Strider","Elk-Caller","Ice-Mane","Long-Howl","Bone-Reader","Snow-Tracker","Three-Scars","Moon-Tooth","Herd-Warden"];
+function warEarned(){
+ const k=Math.random();
+ if(k<.3) return pick(warEarnOld);
+ if(k<.42) return pick(warEarnCount);
+ for(let t=0;t<20;t++){const a=pick(warEarnA),b=pick(warEarnB);if(a!==b)return `${a}-${b}`}
+ return "Ice-Mane";
+}
+
+// ===== Human builders (v5.1) =====
+// Each tradition keeps its curated bank as the authentic core and adds builders that
+// follow how the real naming system works. Builders feed about half of all picks.
+function mixPick(curated,builder,share){return curated&&curated.length&&Math.random()<(share===undefined?.5:share)?pick(curated):builder()}
+function compound(pres,ends,opts){
+ opts=opts||{};
+ for(let t=0;t<60;t++){
+  const a=pick(pres), b=pick(ends);
+  if(a.toLowerCase()===b.toLowerCase()) continue;
+  let x, dropped=false;
+  if(opts.dropVowel&&/[aeiou]$/i.test(a)&&/^[aeiou]/i.test(b)){x=a.slice(0,-1)+b;dropped=true}   // Villa + alba -> Villalba
+  else x=a+b;
+  if(!dropped&&a.slice(-1).toLowerCase()===b[0].toLowerCase()&&!opts.allowDouble) continue;  // no "Elffled"
+  if(opts.blocked&&opts.blocked.includes(x.toLowerCase())) continue;
+  return x.charAt(0).toUpperCase()+x.slice(1);
+ }
+ return pick(pres)+pick(ends);
+}
+// --- Albion: Old English two-part given names; place-name surnames; built by-names
+const albGivenPre=["Ed","God","Wulf","Os","Leof","Ethel","Sige","Beorn","Cuth","Ald","Wil","Elf"];
+const albGivenM=["ric","win","ward","mund","stan","bert","wald","helm","red"], albGivenF=["gith","fled","wyn","burga","hild","run","swith","ith"];
+const albBlocked=BLOCK.albion.whole;
+function albGiven(g){return compound(albGivenPre,g==="f"?albGivenF:albGivenM,{blocked:albBlocked})}
+const albSurPre=["Ash","Oak","Thorn","Holly","Brack","Stan","Wether","Whit","Black","Brad","Hart","Elm","Fern","Hawk","Rook","Broad","Mar","Lang"];
+const albSurEnd=["ford","ley","wick","by","ton","field","hurst","stead","dale","ham","thorpe","combe"];
+function albSurname(){return compound(albSurPre,albSurEnd)}
+const albMonsters=["Wyvern","Giant","Troll","Drake","Ogre","Serpent","Wolf","Griffin","Barrow"], albPlaces=["Mire","Fen","Ridge","Moor","Storm","Marsh","Hollow"];
+function albByname(){
+ const k=Math.random();
+ if(k<.35) return pick(albMonsters)+pick(["bane","sfell"]);                       // Wyvernbane, Giantsfell
+ if(k<.6) return `${pick(albPlaces)}-${pick(["Walker","Strider","Warden"])}`;       // Mire-Walker
+ return null;                                                                        // use the curated list
+}
+// --- Eisenmark: Germanic two-part given names; compound surnames; Latin scholarly names
+const eisGivenPre=["Adal","Al","Ger","Gis","Hein","Bern","Wolf","Kun","Lud","Ot","Rud","Wil","Diet","Eber","Irm","Bur"];
+const eisGivenM=["brecht","hard","mund","ram","olf","rich","bert","wald","mar"], eisGivenF=["hild","gard","burg","trud","lind","heid","gund","run","wig"];
+const eisBlocked=BLOCK.eisenmark.whole;
+function eisGiven(g){return compound(eisGivenPre,g==="f"?eisGivenF:eisGivenM,{blocked:eisBlocked})}
+const eisSurPre=["Falken","Kron","Eisen","Gold","Silber","Stein","Rosen","Licht","Quellen","Roten","Dorn","Vogel","Kupfer","Eichen","Adler","Hirsch","Kalten","Glanz"];
+const eisSurEnd=["rath","berg","wald","bach","heim","fels","hammer","werk","feld","stein","dorf","brunn"];
+function eisSurname(){return compound(eisSurPre,eisSurEnd)}
+const eisSchRoots=[["Ferr","iron"],["Lapid","stone"],["Font","springs"],["Stell","stars"],["Argent","silver"],["Aur","gold"],["Vitr","glass"],["Lumin","light"],["Mont","mountains"],["Silv","forests"],["Rub","red"],["Plumb","lead"],["Cupr","copper"],["Sal","salt"],["Flamm","flame"],["Vent","winds"],["Aqu","water"],["Calc","lime"]];
+const eisSchEnds=["arius","anus","atus","ius"];
+function eisScholar(){const r=pick(eisSchRoots);return {text:r[0]+pick(eisSchEnds),gloss:`of ${r[1]}`}}
+// --- Castilia: compound place surnames and -ez patronymics
+const casPre=["Monte","Val","Peña","Roca","Villa","Torre","Campo","Fuente","Sierra"];
+const casEnd=["luz","serena","mora","verde","azul","real","mar","sol","clara","negra","blanca","fría","dorada","alba","rubia"];
+const casPatronymic=["Rodríguez","González","Sánchez","Fernández","Martínez","Gómez","Pérez","Velázquez","Díaz","Ramírez","Jiménez","Núñez"];
+function casSurname(){return Math.random()<.3?pick(casPatronymic):compound(casPre,casEnd,{dropVowel:true})}
+// --- Bellacorte: compound port surnames, "da" + port, family names in -i from given names
+const belPre=["Porto","Capo","Sal","Mare","Torre","Ponte","Rocca","Monte","Val","Castel","Riva","Fonte"];
+const belEnd=["mare","vento","alba","nero","fino","rosa","verde","chiaro","doro","luna","sole","bianco"];
+const belPortA=["Castel","Riva","Porto","Punta"], belPortB=["luna","scura","bella","ferro","alta","nova"];
+function belSurname(){
+ const k=Math.random();
+ if(k<.45) return compound(belPre,belEnd,{dropVowel:true});
+ if(k<.65) return "da "+compound(belPortA,belPortB,{dropVowel:true});
+ for(let t=0;t<20;t++){const g=pick(data.human.subs.Bellacorte.m).replace(/[aeiou]$/,"i");if(g.length>=6)return g} // Lorenzo -> Lorenzi
+ return "Lorenzi";
+}
+// --- Valois: compound surnames, Saint- + a registry name, rare struck names
+const valPre=["Beau","Mont","Val","Belle","Roche","Haute","Bois","Clair","Fleur","Vert"];
+const valEnd=["mont","rive","court","fort","val","champ","lieu","pré","mare","clair","ville","fontaine"];
+const valStruck=["Morgane","Mélusine","Sibylle"];
+function valSurname(){
+ if(Math.random()<.15) return "Saint-"+pick(["Aubrin","Évrard","Aldric","Sévrin","Célestin","Anselme"]);
+ return compound(valPre,valEnd);
+}
+// --- Medovia: Slavic two-part given names; harvest surnames
+const medPre=["Bogo","Rado","Dobro","Miro","Vladi","Yaro","Lyubo","Bori","Stani","Zvoni","Drago","Milo","Veli","Svyato"];
+const medM=["slav","mir","mil"], medF=["slava","mira","mila"];
+function medGiven(g){
+ for(let t=0;t<40;t++){const a=pick(medPre),b=pick(g==="f"?medF:medM);if(a.slice(0,3).toLowerCase()===b.slice(0,3))continue;return a+b}
+ return g==="f"?"Radomira":"Radomir";
+}
+const medStems=["Zern","Ovs","Pros","Lyon","Med","Grush","Sliv","Vishn","Rozh","Mak","Orekh","Kolos","Snop","Sad","Pasek","Yablon"];
+const medSuf=["ov","ar","nik","in","ovsky"];
+function medSurname(){
+ for(let t=0;t<40;t++){const x=pick(medStems)+pick(medSuf);if(/([bcdfghjklmnpqrstvwxz])\1/i.test(x)||["makar","medin","makin"].includes(x.toLowerCase()))continue;return x}
+ return "Zernov";
+}
+
+// ===== Diamach builders (v5.1) =====
+// Synthid trend names are tagged by fashion wave, so a name dates its bearer (bible 4.4).
+const synWaves={
+ Filigree:{f:["Opaline","Ondine","Aurelia","Coralie","Eulalie","Odile","Liliane","Rosalind","Philippa","Theodora"],
+           m:["Ambrose","Leopold","Thaddeus","Florian","Evander","Percival","Cornelius","Augustin","Sebastian","Ignatius"],
+           n:["Sorrel","Ellery","Linden"]},
+ Facet:{f:["Celeste","Vivienne","Estelle","Solange","Zelda","Viveca","Paloma","Delphine","Josephine","Lucienne","Nadine"],
+        m:["Lucian","Sterling","Dorian","Maxim","Octave","Valentin","Raoul","Emile","Lysander","Desmond"],
+        n:["Marlowe","Blair","Sable","Garnet"]},
+ Streamline:{f:["Gilda","Claudette","Loretta","Myrna","Carole","Hedy","Lorraine","Corinne","Joan","Ilse"],
+             m:["Errol","Leland","Sinclair","Royce","Lionel","Vernon","Laird","Gideon","Sheldon","Merritt"],
+             n:["Halley","Lumen","Merle","Jory","Shale"]}
+};
+const synWaveNote={Filigree:"trend name from the Filigree wave, long out of fashion",Facet:"trend name from the Facet wave, a few seasons old",Streamline:"trend name from the Streamline wave, the current fashion"};
+// Emethyst foundry names; Gearpunk foundries; Gearpunk epithets that accumulate like patina.
+const emePre=["Hal","Ketter","Lock","Pen","Whit","Stan","Cold","Fair","Hart","Brass","Cinder","Copper","Anvil","Kettle","Tin","Gauge"];
+const emeEnd=["brook","well","ridge","more","holt","worth","low","wood","hallow","ing","lock"];
+function emeFoundry(){return compound(emePre,emeEnd)}
+const gpFoundA=["Cinder","Copper","Slag","Tallow","Rivet","Smelt","Soot","Bellows","Furnace","Boiler"], gpFoundB=["Works","Row","Ward","Yard","Quarter","Lane"];
+function gpFoundry(){return `the ${pick(gpFoundA)} ${pick(gpFoundB)}`}
+const gpDamage=["Cracked","Bent","Scorched","Patched","Rust","Dent","Chipped","Soot","Pitted","Warped"];
+const gpPart=["Lens","Gear","Spring","Valve","Plate","Hinge","Gauge","Bolt","Piston","Bellows","Jaw","Knuckle","Coil","Crown"];
+const gpTimes=["Once","Twice","Thrice"], gpTimesWhat=["Welded","Rebuilt","Drowned","Melted","Rewound","Riveted"];
+const gpNum=["One","Three","Six","Nine"], gpNumWhat=["Fingered","Geared","Spoked","Jointed"];
+const gpDeeds=["Who Mended the Bridge","Who Walked Out of the Flood","Who Held the Gate","Who Outlasted the Furnace","Who Carried the Bell","Who Lifted the Press","Who Stayed Through the Collapse","Who Kept the Lamps Lit"];
+const gpOrd=["Second","Third","Fourth","Fifth","Sixth","Seventh","Eighth","Ninth"];
+// kind "trait" = a short epithet fit to be the favoured one; "story" = an "of..." or "Who..." epithet
+function gpEpithet(kind){
+ const k=Math.random();
+ if(kind!=="story"){
+  if(k<.45) return `${pick(gpDamage)}-${pick(gpPart)}`;                 // Scorched-Valve
+  if(k<.75) return `${pick(gpTimes)}-${pick(gpTimesWhat)}`;             // Twice-Rewound
+  return `${pick(gpNum)}-${pick(gpNumWhat)}`;                            // One-Geared
+ }
+ return k<.6?pick(gpDeeds):`of the ${pick(gpOrd)} Rebuild`;
+}
+
+// ===== Voracin builders (v5.1) =====
+// Latin root + an ending weighted by rank: commoners take short endings, the nobility and
+// the imperial family longer, more formal ones. Houses and dynasties add selective Gothic
+// endings. The curated names stay as the core; builders feed about half of all picks.
+const vorRoots=["Aurel","Sever","Cass","Vesper","Corv","Tiber","Luc","Val","Oct","Drav","Sab","Ner","Faust","Marc","Claud","Sor","Cael","Ostr","Quint","Ves","Cal","Max","Vel","Sil","Ser","Mor"];
+const vorEnds={
+ Commoner:{m:["an","en","us","ar","in"],f:["a","ina","ella","issa","ara"],n:["is","en","in"]},
+ Noble:{m:["ian","ius","inus","erian"],f:["ia","ina","essa","iana","ella"],n:["is","ian","in"]},
+ Imperial:{m:["ian","ius","erian","estin"],f:["ia","iana","essa","ina"],n:["ian","estin","is"]}
+};
+// Famous Romans and fictional characters kept out; Lucia belongs to Bellacorte.
+const vorBlocked=BLOCK.voracin.whole;
+function vorGiven(rank,g){
+ for(let t=0;t<60;t++){const n=pick(vorRoots)+pick(vorEnds[rank][g]);if(!vorBlocked.includes(n.toLowerCase()))return n}
+ return "Corvan";
+}
+function consRunOk(x){return !/[^aeiouy]{3}/i.test(x)}
+const vorFamPre=["Ostr","Veld","Marr","Sun","Calv","Morc","Sal","Dam","Brenn","Gald","Tor","Vey","Ruc","Fen"], vorFamEnd=["ag","er","ik","var","ane","ant","el","or","ex"];
+function vorFamily(){for(let t=0;t<40;t++){const x=compound(vorFamPre,vorFamEnd);if(consRunOk(x))return x}return "Ostrag"}
+const vorHousePre=["Val","Drav","Cael","Mor","Corv","Ostr","Vell","Malv","Thor","Gild","Aur","Sev","Ves","Noct","Sab","Quir","Lys"];
+const vorHouseEnd=["torius","enor","varis","vayne","karion","avel","anor","erine","vane","emar","recht","aris","orn","imund"];
+const vorDynEnd=["ane","gravian","recht","on","avian","ellane"];
+// A consonant ending joins only a root ending in L, R or N (Valtorius, Caelvaris; never "Dravtorius").
+function vorJoinOk(x,ends){const e=ends.find(e=>x.toLowerCase().endsWith(e));return consRunOk(x)&&(!e||/^[aeiou]/.test(e)||/[lrn]$/i.test(x.slice(0,-e.length)))}
+function vorHouse(){for(let t=0;t<60;t++){const x=compound(vorHousePre,vorHouseEnd);if(vorJoinOk(x,vorHouseEnd))return x}return "Valtorius"}
+function vorDynasty(){for(let t=0;t<60;t++){const x=compound(vorHousePre,vorDynEnd);if(vorJoinOk(x,vorDynEnd))return x}return "Aurellane"}
+// Noble and imperial family names: grander than commoner families (Valcrest, Morcant, Draven).
+const vorNobPre=["Val","Mor","Dra","Sal","Cael","Aur","Sev","Ves","Cor","Lys"], vorNobEnd=["crest","cant","ven","dris","mont","rane","vic","mere","lent"];
+function vorNobleFamily(){for(let t=0;t<40;t++){const x=compound(vorNobPre,vorNobEnd);if(consRunOk(x))return x}return "Valcrest"}
+
+// ===== Exalted: an order, not a people (v5.6) =====
+// Beings given the power to wield Ambrosia unlike anyone else, in Arrays (generations)
+// that each span an era. Every radiant name ends in -el and stresses its final syllable.
+// The sound moves from saintly to futuristic across the Arrays:
+//  First Array (Created)    - long, liturgical, soft L R N M S (a rare V); no life before, no other name.
+//  Second Array (Selected)  - chosen from the peoples and renamed; adds V and a rare Z.
+//  Third Array (Recruited)  - short and crisp, built from the recruit's own given name.
+// No doubled consonants (the Chasmic signature), no Y, PH, KH, TH or W (Draconoblesse).
+// Real angel names and names famous from fiction or scripture are kept out.
+const exBlocked=BLOCK.exalted.whole;
+function exOk(n){
+ const l=n.toLowerCase();
+ if(/([bcdfghjklmnpqrstvwxz])\1/.test(l)) return false;          // doubled consonants are Chasmic
+ if(/([a-z]{2})\1/.test(l)) return false;                          // no "Sarariel"
+ if(/vael/.test(l)) return false;                                  // -vael belongs to the Porceelie
+ if(/y|ph|kh|th|w/.test(l)) return false;                          // Draconoblesse sounds
+ if(exBlocked.includes(l)) return false;
+ return true;
+}
+// A birth name from one of the peoples, for the Selected and the Recruited.
+function exBirthName(){
+ const race=weightedPick([["human",55],["kalaia",10],["arohani",8],["porceelie",8],["wargram",7],["voracin",7],["xoyari",5]]);
+ const subs=Object.keys(data[race].subs).filter(x=>race!=="xoyari"||x==="Common Name");
+ const r=buildOne({race,sub:pick(subs),mode:"standard",gender:"any",custom:"",test:true});
+ return {full:r.full,given:r.given||r.first,race,label:data[race].label,sub:r.sub};
+}
+const exKindled=["Once-Kindled","Twice-Kindled","Thrice-Kindled"];
+const exSelfStyled=["the Ascendant","the Final Light","Beyond All Generations"];
+const exEpithets=["the Unwavering","the Merciful","the Steadfast","the Luminous","the Patient","the Watchful","the Unsleeping","the Clement","the Incorruptible","Lantern of the Lost","Who Kept the Watch","Shield of the Fallen","Voice of the Dawn","Keeper of Vows","Who Mended the Sky","Warden of the Threshold"];
+
+// ===== Chasmics: beings of the Nether Realm (v5.6) =====
+// Heavy, guttural names built on the sounds every other people forbids. Every name has a
+// doubled consonant, or a heavy opening cluster together with a heavy middle cluster.
+// Dark vowels (U, O, A); I and E are rare. Every syllable is stressed.
+// These are the crude renderings of the Named, the lowest mortal tier (bible 20.5).
+const chOnsets=[["",8],["v",9],["vr",9],["ng",6],["hr",8],["zh",4],["gh",3],["kr",8],["gr",7],["dr",7],["z",6],["k",7],["g",6],["m",5]];   // gh and zh kept rare (orc sounds)
+const chVow=[["u",34],["o",30],["a",26],["i",5],["e",5]];
+const chMid=[["rr",10],["kk",10],["zz",7],["gg",7],["mm",8],["dd",8],["rgh",2],["rrgh",2],["rrv",6],["zzg",2],["kkr",6],["lg",5],["rv",6],["rk",6],["gr",5],["zg",1]];
+const chEnd=[["ul",8],["uth",10],["arr",10],["orr",10],["un",9],["um",9],["ok",7],["ak",7],["or",6],["og",2],["ug",2],["ash",1],["uk",1],["az",3]];   // -ash, -uk, -og kept rare (bible 20.5)
+// Real demons, Lovecraftian names and famous fictional villains are kept out.
+const chBlocked=BLOCK.chasmic.parts;
+function chOk(n){
+ const l=n.toLowerCase();
+ if(/(.)\1\1/.test(l)) return false;                                         // never three alike
+ if(/[aeiou]{2}/.test(l)) return false;                                      // no vowel pairs
+ if(/([a-z]{2,3})\1/.test(l)) return false;                                  // no stutter ("Gragraz")
+ const doubled=/([bcdfgjklmnpqrstvxz])\1/.test(l), heavyOn=/^(vr|ng|hr|zh|gh|kr|gr|dr)/.test(l), heavyMid=/[aeiou](rgh|rv|rk|lg|gr|zg)/.test(l);
+ if(!doubled&&!(heavyOn&&heavyMid)) return false;                            // the Chasmic signature
+ if(chBlocked.some(b=>l.includes(b))) return false;
+ return true;
+}
+function chRendering(){
+ for(let t=0;t<300;t++){
+  const on=weightedPick(chOnsets), v=weightedPick(chVow), mid=weightedPick(chMid), end=weightedPick(chEnd);
+  const n=on+v+mid+end;
+  if(!chOk(n)) continue;
+  return n.charAt(0).toUpperCase()+n.slice(1);
+ }
+ return "Vorrghul";
+}
+function chSay(name){
+ const w=name.toLowerCase().replace(/c/g,"k"), V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo"};
+ const u=[];let i=0;while(i<w.length){const m=["gh","zh","ng","th","sh"].find(x=>w.startsWith(x,i))||w[i];u.push(m);i+=m.length}
+ const isV=x=>x in V, vi=u.map((x,k)=>isV(x)?k:-1).filter(k=>k>=0), parts=[];let cur="";
+ for(let n=0;n<vi.length;n++){
+  const p=vi[n], prev=n?vi[n-1]:-1, mid=u.slice(prev+1,p);
+  if(n===0) cur=mid.join(""); else if(mid.length<=1){parts.push(cur);cur=mid.join("")} else {parts.push(cur+mid.slice(0,-1).join(""));cur=mid.slice(-1).join("")}
+  cur+=V[u[p]];
+  if(n===vi.length-1){cur+=u.slice(p+1).join("");parts.push(cur)}
+ }
+ return parts.map(x=>x.toUpperCase()).join("-");                              // every syllable is stressed
+}
+const chEpithets=["the Lightless Maw","Eater of Lanterns","Who Hollows the Lattice","the Hunger Below","the Unlit","the Shadow Under the World","Who Waits in the Nether","the Many-Mouthed","Breaker of Halos","the Gnawing Dark","Who Drinks the Glow","the Cold Beneath"];
+
+// ===== Chasmic tiers, divisions and origins (v5.7; Palls dropped in v5.12) =====
+// Mortals classify Chasmics by how far their understanding reaches (bible 20.4):
+//  the Named    - crude renderings (chRendering above)
+//  the Storied  - legend-names from Old English monster-lore
+//  the Unspoken - a consonant skeleton that each people renders with its own vowels
+// The Chasmics rank themselves by depth (Tenebral, Bathyal, Abyssal; v5.11); the two usually match.
+// Every Chasmic name, in every tier, is stressed on every syllable.
+
+// --- The Storied: Old English horror words, reshaped, keeping a doubled consonant.
+// Never Albion's name parts (bible 3.8), never real names from the poems or later fiction.
+const chStoriedRoots=[
+ {f:"thurr",g:"giant, demon (þyrs)",link:1},{f:"scucc",g:"demon (scucca)",link:1},{f:"nicc",g:"water monster (nicor)",link:1},
+ {f:"otth",g:"giant (eoten)",link:1},{f:"skadd",g:"shadow (sceadu)",link:1},{f:"merk",g:"border (mearc)",link:0},
+ {f:"fenn",g:"fen, the monster's home (fenn)",link:1},{f:"morrth",g:"murder (morþ)",link:1},{f:"attol",g:"terrible (atol)",link:0},
+ {f:"nitth",g:"malice (nīþ)",link:1},{f:"grurr",g:"terror (gryre)",link:1},{f:"swartt",g:"black (sweart)",link:1},
+ {f:"wann",g:"dark, wan (wann)",link:1},{f:"harrm",g:"harm (hearm)",link:1},{f:"hagg",g:"hag, witch (hægtesse)",link:1},
+ {f:"dorrk",g:"dark (deorc)",link:1},{f:"wodd",g:"madness (wōd)",link:1},{f:"skatth",g:"harmer (sceaþa)",link:1},{f:"thusst",g:"darkness (þystru)",link:1}];
+// The curated core: the examples in bible 20.6.
+const chStoriedCore=[["Thurrsk","giant, demon (þyrs)"],["Scuccan","demon (scucca)"],["Niccor","water monster (nicor)"],["Otthan","giant (eoten)"],["Skaddugeng","shadow-walker (sceadugenga)"],["Merkstapp","border-stepper (mearcstapa)"]];
+const chStoriedEnds=[{f:"an",g:""},{f:"or",g:""},{f:"ung",g:""},{f:"ath",g:""},{f:"on",g:""},{f:"ur",g:""}];
+const chStoriedElems=[{f:"geng",g:"walker (genga)"},{f:"stapp",g:"stepper (stapa)"},{f:"bann",g:"slayer (bana)"},{f:"gripp",g:"grip (gripe)"},{f:"gast",g:"spirit (gāst)"},{f:"hund",g:"hound (hund)"}];
+function chStoried(){
+ if(Math.random()<.15){const c=pick(chStoriedCore);return {name:c[0],gloss:c[1]}}
+ for(let t=0;t<200;t++){
+  const r=pick(chStoriedRoots);let n,gloss;
+  if(Math.random()<.55){const e=pick(chStoriedEnds);n=r.f+e.f;gloss=r.g}
+  else {const e=pick(chStoriedElems);n=r.f+(r.link?"u":"")+e.f;gloss=`${r.g} + ${e.g}`}
+  const l=n.toLowerCase();
+  if(/(.)\1\1/.test(l)||/[aeiou]{2}/.test(l)||/([a-z]{2,3})\1/.test(l)) continue;
+  if(!/([bcdfgjklmnpqrstvxz])\1/.test(l)) continue;                       // keep the Chasmic doubled consonant
+  if(chBlocked.some(b=>l.includes(b))) continue;
+  return {name:n.charAt(0).toUpperCase()+n.slice(1),gloss};
+ }
+ return {name:"Skaddugeng",gloss:"shadow (sceadu) + walker (genga)"};
+}
+
+// --- The Unspoken: a consonant skeleton, rendered by each people.
+// Each people hears each consonant with its own vowel colour, so a skeleton always
+// renders the same way for the same people, and differently for each people.
+const chSkelCons=[["V",10],["R",12],["K",12],["TH",8],["G",8],["N",7],["M",7],["Z",6],["D",7],["H",4],["NG",4],["S",5]];
+const chSkelReserved=["MVR","PNMVR","NTMVR","TNVR","VTHR","VSR"];   // the Nether words for the divisions and depths
+const chRenderers={
+ "Southern Humans":{v:{V:"u",R:"o",K:"u",TH:"a",G:"o",N:"a",M:"o",Z:"a",D:"u",H:"a",NG:"o",S:"a"},map:{},style:"cluster"},
+ "Desert Kalaia":{v:{V:"a",R:"a",K:"u",TH:"u",G:"u",N:"a",M:"a",Z:"a",D:"u",H:"a",NG:"u",S:"a"},map:{},style:"cluster",long:true},
+ "Xoyari":{v:{V:"a",R:"a",K:"u",TH:"o",G:"o",N:"i",M:"e",Z:"a",D:"o",H:"i",NG:"e",S:"a"},map:{TH:"t",NG:"n",Z:"x",S:"x"},style:"open"},
+ "Original Arohani":{v:{V:"a",R:"a",K:"u",TH:"e",G:"o",N:"o",M:"i",Z:"a",D:"u",H:"o",NG:"a",S:"o"},map:{TH:"t",G:"k",D:"t",Z:"t",S:"h"},style:"open",endVowel:true}
+};
+function chSkeleton(){
+ for(let t=0;t<200;t++){
+  const len=weightedPick([[3,3],[4,5],[5,2]]), c=[];
+  for(let i=0;i<len;i++){const x=weightedPick(chSkelCons);if(c.length&&c[c.length-1]===x){i--;continue}c.push(x)}
+  if(c[0]==="H"&&Math.random()<.7) continue;
+  if(!c.some(x=>["K","G","TH","NG","Z","D","V"].includes(x))) continue;      // at least one heavy consonant
+  if(chSkelReserved.includes(c.join(""))) continue;
+  if(c.some((x,i)=>i+3<c.length&&x===c[i+2]&&c[i+1]===c[i+3])) continue;      // no stutter ("R V R V R")
+  if(c.some(x=>c.filter(y=>y===x).length>2)) continue;
+  return c;
+ }
+ return ["V","R","K","TH"];
+}
+function chRender(c,who){
+ const R=chRenderers[who], low=x=>(R.map[x]||x).toLowerCase(), vow=x=>R.v[x];
+ let out="";
+ if(R.style==="open"){                                                         // a vowel after every consonant
+  c.forEach((x,i)=>{out+=low(x);if(i<c.length-1||R.endVowel||who==="Xoyari")out+=vow(x)});
+ } else {                                                                      // a vowel after the first, then clusters of two
+  out=low(c[0])+(R.long?vow(c[0]).repeat(2):vow(c[0]));
+  let i=1;
+  while(i<c.length){
+   const left=c.length-i;
+   if(left>=2){out+=low(c[i])+low(c[i+1]);i+=2;if(i<c.length)out+=vow(c[i-1])}
+   else {out+=low(c[i]);i++}
+  }
+  out=out.replace(/([^aeiou]{2})$/,(m)=>/^(r|l)/.test(m.slice(1))?m[0]+"o"+m.slice(1):m);   // "Movr" -> "Movor"
+ }
+ return out.charAt(0).toUpperCase()+out.slice(1);
+}
+function chUnspoken(){
+ for(let t=0;t<100;t++){
+  const c=chSkeleton(), set=Object.keys(chRenderers).map(who=>({reg:who,name:chRender(c,who)}));
+  if(set.some(r=>chBlocked.some(b=>r.name.toLowerCase().includes(b)))) continue;
+  return {skeleton:c.join(" "),set:set.map(r=>({...r,say:r.reg==="Southern Humans"||r.reg==="Desert Kalaia"?chSay(r.name):r.name.toLowerCase()}))};
+ }
+ return {skeleton:"V R K TH",set:[{reg:"Southern Humans",name:"Vurkuth",say:"VOOR-KOOTH"}]};
+}
+
+// --- Divisions, depth and origin (v5.12: the origin is the division in its oldest rendering)
+const chDivisions=[{name:"Umbral",old:"Umvraea",skel:"M V R",note:"the darkest division, proud, with a god complex"},{name:"Penumbral",old:"Penumvraea",skel:"P N M V R",note:""},{name:"Antumbral",old:"Antumvraea",skel:"N T M V R",note:""}];
+// Depths (v5.11): Nether word, oldest rendering, common word, as for the divisions (bible 20.4).
+const chDepth={"The Named":"Tenebral","The Storied":"Bathyal","The Unspoken":"Abyssal"}, chDepthOrder=["Tenebral","Bathyal","Abyssal"];
+const chDepthOld={Tenebral:"Tenevraea",Bathyal:"Vathyraea",Abyssal:"Avysraea"};
+function chDepthFor(tier){
+ const d=chDepth[tier];
+ if(Math.random()<.82) return {depth:d,match:true};
+ const i=chDepthOrder.indexOf(d), j=i===0?1:i===2?1:pick([0,2]);              // mortal knowledge and true depth can differ
+ return {depth:chDepthOrder[j],match:false};
+}
+
+// ===== Exalted lineage (v5.8): Versions, Proven names, the Fallen =====
+const exFallenBlocked=["ur","lir","eli","ari","oz","isis","sot","sod","nod","rot","sin","rat","sap","nun","lucifer","abaddon","samael","satan"];
+const exFallenEpithets=["the Unnumbered","Who Broke the Pattern","the Unwritten","Outside the Design","the Self-Made","Who Would Not Be Copied","the Unblueprinted","the Unblessed"];
+
+// ===== Chasmic shadows, survivors and the Infected (v5.8) =====
+// Every Chasmic is the shadow of something, physical or not (bible 20.1); not all are evil.
+const chShadowOf=["Grief","Hunger","Mercy","Memory","Sleep","the Mountain","the Sea","the First Fire","the Old Oak","the Drowned City","the Last Harvest","the Unlit Road","Laughter","the Bell Tower"];
+const chSurvivorEpithets=["Who Only Wanders","Seeker of Embers","Who Asks for Little","the Starving Wanderer","Who Follows the Glow"];
+function chEpithet(){
+ const k=Math.random();
+ if(k<.3) return "Shadow of "+pick(chShadowOf);
+ if(k<.42) return pick(chSurvivorEpithets);
+ return pick(chEpithets);
+}
+// The Infected: beings of other peoples corrupted into half-Chasmics (bible 20.10). They keep their
+// own people's name, but it takes on the Chasmic signature: a doubled consonant (Edric -> Eddric).
+function chInfect(given){
+ const digraph=/^(th|sh|ch|gh|ph|kh|ny|sz|zs|cs|gy|ly|ty|ng|bh|dh|mh|ll|dd|rr)/i;
+ if(/([bcdfgjklmnpqrstvxz])\1/i.test(given)) return null;                      // already doubled
+ for(let i=1;i<given.length-1;i++){
+  const prev=given[i-1].toLowerCase(), c=given[i].toLowerCase();
+  if(!/[aeiouáéíóöőúüűàâèêîôûäëïü]/.test(prev)) continue;
+  if(!/[bcdfgjklmnpqrstvxz]/.test(c)) continue;
+  if(digraph.test(given.slice(i,i+2))) continue;
+  return given.slice(0,i+1)+c+given.slice(i+1);
+ }
+ return null;
+}
+function chInfectedName(){
+ for(let t=0;t<40;t++){
+  const b=exBirthName(), inf=chInfect(b.given);
+  if(!inf) continue;
+  const full=b.full.replace(b.given,inf);
+  if(full===b.full) continue;
+  return {name:full,given:inf,orig:b.full,label:b.label,race:b.race};
+ }
+ return {name:"Eddric Ashford",given:"Eddric",orig:"Edric Ashford",label:"Humans",race:"human"};
+}
+
+// ===== Chasmics V2 (v5.13): names that come from outside =====
+// A spontaneously born creature never names itself, so every Chasmic name is an outside name: a
+// label for how it looks or what it shadows, which wears down and splits by region (bible 22).
+// Rank sets how many names it carries. All word lists below are drafts. Chasmics V1 is unchanged.
+const c2Looks=["hollow","pale","wet","thin","blind","ashen","many-legged","long-limbed","hooded","bloated","whispering","faceless","spindly","sunken"];
+const c2Kinds=["hound","crawler","gnawer","stalker","drifter","mourner","lurker","shambler","skulker","weeper","climber","watcher"];
+// What a Chasmic shadows, as a kind and never an individual: [singular, plural]. Umbral = concepts,
+// Penumbral = living things, Antumbral = material things (bible 20.2).
+const c2Things={
+ Umbral:[["grief","Grief"],["mercy","Mercy"],["hunger","Hunger"],["silence","Silence"],["memory","Memory"],["sleep","Sleep"],["laughter","Laughter"],["doubt","Doubt"],["hope","Hope"],["debt","Debt"],["luck","Luck"],["forgetting","Forgetting"]],
+ Penumbral:[["oak","Oaks"],["wolf","Wolves"],["crow","Crows"],["moth","Moths"],["fern","Ferns"],["heron","Herons"],["horse","Horses"],["bee","Bees"],["moss","Moss"],["trout","Trout"],["deer","Deer"],["ivy","Ivy"]],
+ Antumbral:[["bell","Bells"],["well","Wells"],["bridge","Bridges"],["lantern","Lanterns"],["glass","Glass"],["stone","Stones"],["door","Doors"],["road","Roads"],["mill","Mills"],["chain","Chains"],["tower","Towers"],["salt","Salt"],["iron","Iron"]]
+};
+const c2West={things:["Bell","Lamp","Well","Hearth","Lantern","Shutter","Gate","Hen","Mill","Rope","Door","Cart"],doers:["Gnawer","Snuffer","Drinker","Stalker","Eater","Hollower","Weeper","Breaker","Taker"]};
+const c2East={things:["Root","Moss","Sap","Bark","Canopy","Fen","Loam","Spore","Thicket","Reed"],doers:["Drinker","Grazer","Gleaner","Dweller","Strangler","Witherer"]};
+const c2Stem=["Carrow","Ashmere","Dunmoor","Wrenfell","Marrow","Brindle","Corrin","Fallow","Vessen","Orrick","Harrow","Lowmere","Greywick","Stannard"];
+const c2Land=["Wood","Down","Fen","Reach","Gate","Marsh","Vale","Ford","Hollow","Crossing"];
+const c2Rec=["blight","sighting","incursion","nest"];        // a registry designation: place, kind of event, order
+const c2NorthAdj=["Hollow","Gnawing","Lightless","Drowned","Veiled","Hungering","Pale"], c2NorthNoun=["Pattern","Form","Specimen","Variant"];
+const c2Roman=["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII"];
+// What the raw sounds of the Nether Tongue are heard as: the skeleton consonants of V1 (20.7), described.
+const c2Sound={V:"a low buzz",R:"a rolling growl",K:"a dry click",TH:"a hissing breath",G:"a low gulp",N:"a nasal hum",M:"a closed moan",Z:"a thin buzz",D:"a dull thud",H:"a long breath",NG:"a throat hum",S:"a hiss"};
+const c2Cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+// Wear: a compound is shortened, fused and softened as generations repeat it (Bell-Gnawer -> Belnor).
+function c2Wear(a,b){
+ const A=a.toLowerCase().match(/^[^aeiou]*[aeiou]+[^aeiou]*/)[0].replace(/(.)\1/g,"$1");
+ const B=b.toLowerCase().replace(/(er|ing)$/,"").replace(/^(gn|kn|wr)/,m=>m[1]);
+ let w=(A+B).replace(/(.)\1/g,"$1");
+ if(/aw$/.test(w)) w=w.replace(/aw$/,"or");
+ else if(Math.random()<.6){
+  const m={a:"o",e:"a",i:"e",o:"u",u:"o"}, v=[...w.matchAll(/[aeiou]/g)], p=v[v.length-1];
+  if(p&&!/[aeiou]/.test(w[p.index-1]||"")&&!/[aeiou]/.test(w[p.index+1]||"")) w=w.slice(0,p.index)+m[p[0]]+w.slice(p.index+1);
+ }
+ return c2Cap(w);
+}
+function c2Compound(side){const s=side==="east"?c2East:c2West, a=pick(s.things), b=pick(s.doers);return {a,b,text:a+"-"+b}}
+// The regional habits (bible 22.6): each region names a Chasmic in its own way.
+const c2Regions=[
+ {id:"west",name:"West (hunters)",make:()=>({text:c2Compound("west").text})},
+ {id:"east",name:"East (ecologists)",make:()=>({text:c2Compound("east").text})},
+ {id:"south",name:"South (registry)",make:()=>({text:`${pick(c2Stem)} ${pick(c2Land)} ${c2Cap(pick(c2Rec))} ${pick(c2Roman.slice(0,9))}`})},
+ {id:"north",name:"North (researchers)",make:()=>({text:`${pick(c2NorthAdj)} ${pick(c2NorthNoun)} ${pick(c2Roman)}-${pick(["A","B","C","D","E"])}`})},
+ {id:"central",name:"Central Lands (travelers)",make:()=>{const c=c2Compound(Math.random()<.5?"west":"east");return {text:c2Wear(c.a,c.b)}}}
+];
+function c2Shuffle(a){return a.slice().sort(()=>Math.random()-.5)}
+// The call other Chasmics use, as each people hears and writes it (the V1 skeleton renderings, 20.7).
+function c2Heard(){
+ for(let t=0;t<60;t++){
+  const c=chSkeleton(), set=Object.keys(chRenderers).map(who=>({reg:"Heard call, as "+who+" write it",name:chRender(c,who),say:""}));
+  if(set.some(r=>chBlocked.some(b=>r.name.toLowerCase().includes(b)))) continue;
+  return {sounds:c.map(x=>c2Sound[x]),set};
+ }
+ return {sounds:[c2Sound.V,c2Sound.R,c2Sound.K],set:[{reg:"Heard call, as Southern Humans write it",name:"Vurk",say:""}]};
+}
+function c2Depth(rank){return weightedPick(rank==="Lesser"?[["Tenebral",8],["Bathyal",2]]:rank==="Notable"?[["Tenebral",3],["Bathyal",5],["Abyssal",2]]:[["Bathyal",3],["Abyssal",7]])}
+function c2Epithet(div){const k=Math.random();if(k<.4)return "Shadow of "+pick(c2Things[div.name])[1];if(k<.5)return pick(chSurvivorEpithets);return pick(chEpithets)}
+// One Chasmic's record of names. The lead is its best-known name; the set lists the others.
+function c2Build(rank,div){
+ const thing=pick(c2Things[div.name]), k=Math.random();
+ const label=c2Cap(k<.5?pick(c2Looks)+" "+pick(c2Kinds):k<.8?thing[0]+"-shade":thing[0]+"-"+pick(c2Kinds));
+ const out={lead:label,set:null,thing,sounds:null};
+ if(rank==="Lesser") return out;
+ if(rank==="Notable"){
+  const pool=c2Shuffle(c2Regions), r1=pool.find(r=>r.id!=="north"), r2=pool.find(r=>r!==r1), lead=r1.make().text;
+  out.lead=lead;
+  out.set=[{reg:r1.name+", best known",name:lead,say:""},{reg:r2.name,name:r2.make().text,say:""},{reg:"Folk label",name:label,say:""}];
+  return out;
+ }
+ const pool=c2Shuffle(c2Regions).slice(0,3), made=pool.map(r=>({reg:r.name,name:r.make().text,say:""}));
+ const lead=made.find((x,i)=>pool[i].id!=="north")||made[0];
+ out.lead=lead.name; made.splice(made.indexOf(lead),1); made.unshift({reg:lead.reg+", best known",name:lead.name,say:""});
+ const h=c2Heard(); out.sounds=h.sounds; out.set=made.concat(h.set);
+ return out;
+}
+
+// ===== Exalted (v5.9): seven Generations, three Series, root + suffix =====
+// Names are a short root + a suffix that marks the Series, so they stay at two or three
+// syllables (four at most). The suffixes come from angelic and biblical names:
+//  Aureole (basic units):            -ah, -eth, -ath, -th, -on, -os
+//  Iridescent (more lattices):       -iel, -iah, -im, -him       (-el and -iah carry a word for God)
+//  Empyrean (specialized, unique):   -aph, -ph, -ub, -rub, -thia (from seraph and cherub)
+// The sound shifts by era while names stay short: soft L R N M S in the artificial Generations
+// (1-3), adding V and Z as other peoples join (4-5), crisper K in the newest (6-7).
+// Stress falls on the final syllable. No doubled consonants (Chasmic), no Y or W, and none of
+// the Draconoblesse signatures (-nth-, -ss-, -mn-).
+const exGens=[
+ {key:"Aleph",n:1,era:1,birth:0,how:"created"},{key:"Beth",n:2,era:1,birth:0,how:"created by the Aleph Empyreans"},
+ {key:"Gimel",n:3,era:1,birth:0,how:"created"},{key:"Daleth",n:4,era:2,birth:.4,how:"created, or drawn from other peoples"},
+ {key:"He",n:5,era:2,birth:1,how:"selected from among the peoples"},{key:"Vau",n:6,era:3,birth:1,how:"selected from many peoples"},
+ {key:"Zain",n:7,era:3,birth:1,how:"selected; the current Generation"}];
+const exSuffixes={Aureole:["ah","eth","ath","th","on","os"],Iridescent:["iel","iah","im","him"],Empyrean:["aph","ph","ub","rub","thia"]};
+const exSufSyl={th:0,ph:0,iel:2,iah:2,thia:2};                                   // every other suffix is one syllable
+const exEraOn={1:[["l",16],["r",14],["n",14],["m",12],["s",14],["",10]],2:[["l",13],["r",12],["n",12],["m",10],["s",12],["v",11],["z",7],["",8]],3:[["l",10],["r",10],["n",10],["m",8],["s",10],["v",12],["z",11],["k",12],["",6]]};
+const exEraCoda={1:["l","r","n","m","s"],2:["l","r","n","m","s","v","z"],3:["l","r","n","s","v","z","k"]};
+const exVowels=[["a",26],["e",24],["i",20],["o",22],["u",8]];
+const exVersions=[["",30],["II",22],["III",17],["IV",11],["V",8],["VI",5],["VII",3],["VIII",2],["IX",2]];
+const exCV=era=>weightedPick(exEraOn[era])+weightedPick(exVowels);
+function exSyl(w){                                                                 // vowels, with AU/AI/EI/OI/OU as one
+ return (w.toLowerCase().replace(/au|ai|ei|oi|ou/g,"a").match(/[aeiou]/g)||[]).length;
+}
+function exNameOk(n){
+ const l=n.toLowerCase(), flat=l.replace(/th|ph/g,"T");
+ // TH and PH are allowed only in the suffix; the root never has them (they are Draconoblesse sounds).
+ const all=Object.values(exSuffixes).flat().sort((a,b)=>b.length-a.length), suf=all.find(x=>l.endsWith(x))||"", root=l.slice(0,l.length-suf.length);
+ if(/th|ph|kh|y|w/.test(root)||/y|w|kh/.test(l)) return false;
+ if(/([bcdfghjklmnpqrstvwxz])\1/.test(l)) return false;                         // doubled consonants are Chasmic
+ if(exBlocked.includes(l)) return false;
+ if(/kak|rh|lh(?!im)/.test(l)) return false;                                      // crude or clumsy
+ if(/[lr]ohim$/.test(l)) return false;                                           // too close to Elohim, a Hebrew name for God
+ if(/[aeiou]{2}/.test(root)) return false;                                        // no clashing vowels in the root
+ if([...new Set(l.replace(/[aeiou]/g,""))].some(c=>l.split(c).length-1>=3)) return false;   // no consonant three times (Kokikos)
+ if(/nth|ss|mn/.test(l)) return false;                                            // Draconoblesse signatures
+ if(/[^aeiouT]{3}/.test(flat)||/[^aeiou]T|T[^aeiou]/.test(flat.replace(/^[^aeiou]+/,"").replace(/[lr]T/g,"aT"))) return false;   // no heavy clusters
+ if(/([a-z]{2})\1/.test(l)) return false;
+ const syl=exSyl(l); if(syl<2||syl>4) return false;
+ return true;
+}
+function exBuild(series,era){
+ for(let t=0;t<400;t++){
+  const suf=pick(exSuffixes[series]), ss=exSufSyl[suf]===undefined?1:exSufSyl[suf], vInit=/^[aeiou]/.test(suf);
+  let root;
+  if(vInit){                                                                       // a consonant-final root
+   root=exCV(era)+(ss===1&&Math.random()<.35?exCV(era).replace(/^$/,"l"):"")+pick(exEraCoda[era]);
+  } else {                                                                         // a vowel-final root, or one ending in L or R
+   const sylsWanted=ss===0?2:1+(ss===1&&Math.random()<.4?1:0);
+   root="";for(let i=0;i<sylsWanted;i++) root+=exCV(era);
+   if(Math.random()<.3) root+=pick(["l","r"]);
+  }
+  const n=(root+suf).replace(/^./,c=>c.toUpperCase());
+  if(exNameOk(n)&&exSeriesOf(n)===series) return n;                               // the ending must read as this Series (-ah after I would read as -iah)
+ }
+ return series==="Empyrean"?"Velaph":series==="Iridescent"?"Soriel":"Sorah";
+}
+// A Proven name: a root from their own birth name + a suffix of their Series (Rodrigo -> Rodriel).
+function exProvenFrom(given,series){
+ let g=given.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z]/g,"").replace(/^y(?=[aeiou])/,"").replace(/y/g,"i").replace(/x/g,"s").replace(/w/g,"v").replace(/([bcdfghjklmnpqrstvz])\1/g,"$1");
+ const m=g.match(/^[^aeiou]*[aeiou]+[^aeiou]+/); if(!m) return null;
+ const stem=m[0].replace(/(th|ph|kh)$/,"");
+ for(const suf of exSuffixes[series].filter(x=>/^[aeiou]/.test(x)).sort(()=>Math.random()-.5)){
+  const n=(stem+suf).replace(/^./,c=>c.toUpperCase());
+  if(exNameOk(n)&&exSeriesOf(n)===series) return n;
+ }
+ return null;
+}
+// The Fallen lose the suffix, the divine mark (Velaph -> Vel, Naviah -> Nav).
+function exFallenName(n){
+ const all=Object.values(exSuffixes).flat().sort((a,b)=>b.length-a.length);
+ const suf=all.find(s=>n.toLowerCase().endsWith(s));
+ let f=suf?n.slice(0,n.length-suf.length):n;
+ for(let k=0;k<3;k++){const s2=all.find(x=>f.toLowerCase().endsWith(x));if(!s2||f.length-s2.length<3)break;f=f.slice(0,f.length-s2.length)}   // nothing suffix-like may remain
+ if(all.some(x=>f.toLowerCase().endsWith(x))) f=f.slice(0,-1);
+ if(f.length<3||/^(.)[aeiou]\1$/i.test(f)||exFallenBlocked.includes(f.toLowerCase())||all.some(x=>f.toLowerCase().endsWith(x))) return null;   // unusable (too short, an echo like Sas, a word, or still suffix-like): the caller draws another
+ return f.replace(/^./,c=>c.toUpperCase());
+}
+function exSeriesOf(name){
+ const l=name.toLowerCase(), all=Object.entries(exSuffixes).flatMap(([k,v])=>v.map(s=>[k,s])).sort((a,b)=>b[1].length-a[1].length);
+ const hit=all.find(([k,s])=>l.endsWith(s)); return hit?hit[0]:null;
+}
+// Pronunciation: final-syllable stress; PH = f; IE, IA and AE are two syllables.
+function exSay(name){
+ const w=name.toLowerCase().replace(/([aeiou])h$/,"$1"), V={a:"ah",e:"eh",i:"ee",o:"oh",u:"oo",au:"ow",ai:"eye",ei:"ay",oi:"oy",ou:"oo"};   // a final -ah is just "ah"
+ const u=[];let i=0;
+ while(i<w.length){const d=w.substr(i,2);if(["au","ai","ei","oi","ou","th","ph"].includes(d)){u.push(d);i+=2}else{u.push(w[i]);i++}}
+ const C=x=>x==="ph"?"f":x, isV=x=>x in V, vi=u.map((x,k)=>isV(x)?k:-1).filter(k=>k>=0), parts=[];let cur="";
+ for(let n=0;n<vi.length;n++){
+  const p=vi[n], prev=n?vi[n-1]:-1, mid=u.slice(prev+1,p).map(C);
+  if(n===0) cur=mid.join(""); else if(mid.length<=1){parts.push(cur);cur=mid.join("")} else {parts.push(cur+mid.slice(0,-1).join(""));cur=mid.slice(-1).join("")}
+  cur+=V[u[p]];
+  if(n===vi.length-1){cur+=u.slice(p+1).map(C).join("");parts.push(cur)}
+ }
+ if(/el$/.test(w)) parts[parts.length-1]=parts[parts.length-1].replace(/eh(l)$/,"e$1");
+ return parts.map((x,k)=>k===parts.length-1?x.toUpperCase():x).join("-");
+}
+
+function genderKey(gender){return gender==="any"?pick(["f","m","n"]):gender}
+// Contact names (v5.4, optional): Albion and Bellacorte sometimes give a child a name from
+// another people (bible 3.7.1, 3.7.4). The name is built by that people's own rules.
+function contactName(sub,g){
+ const src=sub==="Albion"?pick(["kalaia","xoyari","porceelie","arohani","wargram"]):pick(["arohani","kalaia","xoyari","voracin"]);
+ if(src==="kalaia"){const c=sub==="Bellacorte"?"Coastal Clan":pick(Object.keys(kalaiaGen));return {name:kalaiaGen[c]().name,src,label:`a Kalaia name (${c})`}}
+ if(src==="xoyari") return {name:makeXoyari("Common Name"),src,label:"a Xoyari name"};
+ if(src==="porceelie") return {name:makePorceelieName(pick(porBranches)).ad,src,label:"a Porceelie name (Eastern form)"};
+ if(src==="arohani") return {name:makeArohaniName(pick(["Islander Arohani","Original Arohani"])).name,src,label:"an Arohani name"};
+ if(src==="wargram") return {name:makeWargramName("Highland",g==="n"?pick(["f","m"]):g).name,src,label:"a Highland Wargram name"};
+ return {name:vorGiven("Commoner",g==="n"?pick(["f","m"]):g),src,label:"a Voracin name"};
+}
+function buildHuman(sub,gender,mode,custom,L,contact){
+ L=L||{};
+ const b=data.human.subs[sub];
+ // A kept Medovian patronymic fixes the gender: -ovna takes a feminine or neutral name, -ovich a masculine or neutral one.
+ const patF=L.family&&sub==="Medovia"?/ovna$/.test(L.family):null;
+ const g0=L.given?L.gInfo.g:patF===null?genderKey(gender):pick(patF?["f","n"]:["m","n"]);
+ const g=b[g0]&&b[g0].length?g0:(Math.random()<.5?"f":"m");   // Hajnalvár has no neutral list
+ const fem=L.given?L.gInfo.fem:patF!==null?patF:(g==="f"||(g==="n"&&Math.random()<.5));
+ const notes=[];let borrowed=null;
+ // Given name: the curated core plus the tradition's builder, where one exists.
+ let first;
+ if(L.given){first=L.given;if(L.gInfo.note)notes.push(L.gInfo.note);borrowed=L.gInfo.borrowed||null}
+ else if(contact&&((sub==="Albion"&&Math.random()<.2)||(sub==="Bellacorte"&&Math.random()<.15))){
+  const c=contactName(sub,g);first=c.name;borrowed=c.src;notes.push(`contact name: ${c.label}`);
+ } else {
+  const gB=g==="n"?null:{"Albion":albGiven,"Eisenmark":eisGiven,"Medovia":medGiven}[sub];
+  first=gB?mixPick(b[g],()=>gB(g)):pick(b[g]);
+  if(sub==="Valois"&&g==="f"&&Math.random()<.04){first=pick(valStruck);notes.push("struck name: removed from the Church registry; bearing it is a quiet act of defiance")}
+ }
+ const gInfo={g,fem,note:notes[0]||"",borrowed};
+ const out=(text,family,extra)=>Object.assign({text,given:first,family,gInfo,fInfo:{},say:"",mean:notes.join(" · "),borrowed,famLabel:"family name"},extra||{});
+ if(mode==="personal") return sub==="Hajnalvár"?out(first,"",{say:hunSay(first)}):out(first,"");
+ const sur={"Albion":albSurname,"Eisenmark":eisSurname,"Castilia":casSurname,"Bellacorte":belSurname,"Valois":valSurname,"Medovia":medSurname}[sub];
+ const s=()=>sur?mixPick(b.s,sur):pick(b.s);
+ if(sub==="Castilia"){
+  const used=new Set(L.family?L.family.split(" "):[]), next=()=>{for(let t=0;t<30;t++){const x=s();if(!used.has(x)){used.add(x);return x}}return s()};
+  const fam=L.family||`${next()} ${next()}`;
+  let n=`${first} ${fam}`;
+  if(mode==="formal") n+=custom?` ${custom}`:` de ${next()} y ${next()}`;
+  return out(n,fam,{famLabel:"surnames"});
+ }
+ if(sub==="Medovia"){
+  const pat=L.family||mixPick(b.p,()=>medGiven("m"))+(fem?"ovna":"ovich");
+  return out(`${first} ${pat}`+(mode==="formal"?` ${custom||s()}`:""),pat,{famLabel:"patronymic"});
+ }
+ if(sub==="Hajnalvár"){
+  const sn=L.family?{text:L.family,gloss:L.fInfo.gloss}:hunSurname(mode==="formal");
+  const pred=mode==="formal"?(custom?{adj:custom,gloss:""}:hunPlace()):null;
+  const text=`${pred?pred.adj+" ":""}${sn.text} ${first}`;
+  const mean=[notes.join(" · "),`${first} ${sn.text} in Western order`,sn.gloss?`${sn.text}: “${sn.gloss}”`:"",pred&&pred.gloss?`${pred.adj}: “${pred.gloss}”`:""].filter(Boolean).join(" · ");
+  return out(text,sn.text,{say:hunSay(text),mean,fInfo:{gloss:sn.gloss}});
+ }
+ const fam=L.family||s();
+ if(sub==="Valois") return out(mode==="formal"?`${first} ${pick(b.x.filter(x=>x!==first))} ${custom||fam}`:`${first} ${fam}`,fam);
+ let n=`${first} ${fam}`;
+ if(mode==="formal"){
+  if(sub==="Bellacorte") n+=` ${fem?"detta":"detto"} ${custom||pick(b.x)}`;
+  else if(sub==="Eisenmark"){
+   if(custom) n+=`, called ${custom}`;
+   else {const sc=mixPick(b.x.map(x=>({text:x,gloss:""})),eisScholar);n+=`, called ${sc.text}`;if(sc.gloss)notes.push(`${sc.text}: “${sc.gloss}”`)}
+  }
+  else n+=`, called ${custom||albByname()||pick(b.x)}`;      // Albion by-name
+ }
+ return out(n,fam);
+}
+function buildDiamach(sub,gender,mode,custom,L){
+ L=L||{};
+ const b=data.diamach.subs[sub], g=L.given?L.gInfo.g:genderKey(gender), notes=[];
+ let first;
+ if(L.given){first=L.given;if(L.gInfo.note)notes.push(L.gInfo.note)}
+ else if(sub==="Synthid"){
+  const wave=weightedPick([["Streamline",50],["Facet",30],["Filigree",20]]), w=synWaves[wave];
+  first=pick(w[g]&&w[g].length?w[g]:w.n);notes.push(synWaveNote[wave]);
+ } else first=pick(b[g]||b.n);
+ const gInfo={g,note:notes[0]||""};
+ const out=(text,family,famLabel)=>({text,given:first,family,gInfo,fInfo:{},say:"",mean:notes.join(" · "),famLabel,givLabel:sub==="Synthid"?"trend name":"given name"});
+ if(mode==="personal") return out(first,"","");
+ const code=" ["+pick(b.codes)+"-"+String(Math.floor(Math.random()*88)+10).padStart(2,"0")+"]";
+ if(sub==="Synthid"){
+  const chorus=L.family||(custom?custom.replace(/\s*chorus$/i,""):pick(b.s));
+  let n=`${first} of the ${chorus} Chorus`;
+  if(mode==="formal") n+=`, ${pick(b.x)} Refinement${code}`;
+  return out(n,chorus,"chorus");
+ }
+ if(sub==="Emethyst"){
+  const foundry=L.family||custom||mixPick(b.s,emeFoundry);
+  let n=`${first} ${foundry}`;
+  if(mode==="formal") n+=`, called ${pick(b.x)}${code}`;
+  return out(n,foundry,"foundry name");
+ }
+ // Gearpunk: the favoured epithet is a short trait; the formal chain adds a story or two.
+ const trait=()=>mixPick(b.x.filter(x=>!/^(of |Who )/.test(x)),()=>gpEpithet("trait"));
+ if(mode==="formal"){
+  const foundry=L.family||custom||mixPick(b.s,gpFoundry), chain=new Set();
+  while(chain.size<2) chain.add(trait());
+  if(Math.random()<.7) chain.add(mixPick(b.x.filter(x=>/^(of |Who )/.test(x)),()=>gpEpithet("story")));
+  return out(`${first} of ${foundry}, ${[...chain].join(", ")}${code}`,foundry,"foundry");
+ }
+ const ep=L.family||trait();
+ return out(`${first} ${ep}`,ep,"epithet");
+}
+// Only the Xoyari and Kalaia take their given name here; every other people builds its
+// given name inside buildOne (or buildHuman / buildDiamach).
+function generatedPersonal(race,sub,gender){
+ if(race==="xoyari") return makeXoyari(sub==="Full Naming Set"?"Common Name":sub);
+ if(race==="kalaia"){lastKalaia=makeKalaiaName(sub);return lastKalaia.name}
+ return "";
+}
+function readForm(){return {race:$("race").value,sub:$("sub").value,mode:$("mode").value,gender:$("gender").value,custom:$("custom").value.trim(),contact:!!$("contact").checked}}
+// o.lock (v5.4) keeps one part of an earlier name: {given, gInfo} or {family, fInfo}.
+// gInfo/fInfo carry that part's pronunciation and meaning so the details stay right.
+function buildOne(o){
+ o=o||readForm();
+ const race=o.race, sub=o.sub, mode=o.mode, gender=o.gender, custom=o.custom||"", L=o.lock||{};
+ const d=data[race], bank=d.subs[sub];
+ let first=generatedPersonal(race,sub,gender), second="", third="", details=[], xset=null, kalaiaMean="", kalaiaSayFull="", epithet="";
+ let gInfo={}, fInfo={}, family="", famLabel="family name", givLabel="given name", borrowed=null;
+ const choose=key=>pick(bank[key]||[]);
+ const joinSay=(a,b)=>[a,b].filter(Boolean).join("  "), joinMean=(a,b)=>[a,b].filter(Boolean).join(" · ");
+ if(race==="xoyari"){
+  famLabel="lineage";
+  if(sub==="Full Naming Set"){xset=makeXoyariSet();if(L.given)xset[1]={reg:"Common",name:L.given,say:xoyariSay(L.given)};first=xset[1].name}
+  else if(L.given) first=L.given;
+  second=L.family||custom||makeXoyariLineage();
+  if(mode==="formal") third=xoyariFormal();
+  family=second;
+ } else if(race==="porceelie"){
+  famLabel="kin name";
+  const adapted=sub==="Adapted (Eastern)", br=adapted?pick(porBranches):sub, kind=adapted?"Adapted":br;
+  const gv=makePorceelieName(br);
+  let kn=makePorceelieKin(br);for(let t=0;t<50&&kn.first===gv.first;t++) kn=makePorceelieKin(br);
+  if(L.given){first=L.given;gInfo=L.gInfo}
+  else {first=adapted?gv.ad:gv.forms[br];gInfo={say:porSay(first,kind),mean:adapted?`“${gv.gloss}” · homeland forms: Isle ${gv.forms.Isle} · Glen ${gv.forms.Glen} · Vale ${gv.forms.Vale}`:`“${gv.gloss}” · Eastern form: ${gv.ad} (${porSay(gv.ad,"Adapted")})`}}
+  if(mode!=="personal"){
+   if(L.family){second=L.family;fInfo=L.fInfo}
+   else if(custom) second=custom;
+   else {second=adapted?kn.ad:kn.forms[br];fInfo={say:porSay(second,kind),mean:`kin name: “${kn.gloss}”`+(adapted?"":`, Eastern form ${kn.ad}`)}}
+  }
+  if(mode==="formal") third=Math.random()<.25?"of "+pick(["the Northward Glens","the Lost Vale","the Elderwood","the Frost March","the Hollow Shore","the Silent Fells","the Weeping Cairns","the Starless Firth","the Thornmere","the Moonless Strand"]):porEpithet(br);
+  family=second; kalaiaSayFull=joinSay(gInfo.say,fInfo.say); kalaiaMean=joinMean(gInfo.mean,fInfo.mean);
+ } else if(race==="draconoblesse"){
+  if(sub==="Original"){
+   first=makeDracOriginal(gender,!o.test);kalaiaSayFull=dracSay(first);
+   if(mode==="formal"){ if(Math.random()<.3) first="Wanax "+first; else third=pick(["of the Eastern Deeps","the Unbroken","of the First Fire","the Long-Remembered","of the Sunken Thrones","the Unwinged","the Ash-Crowned","of the Seventh Sky","the Last Wakeful","the Scaleless","Who Outlived the Sun"]); }
+  } else {
+   famLabel="family name";
+   const echo=L.given||makeEcho(sub.startsWith("Half")?"clear":"faint");
+   first=echo; kalaiaSayFull=dracSay(echo);
+   if(mode!=="personal"){
+    if(custom) second=custom;
+    else {
+     const h=L.family?L.fInfo.host:dracHost(echo);
+     if(h.before) first=h.before+" "+echo; else second=h.after;
+     details.push(h.label); family=h.before||h.after; fInfo={host:h};
+    }
+   }
+   gInfo={given:echo};
+  }
+ } else if(race==="voracin"){
+  famLabel=sub==="Commoner"?"family name":sub==="Noble"?"family and House":"family and dynasty";
+  const vb=data.voracin.subs[sub], vg=L.given?L.gInfo.g:genderKey(gender);
+  let name=L.given||mixPick(vb[vg],()=>vorGiven(sub,vg));
+  const gt=(m,f)=>vg==="f"?f:vg==="m"?m:pick([m,f]);
+  const familyFn=()=>sub==="Commoner"?mixPick(vb.s,vorFamily):mixPick(data.voracin.subs.Noble.s,vorNobleFamily);
+  let title="", tnote="";
+  if(mode!=="personal"){
+   if(L.family){second=L.fInfo.second;third=L.fInfo.third}
+   else if(sub==="Commoner") second=custom||familyFn();
+   else {second=familyFn();third=custom||mixPick(vb.h,sub==="Noble"?vorHouse:vorDynasty)}   // Imperial: Given + Family + Dynasty (bible 18.6)
+  }
+  if(mode==="formal"){
+   if(sub==="Commoner"){if(Math.random()<.6) title=pick(["Centurio","Tribunus","Legatus"])}
+   else if(sub==="Noble") title=pick([gt("Patricius","Patricia"),gt("Dux","Ducissa"),gt("Comes","Comitissa"),"Eques",gt("Gardingus","Gardinga")]);
+   else {
+    const r=Math.random();
+    if(r<.2){title=gt("Imperator","Imperatrix");tnote="traditionalist throne"}
+    else if(r<.35){title="Princeps";tnote="reformist leader"}
+    else if(r<.6) title=gt("Augustus","Augusta");
+    else title=gt("Nobilissimus","Nobilissima");
+   }
+  }
+  gInfo={given:name,g:vg}; fInfo={second,third}; family=[second,third].filter(Boolean).join(" ");
+  first=title?title+" "+name:name; if(tnote) details.push(tnote);
+ } else if(race==="wargram"){
+  const g=L.given?L.gInfo.g:genderKey(gender), cur=data.wargram.subs[sub][g]||[];
+  const w=L.given?{name:L.given,gloss:L.gInfo.gloss,g}:cur.length&&Math.random()<.3?{name:pick(cur),gloss:"",g}:makeWargramName(sub,g);
+  first=w.name; kalaiaSayFull=warSay(first); kalaiaMean=w.gloss?`“${w.gloss}”`:""; gInfo={gloss:w.gloss,g};
+  if(mode!=="personal"){second="of the "+(custom||choose("s"));if(mode==="formal")third=", called "+warEarned()}
+  if(mode==="formal"){
+   details.push("ancestral name: "+makeWargramName(sub,pick(["m","f","n"])).name);
+   if(sub==="Lowland"&&warRegistry(first,g)!==first) details.push("imperial registry name: "+warRegistry(first,g));  // shown only when it differs
+  }
+ } else if(race==="kalaia"){
+  famLabel="kin name";
+  const given=L.given?null:lastKalaia;
+  if(L.given){first=L.given;gInfo=L.gInfo} else gInfo={say:given.say,mean:`“${given.gloss}”`};
+  if(L.family){second=L.family;fInfo=L.fInfo}
+  else {const kin=kalaiaKin(sub,given?given.root:null);second=kin.name;fInfo={say:kin.say,mean:`kin name: “${kin.gloss}”`}}
+  third=custom||sub; family=second;
+  kalaiaMean=mode==="personal"?gInfo.mean:joinMean(gInfo.mean,fInfo.mean);
+  kalaiaSayFull=mode==="personal"?gInfo.say:joinSay(gInfo.say,fInfo.say);
+  if(mode==="formal"){const k=Math.random();epithet=k<.4?pick(kalaiaEpithets[sub]):k<.55?pick(kalaiaEpithets.shared):kalaiaBond(sub)}
+ } else if(race==="arohani"){
+  famLabel="lineage";
+  const given=L.given?null:makeArohaniName(sub);
+  if(L.given){first=L.given;gInfo=L.gInfo} else {first=given.name;gInfo={say:given.say,mean:`“${given.gloss}”`}}
+  if(mode!=="personal"){
+   if(L.family){second=L.family;fInfo=L.fInfo}
+   else if(custom) second=custom;
+   else {const lin=makeArohaniLineage(sub,given?given.root:null);second=lin.name;fInfo={say:lin.say,mean:`lineage: “${lin.gloss}”`}}
+  }
+  family=second; kalaiaMean=joinMean(gInfo.mean,fInfo.mean); kalaiaSayFull=joinSay(gInfo.say,fInfo.say);
+  if(mode==="formal") third=aroAffiliation();
+ }
+ if(race==="exalted"){
+  const fallen=sub.startsWith("The Fallen");
+  const G=fallen?pick(exGens):exGens.find(g=>sub.includes("Generation "+g.key+" "));
+  const series=weightedPick([["Aureole",55],["Iridescent",32],["Empyrean",13]]);
+  let blueprint=exBuild(series,G.era);
+  // Versions begin with Generation Beth, as copies of Iridescents and Empyreans; Aleph Empyreans are each one of a kind.
+  const ver=G.n>=2&&series!=="Aureole"?weightedPick(exVersions):"";
+  const birth=Math.random()<G.birth?exBirthName():null;
+  let proven=birth&&Math.random()<.2?exProvenFrom(birth.given,series):null, fallenName=null;
+  if(fallen) for(let t=0;t<40&&!fallenName;t++){                                  // a Fallen form must be usable; otherwise draw another former name
+   if(t>0){blueprint=exBuild(series,G.era);if(t>2)proven=null}
+   fallenName=exFallenName(proven||blueprint);
+  }
+  const verName=ver?`${blueprint} ${ver}`:blueprint;
+  const kindled=!fallen&&G.n<7&&Math.random()<(G.n<=4?.2:.1)?pick(exKindled):"";
+  const epithet=fallen?pick(exFallenEpithets):G.n===7&&Math.random()<.25?pick(exSelfStyled):pick(exEpithets);
+  const birthPhrase=birth?`born ${birth.full}`:"";
+  // Some Empyreans and Iridescents moved into newer bodies: two minds, one body, or a failed transfer that left a copy.
+  const shared=!fallen&&G.n>=2&&Math.random()<.06?{name:exBuild(pick(["Empyrean","Iridescent"]),exGens[Math.floor(Math.random()*(G.n-1))].era),gen:exGens[Math.floor(Math.random()*(G.n-1))].key}:null;
+  const failedCopy=!fallen&&ver&&!shared&&Math.random()<.08;
+  if(fallen){
+   first=fallenName||exFallenName("Velaph");kalaiaSayFull=exSay(first);
+   if(mode==="formal") third=", "+epithet;                                     // no Generation: struck from the records
+   details.push(`once ${proven?proven+", ":""}${verName} of Generation ${G.key}, ${series} Series; struck from the records`);
+   if(birth) details.push(`${birthPhrase} (${birth.label})`);
+  } else {
+   first=proven||verName;kalaiaSayFull=exSay(proven||blueprint);
+   if(mode!=="personal") second=custom||`of Generation ${G.key}`;
+   if(mode==="formal"){
+    third=`, ${series} Series`+(kindled?`, ${kindled}`:"")+`, ${epithet}`+(proven?`, once ${verName}`:"")+(shared?`, bearing ${shared.name} of Generation ${shared.gen}`:"")+(birth?`, ${birthPhrase}`:"");
+    if(exSelfStyled.includes(epithet)) details.push("a self-styled epithet, which older Generations find presumptuous");
+    if(birth) details.push(`birth name in the ${birth.label} style`);
+   } else {
+    details.push(`${series} Series`+(kindled?`, ${kindled}`:""));
+    details.push(proven?`proven; once ${verName}`:ver?`Version ${ver} of the ${blueprint} blueprint`:series==="Aureole"?"an Aureole unit":`the original ${blueprint}`);
+    if(birth) details.push(`${birthPhrase} (${birth.label})`);
+    if(shared) details.push(`two minds, one body: also bears ${shared.name} of Generation ${shared.gen}`);
+   }
+   if(G.n<=3) details.push("artificially created; there is no name before this one");
+   if(kindled) details.push("kindled: has painfully updated their lattices");
+   if(failedCopy) details.push("rumoured to be a failed transfer: a copy that believes it is the original");
+  }
+  if(birth) borrowed=birth.race;
+ } else if(race==="chasmic2"){
+  const rank=sub.startsWith("Lesser")?"Lesser":sub.startsWith("Notable")?"Notable":sub.startsWith("Ancient")?"Ancient":"Infected";
+  const div=pick(chDivisions);
+  if(rank==="Infected"){
+   const b=exBirthName();
+   first=b.full;borrowed=b.race;
+   details.push(`infected: keeps the name it had (${b.label}); no mark is added to the name`);
+   if(mode!=="personal") details.push(`corrupted by ${/^[AEIOU]/.test(div.name)?"an":"a"} ${div.name} Chasmic`);
+   if(mode==="formal") third=`, touched by ${div.old}`;
+  } else {
+   const rec=c2Build(rank,div);
+   first=rec.lead;
+   if(mode!=="personal"){
+    xset=rec.set;
+    if(rec.sounds) details.push(`heard call: ${rec.sounds.join(", ")}`);
+    details.push(`shadow of ${div.name==="Umbral"?rec.thing[0]:rec.thing[1].toLowerCase()}`);
+    details.push(`${div.name} (${div.old})`);
+    const dp=c2Depth(rank);
+    details.push(`currently ${dp} (${chDepthOld[dp]}) in depth`);
+    if(rank==="Lesser") details.push("no proper name: known only by what it looks like or what it shadows");
+   }
+   if(mode==="formal"){second=`of ${div.old}`;if(rank!=="Lesser")third=", "+c2Epithet(div)}
+  }
+ } else if(race==="chasmic"){
+  const tier=sub.startsWith("The Named")?"The Named":sub.startsWith("The Storied")?"The Storied":sub.startsWith("The Infected")?"The Infected":"The Unspoken";
+  if(tier==="The Infected"){
+   const inf=chInfectedName(), div=pick(chDivisions);
+   first=inf.name;kalaiaSayFull="";borrowed=inf.race;
+   details.push(`infected: once ${inf.orig} (${inf.label}); the doubled consonant marks the corruption`);
+   if(mode!=="personal") details.push(`corrupted by ${/^[AEIOU]/.test(div.name)?"an":"a"} ${div.name} Chasmic`);
+   if(mode==="formal") third=`, touched by ${div.old}`;
+  }
+  else {
+  if(tier==="The Named"){first=chRendering()}
+  else if(tier==="The Storied"){const st=chStoried();first=st.name;kalaiaMean=`from Old English: ${st.gloss}`}
+  else {const un=chUnspoken();first=un.set[0].name;xset=un.set;details.push(`true name: ${un.skeleton}, which no mortal can speak, only approximate`)}
+  kalaiaSayFull=chSay(first);
+  const div=pick(chDivisions), dp=chDepthFor(tier);
+  if(mode!=="personal"){
+   details.push(`${div.name} (${div.old})`+(div.note?`, ${div.note}`:""));
+   details.push(dp.match?`${dp.depth} (${chDepthOld[dp.depth]}) in depth`:`${dp.depth} (${chDepthOld[dp.depth]}) in depth, though mortals know it only as ${tier.replace("The ","the ")}`);
+  }
+  if(mode==="formal"){second=`of ${div.old}`;third=", "+chEpithet()}
+  }
+ }
+ let parts=[first], built=null;
+ if(race==="human") built=buildHuman(sub,gender,mode,custom,L,o.contact);
+ if(race==="diamach") built=buildDiamach(sub,gender,mode,custom,L);
+ let hun=null; if(built&&typeof built==="object"){hun=built;built=hun.text}
+ if(built){parts=[built];first=hun.given;second=third="";family=hun.family||"";gInfo=hun.gInfo||{};fInfo=hun.fInfo||{};famLabel=hun.famLabel||famLabel;givLabel=hun.givLabel||givLabel;borrowed=hun.borrowed||null}
+ if(hun){kalaiaMean=hun.mean;kalaiaSayFull=hun.say}
+ if(!built&&mode!=="personal"){
+  if(race==="voracin"){parts.push(second);if(third)parts.push(third)}
+  else if(race==="kalaia"){parts.push(second);parts.push("of the "+third+(epithet?", called "+epithet:""))}
+  else if(race==="wargram"){parts.push(second);if(third)parts[parts.length-1]+=third}
+  else if(race==="xoyari"&&third&&!third.startsWith("of ")){parts.push(second+",");parts.push(third)}   // an office follows a comma
+  else if(race==="exalted"||race==="chasmic"||race==="chasmic2"){if(second)parts.push(second);if(third)parts[parts.length-1]+=third}
+  else {if(second)parts.push(second);if(third)parts.push(third)}
+ }
+ const full=parts.join(" ");
+ const note=race==="wargram"?(sub==="Lowland"&&mode==="formal"?"Built from draft roots and endings. The registry name is the Latinized form in imperial records; clan names are still to be decided.":"Built from draft roots and endings; identified by branch until clan names are decided."):race==="diamach"?(mode==="formal"?"Designation in brackets is a registry identifier, not part of the name.":"Proposed convention; the designation appears only in the formal form."):race==="kalaia"?"Built from draft roots and affixes; clan labels remain provisional.":race==="porceelie"?(sub==="Adapted (Eastern)"?"Eastern form shared by all three branches; elements and meanings are working drafts.":"Ancestral form in the "+sub+" branch spelling; branch labels and elements are working drafts."):race==="arohani"?"Same invented roots and endings in every tradition, shifted by sound; unverified draft vocabulary. Island and vessel affiliations are not surnames.":race==="xoyari"?(xset?"The common name leads in daily use; all four registers belong to the same person.":"Contains X or Y and follows one of the six permitted patterns."):race==="exalted"?(sub.startsWith("The Fallen")?"Struck from the records: the suffix and every mark of Generation, Series and Version are gone. Working drafts.":"The suffix marks the Series; the numeral counts a blueprint’s Versions. Stress on the final syllable. Generations, Series and Versions are proposals (bible section 21)."):race==="chasmic2"?"Draft word lists: the regions, wear rules and labels are placeholders to refine. Chasmics V1 is unchanged.":race==="chasmic"?(sub.startsWith("The Infected")?"A half-Chasmic keeps their people’s name; the doubled consonant marks the corruption. Working drafts.":sub.startsWith("The Unspoken")?"The rendering shown first is the Southern Humans’ form; every people renders the skeleton differently. Working drafts.":"Doubled consonants are the Chasmic signature, every syllable is stressed, and names never contain hyphens. Working drafts."):race==="draconoblesse"?(sub==="Original"?"A single ancient name, never inherited. Pronunciation and stress are proposals.":"An echo carries no proof of blood; the family name follows the person’s own people."):race==="human"&&sub==="Hajnalvár"?"Family name first, as in Hungarian; predicates and the Mystheian trade surnames are working drafts.":"Generated suggestion; review before canonizing.";
+ const say=race==="xoyari"&&!xset?xoyariSay(first):race==="chasmic"?kalaiaSayFull:race==="kalaia"||race==="arohani"||race==="porceelie"||race==="wargram"||race==="draconoblesse"||race==="exalted"||race==="chasmic"||hun?kalaiaSayFull:"";
+ const mean=[kalaiaMean,...details].filter(Boolean).join(" · ");
+ let copy=full;
+ if(say) copy+="\nSay: "+say;
+ if(mean) copy+="\n"+mean;
+ if(xset) copy+="\n"+xset.map(x=>`${x.reg}: ${x.name}${x.say?` (${x.say})`:""}`).join("\n");
+ // What the card's "New given name" / "New family name" buttons may keep.
+ const given=gInfo.given||(race==="voracin"?gInfo.given:first);
+ const hasFamily=mode!=="personal"&&!!family&&!(race==="draconoblesse"&&sub==="Original");
+ const customOwnsFamily=!!custom&&!["human","kalaia"].includes(race);
+ const opts={race,sub,mode,gender,custom,contact:!!o.contact};
+ return {full,first,sub,race:d.label,raceKey:race,note,say,set:xset,copy,mean,
+  given:given||first,family,gInfo,fInfo,famLabel,givLabel,borrowed,opts,
+  canGiven:hasFamily, canFamily:hasFamily&&race!=="wargram"&&!customOwnsFamily};
+}
+
+// ===== Quality check (v5.3) =====
+// Every name is screened before it is shown: blocked words, established terms, and names
+// that already belong to another people. The self-test below runs the same screen plus
+// each people's own naming rules over a sample of every tradition and format.
+let NAME_INDEX=null;
+function nameIndex(){
+ if(NAME_INDEX) return NAME_INDEX;
+ const idx=new Map(), add=(n,race)=>{const k=n.toLowerCase();if(!idx.has(k))idx.set(k,new Set());idx.get(k).add(race)};
+ for(const race of Object.keys(data))for(const sub of Object.keys(data[race].subs))for(const k of ["f","m","n"])for(const n of (data[race].subs[sub][k]||[]))add(n,race);
+ for(const w of Object.values(synWaves))for(const k of ["f","m","n"])for(const n of w[k])add(n,"diamach");
+ return NAME_INDEX=idx;
+}
+function qcScreen(r){
+ const probs=[], race=r.raceKey;
+ // A Chasmic origin (v5.12) is a reserved division word placed on purpose; screen the rest of the name.
+ const low=r.full.toLowerCase().replace(/,? (?:of|touched by) (?:umvraea|penumvraea|antumvraea)(?=,|$)/,"");
+ for(const p of BLOCK.global.parts) if(low.includes(p)) probs.push(`contains “${p}”`);
+ const words=low.split(/[\s\-,\[\]]+/).filter(Boolean);
+ for(const w of words){
+  if(BLOCK.global.whole.includes(w)) probs.push(`the word “${w}”`);
+  if(BLOCK.global.terms.includes(w)) probs.push(`matches the established term “${w}”`);
+ }
+ const idx=nameIndex();
+ for(const w of r.full.split(/\s+/).map(x=>x.replace(/[,\[\]]/g,"")).filter(Boolean)){
+  const owners=idx.get(w.toLowerCase());
+  if(owners&&!owners.has(race)&&!(r.borrowed&&owners.has(r.borrowed))) probs.push(`“${w}” is already a ${[...owners].map(x=>data[x].label).join("/")} name`);
+ }
+ return probs;
+}
+// One batch with no repeats; names that fail the screen are replaced.
+function generateBatch(o,n){
+ const out=[], fulls=new Set(), firsts=new Set();let screened=0;
+ for(let t=0;out.length<n&&t<n*60;t++){
+  const r=buildOne(o);
+  if(fulls.has(r.full)) continue;
+  if(firsts.has(r.first)&&t<n*30) continue;
+  if(qcScreen(r).length){screened++;continue}
+  fulls.add(r.full);firsts.add(r.first);out.push(r);
+ }
+ out.screened=screened;
+ return out;
+}
+// Each people's own rules, checked on finished names.
+function qcRules(r,o){
+ const probs=[], race=o.race, sub=o.sub, mode=o.mode, full=r.full;
+ if(/undefined|null|NaN|·/.test(full)) probs.push("a note or a broken value leaked into the name");
+ const toks=full.split(/\s+/);
+ const stressAt=(say,idxFn)=>{for(const part of say.split(/\s{2}/)){const sy=part.split("-");const i=sy.findIndex(x=>x===x.toUpperCase()&&/[A-Z]/.test(x));if(i!==idxFn(sy.length))return part}return null};
+ if(race==="xoyari"){
+  const givens=r.set?r.set.map(x=>x.name):[r.first];
+  for(const g of givens){
+   const l=g.toLowerCase();
+   if(!/[xy]/.test(l)) probs.push(`${g}: no X or Y`);
+   if(/[aeiou]{2}|[^aeiou]{2}/.test(l)) probs.push(`${g}: consonants and vowels do not alternate`);
+   if(!/[ktlmnraeiou]$/.test(l)) probs.push(`${g}: ends in a letter Xoyari names never end in`);
+   if(l.length<4||l.length>6) probs.push(`${g}: not one of the six patterns`);
+  }
+  if(mode!=="personal"&&!o.custom){const lin=toks[1].replace(",","");if(/[xy]/i.test(lin)||/[^aeiou]$/i.test(lin))probs.push(`${lin}: lineage names have no X or Y and end in a vowel`)}
+ }
+ if(race==="kalaia"&&mode==="formal"&&!/, called /.test(full)) probs.push("formal name has no earned epithet");
+ if(race==="arohani"){
+  const names=toks.slice(0,mode==="personal"||o.custom?1:2);
+  for(const n of names){
+   const l=n.toLowerCase().replace(/ng/g,"N");
+   if(/[^aeiou]$/.test(l)) probs.push(`${n}: does not end in a vowel`);
+   if(/ai|ia|ae|ea|eo|eu|ei/.test(l)) probs.push(`${n}: uses a vowel pair reserved for another people`);
+   if(sub==="Islander Arohani"?/[trvN]/.test(l):/[wl]/.test(l)) probs.push(`${n}: sound shift not applied`);
+  }
+  const bad=stressAt(r.say,n=>Math.max(0,n-2)); if(bad) probs.push(`${bad}: stress is not on the second-to-last syllable`);
+ }
+ if(race==="porceelie"&&sub!=="Adapted (Eastern)"){
+  const soft=sub==="Isle"?/bh|dh/:sub==="Glen"?/mh|dh/:/f|dd/;
+  for(const n of toks.slice(0,mode==="personal"||o.custom?1:2)){const l=n.toLowerCase();if(!soft.test(l)||/^(bh|dh|mh|dd|f)/.test(l))probs.push(`${n}: needs a softened sound, never at the start`)}
+ }
+ if(race==="draconoblesse"&&sub==="Original"){
+  const n=r.first.replace(/^Wanax /,""), l=n.toLowerCase(), syl=(l.match(/[aeiouy]+/g)||[]).length;
+  if(syl<3||syl>4) probs.push(`${n}: not three or four syllables`);
+  if(/y[aeiou]/.test(l)) probs.push(`${n}: Y before a vowel`);
+  const bad=stressAt(r.say,k=>k>=3?k-3:0); if(bad) probs.push(`${bad}: stress is not on the third-from-last syllable`);
+ }
+ if(race==="wargram"){
+  if(/x/i.test(r.first)) probs.push(`${r.first}: Wargram names avoid X`);
+  const m=(r.mean||"").match(/registry name: (\S+)/); if(m&&m[1]===r.first) probs.push("registry name shown although it is the same");
+ }
+ if(race==="exalted"){
+  const fallen=sub.startsWith("The Fallen"), bits=r.first.split(" "), n=bits[0], l=n.toLowerCase();
+  const sy=r.say.split("-"); if(sy[sy.length-1]!==sy[sy.length-1].toUpperCase()||sy.slice(0,-1).some(x=>x===x.toUpperCase()&&/[A-Z]/.test(x))) probs.push(`${r.say}: stress is not on the final syllable`);
+  if(/([bcdfghjklmnpqrstvwxz])\1/.test(l)) probs.push(`${n}: a doubled consonant belongs to the Chasmics`);
+  if(/nth|ss|mn|y|w/.test(l)) probs.push(`${n}: a Draconoblesse sound`);
+  const sr=(full.match(/(Aureole|Iridescent|Empyrean) Series/)||[])[1]||((r.mean.match(/(Aureole|Iridescent|Empyrean) Series/)||[])[1]);
+  if(fallen){
+   if(exSeriesOf(n)&&exFallenName(n)!==n&&!/^[A-Z][a-z]{0,2}$/.test(n)) probs.push(`${n}: the Fallen lose their suffix`);
+   if(/Generation|Series/.test(full)) probs.push("a Fallen name keeps no Generation or Series");
+  } else {
+   if(!sr) probs.push("no Series recorded");
+   else if(exSeriesOf(n)!==sr) probs.push(`${n}: its suffix does not match the ${sr} Series`);
+   if(bits[1]){
+    if(!/^(II|III|IV|V|VI|VII|VIII|IX)$/.test(bits[1])) probs.push(`${r.first}: not a valid Version numeral`);
+    if(sr==="Aureole") probs.push(`${r.first}: Aureoles are not Versions`);
+    if(sub.includes("Aleph")) probs.push(`${r.first}: Versions begin with Generation Beth`);
+   }
+   const syl=exSyl(l); if(syl<2||syl>4) probs.push(`${n}: ${syl} syllables (two to four)`);
+   if(mode==="formal"&&!o.custom&&!/Generation (Aleph|Beth|Gimel|Daleth|He|Vau|Zain)/.test(full)) probs.push("formal name lacks its Generation");
+   if(/^[^,]* of Generation (Aleph|Beth|Gimel)\b/.test(full)&&/, born /.test(full)) probs.push("the artificial Generations have no birth names");   // its own Generation, not a shared mind's
+  }
+ }
+ if(race==="chasmic"){
+  const n=r.first, l=n.toLowerCase();
+  const infected=sub.startsWith("The Infected");
+  if(infected){
+   if(!/([bcdfgjklmnpqrstvxz])\1/i.test(r.first.split(" ")[0])&&!/([bcdfgjklmnpqrstvxz])\1/i.test(full)) probs.push(`${r.first}: an Infected name gains a doubled consonant`);
+   if(!/infected: once /.test(r.mean)) probs.push("an Infected name records the name it had before");
+  }
+  if(!infected&&/[-']/.test(n)) probs.push(`${n}: Chasmic names never contain hyphens or apostrophes`);
+  if(sub.startsWith("The Named")&&!chOk(n)) probs.push(`${n}: missing the Chasmic signature`);
+  if(sub.startsWith("The Storied")&&(!/([bcdfgjklmnpqrstvxz])\1/.test(l)||/[aeiou]{2}/.test(l))) probs.push(`${n}: a Storied name keeps a doubled consonant and no vowel pairs`);
+  if(sub.startsWith("The Unspoken")&&(!r.set||r.set.length!==4||!/true name: [A-Z]+( [A-Z]+)+/.test(r.mean))) probs.push(`${n}: an Unspoken name needs its skeleton and four renderings`);
+  if(mode==="formal"&&!(infected?/touched by (Umvraea|Penumvraea|Antumvraea)$/.test(full):/ of (Umvraea|Penumvraea|Antumvraea), /.test(full))) probs.push("formal name lacks its origin (the division in its oldest rendering)");
+  if(r.say!==r.say.toUpperCase()) probs.push(`${r.say}: every syllable is stressed`);
+ }
+ if(race==="chasmic2"){
+  const infected=sub.startsWith("The Infected"), rank=sub.split(" ")[0], origin="(Umvraea|Penumvraea|Antumvraea)";
+  if(r.say) probs.push("a V2 name carries no pronunciation");
+  if(infected){
+   if(mode==="formal"&&!new RegExp("touched by "+origin+"$").test(full)) probs.push("formal name lacks its origin (the division in its oldest rendering)");
+   if(mode!=="personal"&&!/infected: keeps the name it had/.test(r.mean)) probs.push("an Infected name records that it keeps its own name");
+  } else {
+   if(mode==="formal"){
+    const m=full.match(new RegExp("^(.+?) of "+origin+"(.*)$"));
+    if(!m) probs.push("formal name lacks its origin (the division in its oldest rendering)");
+    else if(rank==="Lesser"&&m[3]) probs.push("a lesser Chasmic has no epithet");
+    else if(rank!=="Lesser"&&!/^, \S/.test(m[3])) probs.push("formal name lacks its epithet");
+   }
+   if(mode==="personal"&&r.set) probs.push("a personal name carries no other names");
+   if(mode!=="personal"){
+    if(rank==="Lesser"&&r.set) probs.push("a lesser Chasmic has only a label");
+    if(rank==="Notable"&&(!r.set||r.set.length!==3)) probs.push(`${r.first}: a notable Chasmic needs two regional names and a folk label`);
+    if(rank==="Ancient"&&(!r.set||r.set.length<7||!/heard call: /.test(r.mean))) probs.push(`${r.first}: an ancient Chasmic needs regional names and a heard call`);
+    if(!/ in depth/.test(r.mean)||!/shadow of /.test(r.mean)) probs.push(`${r.first}: a record states what it shadows and its depth`);
+   }
+   if(/[0-9]/.test(r.first)) probs.push(`${r.first}: the best-known name has no numerals`);
+  }
+ }
+ if(race==="human"&&sub==="Hajnalvár"&&mode==="formal"&&!o.custom&&!/^[a-zőöüűáéíóú]+i$/.test(toks[0])) probs.push(`${toks[0]}: the predicate should be lower case and end in -i`);
+ return probs;
+}
+function runSelfTest(perSet){
+ const rows=[], issues=[];let total=0, screened=0;
+ for(const race of Object.keys(data))for(const sub of Object.keys(data[race].subs)){
+  const row={people:data[race].label,sub,checked:0,distinct:new Set(),problems:0};
+  for(const mode of ["standard","formal","personal"]){
+   const o={race,sub,mode,gender:"any",custom:"",test:true};
+   const batch=generateBatch(o,15);
+   if(batch.length<15&&mode!=="personal"){row.problems++;issues.push(`${data[race].label} · ${sub} · ${mode}: a batch of 15 came back with only ${batch.length} different names`)}
+   for(let i=0;i<perSet;i++){
+    const r=buildOne(o); row.checked++;total++;row.distinct.add(r.full);
+    const sc=qcScreen(r); if(sc.length){screened++;continue}   // the live generator replaces these before showing them
+    for(const pr of qcRules(r,o)){row.problems++;if(issues.length<40)issues.push(`${data[race].label} · ${sub} · ${mode}: ${pr}`)}
+   }
+  }
+  if(race==="human"&&(sub==="Albion"||sub==="Bellacorte")){
+   const o={race,sub,mode:"standard",gender:"any",custom:"",contact:true,test:true};
+   for(let i=0;i<perSet;i++){const r=buildOne(o);row.checked++;total++;row.distinct.add(r.full);if(qcScreen(r).length){screened++;continue}
+    for(const pr of qcRules(r,o)){row.problems++;if(issues.length<40)issues.push(`${data[race].label} · ${sub} · contact names: ${pr}`)}}
+  }
+  rows.push(row);
+ }
+ return {rows,issues,total,screened};
+}
+function renderSelfTest(res){
+ const ok=!res.issues.length;
+ $("qcStatus").textContent=ok?`All checks passed · ${res.total.toLocaleString()} names checked`:`${res.issues.length} problem${res.issues.length===1?"":"s"} found · ${res.total.toLocaleString()} names checked`;
+ $("qcResults").innerHTML=`<p class="qc-note">${res.screened.toLocaleString()} sample names (${(100*res.screened/res.total).toFixed(1)}%) were caught by the screen for blocked words, established terms or another people’s names; the generator replaces these before you see them.</p>`+
+  `<div class="qc-table-wrap"><table class="qc-table"><thead><tr><th>People</th><th>Tradition</th><th>Checked</th><th>Distinct</th><th>Problems</th></tr></thead><tbody>`+
+  res.rows.map(r=>`<tr><td>${escapeHtml(r.people)}</td><td>${escapeHtml(r.sub)}</td><td>${r.checked}</td><td>${r.distinct.size}</td><td class="${r.problems?"qc-bad":"qc-good"}">${r.problems?r.problems:"None"}</td></tr>`).join("")+
+  `</tbody></table></div>`+(ok?"":`<ul class="qc-issues">${res.issues.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`);
+}
+// ===== Results, shortlist and export (v5.4) =====
+let shortlist=[], editing=null;      // editing = the result object being edited
+function cardHtml(x,list,i){
+ const kept=shortlist.includes(x), isEditing=editing===x;
+ const acts=[];
+ if(list==="gen"){
+  acts.push(`<button class="secondary" data-act="keep" aria-pressed="${kept}">${kept?"Kept":"Keep"}</button>`);
+  if(x.canGiven&&!x.edited) acts.push(`<button class="secondary" data-act="given">New ${escapeHtml(x.givLabel)}</button>`);
+  if(x.canFamily&&!x.edited) acts.push(`<button class="secondary" data-act="family">New ${escapeHtml(x.famLabel)}</button>`);
+ } else acts.push(`<button class="secondary" data-act="remove">Remove</button>`);
+ acts.push(`<button class="secondary" data-act="edit">${isEditing?"Save":"Edit"}</button>`);
+ acts.push(`<button class="secondary" data-act="copy">Copy</button>`);
+ return `<article class="name-card" data-list="${list}" data-i="${i}"><div class="name-body"><div class="name-main"${isEditing?' contenteditable="true" spellcheck="false" aria-label="Edit name"':""}>${escapeHtml(x.full)}</div>${x.say?`<div class="name-say">Say: ${escapeHtml(x.say)}</div>`:""}${x.mean?`<div class="name-mean">${escapeHtml(x.mean)}</div>`:""}${x.set?`<div class="name-set">${x.set.map(r=>`<div>${escapeHtml(r.reg)}: <b>${escapeHtml(r.name)}</b> <i>${escapeHtml(r.say)}</i></div>`).join("")}</div>`:""}<div class="name-meta">${escapeHtml(x.race)} · ${escapeHtml(x.sub)} · ${escapeHtml(x.edited?`Edited by hand from “${x.original}”; the pronunciation and meaning describe the original.`:x.note)}</div></div><div class="name-actions">${acts.join("")}</div></article>`;
+}
+function render(){
+ const area=$("results");
+ if(!generated.length){area.innerHTML='<div class="empty">Your generated names will appear here.</div>';$("count").textContent="No results yet"}
+ else {$("count").textContent=`${generated.length} suggestion${generated.length===1?"":"s"}`;area.innerHTML=generated.map((x,i)=>cardHtml(x,"gen",i)).join("")}
+ const sl=$("slCards");
+ $("slCount").textContent=shortlist.length?`${shortlist.length} kept`:"Nothing kept yet";
+ sl.innerHTML=shortlist.length?shortlist.map((x,i)=>cardHtml(x,"sl",i)).join(""):'<div class="empty">Select Keep on a generated name to save it here. The shortlist lasts until you close or reload the page, so download it to keep it.</div>';
+ ["slCopy","slTxt","slCsv","slClear"].forEach(id=>$(id).disabled=!shortlist.length);
+ const ed=document.querySelector('.name-main[contenteditable="true"]');
+ if(ed){ed.focus();const r=document.createRange();r.selectNodeContents(ed);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}
+}
+// Keep one part of a card's name and build the rest again.
+function reroll(x,keep){
+ const lock=keep==="given"?{given:x.given,gInfo:x.gInfo}:{family:x.family,fInfo:x.fInfo};
+ const taken=new Set(generated.map(g=>g.full));
+ for(let t=0;t<40;t++){
+  const r=buildOne(Object.assign({},x.opts,{lock}));
+  if(r.full===x.full||taken.has(r.full)||qcScreen(r).length) continue;
+  return r;
+ }
+ return null;
+}
+function finishEdit(){
+ if(!editing) return;
+ const el=document.querySelector('.name-main[contenteditable="true"]');
+ const text=el?el.textContent.replace(/\s+/g," ").trim():"";
+ if(text&&text!==editing.full){
+  if(!editing.original) editing.original=editing.full;          // the details still describe the generated name
+  const rest=editing.copy.split("\n").slice(1).filter(l=>!l.startsWith("Edited from:"));
+  editing.full=text; editing.edited=true;
+  editing.copy=[text,`Edited from: ${editing.original} (pronunciation and meaning describe the original)`,...rest].join("\n");
+ }
+ editing=null;
+}
+function onCardClick(e){
+ const btn=e.target.closest("button[data-act]"); if(!btn) return;
+ const card=btn.closest(".name-card"), list=card.dataset.list, i=+card.dataset.i;
+ const arr=list==="gen"?generated:shortlist, x=arr[i], act=btn.dataset.act;
+ if(act==="copy") return copyText(x.copy,btn);
+ if(act==="edit"){ if(editing===x) finishEdit(); else {finishEdit();editing=x} return render(); }
+ finishEdit();
+ if(act==="keep"){const k=shortlist.indexOf(x);if(k>=0)shortlist.splice(k,1);else shortlist.push(x)}
+ if(act==="remove") shortlist.splice(i,1);
+ if(act==="given"||act==="family"){
+  const r=reroll(x,act==="given"?"family":"given"); if(r) generated[i]=r;
+  else {btn.textContent="No other option found";setTimeout(render,1200);return}
+ }
+ render();
+}
+function csvCell(v){v=String(v==null?"":v);return /[",\n]/.test(v)?`"${v.replace(/"/g,'""')}"`:v}
+function shortlistText(){return shortlist.map(x=>`${x.copy}\n${x.race} · ${x.sub}`).join("\n\n")}
+function shortlistCsv(){
+ const rows=[["Name","Pronunciation","Meaning and details","People","Tradition","Register names","Edited from"]];
+ for(const x of shortlist) rows.push([x.full,x.say,x.mean,x.race,x.sub,x.set?x.set.map(r=>`${r.reg}: ${r.name}`).join("; "):"",x.edited?x.original:""]);
+ return rows.map(r=>r.map(csvCell).join(",")).join("\r\n");
+}
+function download(name,text,type){
+ try{
+  const url=URL.createObjectURL(new Blob(["\ufeff"+text],{type}));
+  const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+ }catch(e){copyText(text,$("slCopy"))}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function copyText(t,b){try{await navigator.clipboard.writeText(t);const old=b.textContent;b.textContent="Copied";setTimeout(()=>b.textContent=old,1000)}catch(e){const ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();b.textContent="Copied"}}
+$("race").addEventListener("change",fillSub);
+$("mode").addEventListener("change",updateStructure);
+$("sub").addEventListener("change",updateStructure);
+$("generate").addEventListener("click",()=>{finishEdit();generated=generateBatch(readForm(),+$("quantity").value);render()});
+$("runQc").addEventListener("click",()=>{
+ $("runQc").disabled=true;$("qcStatus").textContent="Checking…";$("qcResults").innerHTML="";
+ setTimeout(()=>{renderSelfTest(runSelfTest(120));$("runQc").disabled=false},30);
+});
+$("clear").addEventListener("click",()=>{finishEdit();generated=[];render()});
+$("results").addEventListener("click",onCardClick);
+$("slCards").addEventListener("click",onCardClick);
+document.addEventListener("keydown",e=>{if(editing&&e.target.isContentEditable){if(e.key==="Enter"){e.preventDefault();finishEdit();render()}if(e.key==="Escape"){editing=null;render()}}});
+$("slCopy").addEventListener("click",()=>copyText(shortlistText(),$("slCopy")));
+$("slTxt").addEventListener("click",()=>download("mystheia-shortlist.txt",shortlistText(),"text/plain;charset=utf-8"));
+$("slCsv").addEventListener("click",()=>download("mystheia-shortlist.csv",shortlistCsv(),"text/csv;charset=utf-8"));
+$("slClear").addEventListener("click",()=>{if(confirm("Remove every name from the shortlist?")){shortlist=[];render()}});
+fillSub();
+render();
+</script>
+</body>
+</html>
