@@ -223,8 +223,14 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 - The six region taglines are approved and applied.
 - Phases A (regions), B (peoples and factions) and C (general reader, subject hubs, search and browse) are built.
 
-**Still open**
+- The Forbidden Lands summary now follows the Compendium wording (closest to the Ominous North, origin of the Porceelies).
+- An **editorial pass** (spoiler judgement, analogy and author-note tagging for new text, choosing what to publish) happens **before launch**. There is no launch date yet.
+- No map art or coordinates exist yet. The map is based on Great Britain, so a **mockup** is kept in `docs/map-mockup/` (`mystheia-map-mockup.svg`, a PNG preview and the generator `build_map.py`): the Forbidden Lands fill the northern half; the lower half holds the Ominous North, the Unforgiving West, the Pristine East and the Flourishing South around the Central Lands. It is a hand-simplified silhouette and labelled "not a canonical map". Canon note: the Compendium calls the whole island Mystheia and says the story centres on its lower half, with the Forbidden Lands as a notable territory, so the northern/southern labels are a layout choice, not a lore statement.
 
-1. Rewrite the Forbidden Lands **summary** to match the Compendium wording (it still says "beyond the familiar northern reaches", a phrase from the original mockup).
-2. Phase D next: the V2 map (layered, with a list view). It needs the canonical map artwork and approved coordinates, otherwise it stays the labelled schematic.
-3. Before launch: the editorial pass (spoiler judgement, the real-world analogy and author-note tagging for any new text) and choosing which entries to publish.
+**Remaining phases**
+
+1. **Phase D: the V2 map.** Layered map with a list alternative, built on the approved art or, until then, on the mockup silhouette (replace the schematic in `src/content/map/schematic.json`). Needs the outline, approved region shapes and any place coordinates.
+2. **Launch preparation** (no date set): serve V2 at the site root rather than `/v2`; page titles, descriptions, social cards (1200 × 630), sitemap and robots; an accessibility audit (keyboard, screen reader, contrast); performance and an image pipeline once artwork arrives; hosting, CI and a deploy; optional privacy-friendly analytics.
+3. **Editorial pass and publishing:** review each entry, promote with `npm run set-status`, then build publicly.
+4. **Artwork:** page and landing headers, portraits and galleries to the sizes in `docs/IMAGE-SPECS.md`.
+5. **Deferred content:** Characters, Calamities and Greater Chasmics (no canon yet), a timeline page, and an authoring workflow beyond JSON files.

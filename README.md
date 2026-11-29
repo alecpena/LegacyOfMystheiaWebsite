@@ -31,7 +31,7 @@ npm run preview        # serve ./dist locally
   author notes) is **removed from the data in public builds**. Artwork is placeholder SVG/gradients until you supply images:
   sizes and safe areas for every image slot, including the page and landing headers, are in
   [`docs/IMAGE-SPECS.md`](docs/IMAGE-SPECS.md) with templates in `docs/image-templates/`. Every entry now has a V2 page, so a
-  public build has no dead links; the one V2 page still to come is the map (phase D). Code lives in `src/v2/` and
+  public build has no dead links; the one V2 page still to come is the map (phase D; a layout mockup is in [`docs/map-mockup/`](docs/map-mockup/)). Code lives in `src/v2/` and
   `src/pages/V2*.tsx`; the plan is in [`docs/V2-UI-PLAN.md`](docs/V2-UI-PLAN.md).
 
 ## The one rule that shapes everything: public vs. private

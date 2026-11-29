@@ -11,7 +11,7 @@
       "dashed": true,
       "shape": { "type": "ellipse", "cx": 50, "cy": 8, "rx": 22, "ry": 6 },
       "tone": "mist",
-      "blurb": "A territory beyond the familiar northern reaches, closest to the Ominous North."
+      "blurb": "The territory closest to the Ominous North, where the Porceelies originated."
     },
     {
       "id": "north",

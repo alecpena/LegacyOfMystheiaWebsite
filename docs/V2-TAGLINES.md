@@ -12,9 +12,6 @@ and in cards). Each draft uses only wording or facts from established Compendium
 | The Central Lands | Where the four regions meet. | "A crossroads where the four regions meet." (established) |
 | The Forbidden Lands | Origin of the Porceelies, and of threats the North only partly knows. | "The Empire and Requiemzirkel know more about threats from the Forbidden Lands, but not everything … The Porceelies originated here." (established) |
 
-## One thing to check
+## Forbidden Lands summary
 
-The current Forbidden Lands **summary** ("A territory beyond the familiar northern reaches…") uses the phrase "beyond the
-familiar northern reaches", which comes from the original UI mockup, not from the Compendium. The Compendium's established
-entry only says the Empire and Requiemzirkel know about threats from there, that threats may reach the North first, and that the
-Porceelies originated there. If you agree, I will rewrite that summary to match the Compendium wording.
+The summary used to say "beyond the familiar northern reaches", a phrase from the original UI mockup. It now follows the Compendium: closest to the Ominous North, origin of the Porceelies, and a source of threats the Empire and Requiemzirkel only partly know.
