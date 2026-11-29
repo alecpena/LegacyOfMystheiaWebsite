@@ -16,3 +16,7 @@ python3 scripts/export-region-header.py "<file>" <article-id> <focal-x>
 | `ominous-north` | Ominous North Citadel in Stained Glass.png | 0.78 |
 | `central-lands` | Craftsmeade Tavern Overlooking the Central Lands.png | 0.45 |
 | `forbidden-lands` | Forbidden Lands_ Stained-Glass Ruins.png | 0.52 |
+| `humans` | Stained-Glass Kingdom Overlook.png | 0.27 |
+| `kalaia` | Kalaia Overlook at Sunrise.png | 0.34 |
+
+The landing header original is `Stained-Glass Twilight of the Sacred Valley.png` (1738 × 905, 1.92:1), exported to `public/art/site/` with a 6:13 phone crop at focal x 0.31. The earlier `Stained-Glass Valley of the World Tree.png` is kept as an alternate.
