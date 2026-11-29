@@ -86,20 +86,24 @@ export function WebExplorer({ focusId, onFocus }: { focusId: string; onFocus: (i
                     key={n.id}
                     className={`v2-web-node d${n.depth}${dim(n.id) ? ' dim' : ''}`}
                     transform={`translate(${p.x} ${p.y})`}
-                    role={n.depth === 0 ? undefined : 'button'}
-                    tabIndex={n.depth === 0 ? undefined : 0}
-                    aria-label={n.depth === 0 ? undefined : `${label}. Center the web on ${n.title}.`}
                     onClick={n.depth === 0 ? undefined : () => onFocus(n.id)}
-                    onKeyDown={n.depth === 0 ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFocus(n.id); } }}
                     onMouseEnter={() => setHot(n.id)}
                     onMouseLeave={() => setHot(null)}
                     onFocus={() => setHot(n.id)}
                     onBlur={() => setHot(null)}
                   >
-                    <circle r={R[n.depth]} fill={categoryColor(n.category)} />
-                    {n.depth === 0 && <circle r={R[0] + 7} className="v2-web-halo" />}
+                    {/* The dot is the control and carries the full accessible name; the visible (possibly shortened) label is decorative. */}
+                    <circle
+                      r={R[n.depth]}
+                      fill={categoryColor(n.category)}
+                      role={n.depth === 0 ? undefined : 'button'}
+                      tabIndex={n.depth === 0 ? undefined : 0}
+                      aria-label={n.depth === 0 ? undefined : `${label}. Center the web on ${n.title}.`}
+                      onKeyDown={n.depth === 0 ? undefined : (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onFocus(n.id); } }}
+                    />
+                    {n.depth === 0 && <circle r={R[0] + 7} className="v2-web-halo" aria-hidden="true" />}
                     <title>{n.title}</title>
-                    {showLabel && <text x={dx} y={dy} textAnchor={anchor} className={n.depth === 0 ? 'c' : n.depth === 2 ? 's' : ''}>{shorten(n.title, n.depth === 0 ? 30 : n.depth === 2 ? 20 : 24)}</text>}
+                    {showLabel && <text aria-hidden="true" x={dx} y={dy} textAnchor={anchor} className={n.depth === 0 ? 'c' : n.depth === 2 ? 's' : ''}>{shorten(n.title, n.depth === 0 ? 30 : n.depth === 2 ? 20 : 24)}</text>}
                   </g>
                 );
               })}

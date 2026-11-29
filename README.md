@@ -14,6 +14,8 @@ first release, JSON content, client-side search).
 npm install
 npm run dev            # http://localhost:5173 — shows published + review articles (with a "Preview build" banner)
 npm test               # unit + content-leak tests
+npm run test:e2e       # browser tests: builds and serves the site, runs axe accessibility checks and feature tests in Chromium
+npm run check:size     # fails if the built JS/CSS (gzipped) outgrows its budget (run after build:preview)
 npm run validate       # content QA (schema, links, author-side wording, publish rules)
 npm run build          # PUBLIC build: published articles only, validated first
 npm run build:preview  # labelled, noindex build that also includes review articles (for sharing a preview)

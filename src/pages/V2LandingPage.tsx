@@ -31,7 +31,7 @@ export function V2LandingPage() {
         {site.landingHero ? (
           <picture>
             {site.landingHero.mobileSrc && <source media="(max-width: 860px)" srcSet={site.landingHero.mobileSrc} />}
-            <img className="v2-hero-img" src={site.landingHero.src} alt={site.landingHero.alt} />
+            <img className="v2-hero-img" src={site.landingHero.src} alt={site.landingHero.alt} decoding="async" {...({ fetchpriority: 'high' } as object)} />
           </picture>
         ) : <HeroArt />}
         {!site.landingHero && buildInfo.mode !== 'public' && (

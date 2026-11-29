@@ -90,12 +90,12 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
       <div className="v2">
         <a className="skip-link" href="#v2-main">Skip to content</a>
         {buildInfo.mode !== 'public' && (
-          <div className="preview-banner" role="note"><strong>Preview build</strong>Includes {pending} article{pending === 1 ? '' : 's'} pending canon and spoiler review. Not for public release.</div>
+          <div className="preview-banner" role="region" aria-label="Preview build notice"><strong>Preview build</strong>Includes {pending} article{pending === 1 ? '' : 's'} pending canon and spoiler review. Not for public release.</div>
         )}
         <header className={`v2-nav${solid ? ' solid' : ''}${overlay ? '' : ' flow'}`}>
-          <Link className="v2-brand" to="/v2" aria-label="Legacy of Mystheia, The World Archive: V2 home">
+          <Link className="v2-brand" to="/v2">
             <span className="v2-sigil" aria-hidden="true">M</span>
-            <span><b>MYSTHEIA</b><small>THE WORLD ARCHIVE</small></span>
+            <span><b>MYSTHEIA</b><small>THE WORLD ARCHIVE</small><span className="sr-only"> home</span></span>
           </Link>
           <nav className={`v2-links${menuOpen ? ' open' : ''}`} aria-label="Primary">
             <Link to="/v2/regions">Regions</Link>
@@ -122,9 +122,8 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
             </button>
           </div>
         </header>
-        <main id="v2-main" tabIndex={-1}>{children}</main>
+        <main id="v2-main" tabIndex={-1}>{children}<LinkPreviewHost /></main>
         <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
-        <LinkPreviewHost />
         <footer className="v2-footer">
           <span>LEGACY OF MYSTHEIA · THE WORLD ARCHIVE</span>
           <span>{v1Enabled && <><Link to="/">Classic archive</Link> · V2 · </>}Content last built {buildInfo.generatedAt}</span>

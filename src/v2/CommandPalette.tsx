@@ -101,8 +101,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
             ref={inputRef}
             type="text"
             role="combobox"
-            aria-expanded="true"
-            aria-controls={listId}
+            aria-expanded={items.length > 0}
+            aria-controls={items.length > 0 ? listId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={items[active] ? `${listId}-${active}` : undefined}
             aria-label="Search entries or jump to a page"
@@ -114,33 +114,35 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           />
           <button type="button" className="v2-palette-x" aria-label="Close" onClick={onClose}><X size={16} aria-hidden="true" /></button>
         </div>
-        <div className="v2-palette-list" id={listId} role="listbox" aria-label="Results" ref={listRef}>
-          {fuzzy && <p className="v2-palette-note" role="status">No exact match. Showing close matches.</p>}
-          {groupItems(items).map((g) => (
-            <div key={g.group} role="group" aria-label={g.group}>
-              <div className="v2-palette-group" aria-hidden="true">{g.group}</div>
-              {g.items.map((item) => {
-                const i = ++flat;
-                return (
-                  <div
-                    key={item.key}
-                    id={`${listId}-${i}`}
-                    role="option"
-                    aria-selected={i === active}
-                    className="v2-palette-opt"
-                    onMouseMove={() => { if (i !== active) setActive(i); }}
-                    onClick={() => run(item)}
-                  >
-                    <span className="t">{item.label}</span>
-                    {item.meta && <span className="m">{item.meta}</span>}
-                    {i === active && <CornerDownLeft size={13} className="go" aria-hidden="true" />}
-                  </div>
-                );
-              })}
-            </div>
-          ))}
-          {items.length === 0 && <p className="v2-palette-empty" role="status">No entries match “{query.trim()}”. Press Shift+Enter to search the full text.</p>}
-        </div>
+        {fuzzy && <p className="v2-palette-note" role="status">No exact match. Showing close matches.</p>}
+        {items.length === 0 && <p className="v2-palette-empty" role="status">No entries match “{query.trim()}”. Press Shift+Enter to search the full text.</p>}
+        {items.length > 0 && (
+          <div className="v2-palette-list" id={listId} role="listbox" aria-label="Results" ref={listRef}>
+            {groupItems(items).map((g) => (
+              <div key={g.group} role="group" aria-label={g.group}>
+                <div className="v2-palette-group" aria-hidden="true">{g.group}</div>
+                {g.items.map((item) => {
+                  const i = ++flat;
+                  return (
+                    <div
+                      key={item.key}
+                      id={`${listId}-${i}`}
+                      role="option"
+                      aria-selected={i === active}
+                      className="v2-palette-opt"
+                      onMouseMove={() => { if (i !== active) setActive(i); }}
+                      onClick={() => run(item)}
+                    >
+                      <span className="t">{item.label}</span>
+                      {item.meta && <span className="m">{item.meta}</span>}
+                      {i === active && <CornerDownLeft size={13} className="go" aria-hidden="true" />}
+                    </div>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+        )}
         <div className="v2-palette-foot" aria-hidden="true">
           <span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Shift</kbd>+<kbd>Enter</kbd> full search</span><span><kbd>Esc</kbd> close</span>
         </div>

@@ -71,25 +71,32 @@ export function LinkPreviewHost() {
   const cardRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState<{ left: number; top: number; above: boolean } | null>(null);
 
-  // Place the card under the link (or above it when there is no room), kept inside the viewport.
-  useLayoutEffect(() => {
-    if (!open || !cardRef.current) { setPos(null); return; }
+  // Place the card under the link (or above it when there is no room), kept inside the viewport. Returns false
+  // when the link itself has left the screen, so there is nothing left to point at.
+  const place = (): boolean => {
+    if (!open || !cardRef.current) return true;
     const r = open.el.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return false;
     const h = cardRef.current.offsetHeight;
     const above = r.bottom + GAP + h > window.innerHeight && r.top - GAP - h > 0;
     const left = Math.min(Math.max(8, r.left + r.width / 2 - WIDTH / 2), window.innerWidth - WIDTH - 8);
     setPos({ left, top: above ? r.top - GAP - h : r.bottom + GAP, above });
-  }, [open]);
+    return true;
+  };
+
+  useLayoutEffect(() => { if (!open) setPos(null); else place(); }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') previews.close(); };
-    const onScroll = () => previews.close();
+    // Keyboard focus scrolls the link into view; follow it instead of closing, and close only once it is off screen.
+    let frame = 0;
+    const follow = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(() => { if (!place()) previews.close(); }); };
     document.addEventListener('keydown', onKey);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll);
-    return () => { document.removeEventListener('keydown', onKey); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
-  }, [open]);
+    window.addEventListener('scroll', follow, { passive: true });
+    window.addEventListener('resize', follow);
+    return () => { cancelAnimationFrame(frame); document.removeEventListener('keydown', onKey); window.removeEventListener('scroll', follow); window.removeEventListener('resize', follow); };
+  }, [open]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!open) return null;
   const { article } = open;

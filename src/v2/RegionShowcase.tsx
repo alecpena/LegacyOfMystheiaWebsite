@@ -29,16 +29,15 @@ export function RegionShowcase() {
   if (cards.length === 0) return null;
 
   return (
-    <div className="v2-regions" role="list">
+    <ul className="v2-regions">
       {cards.map(({ id, article, ...def }) => {
         const { tone, art } = presentationOf(article, { id, ...def });
         const isOpen = open === id;
         const identity = row(article, 'Regional identity');
         const peoples = [row(article, 'Predominant people'), row(article, 'Notable minority')].filter(Boolean).join(' · ');
         return (
-          <article
+          <li
             key={id}
-            role="listitem"
             className={`v2-region${isOpen ? ' open' : ''}${cardSrc(article) ? ' has-img' : ''}`}
             data-tone={tone}
             onMouseEnter={() => setOpen(id)}
@@ -66,9 +65,9 @@ export function RegionShowcase() {
                 )}
               </div>
             </div>
-          </article>
+          </li>
         );
       })}
-    </div>
+    </ul>
   );
 }
