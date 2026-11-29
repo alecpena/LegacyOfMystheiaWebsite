@@ -48,7 +48,7 @@ export function FactStrip({ rows }: { rows: { label: string; value: string }[] }
   if (!rows.length) return null;
   return (
     <div className="v2-wrap v2-factwrap">
-      <dl className="v2-facts" style={{ ['--n' as string]: Math.min(rows.length, 5) }}>
+      <dl className="v2-facts" style={{ ['--n' as string]: rows.length > 5 ? 3 : rows.length }}>
         {rows.map((r) => (
           <div className="v2-fact" key={r.label}><dt>{r.label}</dt><dd><InlineText text={r.value} /></dd></div>
         ))}
@@ -57,24 +57,47 @@ export function FactStrip({ rows }: { rows: { label: string; value: string }[] }
   );
 }
 
-/** Sticky in-page tabs with a scroll-spy. Only sections that exist are listed. */
-export function SectionTabs({ items }: { items: { id: string; label: string }[] }) {
-  const [active, setActive] = useState(items[0]?.id ?? '');
+/** Which section id is currently in view. Shared by the tab bar and the side list. */
+export function useScrollSpy(ids: string[], rootMargin = '-150px 0px -60% 0px'): string {
+  const [active, setActive] = useState(ids[0] ?? '');
+  const key = ids.join('|');
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
     const io = new IntersectionObserver((entries) => {
       const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) setActive(visible[0].target.id);
-    }, { rootMargin: '-150px 0px -60% 0px' });
-    for (const { id } of items) { const el = document.getElementById(id); if (el) io.observe(el); }
+    }, { rootMargin });
+    for (const id of ids) { const el = document.getElementById(id); if (el) io.observe(el); }
     return () => io.disconnect();
-  }, [items]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key, rootMargin]);
+  return active;
+}
+
+/** Sticky in-page tabs with a scroll-spy. Only sections that exist are listed. */
+export function SectionTabs({ items, className = '' }: { items: { id: string; label: string }[]; className?: string }) {
+  const active = useScrollSpy(items.map((i) => i.id));
   if (items.length < 2) return null;
   return (
-    <nav className="v2-tabs" aria-label="On this page">
+    <nav className={`v2-tabs ${className}`} aria-label="On this page">
       <div className="v2-wrap">
         {items.map((t) => <a key={t.id} href={`#${t.id}`} aria-current={active === t.id ? 'true' : undefined}>{t.label}</a>)}
       </div>
+    </nav>
+  );
+}
+
+/** Vertical "On this page" list for wide screens (sticky left column). */
+export function SideToc({ items, extra }: { items: { id: string; label: string }[]; extra?: React.ReactNode }) {
+  const active = useScrollSpy(items.map((i) => i.id));
+  if (items.length < 2) return null;
+  return (
+    <nav className="v2-sidetoc" aria-label="On this page (side)">
+      <div className="v2-panel">
+        <h2 className="v2-panel-title">On this page</h2>
+        <ol>{items.map((t) => <li key={t.id}><a href={`#${t.id}`} aria-current={active === t.id ? 'true' : undefined}>{t.label}</a></li>)}</ol>
+      </div>
+      {extra}
     </nav>
   );
 }

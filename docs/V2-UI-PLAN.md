@@ -166,7 +166,16 @@ Rules for all art:
 - `npm run import:compendium -- --force` would overwrite hand edits such as `presentation`, `facets` and `{{classic|…}}` spans. It is a one-time seeding tool.
 - Region taglines are not written yet, so heroes show the entry summary.
 
-## 11. Phase B: what was built
+## 11. Profile layout and image slots
+
+Profile pages use three columns on wide screens (about 1500px and up): a sticky **On this page** list on the left, the text in
+the middle, and an **image column** on the right (portrait 4:5, gallery 3:2, plus a guide panel). Below about 1500px the
+side list folds back into the tab bar and the image column stays on the right; below 900px everything stacks. The image
+column always exists: preview builds show labelled slots (what to place, size, field name) so it is clear where artwork
+goes, and public builds hide empty slots. Real images replace slots automatically, open in a lightbox, and the portrait also
+appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in `public/art/README.md`.
+
+## 12. Phase B: what was built
 
 - `/v2/peoples` (grouped by the region that names each people, with predominant/minority roles, then "Conditions and bloodlines") and `/v2/factions` (regional identities, groups and orders, organizations), each with a "go deeper" link to the Classic overview.
 - A shared profile page for every people and faction (`/v2/peoples/:slug`, `/v2/factions/:slug`): hero, fact strip, tabs, **every section of the article** in the V2 style (with Provisional chips), home-region cards, a connections graph and a "keep exploring" strip. This is the template the general reader (phase C) will reuse.
@@ -175,7 +184,7 @@ Rules for all art:
 - **Author-side wording is now Classic-only.** The 19 remaining "is open", version-note and Naming Bible passages were tagged `{{classic|…}}`: V1 shows them, V2 hides them. A test fails if any author-side wording is visible in V2's view of any article.
 - Draft region taglines are in `docs/V2-TAGLINES.md`, awaiting approval (not applied).
 
-## 12. Decisions
+## 13. Decisions
 
 **Settled**
 

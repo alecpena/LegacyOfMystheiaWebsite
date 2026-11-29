@@ -175,7 +175,7 @@ export function buildPayload({ articles, categories, map }, options = {}) {
 }
 
 /** Validate content. Returns { errors: string[], warnings: string[], stats }. */
-export function validateContent({ articles, categories, map }) {
+export function validateContent({ articles, categories, map }, { publicDir } = {}) {
   const errors = [];
   const warnings = [];
   const err = (id, msg) => errors.push(`${id}: ${msg}`);
@@ -240,6 +240,25 @@ export function validateContent({ articles, categories, map }) {
       if (p.tone && !TONES.includes(p.tone)) err(id, `presentation.tone "${p.tone}" is not one of ${TONES.join(', ')}`);
       if (p.placeholderArt && !PLACEHOLDER_ARTS.includes(p.placeholderArt)) err(id, `presentation.placeholderArt "${p.placeholderArt}" is not recognised`);
       if (p.hero && (!p.hero.src || !p.hero.alt)) err(id, 'presentation.hero needs both src and alt text');
+      const checkFile = (src, what) => {
+        // Local images must exist under public/ so a typo cannot ship a broken picture.
+        if (publicDir && typeof src === 'string' && src.startsWith('/') && !fs.existsSync(path.join(publicDir, src))) err(id, `${what}: file "${src}" not found in public/`);
+      };
+      if (p.hero) { checkFile(p.hero.src, 'presentation.hero'); if (p.hero.mobileSrc) checkFile(p.hero.mobileSrc, 'presentation.hero.mobileSrc'); }
+      if (p.portrait) {
+        if (!p.portrait.src || !p.portrait.alt) err(id, 'presentation.portrait needs both src and alt text');
+        else checkFile(p.portrait.src, 'presentation.portrait');
+      }
+      if (p.gallery !== undefined) {
+        if (!Array.isArray(p.gallery)) err(id, 'presentation.gallery must be a list');
+        else {
+          if (p.gallery.length > 6) err(id, 'presentation.gallery has more than 6 images');
+          for (const [i, g] of p.gallery.entries()) {
+            if (!g.src || !g.alt) err(id, `presentation.gallery[${i}] needs both src and alt text`);
+            else checkFile(g.src, `presentation.gallery[${i}]`);
+          }
+        }
+      }
     }
     for (const [loc, text] of articleTexts(a)) {
       const opens = (text.match(/\{\{classic\|/g) ?? []).length;

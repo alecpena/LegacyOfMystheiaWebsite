@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { V2Shell } from '../v2/V2Shell';
-import { CanonNote, Constellation, EntryHero, FactStrip, SectionTabs, SiblingStrip } from '../v2/blocks';
+import { CanonNote, Constellation, EntryHero, FactStrip, SectionTabs, SideToc, SiblingStrip } from '../v2/blocks';
+import { ImageRail, hasImageRail } from '../v2/ImageRail';
 import { EntryCard } from '../v2/cards';
 import { ProseBlocks } from '../v2/prose';
 import { Reveal } from '../v2/Reveal';
@@ -64,9 +65,11 @@ export function V2ProfilePage({ kind }: { kind: keyof typeof KIND }) {
         actions={<Link className="v2-btn ghost" to={articlePath(entry.slug)}>Classic layout</Link>}
       />
       <FactStrip rows={entry.infobox.map((r) => ({ label: r.label, value: r.value }))} />
-      <SectionTabs items={tabs} />
+      <SectionTabs items={tabs} className="v2-tabs-narrow" />
 
-      <div className="v2-wrap v2-profile">
+      <div className={`v2-wrap v2-p3${hasImageRail(entry) ? '' : ' no-rail'}`}>
+        <div className="v2-lrail"><SideToc items={tabs} extra={<Link className="v2-btn ghost v2-classic" to={articlePath(entry.slug)}>Classic layout</Link>} /></div>
+        <div className="v2-pmain">
         {entry.canonStatus !== 'established' && <CanonNote status={entry.canonStatus}>{canonHelp(entry.canonStatus)} Details may change as canon develops.</CanonNote>}
         {entry.stub && <CanonNote status="established">A short entry: the established lore doesn’t yet support more, so this page isn’t padded.</CanonNote>}
 
@@ -78,6 +81,8 @@ export function V2ProfilePage({ kind }: { kind: keyof typeof KIND }) {
             </Reveal>
           </section>
         ))}
+        </div>
+        <ImageRail article={entry} kind={kind} />
       </div>
 
       {homes.length > 0 && (

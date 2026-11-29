@@ -27,6 +27,7 @@ export interface ImageRef {
   src: string;
   alt: string;
   caption?: string;
+  credit?: string;
 }
 
 type BlockVariant =
@@ -70,6 +71,9 @@ export interface Presentation {
   tagline?: string;
   /** Real hero art. `mobileSrc` is an art-directed portrait crop. Alt text is required. */
   hero?: { src: string; alt: string; mobileSrc?: string };
+  /** Right-hand image column on V2 profile pages: one 4:5 portrait and up to six 3:2 gallery images. */
+  portrait?: ImageRef;
+  gallery?: ImageRef[];
 }
 
 /** A structured, labelled fact (unlike an infobox row it has a stable id and its own canon status). */

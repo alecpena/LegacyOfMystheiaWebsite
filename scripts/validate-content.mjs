@@ -7,7 +7,7 @@ import { loadContent, validateContent } from './lib/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
-const { errors, warnings, stats } = validateContent(loadContent(root));
+const { errors, warnings, stats } = validateContent(loadContent(root), { publicDir: path.join(root, 'public') });
 
 console.log(`Content: ${stats.total} articles — published ${stats.published}, review ${stats.review}, draft ${stats.draft}, archived ${stats.archived}`);
 if (!quiet) {

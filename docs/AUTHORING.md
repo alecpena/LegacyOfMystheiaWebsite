@@ -75,6 +75,27 @@ Classic-only text is hidden from V2 search results too. The validator checks spa
 - `facets` are structured facts with a stable id and their own canon status. V2 region pages read `tendencies-strengths`,
   `tendencies-flaws` and `latticecraft-tradition`; the comparison table reads the last one. Each facet needs a `value` or `items`.
 
+## Image slots (V2 profile pages)
+
+Every V2 people/faction profile has an image column on the right. Fill it from the article's `presentation`:
+
+```json
+"presentation": {
+  "portrait": { "src": "/art/diamachs/portrait.webp", "alt": "A Diamach Artificer at a forge", "caption": "…", "credit": "…" },
+  "gallery": [ { "src": "/art/diamachs/forge.webp", "alt": "…", "caption": "…" } ]
+}
+```
+
+| Slot | Field | Size |
+|---|---|---|
+| Hero | `presentation.hero` | 2560 × 1080 (mobile `mobileSrc` 1200 × 1800) |
+| Portrait | `presentation.portrait` | 4:5, 1200 × 1500 |
+| Gallery | `presentation.gallery` (max 6) | 3:2, 1500 × 1000 each |
+
+Files go in `public/art/<article-id>/`. Alt text is required, and the validator fails if a referenced file does not exist.
+Until an image is supplied, **preview builds show a labelled placeholder slot** (size, what to put there, field name) and
+**public builds show nothing** for it. The portrait also becomes the card image on the peoples index.
+
 ## Block types
 
 | Block | Fields |

@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { filterPublic, sanitizeShipped, validateContent } from '../scripts/lib/content.mjs';
 import { cleanAuthorNotes, createLinker, splitOnBold } from '../scripts/lib/convert.mjs';
 
@@ -113,5 +116,19 @@ describe('importer helpers', () => {
     const unmarked = validateContent({ articles: [art({ sections: [{ id: 'o', heading: 'O', blocks: [{ type: 'paragraph', text: 'A state, inspired by a real kingdom.' }] }] })], categories });
     expect(marked.warnings.join()).not.toMatch(/inspiration/);
     expect(unmarked.warnings.join()).toMatch(/inspiration/);
+  });
+
+  it('validates portrait and gallery images: alt text, count, and that local files exist', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'art-'));
+    fs.mkdirSync(path.join(dir, 'art'));
+    fs.writeFileSync(path.join(dir, 'art', 'p.webp'), 'x');
+    const run = (presentation, publicDir) => validateContent({ articles: [art({ presentation })], categories }, { publicDir }).errors.join('\n');
+    expect(run({ portrait: { src: '/art/p.webp', alt: 'A Diamach Artificer' }, gallery: [{ src: '/art/p.webp', alt: 'A forge' }] }, dir)).toBe('');
+    expect(run({ portrait: { src: '/art/p.webp' } }, dir)).toMatch(/portrait needs both src and alt/);
+    expect(run({ gallery: [{ src: '/art/p.webp' }] }, dir)).toMatch(/gallery\[0\] needs both/);
+    expect(run({ gallery: Array.from({ length: 7 }, () => ({ src: '/art/p.webp', alt: 'x' })) }, dir)).toMatch(/more than 6/);
+    expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, dir)).toMatch(/file "\/art\/missing.webp" not found in public/);
+    expect(run({ portrait: { src: '/art/missing.webp', alt: 'x' } }, undefined)).toBe(''); // no public dir given: no file check
+    expect(run({ hero: { src: '/art/p.webp', alt: 'x', mobileSrc: '/art/nope.webp' } }, dir)).toMatch(/mobileSrc: file/);
   });
 });
