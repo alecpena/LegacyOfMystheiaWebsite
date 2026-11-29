@@ -4,14 +4,13 @@ import { Menu, X } from 'lucide-react';
 import { SearchBox } from '../components/search/SearchBox';
 import { UIContext, type UIContextValue } from '../data/audience';
 import { archive, articles, buildInfo } from '../data/archive';
-import { articlePath } from '../app/paths';
-import { isRegionId, regionHref } from './config';
+import { v2PathFor } from './config';
 import './v2.css';
 
 /** In V2, articles that have a V2 page link there; everything else still opens the Classic (V1) article. */
 const v2UI: UIContextValue = {
   audience: 'public',
-  hrefFor: (a) => (isRegionId(a.id) ? regionHref(a.slug) : articlePath(a.slug)),
+  hrefFor: (a) => v2PathFor(a),
 };
 
 /**
@@ -70,7 +69,8 @@ export function V2Shell({ children, overlay = true }: { children: React.ReactNod
           </Link>
           <nav className={`v2-links${menuOpen ? ' open' : ''}`} aria-label="Primary">
             <Link to="/v2/regions">Regions</Link>
-            <Link to="/v2#peoples">Peoples</Link>
+            <Link to="/v2/peoples">Peoples</Link>
+            <Link to="/v2/factions">Factions</Link>
             <Link to="/v2#powers">Powers</Link>
             {archive.map && <Link to="/map">Map</Link>}
             <Link to="/archive">Browse</Link>

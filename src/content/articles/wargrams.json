@@ -61,7 +61,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Often materially simple: hunting, gathering, agriculture, hunting sports. \"Savage\" is a temperament or familiarity with dangerous hunting, never a synonym for unintelligent or uncultured. Historically vicious, killing for sport; the way of life gradually changed (causes open). Some regard Voracins as prey. Through [[nectarial-arts|Nectarial Arts]] they can take a more beast-like Bestial Form with enhanced strength, speed, agility, and other superhuman feats. Their [[nectar|Nectar]] can replenish; transformation limits, costs, and recovery details remain open."
+          "text": "Often materially simple: hunting, gathering, agriculture, hunting sports. \"Savage\" is a temperament or familiarity with dangerous hunting, never a synonym for unintelligent or uncultured. Historically vicious, killing for sport; the way of life gradually changed (causes open). Some regard Voracins as prey. Through [[nectarial-arts|Nectarial Arts]] they can take a more beast-like Bestial Form with enhanced strength, speed, agility, and other superhuman feats. Their [[nectar|Nectar]] can replenish{{classic|; transformation limits, costs, and recovery details remain open}}."
         }
       ]
     },
@@ -72,7 +72,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The Wargrams have four clans (not tribes) whose names and identities are not yet decided; the [[kalaia|Kalaia]] clan labels must not be reused. Highland communities preserve older forms. Lowland Wargrams are recorded in Voracin imperial registers with Latin endings added to their names{{classic|, as Roman records Latinized Dacian names}}. Using one's registry name can read as assimilation among other Wargrams; refusing it can read as defiance."
+          "text": "The Wargrams have four clans (not tribes){{classic| whose names and identities are not yet decided; the [[kalaia|Kalaia]] clan labels must not be reused}}. Highland communities preserve older forms. Lowland Wargrams are recorded in Voracin imperial registers with Latin endings added to their names{{classic|, as Roman records Latinized Dacian names}}. Using one's registry name can read as assimilation among other Wargrams; refusing it can read as defiance."
         }
       ]
     },
@@ -83,7 +83,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Working decision: Wargrams use Nectar to enter their beast-like **Bestial Form**, rather than relying on [[ambrosial-arts|Ambrosial Arts]]. The transformation enhances strength, speed, agility, senses, and other physical capabilities. Wargrams can replenish Nectar, making them potentially sustainable sources for Voracins without necessarily being killed; [[porceelie|Porceelies]] remain exceptionally desirable because their true form is pure Nectar. Details remain open: exact recovery mechanism, transformation limits and costs, whether all Wargrams have the ability or it is learned, and Lowland/Highland variations."
+          "text": "Working decision: Wargrams use Nectar to enter their beast-like **Bestial Form**, rather than relying on [[ambrosial-arts|Ambrosial Arts]]. The transformation enhances strength, speed, agility, senses, and other physical capabilities. Wargrams can replenish Nectar, making them potentially sustainable sources for Voracins without necessarily being killed; [[porceelie|Porceelies]] remain exceptionally desirable because their true form is pure Nectar. {{classic|Details remain open: exact recovery mechanism, transformation limits and costs, whether all Wargrams have the ability or it is learned, and Lowland/Highland variations.}}"
         }
       ]
     }
@@ -102,5 +102,9 @@
       "target": "ominous-north"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "north",
+    "placeholderArt": "peaks"
+  }
 }

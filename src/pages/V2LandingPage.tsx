@@ -11,6 +11,7 @@ import { articles, archive } from '../data/archive';
 import { getArticle } from '../data/articleRepository';
 import { plainText } from '../data/inline';
 import { articlePath } from '../app/paths';
+import { v2PathFor } from '../v2/config';
 import { usePageTitle } from '../app/usePageTitle';
 
 /**
@@ -64,7 +65,7 @@ export function V2LandingPage() {
               <ul className="v2-cards">
                 {people.map(({ id, tone, article }) => (
                   <li key={id}>
-                    <Link className="v2-people-card" to={articlePath(article!.slug)} data-tone={tone}>
+                    <Link className="v2-people-card" to={v2PathFor(article!)} data-tone={tone}>
                       <span className="v2-people-art" aria-hidden="true" />
                       <span className="v2-people-body">
                         <span className="v2-kicker">{article!.type}</span>
@@ -76,7 +77,7 @@ export function V2LandingPage() {
                   </li>
                 ))}
               </ul>
-              {getArticle('peoples-of-mystheia') && <p className="v2-more"><Link className="v2-link" to={articlePath('peoples-of-mystheia')}>All peoples of Mystheia <ArrowRight size={14} aria-hidden="true" /></Link></p>}
+              <p className="v2-more"><Link className="v2-link" to="/v2/peoples">All peoples of Mystheia <ArrowRight size={14} aria-hidden="true" /></Link></p>
             </Reveal>
           </div>
         </section>
@@ -119,6 +120,7 @@ export function V2LandingPage() {
             <p className="v2-lede">Every entry connects to the wider world. Start anywhere.</p>
             <div className="v2-cta-row">
               <Link className="v2-btn" to="/v2/regions">Explore the regions <ArrowRight size={16} aria-hidden="true" /></Link>
+              <Link className="v2-btn ghost" to="/v2/peoples">Meet the peoples</Link>
               <Link className="v2-btn ghost" to="/archive">Browse all entries</Link>
               {archive.map && <Link className="v2-btn ghost" to="/map">Explore the map</Link>}
               <Link className="v2-btn ghost" to="/">Open the classic archive</Link>

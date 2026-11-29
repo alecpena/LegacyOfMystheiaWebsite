@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { concentrationOf, connectionsOf, layoutGraph, neighbours, peoplesOf, placesOf, presentationOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../src/v2/model';
+import { concentrationOf, connectionsOf, factionGroups, homeRegionsOf, layoutGraph, neighbours, peopleGroups, peoplesOf, placesOf, presentationOf, siblingsOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../src/v2/model';
+import { v2PathFor } from '../src/v2/config';
 import type { Article } from '../src/types/article';
 
 const make = (over: Partial<Article> & Pick<Article, 'id' | 'title'>): Article => ({
@@ -69,6 +70,8 @@ describe('V2 region model', () => {
     expect(conns.find((c) => c.article.id === 'sovereigns')!.label).toBe('Regional identity');
     const withRegion = connectionsOf({ ...mystheia, relatedEntryIds: ['flourishing-south'] }, (id) => (id === 'flourishing-south' ? south : undefined));
     expect(withRegion[0].label).toBe('Regions');
+    const overview = make({ id: 'identities', title: 'Identities and Affiliations', category: 'factions', subcategory: 'identities', type: 'Overview' });
+    expect(connectionsOf({ ...mystheia, relatedEntryIds: ['identities'] }, (id) => (id === 'identities' ? overview : undefined))[0].label).toBe('Overview');
     expect(connectionsOf(south, get, 3)).toHaveLength(3);
   });
 
@@ -102,5 +105,61 @@ describe('V2 region model', () => {
     expect(neighbours('flourishing-south', g)).toEqual({ prev: west, next: west });
     expect(neighbours('flourishing-south', () => undefined)).toEqual({});
     expect(neighbours('flourishing-south', (id) => (id === 'flourishing-south' ? south : undefined))).toEqual({});
+  });
+
+});
+
+describe('V2 peoples and factions', () => {
+  const people = (id: string, title: string, rels: Article['relationships'] = []) => make({ id, title, category: 'peoples', subcategory: 'peoples', type: 'People', relationships: rels });
+  const kalaia = people('kalaia', 'Kalaia');
+  const arohani = people('arohani', 'Arohani');
+  const wights = people('wights', 'Wights', [{ type: 'caused_by', target: 'requiemzirkel' }]);
+  const west = make({ id: 'unforgiving-west', title: 'The Unforgiving West',
+    infobox: [{ label: 'Predominant people', value: '[[kalaia|Kalaia]]' }, { label: 'Notable minority', value: '[[arohani|Arohani]]' }],
+    relationships: [{ type: 'inhabited_by', target: 'kalaia' }, { type: 'inhabited_by', target: 'arohani' }] });
+  const humans2 = people('humans', 'Humans', [{ type: 'located_in', target: 'flourishing-south' }]);
+  const freefolks = make({ id: 'freefolks', title: 'Freefolks', category: 'factions', subcategory: 'identities', relationships: [{ type: 'located_in', target: 'unforgiving-west' }] });
+  const gnostics = make({ id: 'gnostics', title: 'Gnostics', category: 'factions', subcategory: 'groups' });
+  const identities = make({ id: 'identities', title: 'Identities', category: 'factions', subcategory: 'identities', summary: 'Many identities at once.' });
+  const world = [south, west, humans2, kalaia, arohani, wights, freefolks, gnostics, identities, diamachs];
+  const g = (id: string) => world.find((a) => a.id === id);
+
+  it('finds home regions from both directions, and none for unbound entries', () => {
+    expect(homeRegionsOf(arohani, g).map((r) => r.id)).toEqual(['unforgiving-west']); // only the region names it
+    expect(homeRegionsOf(humans2, g).map((r) => r.id)).toEqual(['flourishing-south']); // only it names the region
+    expect(homeRegionsOf(freefolks, g).map((r) => r.id)).toEqual(['unforgiving-west']);
+    expect(homeRegionsOf(wights, g)).toEqual([]);
+    expect(homeRegionsOf(gnostics, g)).toEqual([]);
+  });
+
+  it('groups peoples by region with roles, then conditions and bloodlines', () => {
+    const groups = peopleGroups(g);
+    const westGroup = groups.find((x) => x.region?.id === 'unforgiving-west')!;
+    expect(westGroup.entries.map((e) => [e.article.id, e.role])).toEqual([['kalaia', 'Predominant people'], ['arohani', 'Notable minority']]);
+    expect(groups.at(-1)).toMatchObject({ region: null, title: 'Conditions and bloodlines' });
+    expect(groups.at(-1)!.entries.map((e) => e.article.id)).toContain('wights');
+    const all = groups.flatMap((x) => x.entries.map((e) => e.article.id));
+    expect(new Set(all).size).toBe(all.length); // nobody listed twice
+  });
+
+  it('groups factions, taking the lede from the overview entry and skipping empty groups', () => {
+    const groups = factionGroups(g);
+    expect(groups.map((x) => x.id)).toEqual(['identities', 'groups']);
+    expect(groups[0].lede).toBe('Many identities at once.');
+    expect(groups[1].entries.map((a) => a.id)).toEqual(['gnostics']);
+  });
+
+  it('lists siblings in the same V2 list, excluding the entry itself', () => {
+    // PEOPLE_IDS order, minus the entry itself and anything not shipped
+    expect(siblingsOf('kalaia', g).map((a) => a.id)).toEqual(['humans', 'diamachs', 'arohani', 'wights']);
+    expect(siblingsOf('freefolks', g).map((a) => a.id)).toEqual(['gnostics']);
+  });
+
+  it('routes to V2 pages where they exist and to Classic otherwise', () => {
+    expect(v2PathFor({ id: 'flourishing-south', slug: 'flourishing-south' })).toBe('/v2/regions/flourishing-south');
+    expect(v2PathFor({ id: 'kalaia', slug: 'kalaia' })).toBe('/v2/peoples/kalaia');
+    expect(v2PathFor({ id: 'gnostics', slug: 'gnostics' })).toBe('/v2/factions/gnostics');
+    expect(v2PathFor({ id: 'ambrosia', slug: 'ambrosia' })).toBe('/article/ambrosia');
+    expect(v2PathFor({ id: 'identities', slug: 'identities' })).toBe('/article/identities');
   });
 });

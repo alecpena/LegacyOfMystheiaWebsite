@@ -2,7 +2,7 @@
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { articleTexts, buildPayload, loadContent } from '../scripts/lib/content.mjs';
+import { AUTHOR_NOTE_PATTERNS, articleTexts, buildPayload, loadContent } from '../scripts/lib/content.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const real = loadContent(root);
@@ -84,5 +84,14 @@ describe('public (V2) view of the real content', () => {
   it('still contains them in the Classic view, so the compendium keeps the full material', () => {
     const all = real.articles.map((a) => [...articleTexts(a)].map(([, t]) => t).join('\n')).join('\n');
     for (const term of ['Venice', 'Kievan', 'Hungary', 'Polynesian', 'Welsh']) expect(all).toContain(term);
+  });
+
+  it('contains no author-side wording ("is open", version notes, references to the Naming Bible/Compendium…)', () => {
+    for (const a of real.articles) {
+      for (const [loc, rawText] of articleTexts(a)) {
+        const text = rawText.replace(/\{\{classic\|[\s\S]*?\}\}/g, '');
+        for (const [re, label] of AUTHOR_NOTE_PATTERNS) expect(re.test(text), `${a.id} @ ${loc}: ${label}: "${text.slice(0, 120)}"`).toBe(false);
+      }
+    }
   });
 });

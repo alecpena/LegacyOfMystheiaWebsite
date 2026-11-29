@@ -84,7 +84,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Unusual biology gives strong adaptability to their biomes, associated with Ambrosia around Clear Lake; the mechanism is open. Do not assign fixed per-clan traits or quantified advantages. Biological affinity is not the same as learned Ambrosial Arts. History: unified empire → collapse (cause open) → Age of Warring Clans (Ambrosial Arts used in war) → relative peace with competitions instead of open war. They welcome human settlers; some live among humans."
+          "text": "Unusual biology gives strong adaptability to their biomes, associated with Ambrosia around Clear Lake{{classic|; the mechanism is open}}. Do not assign fixed per-clan traits or quantified advantages. Biological affinity is not the same as learned Ambrosial Arts. History: unified empire → collapse (cause open) → Age of Warring Clans (Ambrosial Arts used in war) → relative peace with competitions instead of open war. They welcome human settlers; some live among humans."
         }
       ]
     }
@@ -107,5 +107,9 @@
       "target": "freefolks"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "west",
+    "placeholderArt": "dunes"
+  }
 }

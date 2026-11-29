@@ -6,8 +6,7 @@ import { CanonBadge } from '../components/common/CanonBadge';
 import { HeroScene } from './HeroScene';
 import { articleById, archive } from '../data/archive';
 import { plainText } from '../data/inline';
-import { articlePath } from '../app/paths';
-import { regionHref, REGIONS } from './config';
+import { regionHref, v2PathFor } from './config';
 import { layoutGraph, neighbours, presentationOf, shippedRegions, type Connection } from './model';
 import type { Article, CanonStatus, Tone } from '../types/article';
 
@@ -108,7 +107,7 @@ export function MiniMap({ highlightId }: { highlightId: string }) {
  */
 export function Constellation({ center, connections }: { center: Article; connections: Connection[] }) {
   const nodes = layoutGraph(connections);
-  const href = (a: Article) => (REGIONS.some((r) => r.id === a.id) ? regionHref(a.slug) : articlePath(a.slug));
+  const href = (a: Article) => v2PathFor(a);
   const groups = new Map<string, Article[]>();
   for (const c of connections) groups.set(c.label, [...(groups.get(c.label) ?? []), c.article]);
   return (
@@ -176,4 +175,24 @@ export function RegionStrip({ currentId }: { currentId?: string }) {
 
 export function CanonNote({ status, children }: { status: CanonStatus; children: React.ReactNode }) {
   return <div className="v2-note"><CanonBadge status={status} /> <span>{children}</span></div>;
+}
+
+/** "Keep exploring" strip for peoples/factions: sibling entries as tone-coloured cards. */
+export function SiblingStrip({ entries, eyebrow, title }: { entries: Article[]; eyebrow: string; title: string }) {
+  if (!entries.length) return null;
+  return (
+    <>
+      <div className="v2-sechead"><div><div className="v2-eyebrow">{eyebrow}</div><h2>{title}</h2></div></div>
+      <ul className="v2-others">
+        {entries.map((a) => (
+          <li key={a.id}>
+            <Link className="v2-oc" to={v2PathFor(a)} data-tone={presentationOf(a).tone}>
+              <span className="v2-kicker">{a.type}</span>
+              <strong>{a.title}</strong>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
 }

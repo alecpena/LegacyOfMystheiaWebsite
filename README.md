@@ -24,10 +24,10 @@ npm run preview        # serve ./dist locally
 
 - **V1** is the original interface: the wiki-style home at `/`, with sidebar, articles, search and map. It is unchanged.
 - **V2** is the public-facing, cinematic interface under **`/v2`**: the landing page, the regions index (`/v2/regions`,
-  with map, list and comparison table) and a page for each of the six regions (`/v2/regions/:slug`). It has its own shell,
+  with map, list and comparison table), a page for each of the six regions (`/v2/regions/:slug`), and peoples and factions (`/v2/peoples`, `/v2/factions`, each with a profile page per entry). It has its own shell,
   and every page has a "Classic layout" way back to V1. Copy is read from the articles themselves; entries that aren't in
   the current build are left out, and text marked `{{classic|…}}` (real-world analogies, author notes) is hidden. The
-  artwork is placeholder SVG/gradients. Entries without a V2 page yet (peoples, factions, arts) open in Classic. Code lives
+  artwork is placeholder SVG/gradients. Entries without a V2 page yet (arts, cosmology, history) open in Classic. Code lives
   in `src/v2/` and `src/pages/V2*.tsx`; the plan for the remaining pages is in [`docs/V2-UI-PLAN.md`](docs/V2-UI-PLAN.md).
 
 ## The one rule that shapes everything: public vs. private

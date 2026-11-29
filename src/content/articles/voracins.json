@@ -48,7 +48,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Distinct humanoid race of the Voracin Empire. Skin ranges from very light cool grayish-lavender to soft dusty pale pink. Outsiders portray them as demonic (horns, bat-like wings, tails); range and prevalence are unfixed. A{{classic| Roman Empire-like}} people who **invaded Mystheia from across the sea** and now rule the [[ominous-north|Ominous North]], the former [[wargrams|Wargram]] lands; their homeland and the history of the crossing are open. Name from *voracious*; whether it is an endonym is undecided. They subsist mainly on [[nectar|Nectar]] (life force), taken particularly from other beings, which distinguishes them from [[wights|Wights]]. Do not treat all Voracins as morally identical."
+          "text": "Distinct humanoid race of the Voracin Empire. Skin ranges from very light cool grayish-lavender to soft dusty pale pink. Outsiders portray them as demonic (horns, bat-like wings, tails); range and prevalence are unfixed. A{{classic| Roman Empire-like}} people who **invaded Mystheia from across the sea** and now rule the [[ominous-north|Ominous North]], the former [[wargrams|Wargram]] lands{{classic|; their homeland and the history of the crossing are open}}. Name from *voracious*{{classic|; whether it is an endonym is undecided}}. They subsist mainly on [[nectar|Nectar]] (life force), taken particularly from other beings, which distinguishes them from [[wights|Wights]]. Do not treat all Voracins as morally identical."
         }
       ]
     },
@@ -89,5 +89,9 @@
       "target": "ominous-north"
     }
   ],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "north",
+    "placeholderArt": "peaks"
+  }
 }

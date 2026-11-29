@@ -100,5 +100,9 @@
     "peoples-of-mystheia"
   ],
   "relationships": [],
-  "updatedAt": "2026-11-28"
+  "updatedAt": "2026-11-28",
+  "presentation": {
+    "tone": "mist",
+    "placeholderArt": "mist"
+  }
 }

@@ -9,15 +9,16 @@ import { archive, articleById } from '../data/archive';
 import { articlePath } from '../app/paths';
 import { plainText } from '../data/inline';
 import { usePageTitle } from '../app/usePageTitle';
-import { isRegionId, regionHref } from '../v2/config';
-import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, presentationOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
+import { isRegionId, v2PathFor } from '../v2/config';
+import { PeopleCard } from '../v2/cards';
+import { concentrationOf, connectionsOf, facetOf, isEmptyFor, peoplesOf, placesOf, stateTiles, visibleBlocks, withoutLeadingSummary } from '../v2/model';
 import { V2NotFoundPage } from './V2NotFoundPage';
 import type { Article } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
 /** Entries that have no V2 page yet open in Classic (V1). */
-const hrefFor = (a: Article) => (isRegionId(a.id) ? regionHref(a.slug) : articlePath(a.slug));
+const hrefFor = (a: Article) => v2PathFor(a);
 
 export function V2RegionPage() {
   const { slug } = useParams();
@@ -25,7 +26,6 @@ export function V2RegionPage() {
   usePageTitle(region?.title);
   if (!region) return <V2NotFoundPage what="region" />;
 
-  const { tone } = presentationOf(region);
   const identity = region.infobox.find((r) => r.label === 'Regional identity');
   const eyebrow = `${region.type}${identity ? ` · ${plainText(identity.value, 'public')}` : ''}`;
 
@@ -102,19 +102,7 @@ export function V2RegionPage() {
             <Reveal><div className="v2-eyebrow">Peoples</div><h2 id="peoples-h">Who lives in {region.title.replace(/^The /, 'the ')}</h2></Reveal>
             <Reveal>
               <ul className="v2-pgrid">
-                {peoples.map(({ article, role }) => (
-                  <li key={article.id}>
-                    <Link className="v2-pcard" to={hrefFor(article)} data-tone={tone}>
-                      <span className="v2-pcard-art" aria-hidden="true" />
-                      <span className="v2-pcard-body">
-                        <span className="v2-kicker">{role}</span>
-                        <strong>{article.title}</strong>
-                        <span className="v2-pcard-sum"><InlineText text={article.summary} /></span>
-                        <span className="v2-pcard-foot"><CanonBadge status={article.canonStatus} /><span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span></span>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
+                {peoples.map(({ article, role }) => <li key={article.id}><PeopleCard article={article} role={role} /></li>)}
               </ul>
             </Reveal>
           </div>

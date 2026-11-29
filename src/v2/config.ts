@@ -37,5 +37,28 @@ export const FORCE_CARDS: { id: string; hue: 'ambrosia' | 'nectar' | 'ichor' }[]
   { id: 'ichor', hue: 'ichor' },
 ];
 
+/** Peoples with a V2 profile page, in display order (the overview entries stay Classic for now). */
+export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'draconoblesse'];
+
+/** Factions with a V2 profile page, grouped as in the Classic navigation. `overview` supplies the group's lede. */
+export const FACTION_GROUPS: { id: string; title: string; overview?: string; ids: string[] }[] = [
+  { id: 'identities', title: 'Regional identities', overview: 'identities', ids: ['sovereigns', 'freefolks', 'imperials', 'verdants'] },
+  { id: 'groups', title: 'Groups and orders', ids: ['gnostics', 'exalted'] },
+  { id: 'organizations', title: 'Organizations', overview: 'organizations', ids: ['requiemzirkel', 'ardenglades', 'orichalloy', 'featherites'] },
+];
+export const FACTION_IDS = FACTION_GROUPS.flatMap((g) => g.ids);
+
 export const regionHref = (slug: string): string => `/v2/regions/${slug}`;
+export const peopleHref = (slug: string): string => `/v2/peoples/${slug}`;
+export const factionHref = (slug: string): string => `/v2/factions/${slug}`;
 export const isRegionId = (id: string): boolean => REGIONS.some((r) => r.id === id);
+export const isPeopleId = (id: string): boolean => PEOPLE_IDS.includes(id);
+export const isFactionId = (id: string): boolean => FACTION_IDS.includes(id);
+
+/** Where an article lives in V2; entries without a V2 page yet fall back to the Classic article. */
+export function v2PathFor(article: { id: string; slug: string }): string {
+  if (isRegionId(article.id)) return regionHref(article.slug);
+  if (isPeopleId(article.id)) return peopleHref(article.slug);
+  if (isFactionId(article.id)) return factionHref(article.slug);
+  return `/article/${article.slug}`;
+}

@@ -4,7 +4,7 @@
 import { plainText, applyAudience, type TextAudience } from '../data/inline';
 import type { Article, Block, Facet, PlaceholderArt, Tone } from '../types/article';
 import { RELATIONSHIP_LABELS } from '../types/relationship';
-import { REGIONS, type RegionDef } from './config';
+import { FACTION_GROUPS, PEOPLE_IDS, REGIONS, type RegionDef } from './config';
 
 export type Lookup = (id: string) => Article | undefined;
 
@@ -122,6 +122,7 @@ export function stateTiles(article: Article, audience: TextAudience): StateTile[
 export interface GraphNode { id: string; title: string; label: string; x: number; y: number; w: number }
 
 const kindLabel = (a: Article): string => {
+  if (a.type === 'Overview') return 'Overview';
   if (a.category === 'factions' && a.subcategory === 'identities') return 'Regional identity';
   if (a.category === 'world') return a.subcategory === 'territories' ? 'Places and states' : a.subcategory === 'regions' ? 'Regions' : 'The island';
   if (a.category === 'arts') return 'Powers and craft';
@@ -166,4 +167,56 @@ export function neighbours(id: string, get: Lookup): { prev?: Article; next?: Ar
   const i = list.findIndex((r) => r.article.id === id);
   if (i < 0 || list.length < 2) return {};
   return { prev: list[(i - 1 + list.length) % list.length].article, next: list[(i + 1) % list.length].article };
+}
+
+// ---------------------------------------------------------------------------------------------
+// Peoples and factions (phase B)
+// ---------------------------------------------------------------------------------------------
+
+/**
+ * Regions an entry belongs to: those it declares (`located_in` / `part_of`) plus those that list it as an
+ * inhabitant. Entries tied to no region (conditions, orders, bloodlines) get none, and the page says nothing.
+ */
+export function homeRegionsOf(article: Article, get: Lookup): Article[] {
+  const ids = new Set<string>();
+  for (const rel of article.relationships) if (rel.type === 'located_in' || rel.type === 'part_of') ids.add(rel.target);
+  for (const def of REGIONS) {
+    const region = get(def.id);
+    if (region?.relationships.some((r) => r.type === 'inhabited_by' && r.target === article.id)) ids.add(def.id);
+  }
+  return REGIONS.filter((d) => ids.has(d.id)).map((d) => get(d.id)).filter((a): a is Article => !!a);
+}
+
+export interface PeopleGroup { region: Article | null; title: string; entries: PeopleEntry[] }
+
+/** Peoples grouped by the regions that name them; anything left over goes in a final "elsewhere" group. */
+export function peopleGroups(get: Lookup): PeopleGroup[] {
+  const shipped = new Set(PEOPLE_IDS.filter((id) => !!get(id)));
+  const used = new Set<string>();
+  const groups: PeopleGroup[] = [];
+  for (const { article } of shippedRegions(get).filter((r) => r.def.group === 'principal')) {
+    const entries = peoplesOf(article, get).filter((e) => shipped.has(e.article.id) && !used.has(e.article.id));
+    entries.forEach((e) => used.add(e.article.id));
+    if (entries.length) groups.push({ region: article, title: article.title, entries });
+  }
+  const rest = PEOPLE_IDS.filter((id) => shipped.has(id) && !used.has(id)).map((id) => ({ article: get(id)!, role: get(id)!.type }));
+  if (rest.length) groups.push({ region: null, title: 'Conditions and bloodlines', entries: rest });
+  return groups;
+}
+
+export interface FactionGroup { id: string; title: string; lede?: string; entries: Article[] }
+
+export function factionGroups(get: Lookup): FactionGroup[] {
+  return FACTION_GROUPS.map((g) => ({
+    id: g.id,
+    title: g.title,
+    lede: g.overview ? get(g.overview)?.summary : undefined,
+    entries: g.ids.map(get).filter((a): a is Article => !!a),
+  })).filter((g) => g.entries.length > 0);
+}
+
+/** Entries in the same V2 list as `id` (peoples or factions), for "keep exploring" and previous/next. */
+export function siblingsOf(id: string, get: Lookup): Article[] {
+  const list = PEOPLE_IDS.includes(id) ? PEOPLE_IDS : FACTION_GROUPS.flatMap((g) => g.ids);
+  return list.map(get).filter((a): a is Article => !!a && a.id !== id);
 }

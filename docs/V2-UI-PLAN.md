@@ -20,9 +20,9 @@ V2 is a cinematic, region-led interface for the World Archive. It is **additive*
 | `/v2` | Cinematic landing | built | regions, peoples, forces | ✅ done |
 | `/v2/regions` | Region gateway: map + list + comparison table | Regions index | the four regions' infoboxes and facets, Central Lands, Forbidden Lands | ✅ **A built** |
 | `/v2/regions/:slug` | One region as a destination | Region page | the region article + everything it links to | ✅ **A built** |
-| `/v2/peoples` | Peoples grouped by region | Index | peoples articles, `peoples-of-mystheia` table | B |
-| `/v2/peoples/:slug` | A people | **Profile** (region template, lighter) | people article, relationships | B |
-| `/v2/factions` / `:slug` | Identities, orders, organizations | Index + Profile | factions articles | B |
+| `/v2/peoples` | Peoples grouped by region, then conditions and bloodlines | Index | region relationships, `peoples-of-mystheia` | ✅ **B built** |
+| `/v2/peoples/:slug` | A people | Profile | people article, relationships | ✅ **B built** |
+| `/v2/factions` / `:slug` | Identities, orders, organizations | Index + Profile | factions articles | ✅ **B built** |
 | `/v2/powers` | Ambrosia / Nectar / Ichor hub | Hub (three-column, per-force hue) | arts articles | C |
 | `/v2/cosmology` | Nether Realm, Chasmics, five-stage influence scale as a visual | Hub + Profile | cosmology articles, `steps` blocks | D |
 | `/v2/history` | Timeline | Timeline | `history-of-mystheia` timeline block | D |
@@ -139,7 +139,7 @@ Rules for all art:
 | Phase | Deliverable | Exit criteria |
 |---|---|---|
 | **A: Regions** ✅ | Shared blocks, `/v2/regions`, `/v2/regions/:slug` for all six, plus `audience`, `presentation`, `facets` | Works with 0, 1 and all articles published; no dead cards; phone-width OK; leak test extended to V2 data |
-| B: Profiles | Peoples and factions indexes + profile template | Reuses A's blocks; relationship-driven |
+| B: Profiles ✅ | Peoples and factions indexes + profile template (also the base for the general reader) | Reuses A's blocks; relationship-driven |
 | C: Reader | `/v2/article/:slug` folio reader, Powers hub, search/browse/404 in V2 style | Every entry reachable in V2 |
 | D: Visual hubs | Layered V2 map, cosmology scale, timeline | Map has a list view; graph/timeline have text alternatives |
 | E: Cutover | V2 at `/`, V1 at `/classic`, redirects, SEO/social cards | Both UIs tested; no broken links |
@@ -166,7 +166,16 @@ Rules for all art:
 - `npm run import:compendium -- --force` would overwrite hand edits such as `presentation`, `facets` and `{{classic|…}}` spans. It is a one-time seeding tool.
 - Region taglines are not written yet, so heroes show the entry summary.
 
-## 11. Decisions
+## 11. Phase B: what was built
+
+- `/v2/peoples` (grouped by the region that names each people, with predominant/minority roles, then "Conditions and bloodlines") and `/v2/factions` (regional identities, groups and orders, organizations), each with a "go deeper" link to the Classic overview.
+- A shared profile page for every people and faction (`/v2/peoples/:slug`, `/v2/factions/:slug`): hero, fact strip, tabs, **every section of the article** in the V2 style (with Provisional chips), home-region cards, a connections graph and a "keep exploring" strip. This is the template the general reader (phase C) will reuse.
+- `ProseBlocks` renders all block types in the V2 dark style, `PeopleCard` / `EntryCard` are shared, and V2 links now go to V2 profiles wherever one exists (landing, region pages, search).
+- `presentation` (tone and placeholder art) added to the ten peoples and ten factions.
+- **Author-side wording is now Classic-only.** The 19 remaining "is open", version-note and Naming Bible passages were tagged `{{classic|…}}`: V1 shows them, V2 hides them. A test fails if any author-side wording is visible in V2's view of any article.
+- Draft region taglines are in `docs/V2-TAGLINES.md`, awaiting approval (not applied).
+
+## 12. Decisions
 
 **Settled**
 
