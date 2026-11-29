@@ -58,3 +58,5 @@ It overwrites `schematic.json`. Once you edit the JSON by hand (or replace the a
 6. Update or remove `notice` once the map is canonical.
 
 Do not add places, distances or scale until they are canon; the map shows only what the Compendium states.
+
+To generate the art with an image AI, see [`MAP-ART-PROMPT.md`](MAP-ART-PROMPT.md) (prompt, size and guide images).
