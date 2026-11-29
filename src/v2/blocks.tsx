@@ -22,7 +22,7 @@ export function EntryHero({ article, eyebrow, actions, crumbs }: {
   const { tone, art } = presentationOf(article);
   const hero = article.presentation?.hero;
   return (
-    <section className="v2-ehero" data-tone={tone} aria-labelledby="v2-ehero-title">
+    <section className={`v2-ehero${hero ? ' has-img' : ''}`} data-tone={tone} aria-labelledby="v2-ehero-title">
       <div className="v2-ehero-clip">
         {hero ? (
           <picture>

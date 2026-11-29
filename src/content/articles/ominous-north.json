@@ -84,7 +84,12 @@
   "presentation": {
     "tone": "north",
     "placeholderArt": "peaks",
-    "tagline": "The Voracin Empire, at the edge of the Forbidden Lands."
+    "tagline": "The Voracin Empire, at the edge of the Forbidden Lands.",
+    "hero": {
+      "src": "/art/ominous-north/hero.webp",
+      "alt": "A dark gothic citadel with red banners and a golden arch on a cliff, a long stone viaduct, pine forest, a waterfall and snow-capped mountains under a violet sky.",
+      "mobileSrc": "/art/ominous-north/hero-mobile.webp"
+    }
   },
   "facets": [
     {

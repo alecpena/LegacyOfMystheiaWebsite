@@ -28,3 +28,7 @@ a desktop hero under 400 KB, a mobile hero under 200 KB, and other images under 
 | `public/art/map/` | The final map artwork (see `docs/MAP.md`). |
 
 Working files and AI generations belong in `art-source/` at the repo root, which is not published.
+
+**Unpublished entries' art never ships.** `npm run build` deletes `public/art/<article-id>/` from `dist/` for every article that is not in that build, so an image cannot be reached by guessing its address before its entry is published.
+
+Region headers were exported with `scripts/export-region-header.py` (desktop WebP plus a 3:5 mobile crop around a focal point); see `art-source/regions/README.md`.

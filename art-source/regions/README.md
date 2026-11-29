@@ -1,0 +1,18 @@
+# Region header originals
+
+3:1 illustrations (2172 × 724), one per region. They are exported for the site with:
+
+```bash
+python3 scripts/export-region-header.py "<file>" <article-id> <focal-x>
+```
+
+`focal-x` (0 to 1) is how far across the picture the subject sits; phones show a tall slice around it. Current exports:
+
+| Region (article id) | File | Focal x |
+|---|---|---|
+| `flourishing-south` | Flourishing South_ Stained-Glass Citadel.png | 0.62 |
+| `unforgiving-west` | Stained-Glass Oasis of the Unforgiving West.png | 0.38 |
+| `pristine-east` | Pristine East Beneath the World Tree.png | 0.72 |
+| `ominous-north` | Ominous North Citadel in Stained Glass.png | 0.78 |
+| `central-lands` | Craftsmeade Tavern Overlooking the Central Lands.png | 0.45 |
+| `forbidden-lands` | Forbidden Lands_ Stained-Glass Ruins.png | 0.52 |
