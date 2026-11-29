@@ -18,3 +18,13 @@ size and field name; public builds show nothing for an empty slot.
 
 Rules for every image: no text baked into the image; alt text is required; AVIF or WebP (JPEG fallback), sRGB; aim for
 a desktop hero under 400 KB, a mobile hero under 200 KB, and other images under 150 KB.
+
+## Folders
+
+| Folder | Use |
+|---|---|
+| `public/art/<article-id>/` | Images for one entry (header, portrait, gallery). |
+| `public/art/site/` | The landing header. |
+| `public/art/map/` | The final map artwork (see `docs/MAP.md`). |
+
+Working files and AI generations belong in `art-source/` at the repo root, which is not published.
