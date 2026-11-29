@@ -117,6 +117,10 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "east",
-    "placeholderArt": "tree"
+    "placeholderArt": "tree",
+    "portrait": {
+      "src": "/art/porceelie/portrait.webp",
+      "alt": "A porcelain-skinned Porceelie with gold filigree markings, flowers in her hair and translucent stained-glass wings, gazing upward in an ancient tree glen with glowing butterflies and mushrooms."
+    }
   }
 }

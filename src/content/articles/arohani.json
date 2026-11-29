@@ -107,6 +107,10 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "west",
-    "placeholderArt": "dunes"
+    "placeholderArt": "dunes",
+    "portrait": {
+      "src": "/art/arohani/portrait.webp",
+      "alt": "An Arohani with blue scales along the cheek and shoulder, fin-like ears and shell jewellery, on a ship's deck with a trident banner, sailboats and a rock arch island behind her."
+    }
   }
 }

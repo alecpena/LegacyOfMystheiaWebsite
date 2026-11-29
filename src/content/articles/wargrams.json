@@ -105,6 +105,10 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "north",
-    "placeholderArt": "peaks"
+    "placeholderArt": "peaks",
+    "portrait": {
+      "src": "/art/wargrams/portrait.webp",
+      "alt": "A Wargram with a lion-like face, white mane and feather mantle, red war paint and braided hair, before snowy purple mountains and star-sigil banners under a stained-glass halo."
+    }
   }
 }
