@@ -6,7 +6,7 @@ import type { PlaceholderArt, Tone } from '../types/article';
 /** Accent colour per tone (map shapes, list markers, card edges). */
 export const TONE_COLOR: Record<Tone, string> = {
   south: '#c9962f', west: '#c2703d', east: '#3f8f5a', north: '#6b5b9a', central: '#3d8a96', mist: '#8eabb0',
-  ambrosia: '#4a7fc4', nectar: '#b5485f', ichor: '#8a6fd0', nether: '#5a3d7a',
+  ambrosia: '#4a7fc4', nectar: '#b5485f', ichor: '#d4b06a', nether: '#5a3d7a',
 };
 
 export interface RegionDef {
@@ -110,4 +110,9 @@ export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
   arts: { href: '/v2/powers', label: 'Powers and Technologies' },
   cosmology: { href: '/v2/cosmology', label: 'Cosmology' },
   history: { href: '/v2/history', label: 'History' },
+};
+
+/** Explicit order for entries that read in sequence rather than alphabetically, keyed by subcategory id. */
+export const GROUP_ORDER: Record<string, string[]> = {
+  realms: ['soul-realm', 'physical-realm', 'nether-realm'],
 };

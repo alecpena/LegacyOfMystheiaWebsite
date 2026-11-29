@@ -4,7 +4,15 @@ import { Reveal } from '../v2/Reveal';
 import { articleById, articles, categories } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { ForceCards, resolveForceCards } from '../v2/ForceCards';
+import { GROUP_ORDER } from '../v2/config';
 import { V2NotFoundPage } from './V2NotFoundPage';
+
+function orderEntries<T extends { id: string }>(group: string, entries: T[]): T[] {
+  const order = GROUP_ORDER[group];
+  if (!order) return entries;
+  const rank = (id: string) => { const i = order.indexOf(id); return i < 0 ? order.length : i; };
+  return [...entries].sort((a, b) => rank(a.id) - rank(b.id));
+}
 
 /** Hub page for a subject (powers, cosmology, history): its description, then its entries grouped by sub-subject. */
 export function V2CategoryPage({ category }: { category: string }) {
@@ -14,7 +22,7 @@ export function V2CategoryPage({ category }: { category: string }) {
 
   const inCat = articles.filter((a) => a.category === cat.id);
   const groups = cat.subcategories
-    .map((s) => ({ ...s, entries: inCat.filter((a) => a.subcategory === s.id) }))
+    .map((s) => ({ ...s, entries: orderEntries(s.id, inCat.filter((a) => a.subcategory === s.id)) }))
     .filter((g) => g.entries.length > 0);
   const known = new Set(cat.subcategories.map((s) => s.id));
   const loose = inCat.filter((a) => !a.subcategory || !known.has(a.subcategory));

@@ -27,7 +27,7 @@ function ForceCard({ card }: { card: Card }) {
       <Link className="v2-force" to={v2PathFor(article)}>
         {domain && <span className="v2-kicker">Domain · {plainText(domain.value, 'public')}</span>}
         <strong>{article.title}</strong>
-        {kind && <span className="v2-force-kind">{plainText(kind.value, 'public').replace(/^Fundamental force \((.*)\)$/i, '$1')}</span>}
+        {kind && <span className="v2-force-kind">{plainText(kind.value, 'public')}</span>}
         <span className="v2-force-sum"><InlineText text={article.summary} /></span>
       </Link>
     </li>
@@ -35,14 +35,12 @@ function ForceCard({ card }: { card: Card }) {
 }
 
 /**
- * Ambrosia, Nectar and Ichor as the three fundamental forces, with Miasma set apart beneath them as the energy
- * that originates from the Nether Realm. Used by the landing page and the Powers hub.
+ * Ambrosia, Nectar and Ichor as the three fundamental forces, with Miasma set apart as the energy that originates
+ * from the Nether Realm. One list so the layout can reflow: three across with Miasma centred below on wide screens,
+ * two by two (Ichor beside Miasma) on medium screens, and a single column on phones. Used by the landing page and
+ * the Powers hub.
  */
 export function ForceCards({ forces, nether }: { forces: Card[]; nether: Card | null }) {
-  return (
-    <>
-      {forces.length > 0 && <ul className="v2-forces" aria-label="The three fundamental forces">{forces.map((c) => <ForceCard key={c.id} card={c} />)}</ul>}
-      {nether && <ul className="v2-forces v2-forces-nether" aria-label="Energy of the Nether Realm"><ForceCard card={nether} /></ul>}
-    </>
-  );
+  const cards = nether ? [...forces, nether] : forces;
+  return <ul className="v2-forces">{cards.map((c) => <ForceCard key={c.id} card={c} />)}</ul>;
 }

@@ -6,8 +6,8 @@ body.v2-body { background: #10160f; }
    concentrates toward the edges, and (Motes.tsx) a few drifting firefly specks. Pages pass a tone via data-atmos. */
 .v2 { --atmos: #3d8a96; isolation: isolate; }
 .v2[data-atmos='south'] { --atmos: #c9962f; } .v2[data-atmos='west'] { --atmos: #c2703d; } .v2[data-atmos='east'] { --atmos: #3f8f5a; }
-.v2[data-atmos='north'] { --atmos: #8a6fd0; } .v2[data-atmos='central'] { --atmos: #3d8a96; } .v2[data-atmos='mist'] { --atmos: #8eabb0; }
-.v2[data-atmos='ambrosia'] { --atmos: #4a7fc4; } .v2[data-atmos='nectar'] { --atmos: #b5485f; } .v2[data-atmos='ichor'] { --atmos: #8a6fd0; } .v2[data-atmos='nether'] { --atmos: #6a4a9a; }
+.v2[data-atmos='north'] { --atmos: #d4b06a; } .v2[data-atmos='central'] { --atmos: #3d8a96; } .v2[data-atmos='mist'] { --atmos: #8eabb0; }
+.v2[data-atmos='ambrosia'] { --atmos: #4a7fc4; } .v2[data-atmos='nectar'] { --atmos: #b5485f; } .v2[data-atmos='ichor'] { --atmos: #d4b06a; } .v2[data-atmos='nether'] { --atmos: #6a4a9a; }
 .v2::before, .v2::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .v2::before {
   background:
@@ -84,7 +84,7 @@ body.v2-body { background: #10160f; }
 .v2 [data-tone='mist'] { --g: linear-gradient(160deg, #1c2527, #6d8387 65%, #b9cdd0); }
 .v2 [data-tone='ambrosia'] { --g: linear-gradient(160deg, #0f2140, #2f5fa6 62%, #8fb4e8); }
 .v2 [data-tone='nectar'] { --g: linear-gradient(160deg, #3a0f1a, #a63a52 62%, #e69aa8); }
-.v2 [data-tone='ichor'] { --g: linear-gradient(160deg, #1d1440, #6f55c0 62%, #b9a6f0); }
+.v2 [data-tone='ichor'] { --g: linear-gradient(160deg, #2b2118, #9a7b4a 55%, #f1dccf); }
 .v2 [data-tone='nether'] { --g: linear-gradient(160deg, #09060f, #2c1d4a 60%, #5b3f86); }
 .v2-regions { display: flex; gap: 12px; height: 520px; }
 .v2-region { position: relative; flex: 1; border-radius: 4px; overflow: hidden; border: 1px solid #ffffff1c; background: var(--g); display: flex; flex-direction: column; justify-content: flex-end; transition: flex .45s ease, border-color .3s; min-width: 0; }
@@ -115,16 +115,16 @@ body.v2-body { background: #10160f; }
 .v2-people-body .canon { align-self: flex-start; margin-top: auto; }
 
 /* ---------- Forces ---------- */
-.v2-forces { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: 0; border: 1px solid #ffffff1c; border-radius: 4px; overflow: hidden; }
-.v2-forces li { background: var(--fg); }
-.v2-forces li + li { border-left: 1px solid #ffffff1c; }
-.v2-forces [data-hue='ambrosia'] { --fg: linear-gradient(180deg, #1f3a63, #171d18); --fk: #9fb8e0; }
-.v2-forces [data-hue='nectar'] { --fg: linear-gradient(180deg, #5b2230, #171d18); --fk: #e8a1b0; }
-.v2-forces [data-hue='ichor'] { --fg: linear-gradient(180deg, #3a2a63, #171d18); --fk: #c4b3ee; }
-.v2-forces [data-hue='nether'] { --fg: linear-gradient(180deg, #2c1d4a, #120d1a); --fk: #b08fd8; }
-.v2-forces-nether { grid-template-columns: 1fr; margin-top: 16px; }
-.v2-forces-nether .v2-force { padding: 30px 34px; }
-.v2-forces-nether .v2-force-sum { max-width: 70ch; }
+.v2-forces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.v2-forces li { background: var(--fg); border: 1px solid #ffffff1c; border-radius: 4px; overflow: hidden; grid-column: span 2; }
+.v2-forces li:nth-child(4) { grid-column: 3 / span 2; }
+.v2-forces [data-hue='ambrosia'] { --fg: linear-gradient(165deg, #2a4f86 0%, #1f3a63 40%, #171d18 100%); --fk: #a9c1e6; }
+.v2-forces [data-hue='nectar'] { --fg: linear-gradient(165deg, #7a2b3d 0%, #5b2230 40%, #171d18 100%); --fk: #eeb0bd; }
+.v2-forces [data-hue='ichor'] { --fg: linear-gradient(165deg, #b4925a 0%, #8f6f6a 30%, #4f3d40 62%, #171d18 100%); --fk: #f7e6c4; }
+.v2-forces [data-hue='nether'] { --fg: linear-gradient(165deg, #3d2866 0%, #2c1d4a 40%, #120d1a 100%); --fk: #b895e0; }
+/* Miasma sits below the three on wide screens, a step smaller than they are. */
+.v2-forces [data-hue='nether'] .v2-force { padding: 28px 30px; }
+.v2-forces [data-hue='nether'] .v2-force strong { font-size: 34px; }
 .v2-force { display: flex; flex-direction: column; gap: 4px; padding: 38px 34px; height: 100%; text-decoration: none; }
 .v2-force:hover { background: #ffffff0a; }
 .v2-force strong { font: 400 42px/1.1 var(--font-display); margin-top: 6px; }
@@ -156,10 +156,20 @@ body.v2-body { background: #10160f; }
   .v2-region, .v2-region.open { flex: none; height: 190px; }
   .v2-region.open { height: 360px; }
   .v2-region-art { height: 45%; }
-  .v2-forces { grid-template-columns: 1fr; }
-  .v2-forces li + li { border-left: 0; border-top: 1px solid #ffffff1c; }
-  .v2-force { padding: 28px 22px; }
   .v2-footer { padding: 22px 18px; }
+}
+/* Forces: 3 + 1 wide, 2 x 2 medium (Ichor beside Miasma), one column on phones. */
+@media (max-width: 1000px) {
+  .v2-forces { grid-template-columns: repeat(2, 1fr); }
+  .v2-forces li, .v2-forces li:nth-child(4) { grid-column: auto; }
+  .v2-forces [data-hue='nether'] .v2-force { padding: 38px 34px; }
+  .v2-forces [data-hue='nether'] .v2-force strong { font-size: 42px; }
+  .v2-force strong { font-size: 38px; }
+}
+@media (max-width: 640px) {
+  .v2-forces { grid-template-columns: 1fr; gap: 12px; }
+  .v2-force, .v2-forces [data-hue='nether'] .v2-force { padding: 28px 22px; }
+  .v2-force strong, .v2-forces [data-hue='nether'] .v2-force strong { font-size: 36px; }
 }
 @media (max-width: 560px) {
   .v2-cards { grid-template-columns: 1fr; }
@@ -405,7 +415,7 @@ body.v2-body { background: #10160f; }
 .v2-ecard { position: relative; display: flex; flex-direction: column; gap: 6px; height: 100%; background: var(--v2-dark2); border: 1px solid #ffffff18; border-top: 4px solid var(--tone, #c8aa6a); border-radius: 6px; padding: 22px; text-decoration: none; transition: border-color .2s, transform .2s; }
 .v2-ecard[data-tone='south'] { --tone: #c9962f; } .v2-ecard[data-tone='west'] { --tone: #c2703d; } .v2-ecard[data-tone='east'] { --tone: #3f8f5a; }
 .v2-ecard[data-tone='north'] { --tone: #6b5b9a; } .v2-ecard[data-tone='central'] { --tone: #3d8a96; } .v2-ecard[data-tone='mist'] { --tone: #8eabb0; }
-.v2-ecard[data-tone='ambrosia'] { --tone: #4a7fc4; } .v2-ecard[data-tone='nectar'] { --tone: #b5485f; } .v2-ecard[data-tone='ichor'] { --tone: #8a6fd0; } .v2-ecard[data-tone='nether'] { --tone: #5a3d7a; }
+.v2-ecard[data-tone='ambrosia'] { --tone: #4a7fc4; } .v2-ecard[data-tone='nectar'] { --tone: #b5485f; } .v2-ecard[data-tone='ichor'] { --tone: #c9a45e; } .v2-ecard[data-tone='nether'] { --tone: #5a3d7a; }
 .v2-ecard:hover { border-color: var(--v2-gold); transform: translateY(-2px); }
 .v2-ecard strong { font: 400 25px var(--font-display); }
 .v2-ecard-sum { font-size: 14px; color: var(--v2-mut); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }
