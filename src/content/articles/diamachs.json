@@ -115,6 +115,11 @@
   "presentation": {
     "tone": "south",
     "placeholderArt": "sun",
+    "hero": {
+      "src": "/art/diamachs/hero.webp",
+      "alt": "Two Diamachs with crystalline prismatic panels and gear-sigil cloaks look across arched bridges, glass domes and waterfalls toward a luminous spired citadel, with airships and golden rings in the sky.",
+      "mobileSrc": "/art/diamachs/hero-mobile.webp"
+    },
     "portrait": {
       "src": "/art/diamachs/portrait.webp",
       "alt": "A Diamach with crystalline prismatic panels on the face and neck, a gold flower crown and a green leaf-embroidered cloak, before a golden halo and a terraced city of arches and waterfalls."

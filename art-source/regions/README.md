@@ -25,6 +25,10 @@ The landing header original is `Stained-Glass Twilight of the Sacred Valley.png`
 |---|---|---|
 | `voracins` | Voracin Overlook_ Citadel of Light.png | 0.25 |
 | `xoyari` | Elven Guardians of the Luminous Tree City.png | 0.24 |
+| `wargrams` | Wargrams_ Twilight Highland Clan Encampment.png | 0.28 |
+| `diamachs` | Stained-Glass Guardians Over Diamachs.png | 0.26 |
+| `porceelie` | Moonlit Stained-Glass Fae Glen 2.png | 0.28 |
+| `arohani` | Arohani at Sunset Harbor.png | 0.22 |
 
 ### People portraits (4:5, 1122 × 1402)
 
