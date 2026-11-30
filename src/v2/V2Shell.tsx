@@ -4,7 +4,7 @@ import { Bookmark, Menu, Search as SearchIcon, X } from 'lucide-react';
 import { SearchBox } from '../components/search/SearchBox';
 import { UIContext, type UIContextValue } from '../data/audience';
 import { archive, articleBySlug, articles, buildInfo, v1Enabled } from '../data/archive';
-import { slugFromPath, v2PathFor } from './config';
+import { CATEGORY_HUBS, slugFromPath, v2PathFor } from './config';
 import { CommandPalette } from './CommandPalette';
 import { LinkPreviewHost, previews } from './LinkPreview';
 import { Motes } from './Motes';
@@ -25,6 +25,32 @@ export const v2UI: UIContextValue = {
   browseHref: '/v2/browse',
 };
 
+const NAV_LINKS: { to: string; label: string; needsMap?: boolean; extra?: boolean }[] = [
+  { to: '/v2/regions', label: 'Regions' },
+  { to: '/v2/peoples', label: 'Peoples' },
+  { to: '/v2/factions', label: 'Factions' },
+  { to: '/v2/powers', label: 'Powers' },
+  { to: '/v2/cosmology', label: 'Cosmology' },
+  { to: '/v2/history', label: 'History' },
+  { to: '/v2/map', label: 'Map', needsMap: true },
+  { to: '/v2/browse', label: 'Browse' },
+  { to: '/v2/journey', label: 'Your journey', extra: true },
+];
+
+/**
+ * The primary link that owns a path, so the header can mark where the reader is. Section pages and their entries match by
+ * prefix; a general article (/v2/article/:slug) belongs to the section of its category. Null where nothing owns the page.
+ */
+function navSectionFor(pathname: string): string | null {
+  const path = pathname.replace(/\/$/, '');
+  const direct = NAV_LINKS.find((l) => path === l.to || path.startsWith(`${l.to}/`));
+  if (direct) return direct.to;
+  const slug = slugFromPath(path);
+  const entry = slug ? articleBySlug.get(slug) : undefined;
+  const hub = entry ? CATEGORY_HUBS[entry.category]?.href : undefined;
+  return hub && NAV_LINKS.some((l) => l.to === hub) ? hub : null;
+}
+
 /**
  * Shared V2 frame: preview banner, sticky nav (overlaying the first section, or flowing above it), search,
  * mobile menu and footer. Provides the "public" audience so Classic-only text is hidden in everything below.
@@ -37,6 +63,7 @@ export function V2Shell({ children, overlay = true, tone }: { children: React.Re
   const [paletteOpen, setPaletteOpen] = useState(false);
   const saved = useReader().bookmarks.filter((id) => articles.some((a) => a.id === id)).length;
   const ui = useMemo(() => v2UI, []);
+  const activeNav = navSectionFor(pathname);
 
   // Remember which entries the reader has opened (stored in this browser only, for "Your journey").
   useEffect(() => {
@@ -102,15 +129,9 @@ export function V2Shell({ children, overlay = true, tone }: { children: React.Re
             <span><b>MYSTHEIA</b><small>THE WORLD ARCHIVE</small><span className="sr-only"> home</span></span>
           </Link>
           <nav className={`v2-links${menuOpen ? ' open' : ''}`} aria-label="Primary">
-            <Link to="/v2/regions">Regions</Link>
-            <Link to="/v2/peoples">Peoples</Link>
-            <Link to="/v2/factions">Factions</Link>
-            <Link to="/v2/powers">Powers</Link>
-            <Link to="/v2/cosmology">Cosmology</Link>
-            <Link to="/v2/history">History</Link>
-            {archive.map && <Link to="/v2/map">Map</Link>}
-            <Link to="/v2/browse">Browse</Link>
-            <Link className="v2-links-extra" to="/v2/journey">Your journey</Link>
+            {NAV_LINKS.filter((l) => !l.needsMap || archive.map).map((l) => (
+              <Link key={l.to} to={l.to} className={l.extra ? 'v2-links-extra' : undefined} aria-current={l.to === activeNav ? (pathname.replace(/\/$/, '') === l.to ? 'page' : 'true') : undefined}>{l.label}</Link>
+            ))}
           </nav>
           <div className="v2-nav-right">
             <SearchBox />
