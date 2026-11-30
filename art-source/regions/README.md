@@ -35,7 +35,7 @@ Exported to `public/art/<article-id>/portrait.webp` (resized to 900 × 1125, Web
 | `humans` | Stained-Glass Heroes of the Sunlit Valley.png |
 | `kalaia` | Kalaia Warrior Beneath the Amber Sun.png |
 | `voracins` | Voracin Lords Beneath the Crimson Moon.png |
-| `xoyari` | Xoyari Stained-Glass Guardians.png |
+| `xoyari` | Xoyari 2.png |
 | `wargrams` | Wargram Warrior Beneath the Violet Peaks.png (renamed from a generated file name) |
 | `porceelie` | Gilded Porcelain Fae in an Enchanted Glen.png |
 | `diamachs` | Stained Glass Automaton in the Emerald City.png |
