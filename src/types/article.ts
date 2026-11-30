@@ -154,6 +154,8 @@ export interface SchematicMap {
   focus?: [number, number, number, number];
   /** Island outline (SVG path). */
   land: string;
+  /** Optional extra area added to the region clip only (not the coast): fills where the colour-traced outline cut into the art, e.g. the snow-capped Aurora Mountain. */
+  landPatch?: string;
   /** Optional approved artwork, in viewBox units; when set it replaces the flat land fill. File lives in public/. */
   artwork?: { src: string; alt: string };
   regions: MapRegion[];
