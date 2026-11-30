@@ -320,20 +320,43 @@ describe('map zoom', () => {
     expect(errors).toEqual([]);
   });
 
-  it('does not take over page scrolling, and says how to zoom', async () => {
+  it('fits the screen, zooms on a plain scroll, and hands the wheel to the page at the limits', async () => {
+    const { page, context } = await session(browser); // 1280 x 900
+    await open(page, previewUrl(), '/v2/map');
+    // scrolled to, the whole card (map and caption) fits under the header
+    await page.evaluate(() => window.scrollTo(0, document.querySelector('.v2-mapcard')!.getBoundingClientRect().top + window.scrollY - 90));
+    const card = (await page.locator('.v2-mapcard').boundingBox())!;
+    expect(card.y + card.height).toBeLessThanOrEqual(900);
+    const box = (await page.locator('svg.wm').boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(670 / 859, 2);
+
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, -120); // up: zoom in, the page stays put
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(670);
+    for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(20); }
+    await expect.poll(async () => (await viewBox(page))[2]).toBeCloseTo(670 / 2.5, 0); // stops at the zoom limit
+
+    await page.getByRole('button', { name: 'Show the whole map' }).click();
+    await page.waitForTimeout(500); // the wheel gesture has ended
+    const y0 = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 200); // down on the fitted map: nothing to zoom out, so the page scrolls
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(y0);
+    expect(await viewBox(page)).toEqual([0, 0, 670, 859]);
+    await context.close();
+  });
+});
+
+describe('map layers', () => {
+  it('draws no outline for a picked region when Regions and Borders are off, and shows it again when Borders is on', async () => {
     const { page, context } = await session(browser);
     await open(page, previewUrl(), '/v2/map');
-    const box = (await page.locator('svg.wm').boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, Math.min(box.y + 200, 600));
-    await page.mouse.wheel(0, -300);
-    await page.waitForTimeout(150);
-    expect(await viewBox(page)).toEqual([0, 0, 670, 859]);
-    expect(await page.locator('.wm-hint').getAttribute('data-show')).toBe('1');
-    await page.keyboard.down('Control');
-    await page.mouse.wheel(0, -300);
-    await page.keyboard.up('Control');
-    await page.waitForTimeout(150);
-    expect((await viewBox(page))[2]).toBeLessThan(670);
+    await page.locator('.v2-maplegend:not(.v2-placelegend) button', { hasText: 'The Ominous North' }).click();
+    const stroke = () => page.locator('.wm-shapes .wm-region.picked > :first-child').evaluate((e) => getComputedStyle(e).strokeOpacity);
+    expect(Number(await stroke())).toBeGreaterThan(0);
+    for (const n of ['Regions', 'Borders']) await page.locator('.v2-layers label', { hasText: n }).click();
+    expect(Number(await stroke())).toBe(0);
+    await page.locator('.v2-layers label', { hasText: 'Borders' }).click();
+    expect(Number(await stroke())).toBeGreaterThan(0);
     await context.close();
   });
 });

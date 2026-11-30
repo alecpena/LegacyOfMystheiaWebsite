@@ -244,14 +244,13 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
 
   const step = (f: number) => (e: { preventDefault: () => void }) => { e.preventDefault(); mv.api.zoomStep(f); };
   return (
-    <div className="wm-stage" onKeyDown={mv.onKeyDown}>
+    <div className="wm-stage" style={{ ['--wm-ratio' as string]: base[2] / base[3] }} onKeyDown={mv.onKeyDown}>
       {svg}
       <div className="wm-ctl" role="group" aria-label="Map zoom">
         <button type="button" aria-label="Zoom in" aria-disabled={mv.atMax} onClick={step(1.5)}><Plus size={18} aria-hidden="true" /></button>
         <button type="button" aria-label="Zoom out" aria-disabled={mv.atMin} onClick={step(1 / 1.5)}><Minus size={18} aria-hidden="true" /></button>
         <button type="button" aria-label="Show the whole map" aria-disabled={mv.atMin} onClick={(e) => { e.preventDefault(); mv.api.reset(); }}><Maximize2 size={16} aria-hidden="true" /></button>
       </div>
-      <div className="wm-hint" data-show={mv.hint ? '1' : '0'} aria-hidden="true">Hold Ctrl (or ⌘) and scroll to zoom</div>
     </div>
   );
 }

@@ -124,7 +124,7 @@ export function V2MapPage() {
                 activePlaceId={selectedPlace?.id ?? null}
                 onSelectPlace={selectPlace}
               />
-              <div className="v2-mapcap"><span>Drag to pan · pinch, Ctrl + scroll or the buttons to zoom · arrow keys and + / − when focused · Esc to clear</span><span>Concept art · not canonical</span></div>
+              <div className="v2-mapcap"><span>Drag to pan · scroll or pinch to zoom · arrow keys and + / − when focused · Esc to clear</span><span>Concept art · not canonical</span></div>
             </div>
             <div className="v2-mapside">
               <div className="v2-md-panel" aria-live="polite">

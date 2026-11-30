@@ -7,6 +7,8 @@ import {
 
 const KEY_ZOOM = 1.4;
 const KEY_PAN = 0.18;
+/** After the last wheel tick the map took, how long before a tick at a zoom limit may scroll the page instead. */
+const WHEEL_HANDOFF_MS = 350;
 /** A press that moves less than this (screen px) is still a click. */
 const DRAG_SLOP = 5;
 
@@ -20,12 +22,10 @@ interface Options {
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * Pan and zoom for the map: drag, pinch, Ctrl+wheel (or plain wheel once the map has been clicked), keys, and animated
- * fly-to. It owns the view; the caller draws it by setting the SVG's viewBox to `rect`.
+ * Pan and zoom for the map: drag, pinch, wheel, keys, and animated fly-to. It owns the view; the caller draws it by setting the SVG's viewBox to `rect`.
  */
 export function useMapView({ base, max, enabled }: Options) {
   const [view, setViewState] = useState<MapView>(() => fitView(base));
-  const [hint, setHint] = useState(false);
   const viewRef = useRef(view);
   const baseRef = useRef(base);
   const maxRef = useRef(max);
@@ -34,8 +34,7 @@ export function useMapView({ base, max, enabled }: Options) {
 
   const svgRef = useRef<SVGSVGElement>(null);
   const raf = useRef(0);
-  const hintTimer = useRef(0);
-  const engaged = useRef(false);
+  const lastCapture = useRef(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const gesture = useRef({ moved: false, dragging: false, origin: { x: 0, y: 0 }, lastDist: 0 });
 
@@ -58,7 +57,7 @@ export function useMapView({ base, max, enabled }: Options) {
   // A different base (phone <-> desktop) starts over.
   const baseKey = base.join(',');
   useEffect(() => { stop(); commit(fitView(baseRef.current)); }, [baseKey, commit, stop]);
-  useEffect(() => () => { stop(); window.clearTimeout(hintTimer.current); }, [stop]);
+  useEffect(() => () => stop(), [stop]);
 
   const api = useMemo(() => ({
     zoomStep: (factor: number) => animateTo(zoomAt(viewRef.current, baseRef.current, maxRef.current, factor, 0.5, 0.5), 220),
@@ -85,19 +84,19 @@ export function useMapView({ base, max, enabled }: Options) {
     const el = svgRef.current;
     if (!el || !enabled) return;
     const onWheel = (e: WheelEvent) => {
-      const zoomIntent = e.ctrlKey || e.metaKey || engaged.current;
-      if (!zoomIntent) {
-        // Plain scrolling over the map scrolls the page; say how to zoom instead.
-        setHint(true);
-        window.clearTimeout(hintTimer.current);
-        hintTimer.current = window.setTimeout(() => setHint(false), 1600);
-        return;
-      }
       const m = unitsPerPx();
-      if (!m) return;
-      e.preventDefault();
-      stop();
       const delta = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+      if (!m || delta === 0) return;
+      const pinch = e.ctrlKey || e.metaKey;
+      // Scrolling up zooms in, down zooms out. Past either limit the wheel goes on to scroll the page, so the map is never a
+      // trap; but not while a gesture is still running (trackpad momentum would otherwise jump the page the moment a limit is hit).
+      const blocked = delta > 0 ? viewRef.current.k <= 1.0001 : viewRef.current.k >= maxRef.current - 0.0001;
+      const now = performance.now();
+      if (blocked && !pinch && now - lastCapture.current > WHEEL_HANDOFF_MS) return;
+      e.preventDefault();
+      lastCapture.current = now;
+      if (blocked) return;
+      stop();
       const factor = Math.exp(-delta * (e.ctrlKey ? 0.012 : 0.0018));
       commit(zoomAt(viewRef.current, baseRef.current, maxRef.current, factor, (e.clientX - m.rect.left) / m.rect.width, (e.clientY - m.rect.top) / m.rect.height));
     };
@@ -109,7 +108,6 @@ export function useMapView({ base, max, enabled }: Options) {
     onPointerDown(e: ReactPointerEvent<SVGSVGElement>) {
       if (!enabled || (e.pointerType === 'mouse' && e.button !== 0)) return;
       stop();
-      engaged.current = true;
       const pts = pointers.current;
       pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       const g = gesture.current;
@@ -176,9 +174,6 @@ export function useMapView({ base, max, enabled }: Options) {
       if (gesture.current.moved) { gesture.current.moved = false; e.stopPropagation(); e.preventDefault(); }
     },
     onPointerCancel(e: ReactPointerEvent<SVGSVGElement>) { bind.onPointerUp(e); },
-    onPointerLeave(e: ReactPointerEvent<SVGSVGElement>) {
-      if (e.pointerType === 'mouse' && pointers.current.size === 0) engaged.current = false;
-    },
   };
 
   const onKeyDown = (e: ReactKeyboardEvent) => {
@@ -203,5 +198,5 @@ export function useMapView({ base, max, enabled }: Options) {
     }
   };
 
-  return { view, rect: viewRect(view, base), svgRef, bind, onKeyDown, api, hint, atMin: view.k <= 1.001, atMax: view.k >= max - 0.001 };
+  return { view, rect: viewRect(view, base), svgRef, bind, onKeyDown, api, atMin: view.k <= 1.001, atMax: view.k >= max - 0.001 };
 }

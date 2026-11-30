@@ -28,7 +28,8 @@
 /* layers */
 .wm:not([data-layers*='r']) .wm-shapes .wm-region > * { fill-opacity: 0 !important; }
 .wm:not([data-layers*='b']) .wm-shapes .wm-region > * { stroke-opacity: 0 !important; }
-.wm:not([data-layers*='r']):not([data-layers*='b']) .wm-shapes .wm-region.on > :first-child { stroke-opacity: 1 !important; }
+/* with both Regions and Borders off nothing is drawn for hover or a pick (the panel and the zoom show it), but keyboard focus keeps its ring */
+.wm:not([data-layers*='r']):not([data-layers*='b']) .wm-shapes .wm-region:focus-visible > :first-child { stroke-opacity: 1 !important; }
 .wm:not([data-layers*='n']) .wm-names .wm-label { display: none; }
 
 /* names */
@@ -58,15 +59,16 @@
 .wm:not([data-layers*='p']) .wm-places { display: none; }
 
 /* ---- zoom and pan (the map page) ---- */
-.wm-stage { position: relative; }
+/* The map is sized to the screen: as tall as fits under the header, as wide as that height allows (--wm-max-h is set on the map page's card). */
+.wm-stage { position: relative; width: min(100%, calc(var(--wm-max-h, 100vh) * var(--wm-ratio, .78))); aspect-ratio: var(--wm-ratio, .78); margin: 0 auto; }
 .wm-zoomable { cursor: grab; touch-action: pan-x pan-y; }
 .wm-zoomable[data-grabbing] { cursor: grabbing; }
 /* strokes stay hairlines while the map grows under them */
 .wm-zoomable .wm-shapes .wm-region > :first-child, .wm-zoomable .wm-leader { vector-effect: non-scaling-stroke; }
 .wm-zoomable .wm-shapes .wm-region[role] { cursor: pointer; }
-/* zooming in swaps the region names for the landmark pins (--wm-names / --wm-places run 1 to 0 and 0 to 1 with the zoom); a picked region keeps its name */
+/* zooming in swaps the region names for the landmark pins (--wm-names / --wm-places run 1 to 0 and 0 to 1 with the zoom) */
 .wm-zoomable .wm-names .wm-label { pointer-events: none; }
-.wm-zoomable .wm-names .wm-region:not(.picked):not(.on) .wm-label { opacity: var(--wm-names, 1); }
+.wm-zoomable .wm-names .wm-label { opacity: var(--wm-names, 1); }
 .wm-places { visibility: hidden; opacity: var(--wm-places, 0); }
 .wm-zoomed .wm-places { visibility: visible; }
 .wm-place { outline: none; cursor: pointer; }
@@ -83,10 +85,8 @@
 .wm-ctl button:hover { background: #1d2a19; border-color: #e3cd92; }
 .wm-ctl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .wm-ctl button[aria-disabled='true'] { opacity: .4; cursor: default; }
-.wm-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border-radius: 99px; background: #10160fe6; border: 1px solid #e3cd9266; color: #f2ead2; font-size: 13px; pointer-events: none; opacity: 0; transition: opacity .2s; white-space: nowrap; }
-.wm-hint[data-show='1'] { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) { .wm-region, .wm-hint { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wm-region { transition: none !important; } }
 
 /* ---- the V2 map page ---- */
 .v2-mapbar { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 6px 0 18px; }
@@ -101,7 +101,8 @@
 .v2-layers input:checked + span { background: #c8aa6a26; border-color: var(--v2-gold); color: #f4ecd9; }
 .v2-layers input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
 
-.v2-mappage { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr); gap: 32px; align-items: start; }
+/* The map column is as wide as the map is at the height the screen allows (the painting is 0.78 wide for every 1 tall); the panel takes the rest. */
+.v2-mappage { --wm-max-h: max(440px, calc(100svh - 200px)); display: grid; grid-template-columns: minmax(0, min(calc(var(--wm-max-h) * .78), 60%)) minmax(300px, 1fr); gap: 32px; align-items: start; }
 .v2-mapcard-big svg { background: none; }
 .v2-mapside { position: sticky; top: 90px; display: grid; gap: 18px; }
 .v2-md-panel { background: var(--v2-dark2); border: 1px solid #ffffff1a; border-left: 3px solid var(--c, var(--v2-gold)); border-radius: 6px; padding: 24px 24px 26px; min-height: 250px; }
@@ -129,7 +130,7 @@
 .v2-maplist-sum { color: #cfd2c3; font-size: 15px; }
 .v2-mapnote { margin: 26px 0 0; max-width: 760px; font-size: 13px; color: #a9ad9d; }
 @media (max-width: 900px) {
-  .v2-mappage { grid-template-columns: 1fr; gap: 20px; }
+  .v2-mappage { grid-template-columns: minmax(0, min(100%, calc(var(--wm-max-h) * .78))); justify-content: center; gap: 20px; }
   .v2-mapside { position: static; }
   .v2-md-facts div { grid-template-columns: 1fr; gap: 2px; }
 }
