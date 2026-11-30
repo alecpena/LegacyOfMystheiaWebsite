@@ -1,8 +1,30 @@
 {
-  "_comment": "Site-wide settings for V2. landingHero is the full-screen image on the V2 home page: {\"src\": \"/art/site/landing.webp\", \"alt\": \"...\", \"mobileSrc\": \"/art/site/landing-mobile.webp\"}. Sizes: see docs/IMAGE-SPECS.md.",
+  "_comment": "Site-wide settings for V2. landingHero is the full-screen image on the V2 home page: {\"src\": \"/art/site/landing.webp\", \"alt\": \"...\", \"mobileSrc\": \"/art/site/landing-mobile.webp\"}. Sizes: see docs/IMAGE-SPECS.md. landingSlides (optional) is a list of {src, alt, mobileSrc} shown as a crossfade slideshow with arrows; when present it replaces landingHero on the home page.",
   "landingHero": {
     "src": "/art/site/landing.webp",
     "alt": "A stained-glass valley at twilight: a river winds through misty hills and fireflies toward a glowing World Tree and distant pale spires, under a rising golden moon.",
     "mobileSrc": "/art/site/landing-mobile.webp"
-  }
+  },
+  "landingSlides": [
+    {
+      "src": "/art/site/landing-1.webp",
+      "mobileSrc": "/art/site/landing-1-mobile.webp",
+      "alt": "Sunset over the valley: a golden sun sinks behind distant mountains, lighting a river that winds past waterfalls toward the World Tree and pale spires."
+    },
+    {
+      "src": "/art/site/landing-2.webp",
+      "mobileSrc": "/art/site/landing-2-mobile.webp",
+      "alt": "Morning in the valley: a bright sun rises over green hills and mist, with the World Tree and pale spires beneath a stained-glass sky."
+    },
+    {
+      "src": "/art/site/landing-3.webp",
+      "mobileSrc": "/art/site/landing-3-mobile.webp",
+      "alt": "Midday over the valley: a blazing sun in a deep blue sky above lush green hills, waterfalls and the World Tree."
+    },
+    {
+      "src": "/art/site/landing-4.webp",
+      "mobileSrc": "/art/site/landing-4-mobile.webp",
+      "alt": "Night in the valley: a moon and the Milky Way over the dark, misty hills, with the World Tree and spires glowing softly."
+    }
+  ]
 }

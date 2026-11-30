@@ -181,6 +181,8 @@ export interface SchematicMap {
 /** Site-wide V2 settings (src/content/site.json). */
 export interface SiteConfig {
   landingHero?: { src: string; alt: string; mobileSrc?: string };
+  /** Optional crossfade slideshow for the landing hero; replaces landingHero when present. */
+  landingSlides?: { src: string; alt: string; mobileSrc?: string }[];
 }
 
 export interface ArchivePayload {

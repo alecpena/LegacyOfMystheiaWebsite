@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { V2Shell } from '../v2/V2Shell';
 import { HeroArt } from '../v2/HeroArt';
+import { HeroSlides } from '../v2/HeroSlides';
 import { RegionShowcase } from '../v2/RegionShowcase';
 import { Reveal } from '../v2/Reveal';
 import { PEOPLE_CARDS, v2PathFor } from '../v2/config';
@@ -25,14 +26,16 @@ export function V2LandingPage() {
 
   return (
     <V2Shell>
-      <section className={`v2-hero${site.landingHero ? ' v2-hero--img' : ''}`} aria-labelledby="v2-title">
-        {site.landingHero ? (
+      <section className={`v2-hero${site.landingHero || site.landingSlides?.length ? ' v2-hero--img' : ''}`} aria-labelledby="v2-title">
+        {site.landingSlides?.length ? (
+          <HeroSlides slides={site.landingSlides} />
+        ) : site.landingHero ? (
           <picture>
             {site.landingHero.mobileSrc && <source media="(max-width: 860px)" srcSet={site.landingHero.mobileSrc} />}
             <img className="v2-hero-img" src={site.landingHero.src} alt={site.landingHero.alt} decoding="async" {...({ fetchpriority: 'high' } as object)} />
           </picture>
         ) : <HeroArt />}
-        {!site.landingHero && buildInfo.mode !== 'public' && (
+        {!site.landingHero && !site.landingSlides?.length && buildInfo.mode !== 'public' && (
           <div className="v2-heroslot" role="note">Header image slot · {HEADER_SPECS.landing.desktop.size} desktop, {HEADER_SPECS.landing.mobile.size} mobile · <code>{HEADER_SPECS.landing.field}</code></div>
         )}
         {v1Enabled && <Link className="v2-skip-archive" to="/">Skip to the archive <ArrowRight size={13} aria-hidden="true" /></Link>}
