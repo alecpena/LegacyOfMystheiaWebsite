@@ -200,7 +200,7 @@ export function buildPayload({ articles, categories, map, site = {} }, options =
     articles: shipped,
     categories: categories.categories,
     map: filterMap(map, ids),
-    site: { ...(site.landingHero ? { landingHero: site.landingHero } : {}) },
+    site: { ...(site.landingHero ? { landingHero: site.landingHero } : {}), ...(site.landingSlides?.length ? { landingSlides: site.landingSlides } : {}) },
     withheld: articles.length - shipped.length,
   };
 }
@@ -363,6 +363,13 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
     if (!h.src || !h.alt) err('site.json', 'landingHero needs both src and alt text');
     for (const [k, v] of [['src', h.src], ['mobileSrc', h.mobileSrc]]) {
       if (publicDir && typeof v === 'string' && v.startsWith('/') && !fs.existsSync(path.join(publicDir, v))) err('site.json', `landingHero.${k}: file "${v}" not found in public/`);
+    }
+  }
+
+  for (const [n, h] of (site.landingSlides ?? []).entries()) {
+    if (!h.src || !h.alt) err('site.json', `landingSlides[${n}] needs both src and alt text`);
+    for (const [k, v] of [['src', h.src], ['mobileSrc', h.mobileSrc]]) {
+      if (publicDir && typeof v === 'string' && v.startsWith('/') && !fs.existsSync(path.join(publicDir, v))) err('site.json', `landingSlides[${n}].${k}: file "${v}" not found in public/`);
     }
   }
 
