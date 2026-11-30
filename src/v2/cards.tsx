@@ -30,7 +30,7 @@ export function PeopleCard({ article, role }: { article: Article; role?: string 
 }
 
 /** Compact card with a coloured top edge: used for factions, organizations and related entries. */
-export function EntryCard({ article, kicker }: { article: Article; kicker?: string }) {
+export function EntryCard({ article, kicker, blend }: { article: Article; kicker?: string; blend?: { label: string; hue: 'ambrosia' | 'nectar' }[] }) {
   const { hrefFor } = useUI();
   const { tone } = presentationOf(article);
   const href = hrefFor(article);
@@ -38,6 +38,11 @@ export function EntryCard({ article, kicker }: { article: Article; kicker?: stri
     <MaybeLink className="v2-ecard" to={href} tone={tone}>
       <span className="v2-kicker">{kicker ?? article.type}</span>
       <strong>{article.title}</strong>
+      {blend && (
+        <span className="v2-blend">
+          {blend.map((p, i) => <span key={p.label} className="v2-blend-part">{i > 0 && <span className="v2-blend-plus" aria-hidden="true">+</span>}<span className="v2-chip" data-hue={p.hue}><i aria-hidden="true" />{p.label}</span></span>)}
+        </span>
+      )}
       <span className="v2-ecard-sum"><InlineText text={article.summary} /></span>
       <span className="v2-ecard-foot"><CanonBadge status={article.canonStatus} />{href && <span className="v2-link">Read more <ArrowRight size={13} aria-hidden="true" /></span>}</span>
     </MaybeLink>

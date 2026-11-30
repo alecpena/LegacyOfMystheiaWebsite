@@ -9,7 +9,7 @@ export const PUBLICATION_STATUSES = ['draft', 'review', 'published', 'archived']
 export const CANON_STATUSES = ['established', 'provisional', 'rumored', 'unconfirmed', 'deprecated'];
 export const SPOILER_LEVELS = ['none', 'minor', 'major'];
 export const AUDIENCES = ['all', 'classic'];
-export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist', 'ambrosia', 'nectar', 'ichor', 'nether'];
+export const TONES = ['south', 'west', 'east', 'north', 'central', 'mist', 'ambrosia', 'nectar', 'ichor', 'nether', 'syzygy'];
 export const PLACEHOLDER_ARTS = ['sun', 'dunes', 'tree', 'peaks', 'crossroads', 'mist', 'orbs', 'rift', 'none'];
 export const RELATIONSHIP_TYPES = [
   'related_to', 'located_in', 'inhabited_by', 'member_of', 'founded_by', 'practices',
