@@ -3,6 +3,7 @@ import { InlineText } from '../components/articles/InlineText';
 import { plainText } from '../data/inline';
 import type { Article } from '../types/article';
 import { FORCE_CARDS, NETHER_ENERGY_CARD, v2PathFor, type ForceHue } from './config';
+import { forcePattern, forceSigil } from './forceArt';
 
 type Card = { id: string; hue: ForceHue; article: Article };
 
@@ -24,8 +25,17 @@ function ForceCard({ card }: { card: Card }) {
   const kind = article.infobox.find((r) => r.label === 'Classification');
   return (
     <li data-hue={card.hue}>
+      {/* Decorative layers. The pattern sits behind the text, a dark plate takes it down behind the sigil, and the sigil glows on top. */}
+      <span className="v2-force-pat" aria-hidden="true" dangerouslySetInnerHTML={{ __html: forcePattern(card.hue) }} />
+      <span className="v2-force-plate" aria-hidden="true" />
+      <span className="v2-force-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: forceSigil(card.hue) }} />
       <Link className="v2-force" to={v2PathFor(article)}>
-        {domain && <span className="v2-kicker">Domain · {plainText(domain.value, 'public')}</span>}
+        {domain && (
+          <span className="v2-kicker">
+            <span className="v2-force-glyph" aria-hidden="true" dangerouslySetInnerHTML={{ __html: forceSigil(card.hue) }} />
+            Domain · {plainText(domain.value, 'public')}
+          </span>
+        )}
         <strong>{article.title}</strong>
         {kind && <span className="v2-force-kind">{plainText(kind.value, 'public')}</span>}
         <span className="v2-force-sum"><InlineText text={article.summary} /></span>
