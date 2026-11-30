@@ -5,7 +5,8 @@ import { articleById } from '../data/archive';
 import { useUI } from '../data/audience';
 import { Reveal } from './Reveal';
 import { TimelineWalk } from './Timeline';
-import { HISTORY_OVERVIEW_ID, agesOf, outlineOf } from './history';
+import { InlineText } from '../components/articles/InlineText';
+import { HISTORY_OVERVIEW_ID, agesOf, keyIdeasOf, outlineOf } from './history';
 
 const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
@@ -15,8 +16,11 @@ export function HistoryOverview() {
   const article = articleById.get(HISTORY_OVERVIEW_ID);
   const outline = outlineOf(article);
   const ages = agesOf(article);
-  if (!article || (outline.length === 0 && !ages)) return null;
+  const ideas = keyIdeasOf(article);
+  if (!article || (outline.length === 0 && !ages && ideas.length === 0)) return null;
   const href = hrefFor(article);
+  const kalaia = articleById.get('kalaia');
+  const kalaiaHref = kalaia ? hrefFor(kalaia) : null;
 
   return (
     <>
@@ -47,6 +51,39 @@ export function HistoryOverview() {
               <p className="v2-lede v2-lede-tight">A working foundation, not a locked calendar. Stages overlap and did not happen everywhere at once.</p>
               <TimelineWalk items={outline} />
               {href && <Link className="v2-link" to={href}>Read the full overview <ArrowRight size={13} aria-hidden="true" /></Link>}
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      {ideas.length > 0 && (
+        <section className="v2-section v2-group" aria-labelledby="hist-ideas-h">
+          <div className="v2-wrap">
+            <Reveal>
+              <div className="v2-eyebrow">Worth knowing</div>
+              <h2 id="hist-ideas-h">Key ideas</h2>
+              <ul className="v2-egrid v2-kgrid">
+                {ideas.map((k) => {
+                  const to = href ? `${href}#sec-${k.id}` : null;
+                  return (
+                    <li key={k.id}>
+                      <div className="v2-ecard v2-kcard">
+                        <strong>{k.heading}</strong>
+                        {k.steps.length > 0 ? (
+                          <ol className="v2-ksteps">{k.steps.map((st) => <li key={st}>{st}</li>)}</ol>
+                        ) : (
+                          <span className="v2-ecard-sum"><InlineText text={k.text} /></span>
+                        )}
+                        <span className="v2-ecard-foot">
+                          <CanonBadge status={k.canonStatus} />
+                          {to && <Link className="v2-link" to={to}>Read more <ArrowRight size={13} aria-hidden="true" /></Link>}
+                          {k.id === 'kalaia-history' && kalaiaHref && <Link className="v2-link" to={kalaiaHref}>The Kalaia <ArrowRight size={13} aria-hidden="true" /></Link>}
+                        </span>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
             </Reveal>
           </div>
         </section>

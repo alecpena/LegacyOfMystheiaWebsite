@@ -199,3 +199,25 @@ describe('history hub helpers', () => {
     expect(agesOf(prose)).toBeNull();
   });
 });
+
+import { keyIdeasOf, stepsOf } from '../src/v2/history';
+describe('history key ideas', () => {
+  const art = make({ id: 'history-of-mystheia', title: 'H', canonStatus: 'provisional', sections: [
+    { id: 'the-great-works', heading: 'The Great Works', canonStatus: 'provisional', blocks: [{ type: 'paragraph', text: 'Label for ancient installations.' }] },
+    { id: 'ancient-is-not-inferior-or-superior', heading: 'Ancient is not inferior or superior', canonStatus: 'established', blocks: [{ type: 'paragraph', text: 'Capacity and precision are separate.' }] },
+    { id: 'kalaia-history', heading: 'Kalaia history', blocks: [{ type: 'paragraph', text: 'Empire → collapse → warring clans → peace.' }] },
+  ] });
+  it('picks the sections in order with their status and arrow chains', () => {
+    const k = keyIdeasOf(art);
+    expect(k.map((x) => x.id)).toEqual(['the-great-works', 'ancient-is-not-inferior-or-superior', 'kalaia-history']);
+    expect(k[1].canonStatus).toBe('established');
+    expect(k[2].canonStatus).toBe('provisional');
+    expect(k[2].steps).toEqual(['Empire', 'collapse', 'warring clans', 'peace']);
+    expect(k[0].steps).toEqual([]);
+  });
+  it('skips missing sections and tolerates no article', () => {
+    expect(keyIdeasOf(undefined)).toEqual([]);
+    expect(keyIdeasOf({ ...art, sections: art.sections.slice(0, 1) }).length).toBe(1);
+    expect(stepsOf('No arrows here.')).toEqual([]);
+  });
+});

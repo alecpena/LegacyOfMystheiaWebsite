@@ -33,3 +33,34 @@ export function agesOf(article: Article | undefined): HistoryAges | null {
   if (names.length < 2 || names.some((n) => n.length > 40 || /[.\[\]]/.test(n))) return null;
   return { intro: para.text.slice(0, colon).trim(), names, sectionId: section.id, heading: section.heading };
 }
+
+/** Sections of the overview shown as "Key ideas" cards on the hub, in display order. Copy comes from the article. */
+export const KEY_IDEA_SECTIONS = ['the-great-works', 'ancient-is-not-inferior-or-superior', 'kalaia-history'];
+
+export interface KeyIdea {
+  id: string;
+  heading: string;
+  text: string;
+  canonStatus: Article['canonStatus'];
+  /** When the text is a chain written with arrows ("A → B → C"), its links; otherwise empty. */
+  steps: string[];
+}
+
+/** Split "A → B → C." into its links; a text without at least two arrow-separated parts has none. */
+export function stepsOf(text: string): string[] {
+  const parts = text.replace(/\.\s*$/, '').split('→').map((p) => p.trim()).filter(Boolean);
+  return parts.length >= 2 ? parts : [];
+}
+
+/** The key-idea sections that exist in the article, each with its first paragraph. Missing sections are skipped. */
+export function keyIdeasOf(article: Article | undefined): KeyIdea[] {
+  if (!article) return [];
+  const out: KeyIdea[] = [];
+  for (const id of KEY_IDEA_SECTIONS) {
+    const s = article.sections.find((x) => x.id === id);
+    const para = s?.blocks.find((b) => b.type === 'paragraph');
+    if (!s || !para || para.type !== 'paragraph') continue;
+    out.push({ id, heading: s.heading, text: para.text, canonStatus: s.canonStatus ?? article.canonStatus, steps: stepsOf(para.text) });
+  }
+  return out;
+}
