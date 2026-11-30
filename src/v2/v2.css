@@ -7,7 +7,8 @@ body.v2-body { background: #10160f; }
 .v2 { --atmos: #3d8a96; isolation: isolate; }
 .v2[data-atmos='south'] { --atmos: #c9962f; } .v2[data-atmos='west'] { --atmos: #c2703d; } .v2[data-atmos='east'] { --atmos: #3f8f5a; }
 .v2[data-atmos='north'] { --atmos: #d4b06a; } .v2[data-atmos='central'] { --atmos: #3d8a96; } .v2[data-atmos='mist'] { --atmos: #8eabb0; }
-.v2[data-atmos='ambrosia'] { --atmos: #4a7fc4; } .v2[data-atmos='nectar'] { --atmos: #b5485f; } .v2[data-atmos='ichor'] { --atmos: #d4b06a; } .v2[data-atmos='nether'] { --atmos: #6a4a9a; }
+.v2[data-atmos='ambrosia'] { --atmos: #4a7fc4; } .v2[data-atmos='nectar'] { --atmos: #b5485f; } .v2[data-atmos='ichor'] { --atmos: #d4b06a; } .v2[data-atmos='syzygy'] { --atmos: #8a5a9a; }
+.v2[data-atmos='nether'] { --atmos: #6a4a9a; }
 .v2::before, .v2::after { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 .v2::before {
   background:
@@ -86,6 +87,7 @@ body.v2-body { background: #10160f; }
 .v2 [data-tone='nectar'] { --g: linear-gradient(160deg, #3a0f1a, #a63a52 62%, #e69aa8); }
 .v2 [data-tone='ichor'] { --g: linear-gradient(160deg, #2b2118, #9a7b4a 55%, #f1dccf); }
 .v2 [data-tone='nether'] { --g: linear-gradient(160deg, #09060f, #2c1d4a 60%, #5b3f86); }
+.v2 [data-tone='syzygy'] { --g: linear-gradient(160deg, #1b1738, #6a4f9c 55%, #c58aa6); }
 .v2-regions { display: flex; gap: 12px; height: 520px; list-style: none; margin: 0; padding: 0; }
 .v2-region { position: relative; flex: 1; border-radius: 4px; overflow: hidden; border: 1px solid #ffffff1c; background: var(--g); display: flex; flex-direction: column; justify-content: flex-end; transition: flex .45s ease, border-color .3s; min-width: 0; }
 .v2-region.open { flex: 2.3; border-color: var(--v2-gold); }
@@ -417,6 +419,23 @@ body.v2-body { background: #10160f; }
 .v2-ecard[data-tone='south'] { --tone: #c9962f; } .v2-ecard[data-tone='west'] { --tone: #c2703d; } .v2-ecard[data-tone='east'] { --tone: #3f8f5a; }
 .v2-ecard[data-tone='north'] { --tone: #6b5b9a; } .v2-ecard[data-tone='central'] { --tone: #3d8a96; } .v2-ecard[data-tone='mist'] { --tone: #8eabb0; }
 .v2-ecard[data-tone='ambrosia'] { --tone: #4a7fc4; } .v2-ecard[data-tone='nectar'] { --tone: #b5485f; } .v2-ecard[data-tone='ichor'] { --tone: #c9a45e; } .v2-ecard[data-tone='nether'] { --tone: #5a3d7a; }
+/* Syzygy blends Ambrosia and Nectar: a blue-to-rose top edge and a faint wash of both. */
+.v2-ecard[data-tone='syzygy'] {
+  --tone: #8a5a9a; border-top-color: transparent;
+  background:
+    linear-gradient(90deg, #4a7fc4, #8a5a9a 50%, #b5485f) top / 100% 4px no-repeat,
+    linear-gradient(135deg, #4a7fc426, transparent 45%, #b5485f1f),
+    var(--v2-dark2);
+  background-origin: border-box, padding-box, padding-box;
+}
+.v2-blend { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 2px 0 4px; }
+.v2-blend-part { display: inline-flex; align-items: center; gap: 8px; }
+.v2-blend-plus { color: var(--v2-mut); font-size: 12px; }
+.v2-chip { display: inline-flex; align-items: center; gap: 6px; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; border: 1px solid; border-radius: 999px; padding: 3px 10px; }
+.v2-chip i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex: none; }
+.v2-chip[data-hue='ambrosia'] { color: #8fb4e8; border-color: #4a7fc488; } .v2-chip[data-hue='ambrosia'] i { background: #4a7fc4; }
+.v2-chip[data-hue='nectar'] { color: #e69aa8; border-color: #b5485f88; } .v2-chip[data-hue='nectar'] i { background: #b5485f; }
+.v2-hue[data-hue='ambrosia'] { color: #8fb4e8; } .v2-hue[data-hue='nectar'] { color: #e69aa8; }
 .v2-ecard:hover { border-color: var(--v2-gold); transform: translateY(-2px); }
 .v2-ecard strong { font: 400 25px var(--font-display); }
 .v2-ecard-sum { font-size: 14px; color: var(--v2-mut); display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 8px; }

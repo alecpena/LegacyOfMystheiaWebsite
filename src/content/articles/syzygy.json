@@ -4,7 +4,7 @@
   "title": "Syzygy",
   "type": "Ability",
   "category": "arts",
-  "subcategory": "nectarial",
+  "subcategory": "syzygy",
   "summary": "Syzygy is the defining ability of the Draconoblesse: the combined use of their own Nectar and Ambrosia, which their bodies already interact with directly, without Lattices.",
   "aliases": [],
   "tags": [
@@ -56,7 +56,7 @@
   ],
   "updatedAt": "2026-11-28",
   "presentation": {
-    "tone": "nectar",
+    "tone": "syzygy",
     "placeholderArt": "orbs"
   }
 }

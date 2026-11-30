@@ -40,6 +40,7 @@
       "subcategories": [
         { "id": "ambrosial", "title": "Ambrosia and Ambrosial Arts" },
         { "id": "nectarial", "title": "Nectar and Nectarial Arts" },
+        { "id": "syzygy", "title": "Syzygy: Ambrosia + Nectar" },
         { "id": "ichorial", "title": "Ichor and Ichorial Arts" },
         { "id": "miasmic", "title": "Miasma and the Nether Realm's energy" }
       ]

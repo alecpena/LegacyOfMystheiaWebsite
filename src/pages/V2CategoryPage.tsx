@@ -4,7 +4,7 @@ import { Reveal } from '../v2/Reveal';
 import { articleById, articles, categories } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { ForceCards, resolveForceCards } from '../v2/ForceCards';
-import { GROUP_ORDER } from '../v2/config';
+import { BLEND_GROUPS, GROUP_ORDER } from '../v2/config';
 import { V2NotFoundPage } from './V2NotFoundPage';
 
 function orderEntries<T extends { id: string }>(group: string, entries: T[]): T[] {
@@ -55,14 +55,26 @@ export function V2CategoryPage({ category }: { category: string }) {
         </section>
       )}
 
-      {groups.map((g) => (
-        <section key={g.id} className="v2-section v2-group" aria-labelledby={`g-${g.id}`}>
-          <div className="v2-wrap">
-            <Reveal><h2 id={`g-${g.id}`}>{g.title}</h2></Reveal>
-            <Reveal><ul className="v2-egrid">{g.entries.map((a) => <li key={a.id}><EntryCard article={a} /></li>)}</ul></Reveal>
-          </div>
-        </section>
-      ))}
+      {groups.map((g) => {
+        const blend = BLEND_GROUPS[g.id];
+        return (
+          <section key={g.id} className="v2-section v2-group" aria-labelledby={`g-${g.id}`}>
+            <div className="v2-wrap">
+              <Reveal>
+                <h2 id={`g-${g.id}`} aria-label={g.title}>
+                  {blend ? (
+                    <>
+                      {blend.lead}:{' '}
+                      {blend.parts.map((p, i) => <span key={p.label}>{i > 0 && ' + '}<span className="v2-hue" data-hue={p.hue}>{p.label}</span></span>)}
+                    </>
+                  ) : g.title}
+                </h2>
+              </Reveal>
+              <Reveal><ul className="v2-egrid">{g.entries.map((a) => <li key={a.id}><EntryCard article={a} blend={blend?.parts} /></li>)}</ul></Reveal>
+            </div>
+          </section>
+        );
+      })}
     </V2Shell>
   );
 }

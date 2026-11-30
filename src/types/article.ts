@@ -8,7 +8,7 @@ export type SpoilerLevel = 'none' | 'minor' | 'major';
  * both UIs ship from the same bundle, so never use it for unpublished or secret material.
  */
 export type Audience = 'all' | 'classic';
-export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist' | 'ambrosia' | 'nectar' | 'ichor' | 'nether';
+export type Tone = 'south' | 'west' | 'east' | 'north' | 'central' | 'mist' | 'ambrosia' | 'nectar' | 'ichor' | 'nether' | 'syzygy';
 export type PlaceholderArt = 'sun' | 'dunes' | 'tree' | 'peaks' | 'crossroads' | 'mist' | 'orbs' | 'rift' | 'none';
 
 /**

@@ -111,6 +111,11 @@ export const CATEGORY_HUBS: Record<string, { href: string; label: string }> = {
   history: { href: '/v2/history', label: 'History' },
 };
 
+/** Hub groups titled as a blend of two forces: the title's lead word, then each force tinted in its own hue. */
+export const BLEND_GROUPS: Record<string, { lead: string; parts: { label: string; hue: 'ambrosia' | 'nectar' }[] }> = {
+  syzygy: { lead: 'Syzygy', parts: [{ label: 'Ambrosia', hue: 'ambrosia' }, { label: 'Nectar', hue: 'nectar' }] },
+};
+
 /** Explicit order for entries that read in sequence rather than alphabetically, keyed by subcategory id. */
 export const GROUP_ORDER: Record<string, string[]> = {
   realms: ['soul-realm', 'physical-realm', 'nether-realm'],
