@@ -34,7 +34,7 @@
 /* names */
 .wm-names .wm-region { transition: none; }
 .wm-name { font: 600 16px var(--font-display, Georgia, serif); letter-spacing: .14em; fill: #f2ead2; paint-order: stroke; stroke: #0b100d; stroke-opacity: .75; stroke-width: 4px; stroke-linejoin: round; }
-.wm-name.big { font-size: 20px; fill: #e6edf3; }
+[data-tone='mist'] .wm-name { fill: #e6edf3; }
 .wm-sub { font: italic 13px var(--font-display, Georgia, serif); fill: #f2ead2; fill-opacity: .88; paint-order: stroke; stroke: #0b100d; stroke-opacity: .75; stroke-width: 3px; stroke-linejoin: round; }
 .wm-leader { stroke: #e3cd92; stroke-opacity: .6; stroke-width: 1; }
 .wm-pin { fill: #e3cd92; }
@@ -44,8 +44,6 @@
 .wm-names .wm-region.dim .wm-label { opacity: .7; }
 .wm-bare .wm-names { display: none; }
 
-[data-tone='central'] .wm-name { font-size: 12.5px; letter-spacing: .06em; }
-[data-tone='central'] .wm-sub { font-size: 11px; }
 
 /* phones: numbered pins instead of names */
 .wm-num { display: none; pointer-events: none; }
@@ -66,12 +64,11 @@
 /* strokes stay hairlines while the map grows under them */
 .wm-zoomable .wm-shapes .wm-region > :first-child, .wm-zoomable .wm-leader { vector-effect: non-scaling-stroke; }
 .wm-zoomable .wm-shapes .wm-region[role] { cursor: pointer; }
-.wm-zoomable .wm-label, .wm-zoomable .wm-num { transition: opacity .25s; }
-/* deep in: the region names step back so the places can be read */
-.wm-deep .wm-names .wm-region:not(.picked):not(.on) .wm-label { opacity: 0; }
-
-.wm-places { visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
-.wm-zoomed .wm-places { visibility: visible; opacity: 1; }
+/* zooming in swaps the region names for the landmark pins (--wm-names / --wm-places run 1 to 0 and 0 to 1 with the zoom); a picked region keeps its name */
+.wm-zoomable .wm-names .wm-label { pointer-events: none; }
+.wm-zoomable .wm-names .wm-region:not(.picked):not(.on) .wm-label { opacity: var(--wm-names, 1); }
+.wm-places { visibility: hidden; opacity: var(--wm-places, 0); }
+.wm-zoomed .wm-places { visibility: visible; }
 .wm-place { outline: none; cursor: pointer; }
 .wm-place-hit { fill: transparent; }
 .wm-place-halo { fill: #10160f; fill-opacity: .55; stroke: #e3cd92; stroke-opacity: .75; stroke-width: 1.4; transition: fill .15s, stroke-opacity .15s; }
@@ -89,7 +86,7 @@
 .wm-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border-radius: 99px; background: #10160fe6; border: 1px solid #e3cd9266; color: #f2ead2; font-size: 13px; pointer-events: none; opacity: 0; transition: opacity .2s; white-space: nowrap; }
 .wm-hint[data-show='1'] { opacity: 1; }
 
-@media (prefers-reduced-motion: reduce) { .wm-region, .wm-places, .wm-zoomable .wm-label, .wm-zoomable .wm-num, .wm-hint { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .wm-region, .wm-hint { transition: none !important; } }
 
 /* ---- the V2 map page ---- */
 .v2-mapbar { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 6px 0 18px; }
@@ -116,8 +113,8 @@
 .v2-md-facts div { display: grid; grid-template-columns: 9em 1fr; gap: 12px; font-size: 14px; border-top: 1px solid #ffffff14; padding-top: 8px; }
 .v2-md-facts dt { color: #a9ad9d; }
 .v2-md-facts dd { margin: 0; }
-.v2-maplegend { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.v2-maplegend button { display: inline-flex; gap: 9px; align-items: center; background: transparent; border: 1px solid #ffffff2e; color: #e9dcb8; border-radius: 99px; padding: 6px 14px 6px 6px; font: 14px var(--font-body, inherit); cursor: pointer; }
+.v2-maplegend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+.v2-maplegend button { display: flex; width: 100%; text-align: left; gap: 9px; align-items: center; background: transparent; border: 1px solid #ffffff2e; color: #e9dcb8; border-radius: 99px; padding: 6px 14px 6px 6px; font: 14px var(--font-body, inherit); cursor: pointer; }
 .v2-maplegend button:hover, .v2-maplegend button[aria-pressed='true'] { border-color: var(--c); background: #ffffff0f; color: #fff; }
 .v2-maplegend-n { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #10160f; display: grid; place-items: center; font: 700 12px var(--font-body, inherit); }
 .v2-placelegend { margin-top: -4px; }

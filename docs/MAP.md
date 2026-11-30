@@ -9,7 +9,7 @@ data, as with every other page, so an unpublished region's name and blurb never 
   The selection lives in the URL (`/v2/map?region=north`), so a region can be linked to; every region page has an "Open on the map" link.
 - **Layers:** Regions (colour fills), Names (labels), Borders (outlines). Toggle them with the chips above the map.
 - **Zoom and pan:** drag to pan; pinch, the +/− buttons, or Ctrl/⌘ + scroll to zoom (a plain scroll over the map still scrolls the page, until the map has been clicked). With focus on the map: arrow keys pan, `+` / `-` zoom, `0` shows the whole map. Picking a region zooms to its land (`src/v2/mapBounds.ts` measures it through the coastline); picking a landmark flies to it; Esc or picking it again zooms back out. Details below.
-- **Landmarks:** pins that appear from about 1.35× zoom (and a "Landmarks" list under the regions, so they can be reached without zooming). The panel shows the Compendium text and links to the article. `?place=clear-lake` links straight to one.
+- **Landmarks:** zoomed out you see the region names only; between 1.2× and 1.5× zoom the names fade out and the landmark pins fade in (a picked region keeps its name). There is also a "Landmarks" list under the regions, so they can be reached without zooming. The panel shows the Compendium text and links to the article. `?place=clear-lake` links straight to one.
 - **List view:** the same six regions as cards, for anyone who prefers not to use a map.
 - **Phones:** the map crops to the island and labels become numbered pins; the numbered list under the map carries the names.
 - The regions index (`/v2/regions`) and each region page (mini map) use the same renderer (`src/v2/WorldMap.tsx`).
@@ -20,7 +20,7 @@ Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `
 
 - The view is a centre and a zoom `k`; the SVG's `viewBox` is set from it, so regions, hit areas and the painting all share one coordinate system and nothing else in the data changes.
 - `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 1108 px wide; past about 2.5× it is stretched more than 1.5 art pixels per screen pixel. **If you supply sharper art, raise `maxZoom` in the same change.**
-- Region names, pins and landmark labels are drawn at 1/k so they keep their size on screen; borders use `vector-effect: non-scaling-stroke`. From 2× the region names fade except for the picked one, so the landmarks can be read.
+- Region names, pins and landmark labels are drawn at 1/k so they keep their size on screen; borders use `vector-effect: non-scaling-stroke`. Between 1.2× and 1.5× the region names give way to the landmark pins (`PLACES_ZOOM` / `PLACES_FULL` in `mapView.ts`); the pins follow the zoom only, so a picked landmark does not bring them back on a fitted map.
 - Touch: while fitted, one finger scrolls the page and two fingers pinch; once zoomed, one finger pans (the page cannot be scrolled from over the map, so use the − or "show the whole map" button, or scroll from outside it).
 - Reduced motion: fly-to jumps instead of animating.
 
@@ -93,7 +93,7 @@ python3 docs/map-mockup/build_map_v2.py            # add --retrace to re-read th
 | `land` | The island outline, an SVG path. |
 | `artwork` | Optional `{ src, alt }`. When set, the image replaces the flat land fill. `src` is a path under `public/`, like other images. |
 | `regions[].shape` | `{type:"path", d}` (smooth curves, used now), `{type:"polygon", points:"x,y x,y …"}` or `{type:"circle", cx, cy, r}`. Drawn in array order (last on top) and **clipped to the land**, so shapes may overshoot the coast. |
-| `regions[].name` | `lines` (the label, one string per line), `sub` (small italic line), `x`/`y`/`anchor` (where it sits), `pin` (a point inside the region), `leader` (draw a line from the label to the pin). |
+| `regions[].name` | `lines` (the label, one string per line), `sub` (small italic text; `\n` starts a new line; all region names and sub-lines share one size), `x`/`y`/`anchor` (where it sits), `pin` (a point inside the region), `leader` (draw a line from the label to the pin). |
 | `regions[].articleId` | The article the region opens. |
 | `regions[].tone`, `dashed`, `blurb` | Colour, dashed outline, one-sentence description (used for the accessible name). |
 

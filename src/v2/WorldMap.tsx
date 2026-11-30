@@ -1,8 +1,8 @@
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 import { TONE_COLOR } from './config';
 import { landBounds } from './mapBounds';
-import { DEEP_ZOOM, DEFAULT_MAX_ZOOM, PLACES_ZOOM, type Rect } from './mapView';
+import { clamp, DEFAULT_MAX_ZOOM, PLACES_FULL, PLACES_ZOOM, type Rect } from './mapView';
 import { useMapView } from './useMapView';
 import type { MapLandmark, MapRegion, SchematicMap, Tone } from '../types/article';
 import './worldmap.css';
@@ -71,6 +71,8 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
   const k = zoomable ? mv.view.k : 1;
   /** Labels and pins are drawn at 1/k so they keep their size on screen while the map grows under them. */
   const sc = 1 / k;
+  /** 0 zoomed out (names only) to 1 zoomed in (landmarks only). It only follows the zoom: a picked landmark does not bring the pins back when the map is zoomed out. */
+  const swap = zoomable ? clamp((k - PLACES_ZOOM) / (PLACES_FULL - PLACES_ZOOM), 0, 1) : 0;
   const places = data.landmarks ?? [];
   const regionEls = useRef(new Map<string, SVGGElement>());
 
@@ -113,12 +115,12 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
   const svg = (
     <svg
       ref={mv.svgRef}
-      className={`wm${narrow && !bare ? ' wm-narrow' : ''}${bare ? ' wm-bare' : ''}${data.artwork ? ' wm-art' : ''}${zoomable ? ' wm-zoomable' : ''}${zoomable && (k >= PLACES_ZOOM || activePlaceId) ? ' wm-zoomed' : ''}${zoomable && k >= DEEP_ZOOM ? ' wm-deep' : ''}`}
+      className={`wm${narrow && !bare ? ' wm-narrow' : ''}${bare ? ' wm-bare' : ''}${data.artwork ? ' wm-art' : ''}${zoomable ? ' wm-zoomable' : ''}${swap > 0 ? ' wm-zoomed' : ''}`}
       viewBox={`${vx} ${vy} ${vw} ${vh}`}
       role={interactive ? 'group' : 'img'}
       aria-label={label}
       data-layers={`${layers.regions ? 'r' : ''}${layers.names ? 'n' : ''}${layers.borders ? 'b' : ''}${layers.places ? 'p' : ''}`}
-      style={zoomable ? { touchAction: k > 1.001 ? 'none' : 'pan-x pan-y' } : undefined}
+      style={zoomable ? ({ touchAction: k > 1.001 ? 'none' : 'pan-x pan-y', '--wm-places': swap, '--wm-names': 1 - swap } as CSSProperties) : undefined}
       {...(zoomable ? mv.bind : {})}
     >
       <defs>
@@ -169,9 +171,10 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
             const n = r.name;
             const num = numbers?.[r.id];
             const pinned = n.leader;
-            const lh = r.tone === 'mist' ? 23 : r.tone === 'central' ? 14 : 19;
+            const lh = 19;
             const dir = n.anchor === 'start' ? -1 : 1;
-            const subY = n.y + (n.lines.length - 1) * lh + (r.tone === 'central' ? 15 : 19);
+            const subY = n.y + (n.lines.length - 1) * lh + 19;
+            const subLines = n.sub ? n.sub.split('\n') : [];
             return (
               <g
                 key={r.id}
@@ -190,10 +193,10 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
                     </>
                   )}
                   <g transform={sc === 1 ? undefined : `translate(${n.x} ${n.y}) scale(${sc}) translate(${-n.x} ${-n.y})`}>
-                    <text className={`wm-name${r.tone === 'mist' ? ' big' : ''}`} x={n.x} y={n.y} textAnchor={n.anchor}>
+                    <text className="wm-name" x={n.x} y={n.y} textAnchor={n.anchor}>
                       {n.lines.map((l, i) => <tspan key={l} x={n.x} dy={i === 0 ? 0 : lh}>{l}</tspan>)}
                     </text>
-                    {n.sub && <text className="wm-sub" x={n.x} y={subY} textAnchor={n.anchor}>{n.sub}</text>}
+                    {subLines.length > 0 && <text className="wm-sub" x={n.x} y={subY} textAnchor={n.anchor}>{subLines.map((l, i) => <tspan key={l} x={n.x} dy={i === 0 ? 0 : 15}>{l}</tspan>)}</text>}
                   </g>
                 </g>
                 {num !== undefined && (

@@ -10,10 +10,9 @@ export interface MapView { cx: number; cy: number; k: number }
 export const MIN_ZOOM = 1;
 /** The painting is 1108 px wide; past about 2.5x it is stretched more than 1.5 art pixels per screen pixel and looks soft. */
 export const DEFAULT_MAX_ZOOM = 2.5;
-/** Pins for places appear from this zoom. */
-export const PLACES_ZOOM = 1.35;
-/** Region names give way to the places from this zoom. */
-export const DEEP_ZOOM = 2;
+/** Zoomed out, only the region names show. From PLACES_ZOOM the landmark pins fade in and the region names fade out; at PLACES_FULL the swap is complete. */
+export const PLACES_ZOOM = 1.2;
+export const PLACES_FULL = 1.5;
 
 export const clamp = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));
 
