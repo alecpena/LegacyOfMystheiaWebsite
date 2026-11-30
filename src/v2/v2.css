@@ -893,3 +893,21 @@ body.v2-palette-open { overflow: hidden; }
   .v2-peoples-hero { grid-template-columns: minmax(0, 1fr); gap: 32px; }
   .v2-glance { position: static; max-width: 620px; }
 }
+
+/* History hub: proposed ages */
+.v2-ages { list-style: none; margin: 0 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; counter-reset: age; max-width: 960px; }
+.v2-ages li { display: flex; flex-direction: column; gap: 8px; background: var(--v2-dark2); border: 1px solid #ffffff18; border-top: 3px solid var(--v2-gold); border-radius: 6px; padding: 14px 16px 16px; }
+.v2-age-num { font: 700 12px var(--font-display); letter-spacing: .22em; color: var(--v2-gold); }
+.v2-age-name { font: 400 19px/1.2 var(--font-display); color: #f7efd9; }
+.v2-ages-note { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 13px; color: var(--v2-mut); }
+
+/* History hub: key ideas */
+.v2-kgrid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.v2-kcard { --tone: var(--v2-gold); }
+.v2-kcard strong { font: 400 22px/1.2 var(--font-display); color: #f7efd9; }
+.v2-kcard .v2-ecard-foot { margin-top: auto; flex-wrap: wrap; gap: 8px 16px; }
+.v2-ksteps { list-style: none; margin: 4px 0 10px; padding: 0 0 0 22px; border-left: 2px solid #ffffff26; counter-reset: ks; font-size: 14.5px; }
+.v2-ksteps li { position: relative; padding: 3px 0 7px; counter-increment: ks; }
+.v2-ksteps li::before { content: ''; position: absolute; left: -29px; top: 11px; width: 10px; height: 10px; border-radius: 50%; background: var(--v2-gold); }
+.v2-kcard .v2-ecard-sum { display: block; -webkit-line-clamp: unset; overflow: visible; }
+.v2-ksteps li::first-letter { text-transform: uppercase; }

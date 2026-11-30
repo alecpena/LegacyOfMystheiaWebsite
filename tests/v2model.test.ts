@@ -180,3 +180,44 @@ describe('V2 peoples and factions', () => {
     expect(categorySiblings(arts[0], [...arts, other], 2).map((a) => a.id)).toEqual(['b', 'c']);
   });
 });
+
+import { agesOf, outlineOf } from '../src/v2/history';
+describe('history hub helpers', () => {
+  const hist = make({ id: 'history-of-mystheia', title: 'History', category: 'history', subcategory: 'overview', sections: [
+    { id: 'a', heading: 'Outline', blocks: [{ type: 'timeline', items: [{ title: 'One', text: 'First.' }, { title: 'Two', text: 'Second.' }] }] },
+    { id: 'proposed-historical-periods', heading: 'Proposed historical periods', blocks: [{ type: 'paragraph', text: 'For organization only: Primordial Age, Age of the Exalted, Contemporary Age.' }] },
+  ] });
+  it('reads the outline and the ages from the overview article', () => {
+    expect(outlineOf(hist).map((s) => s.title)).toEqual(['One', 'Two']);
+    expect(agesOf(hist)?.names).toEqual(['Primordial Age', 'Age of the Exalted', 'Contemporary Age']);
+    expect(agesOf(hist)?.intro).toBe('For organization only');
+  });
+  it('degrades to nothing when the article is missing or rewritten', () => {
+    expect(outlineOf(undefined)).toEqual([]);
+    expect(agesOf(undefined)).toBeNull();
+    const prose = make({ id: 'x', title: 'X', sections: [{ id: 'proposed-historical-periods', heading: 'H', blocks: [{ type: 'paragraph', text: 'Note: one long sentence. And another.' }] }] });
+    expect(agesOf(prose)).toBeNull();
+  });
+});
+
+import { keyIdeasOf, stepsOf } from '../src/v2/history';
+describe('history key ideas', () => {
+  const art = make({ id: 'history-of-mystheia', title: 'H', canonStatus: 'provisional', sections: [
+    { id: 'the-great-works', heading: 'The Great Works', canonStatus: 'provisional', blocks: [{ type: 'paragraph', text: 'Label for ancient installations.' }] },
+    { id: 'ancient-is-not-inferior-or-superior', heading: 'Ancient is not inferior or superior', canonStatus: 'established', blocks: [{ type: 'paragraph', text: 'Capacity and precision are separate.' }] },
+    { id: 'kalaia-history', heading: 'Kalaia history', blocks: [{ type: 'paragraph', text: 'Empire → collapse → warring clans → peace.' }] },
+  ] });
+  it('picks the sections in order with their status and arrow chains', () => {
+    const k = keyIdeasOf(art);
+    expect(k.map((x) => x.id)).toEqual(['the-great-works', 'ancient-is-not-inferior-or-superior', 'kalaia-history']);
+    expect(k[1].canonStatus).toBe('established');
+    expect(k[2].canonStatus).toBe('provisional');
+    expect(k[2].steps).toEqual(['Empire', 'collapse', 'warring clans', 'peace']);
+    expect(k[0].steps).toEqual([]);
+  });
+  it('skips missing sections and tolerates no article', () => {
+    expect(keyIdeasOf(undefined)).toEqual([]);
+    expect(keyIdeasOf({ ...art, sections: art.sections.slice(0, 1) }).length).toBe(1);
+    expect(stepsOf('No arrows here.')).toEqual([]);
+  });
+});
