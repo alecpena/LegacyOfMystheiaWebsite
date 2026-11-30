@@ -180,3 +180,22 @@ describe('V2 peoples and factions', () => {
     expect(categorySiblings(arts[0], [...arts, other], 2).map((a) => a.id)).toEqual(['b', 'c']);
   });
 });
+
+import { agesOf, outlineOf } from '../src/v2/history';
+describe('history hub helpers', () => {
+  const hist = make({ id: 'history-of-mystheia', title: 'History', category: 'history', subcategory: 'overview', sections: [
+    { id: 'a', heading: 'Outline', blocks: [{ type: 'timeline', items: [{ title: 'One', text: 'First.' }, { title: 'Two', text: 'Second.' }] }] },
+    { id: 'proposed-historical-periods', heading: 'Proposed historical periods', blocks: [{ type: 'paragraph', text: 'For organization only: Primordial Age, Age of the Exalted, Contemporary Age.' }] },
+  ] });
+  it('reads the outline and the ages from the overview article', () => {
+    expect(outlineOf(hist).map((s) => s.title)).toEqual(['One', 'Two']);
+    expect(agesOf(hist)?.names).toEqual(['Primordial Age', 'Age of the Exalted', 'Contemporary Age']);
+    expect(agesOf(hist)?.intro).toBe('For organization only');
+  });
+  it('degrades to nothing when the article is missing or rewritten', () => {
+    expect(outlineOf(undefined)).toEqual([]);
+    expect(agesOf(undefined)).toBeNull();
+    const prose = make({ id: 'x', title: 'X', sections: [{ id: 'proposed-historical-periods', heading: 'H', blocks: [{ type: 'paragraph', text: 'Note: one long sentence. And another.' }] }] });
+    expect(agesOf(prose)).toBeNull();
+  });
+});

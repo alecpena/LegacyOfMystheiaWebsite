@@ -5,6 +5,7 @@ import { articleById, articles, categories } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
 import { ForceCards, resolveForceCards } from '../v2/ForceCards';
 import { BLEND_GROUPS, GROUP_ORDER } from '../v2/config';
+import { HistoryOverview } from '../v2/HistoryOverview';
 import { V2NotFoundPage } from './V2NotFoundPage';
 
 function orderEntries<T extends { id: string }>(group: string, entries: T[]): T[] {
@@ -39,6 +40,8 @@ export function V2CategoryPage({ category }: { category: string }) {
       </div>
 
       {inCat.length === 0 && <div className="v2-wrap"><div className="v2-empty"><h2>Nothing here yet</h2><p>No entries in this subject have been published.</p></div></div>}
+
+      {cat.id === 'history' && <HistoryOverview />}
 
       {(forces.length > 0 || nether) && (
         <section className="v2-section v2-group" aria-labelledby="forces-h">
