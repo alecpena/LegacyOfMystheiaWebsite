@@ -117,20 +117,39 @@ body.v2-body { background: #10160f; }
 
 /* ---------- Forces ---------- */
 .v2-forces { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; list-style: none; margin: 0; padding: 0; }
-.v2-forces li { background: var(--fg); border: 1px solid #ffffff1c; border-radius: 4px; overflow: hidden; grid-column: span 2; }
+.v2-forces li { position: relative; background: var(--fg); border: 1px solid #ffffff1c; border-radius: 4px; overflow: hidden; grid-column: span 2; }
 .v2-forces li:nth-child(4) { grid-column: 3 / span 2; }
-.v2-forces [data-hue='ambrosia'] { --fg: linear-gradient(165deg, #2a4f86 0%, #1f3a63 40%, #171d18 100%); --fk: #a9c1e6; }
-.v2-forces [data-hue='nectar'] { --fg: linear-gradient(165deg, #7a2b3d 0%, #5b2230 40%, #171d18 100%); --fk: #eeb0bd; }
-.v2-forces [data-hue='ichor'] { --fg: linear-gradient(165deg, #b4925a 0%, #8f6f6a 30%, #4f3d40 62%, #171d18 100%); --fk: #f7e6c4; }
-.v2-forces [data-hue='nether'] { --fg: linear-gradient(165deg, #3d2866 0%, #2c1d4a 40%, #120d1a 100%); --fk: #b895e0; }
+.v2-forces [data-hue='ambrosia'] { --fg: linear-gradient(165deg, #2a4f86 0%, #1f3a63 40%, #171d18 100%); --fk: #a9c1e6; --fb: #d4e3ff; --glow: #8fb4f2; }
+.v2-forces [data-hue='nectar'] { --fg: linear-gradient(165deg, #7a2b3d 0%, #5b2230 40%, #171d18 100%); --fk: #eeb0bd; --fb: #ffd6df; --glow: #f08aa2; }
+.v2-forces [data-hue='ichor'] { --fg: linear-gradient(165deg, #b4925a 0%, #8f6f6a 30%, #4f3d40 62%, #171d18 100%); --fk: #f7e6c4; --fb: #fff6df; --glow: #ffe3a0; }
+.v2-forces [data-hue='nether'] { --fg: linear-gradient(165deg, #3d2866 0%, #2c1d4a 40%, #120d1a 100%); --fk: #b895e0; --fb: #e2c9fb; --glow: #a974e8; }
 /* Miasma sits below the three on wide screens, a step smaller than they are. */
 .v2-forces [data-hue='nether'] .v2-force { padding: 28px 30px; }
 .v2-forces [data-hue='nether'] .v2-force strong { font-size: 34px; }
-.v2-force { display: flex; flex-direction: column; gap: 4px; padding: 38px 34px; height: 100%; text-decoration: none; }
+.v2-force { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 4px; padding: 38px 34px; height: 100%; text-decoration: none; }
 .v2-force:hover { background: #ffffff0a; }
 .v2-force strong { font: 400 42px/1.1 var(--font-display); margin-top: 6px; }
 .v2-force-kind { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--fk); }
 .v2-force-sum { color: #d6d3c3; font-size: 14.5px; margin-top: 10px; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Energy art. The pattern fades out from the top right corner and sits behind the text. A dark plate takes it down
+   behind the sigil, and the sigil glows on top so it is the first thing seen on each card. */
+.v2-force-pat { position: absolute; inset: 0; z-index: 0; display: block; color: var(--fk); opacity: .36; pointer-events: none; transition: opacity .3s;
+  -webkit-mask-image: radial-gradient(ellipse 100% 125% at 100% 0%, #000 0%, #000 24%, transparent 80%);
+          mask-image: radial-gradient(ellipse 100% 125% at 100% 0%, #000 0%, #000 24%, transparent 80%); }
+.v2-forces [data-hue='nether'] .v2-force-pat { opacity: .5; }
+.v2-forces li:hover .v2-force-pat { opacity: .58; }
+.v2-force-pat svg { display: block; width: 100%; height: 100%; }
+.v2-force-plate { position: absolute; top: -26px; right: -26px; z-index: 1; width: 210px; height: 210px; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(8, 10, 12, .62) 0%, rgba(8, 10, 12, .5) 38%, rgba(8, 10, 12, 0) 70%); }
+.v2-force-mark { position: absolute; top: 18px; right: 22px; z-index: 2; width: 112px; height: 112px; pointer-events: none; color: var(--fb);
+  filter: drop-shadow(0 0 7px var(--glow)) drop-shadow(0 0 22px color-mix(in srgb, var(--glow) 55%, transparent)); transition: transform .3s; }
+.v2-forces [data-hue='ichor'] .v2-force-mark { width: 100px; height: 100px; top: 24px; right: 28px; }
+.v2-forces li:hover .v2-force-mark { transform: scale(1.04); }
+.v2-force-mark svg { display: block; width: 100%; height: 100%; }
+.v2-force .v2-kicker { display: flex; align-items: center; gap: 8px; }
+.v2-force-glyph { display: inline-flex; width: 16px; height: 16px; flex: none; color: var(--fk); }
+.v2-force-glyph svg { display: block; width: 100%; height: 100%; }
 
 /* ---------- CTA + footer ---------- */
 .v2-cta { padding-bottom: 20px; text-align: center; }
@@ -171,12 +190,16 @@ body.v2-body { background: #10160f; }
   .v2-forces { grid-template-columns: 1fr; gap: 12px; }
   .v2-force, .v2-forces [data-hue='nether'] .v2-force { padding: 28px 22px; }
   .v2-force strong, .v2-forces [data-hue='nether'] .v2-force strong { font-size: 36px; }
+  .v2-force-mark { width: 84px; height: 84px; right: 16px; }
+  .v2-forces [data-hue='ichor'] .v2-force-mark { width: 76px; height: 76px; top: 22px; right: 20px; }
+  .v2-force-plate { width: 160px; height: 160px; }
 }
 @media (max-width: 560px) {
   .v2-cards { grid-template-columns: 1fr; }
   .v2-brand small { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .v2-force-pat, .v2-force-mark { transition: none; }
   .v2-reveal { opacity: 1; transform: none; transition: none; }
   .v2-region, .v2-nav, .v2-people-card { transition: none; }
 }
