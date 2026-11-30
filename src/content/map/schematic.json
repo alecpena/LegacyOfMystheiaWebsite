@@ -36,7 +36,7 @@
           "FORBIDDEN",
           "LANDS"
         ],
-        "sub": "closest to the Ominous North",
+        "sub": "A land filled with\nGreat Calamities",
         "x": 284.2,
         "y": 154.4,
         "anchor": "middle",
@@ -63,7 +63,7 @@
           "THE FLOURISHING",
           "SOUTH"
         ],
-        "sub": "Sovereign States",
+        "sub": "Home of the Humans\nand Diamachs",
         "x": 441.4,
         "y": 709.1,
         "anchor": "middle",
@@ -89,8 +89,8 @@
           "THE UNFORGIVING",
           "WEST"
         ],
-        "sub": "clans · nomads",
-        "x": 214.7,
+        "sub": "Home of the Kalaia\nand Arohani",
+        "x": 198,
         "y": 576.1,
         "anchor": "middle",
         "pin": [
@@ -115,7 +115,7 @@
           "THE PRISTINE",
           "EAST"
         ],
-        "sub": "rainforest · World Tree",
+        "sub": "Home of the Xoyaris\nand Porceelies",
         "x": 520.0,
         "y": 545.8,
         "anchor": "middle",
@@ -141,7 +141,7 @@
           "THE OMINOUS",
           "NORTH"
         ],
-        "sub": "Voracin Empire",
+        "sub": "Home of the Voracins\nand Wargrams",
         "x": 417.2,
         "y": 409.8,
         "anchor": "middle",
@@ -166,12 +166,13 @@
       },
       "name": {
         "lines": [
-          "THE CENTRAL",
+          "THE",
+          "CENTRAL",
           "LANDS"
         ],
-        "sub": "crossroads",
+        "sub": "Where all cultures\nmeet",
         "x": 362.8,
-        "y": 558.2,
+        "y": 540,
         "anchor": "middle",
         "pin": [
           362.8,
@@ -179,6 +180,53 @@
         ],
         "leader": false
       }
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "abyssal-chasm",
+      "label": "Abyssal Chasm",
+      "regionId": "north",
+      "articleId": "ambrosial-concentrations",
+      "x": 331,
+      "y": 401,
+      "blurb": "The Abyssal Chasm of the North is a cavern network with icy, magma and necrotic-miasma regions. It is resource-rich and dangerous, and not uniformly usable."
+    },
+    {
+      "id": "world-tree",
+      "label": "The World Tree",
+      "regionId": "east",
+      "articleId": "ambrosial-concentrations",
+      "x": 520,
+      "y": 482,
+      "blurb": "The World Tree of the East is a vast living center tied to an extensive forest network, and one of the four notable concentrations of Ambrosia."
+    },
+    {
+      "id": "clear-lake",
+      "label": "Clear Lake",
+      "regionId": "west",
+      "articleId": "ambrosial-concentrations",
+      "x": 254,
+      "y": 541,
+      "blurb": "Clear Lake of the West is a deep lake that borders desert, rainforest and steppe. It is linked to the biome adaptation of the Kalaia."
+    },
+    {
+      "id": "aurora-mountain",
+      "label": "Aurora Mountain",
+      "regionId": "south",
+      "articleId": "diamach-republic",
+      "x": 441,
+      "y": 622,
+      "blurb": "Aurora Mountain is the highest point in Mystheia from sea level. The Diamach Republic lies around it, where Diamachs mine Ambrosia-rich minerals."
+    },
+    {
+      "id": "arohani-isles",
+      "label": "Arohani Isles",
+      "regionId": "west",
+      "articleId": "arohani",
+      "x": 66,
+      "y": 524,
+      "blurb": "Small fertile islands in the west sea, where the Arohani, once mostly ocean-dwellers, have settled."
     }
   ]
 }

@@ -181,6 +181,17 @@ describe('importer helpers', () => {
       expect(run(map([region({})], { land: 'oops' })).errors.join()).toMatch(/land must be/);
       expect(run(map([region({ articleId: 'nope' })])).errors.join()).toMatch(/missing article/);
     });
+    it('checks landmarks: article, region, position, text and a sane zoom limit', () => {
+      const place = (over) => ({ id: 'p', label: 'P', articleId: 'a', regionId: 'r', x: 10, y: 10, blurb: 'B', ...over });
+      const withPlaces = (places, over) => run(map([region({})], { landmarks: places, ...over })).errors.join();
+      expect(withPlaces([place({})])).toBe('');
+      expect(withPlaces([place({ articleId: 'nope' })])).toMatch(/missing article/);
+      expect(withPlaces([place({ regionId: 'nope' })])).toMatch(/not a map region/);
+      expect(withPlaces([place({ x: 500 })])).toMatch(/inside the viewBox/);
+      expect(withPlaces([place({ blurb: '' })])).toMatch(/blurb is required/);
+      expect(withPlaces([place({}), place({})])).toMatch(/unique id/);
+      expect(withPlaces([], { artwork: { src: '/x', alt: 'A', maxZoom: 40 } })).toMatch(/maxZoom/);
+    });
     it('requires alt text for map artwork', () => {
       expect(run(map([region({})], { artwork: { src: '/art/map.png', alt: '' } })).errors.join()).toMatch(/artwork needs alt/);
     });

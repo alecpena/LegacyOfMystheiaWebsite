@@ -269,6 +269,98 @@ describe('keyboard and layout basics', () => {
   });
 });
 
+describe('map zoom', () => {
+  const viewBox = async (page: import('playwright').Page) => (await page.locator('svg.wm').getAttribute('viewBox'))!.split(' ').map(Number);
+
+  it('zooms with the buttons and keys, pans, flies to a region or a place, and Esc zooms back out', async () => {
+    const { page, context, errors } = await session(browser);
+    await open(page, previewUrl(), '/v2/map');
+    const svg = page.locator('svg.wm');
+    expect((await viewBox(page))[2]).toBe(670);
+    expect(await page.locator('.wm-place').first().evaluate((e) => getComputedStyle(e).visibility)).toBe('hidden');
+
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    const zoomed = await viewBox(page);
+    expect(zoomed[2]).toBeLessThan(670);
+    expect(zoomed[2] / zoomed[3]).toBeCloseTo(670 / 859, 3); // the map keeps its shape
+
+    await page.keyboard.press('ArrowRight');
+    expect((await viewBox(page))[0]).toBeGreaterThan(zoomed[0]);
+    await page.keyboard.press('0');
+    expect(await viewBox(page)).toEqual([0, 0, 670, 859]);
+
+    // a drag pans the map and does not select the region under the cursor
+    await page.getByRole('button', { name: 'Zoom in' }).click();
+    const before = await viewBox(page);
+    const box = (await svg.boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + 300);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width / 2 - 70, box.y + 260, { steps: 6 });
+    await page.mouse.up();
+    expect((await viewBox(page))[0]).toBeGreaterThan(before[0]);
+    expect(page.url()).not.toContain('region=');
+
+    // a place: pins show, the panel names it, the view lands on it
+    await page.locator('.v2-placelegend button', { hasText: 'Clear Lake' }).click();
+    expect(page.url()).toContain('place=clear-lake');
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(400); // the fly-to runs after the render
+    expect(await page.locator('.wm-place').first().evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
+    expect(await page.locator('.v2-md-title').innerText()).toBe('Clear Lake');
+
+    // a region: its extent fills the view; its name stays; Esc goes back to the whole map
+    await page.locator('.v2-maplegend:not(.v2-placelegend) button', { hasText: 'The Pristine East' }).click();
+    expect(page.url()).toContain('region=east');
+    expect(page.url()).not.toContain('place=');
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(400);
+    await page.keyboard.press('Escape');
+    await expect.poll(() => viewBox(page)).toEqual([0, 0, 670, 859]);
+    expect(page.url()).not.toContain('region=');
+
+    await context.close();
+    expect(errors).toEqual([]);
+  });
+
+  it('fits the screen, zooms on a plain scroll, and hands the wheel to the page at the limits', async () => {
+    const { page, context } = await session(browser); // 1280 x 900
+    await open(page, previewUrl(), '/v2/map');
+    // scrolled to, the whole card (map and caption) fits under the header
+    await page.evaluate(() => window.scrollTo(0, document.querySelector('.v2-mapcard')!.getBoundingClientRect().top + window.scrollY - 90));
+    const card = (await page.locator('.v2-mapcard').boundingBox())!;
+    expect(card.y + card.height).toBeLessThanOrEqual(900);
+    const box = (await page.locator('svg.wm').boundingBox())!;
+    expect(box.width / box.height).toBeCloseTo(670 / 859, 2);
+
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+    await page.mouse.wheel(0, -120); // up: zoom in, the page stays put
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(670);
+    for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, -120); await page.waitForTimeout(20); }
+    await expect.poll(async () => (await viewBox(page))[2]).toBeCloseTo(670 / 2.5, 0); // stops at the zoom limit
+
+    await page.getByRole('button', { name: 'Show the whole map' }).click();
+    await page.waitForTimeout(500); // the wheel gesture has ended
+    const y0 = await page.evaluate(() => window.scrollY);
+    await page.mouse.wheel(0, 200); // down on the fitted map: nothing to zoom out, so the page scrolls
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(y0);
+    expect(await viewBox(page)).toEqual([0, 0, 670, 859]);
+    await context.close();
+  });
+});
+
+describe('map layers', () => {
+  it('draws no outline for a picked region when Regions and Borders are off, and shows it again when Borders is on', async () => {
+    const { page, context } = await session(browser);
+    await open(page, previewUrl(), '/v2/map');
+    await page.locator('.v2-maplegend:not(.v2-placelegend) button', { hasText: 'The Ominous North' }).click();
+    const stroke = () => page.locator('.wm-shapes .wm-region.picked > :first-child').evaluate((e) => getComputedStyle(e).strokeOpacity);
+    expect(Number(await stroke())).toBeGreaterThan(0);
+    for (const n of ['Regions', 'Borders']) await page.locator('.v2-layers label', { hasText: n }).click();
+    expect(Number(await stroke())).toBe(0);
+    await page.locator('.v2-layers label', { hasText: 'Borders' }).click();
+    expect(Number(await stroke())).toBeGreaterThan(0);
+    await context.close();
+  });
+});
+
 describe('public build', () => {
   it('has no preview banner, no errors, and degrades cleanly with nothing published', async () => {
     const { page, context, errors } = await session(browser, motion);

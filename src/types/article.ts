@@ -146,6 +146,21 @@ export interface MapRegion {
   name: { lines: string[]; sub?: string; x: number; y: number; anchor: 'start' | 'middle' | 'end'; pin: [number, number]; leader?: boolean };
 }
 
+/** A named place drawn as a pin that appears once the map is zoomed in. Each one cites the article that says it exists. */
+export interface MapLandmark {
+  id: string;
+  label: string;
+  /** The article the pin opens. */
+  articleId: string;
+  /** The map region it lies in (a `MapRegion.id`), shown as a link in the panel. */
+  regionId?: string;
+  /** Position in map units (the same space as `viewBox`). */
+  x: number;
+  y: number;
+  /** One or two sentences taken from the Compendium. Lore text: it ships only with its article. */
+  blurb: string;
+}
+
 export interface SchematicMap {
   title: string;
   notice: string;
@@ -157,8 +172,10 @@ export interface SchematicMap {
   /** Optional extra area added to the region clip only (not the coast): fills where the colour-traced outline cut into the art, e.g. the snow-capped Aurora Mountain. */
   landPatch?: string;
   /** Optional approved artwork, in viewBox units; when set it replaces the flat land fill. File lives in public/. */
-  artwork?: { src: string; alt: string };
+  artwork?: { src: string; alt: string; /** How far the map may zoom in (default 2.5). Raise it when sharper art is supplied. */ maxZoom?: number };
   regions: MapRegion[];
+  /** Pins that appear when zoomed in. */
+  landmarks?: MapLandmark[];
 }
 
 /** Site-wide V2 settings (src/content/site.json). */

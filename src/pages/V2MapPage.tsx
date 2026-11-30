@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, MapPin } from 'lucide-react';
 import { V2Shell } from '../v2/V2Shell';
 import { ALL_LAYERS, WorldMap, type MapLayers } from '../v2/WorldMap';
 import { InlineText } from '../components/articles/InlineText';
 import { archive, articleById } from '../data/archive';
 import { usePageTitle } from '../app/usePageTitle';
-import { TONE_COLOR, regionHref } from '../v2/config';
+import { TONE_COLOR, regionHref, v2PathFor } from '../v2/config';
 import { presentationOf, shippedRegions } from '../v2/model';
 import { V2NotFoundPage } from './V2NotFoundPage';
-import type { Article, MapRegion, Tone } from '../types/article';
+import type { Article, MapLandmark, MapRegion, Tone } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
@@ -35,6 +35,19 @@ function Detail({ e }: { e: Entry }) {
   );
 }
 
+function PlaceDetail({ place, regionLabel, onRegion }: { place: MapLandmark; regionLabel?: string; onRegion?: () => void }) {
+  const article = articleById.get(place.articleId);
+  return (
+    <div className="v2-md">
+      <div className="v2-kicker">Landmark</div>
+      <h2 className="v2-md-title">{place.label}</h2>
+      {regionLabel && onRegion && <button type="button" className="v2-md-region" onClick={onRegion}>{regionLabel}</button>}
+      <p>{place.blurb}</p>
+      {article && <Link className="v2-btn" to={v2PathFor(article)}>Read: {article.title} <ArrowRight size={14} aria-hidden="true" /></Link>}
+    </div>
+  );
+}
+
 /** The V2 map: the painted map with selectable regions, layers and a list view. */
 export function V2MapPage() {
   usePageTitle('Map of Mystheia');
@@ -51,16 +64,22 @@ export function V2MapPage() {
       })
     : [];
   const numbers = Object.fromEntries(entries.map((e) => [e.region.id, e.n]));
+  const places = map?.landmarks ?? [];
   const selectedId = params.get('region');
   const selected = entries.find((e) => e.region.id === selectedId) ?? null;
+  const placeId = params.get('place');
+  const selectedPlace = places.find((l) => l.id === placeId) ?? null;
+  const anySelected = !!(selectedId || placeId);
 
+  // A region and a place are never picked together; picking the one that is already picked clears it.
   const select = (r: MapRegion | null) => setParams(r && r.id !== selectedId ? { region: r.id } : {}, { replace: true });
+  const selectPlace = (l: MapLandmark) => setParams(l.id !== placeId ? { place: l.id } : {}, { replace: true });
 
   useEffect(() => {
-    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape' && selectedId) setParams({}, { replace: true }); };
+    const onKey = (ev: KeyboardEvent) => { if (ev.key === 'Escape' && anySelected) setParams({}, { replace: true }); };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [selectedId, setParams]);
+  }, [anySelected, setParams]);
 
   if (!map || entries.length === 0) return <V2NotFoundPage what="map" />;
   const toggle = (k: keyof MapLayers) => setLayers((l) => ({ ...l, [k]: !l[k] }));
@@ -81,7 +100,7 @@ export function V2MapPage() {
           {view === 'map' && (
             <fieldset className="v2-layers">
               <legend>Layers</legend>
-              {(['regions', 'names', 'borders'] as const).map((k) => (
+              {(['regions', 'names', 'borders', ...(places.length ? ['places' as const] : [])] as const).map((k) => (
                 <label key={k}><input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} /><span>{k[0].toUpperCase() + k.slice(1)}</span></label>
               ))}
             </fieldset>
@@ -101,14 +120,23 @@ export function V2MapPage() {
                 numbers={numbers}
                 onHover={setHover}
                 onSelect={select}
+                zoomable
+                activePlaceId={selectedPlace?.id ?? null}
+                onSelectPlace={selectPlace}
               />
-              <div className="v2-mapcap"><span>Press Esc to clear the selection</span><span>Concept art · not canonical</span></div>
+              <div className="v2-mapcap"><span>Drag to pan · scroll or pinch to zoom · arrow keys and + / − when focused · Esc to clear</span><span>Concept art · not canonical</span></div>
             </div>
             <div className="v2-mapside">
               <div className="v2-md-panel" aria-live="polite">
-                {selected
-                  ? <Detail e={selected} />
-                  : <div className="v2-md"><h2 className="v2-md-title">Choose a region</h2><p>Select a region on the map, or pick one from the list below. Each one opens its page.</p></div>}
+                {selectedPlace
+                  ? <PlaceDetail
+                      place={selectedPlace}
+                      regionLabel={entries.find((e) => e.region.id === selectedPlace.regionId)?.article.title}
+                      onRegion={() => { const r = entries.find((e) => e.region.id === selectedPlace.regionId)?.region; if (r) select(r); }}
+                    />
+                  : selected
+                    ? <Detail e={selected} />
+                    : <div className="v2-md"><h2 className="v2-md-title">Choose a region</h2><p>Select a region on the map, or pick one from the list below. Zoom in to find landmarks. Each one opens its page.</p></div>}
               </div>
               <ol className="v2-maplegend" aria-label="Regions">
                 {entries.map((e) => (
@@ -126,6 +154,20 @@ export function V2MapPage() {
                   </li>
                 ))}
               </ol>
+              {places.length > 0 && (
+                <>
+                  <p className="v2-placelegend-h" aria-hidden="true">Landmarks</p>
+                  <ul className="v2-maplegend v2-placelegend" aria-label="Landmarks">
+                    {places.map((l) => (
+                      <li key={l.id}>
+                        <button type="button" aria-pressed={selectedPlace?.id === l.id} onClick={() => selectPlace(l)}>
+                          <span className="v2-maplegend-n" aria-hidden="true"><MapPin size={13} /></span>{l.label}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              )}
             </div>
           </div>
         ) : (

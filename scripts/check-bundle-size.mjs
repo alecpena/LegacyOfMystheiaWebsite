@@ -6,7 +6,9 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 
 // Measured 2026-11: main JS 147.4 kB, CSS 17.2 kB gzipped, with 53 entries. Raise a budget on purpose, in the same change that needs it.
-const BUDGET_KB = { js: 155, css: 20 };
+// Raised 155 -> 162 kB JS for the map's pan, zoom and landmarks (+4.7 kB: gestures, fly-to, region bounds, controls). Measured then: JS 157.7 kB, CSS 19.1 kB.
+// Lazy-loading the map page would not lower this number: every chunk except Classic is summed below.
+const BUDGET_KB = { js: 162, css: 20 };
 
 const dir = path.resolve(process.argv[2] ?? 'dist', 'assets');
 if (!fs.existsSync(dir)) { console.error(`No build found at ${dir}. Run a build first.`); process.exit(2); }
