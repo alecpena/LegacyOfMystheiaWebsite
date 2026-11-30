@@ -8,9 +8,25 @@ data, as with every other page, so an unpublished region's name and blurb never 
 - **Map view:** select a region (click, tap, or Tab to it and press Enter); a panel shows its tagline, summary, key facts and a link to its page. Esc clears.
   The selection lives in the URL (`/v2/map?region=north`), so a region can be linked to; every region page has an "Open on the map" link.
 - **Layers:** Regions (colour fills), Names (labels), Borders (outlines). Toggle them with the chips above the map.
+- **Zoom and pan:** drag to pan; pinch, the +/− buttons, or Ctrl/⌘ + scroll to zoom (a plain scroll over the map still scrolls the page, until the map has been clicked). With focus on the map: arrow keys pan, `+` / `-` zoom, `0` shows the whole map. Picking a region zooms to its land (`src/v2/mapBounds.ts` measures it through the coastline); picking a landmark flies to it; Esc or picking it again zooms back out. Details below.
+- **Landmarks:** pins that appear from about 1.35× zoom (and a "Landmarks" list under the regions, so they can be reached without zooming). The panel shows the Compendium text and links to the article. `?place=clear-lake` links straight to one.
 - **List view:** the same six regions as cards, for anyone who prefers not to use a map.
 - **Phones:** the map crops to the island and labels become numbered pins; the numbered list under the map carries the names.
 - The regions index (`/v2/regions`) and each region page (mini map) use the same renderer (`src/v2/WorldMap.tsx`).
+
+## Zoom and pan
+
+Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `src/v2/useMapView.ts` (pointer, wheel and key handling, animated fly-to) and `WorldMap.tsx` (`zoomable` prop; only the map page sets it).
+
+- The view is a centre and a zoom `k`; the SVG's `viewBox` is set from it, so regions, hit areas and the painting all share one coordinate system and nothing else in the data changes.
+- `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 1108 px wide; past about 2.5× it is stretched more than 1.5 art pixels per screen pixel. **If you supply sharper art, raise `maxZoom` in the same change.**
+- Region names, pins and landmark labels are drawn at 1/k so they keep their size on screen; borders use `vector-effect: non-scaling-stroke`. From 2× the region names fade except for the picked one, so the landmarks can be read.
+- Touch: while fitted, one finger scrolls the page and two fingers pinch; once zoomed, one finger pans (the page cannot be scrolled from over the map, so use the − or "show the whole map" button, or scroll from outside it).
+- Reduced motion: fly-to jumps instead of animating.
+
+### Landmarks
+
+`landmarks` in `schematic.json`: `id`, `label`, `articleId` (the article that says the place exists), `regionId` (optional, a map region), `x`/`y` in map units, `blurb` (Compendium wording). Like regions, a landmark whose article is not in the build is dropped from the data (`filterMap`), and `npm run validate` checks the fields. Current set: the four ambrosia concentrations named in *Sources and Concentrations of Ambrosia* (World Tree, Aurora Mountain, Clear Lake, Abyssal Chasm) and the Arohani Isles. Do not add places the Compendium does not name.
 
 ## The current map
 

@@ -184,7 +184,10 @@ export function sanitizeShipped(shipped) {
 export function filterMap(map, shippedIds) {
   if (!map) return null;
   const regions = (map.regions ?? []).filter((r) => r.articleId && shippedIds.has(r.articleId));
-  return regions.length ? { ...map, regions } : null;
+  if (!regions.length) return null;
+  const { landmarks, ...rest } = map;
+  const places = (landmarks ?? []).filter((l) => l.articleId && shippedIds.has(l.articleId));
+  return places.length ? { ...rest, regions, landmarks: places } : { ...rest, regions };
 }
 
 /** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
@@ -379,10 +382,24 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
       }
       if (!r.blurb) err(`map:${r.id}`, 'blurb is required');
     }
+    const regionIds = new Set((map.regions ?? []).map((r) => r.id));
+    const seenPlaces = new Set();
+    for (const l of map.landmarks ?? []) {
+      const at = `map:landmark:${l.id}`;
+      if (!l.id || seenPlaces.has(l.id)) err(at, 'landmark needs a unique id');
+      seenPlaces.add(l.id);
+      if (!l.label) err(at, 'label is required');
+      if (!l.blurb) err(at, 'blurb is required');
+      if (!l.articleId || !byId.has(l.articleId)) err(at, `links to missing article "${l.articleId}"`);
+      if (l.regionId && !regionIds.has(l.regionId)) err(at, `regionId "${l.regionId}" is not a map region`);
+      const [vx, vy, vw, vh] = map.viewBox ?? [];
+      if (!Number.isFinite(l.x) || !Number.isFinite(l.y) || l.x < vx || l.x > vx + vw || l.y < vy || l.y > vy + vh) err(at, 'x and y must be numbers inside the viewBox');
+    }
     if (!map.land || !/^M/.test(map.land)) err('map', 'land must be an SVG path starting with M');
     if (!Array.isArray(map.viewBox) || map.viewBox.length !== 4 || !map.viewBox.every(Number.isFinite)) err('map', 'viewBox must be four numbers');
     if (map.artwork) {
       if (!map.artwork.alt) err('map', 'artwork needs alt text');
+      if (map.artwork.maxZoom !== undefined && !(map.artwork.maxZoom > 1 && map.artwork.maxZoom <= 12)) err('map', 'artwork.maxZoom must be a number above 1 and at most 12');
       if (publicDir && map.artwork.src && !fs.existsSync(path.join(publicDir, map.artwork.src))) err('map', `artwork file not found in public/: ${map.artwork.src}`);
     }
   }

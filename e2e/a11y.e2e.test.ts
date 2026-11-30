@@ -42,6 +42,18 @@ describe('axe: interactive states', () => {
     expect(typed, describeViolations(typed)).toEqual([]);
   });
 
+  it('map: zoomed in on a place, and on a region', async () => {
+    const { page, context } = await session(browser);
+    await open(page, previewUrl(), '/v2/map');
+    await page.locator('.v2-placelegend button', { hasText: 'World Tree' }).click();
+    const place = await axe(page);
+    await page.locator('.v2-maplegend:not(.v2-placelegend) button', { hasText: 'The Ominous North' }).click();
+    const region = await axe(page);
+    await context.close();
+    expect(place, describeViolations(place)).toEqual([]);
+    expect(region, describeViolations(region)).toEqual([]);
+  });
+
   it('link preview card', async () => {
     const { page, context } = await session(browser);
     await open(page, previewUrl(), '/v2/article/gnostics');

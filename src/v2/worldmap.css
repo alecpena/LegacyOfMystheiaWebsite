@@ -56,7 +56,40 @@
 .wm-region.on .wm-num circle, .wm-region.picked .wm-num circle { fill: #c8aa6a; }
 .wm-region.on .wm-num text, .wm-region.picked .wm-num text { fill: #10160f; }
 
-@media (prefers-reduced-motion: reduce) { .wm-region { transition: none !important; } }
+/* layers: places */
+.wm:not([data-layers*='p']) .wm-places { display: none; }
+
+/* ---- zoom and pan (the map page) ---- */
+.wm-stage { position: relative; }
+.wm-zoomable { cursor: grab; touch-action: pan-x pan-y; }
+.wm-zoomable[data-grabbing] { cursor: grabbing; }
+/* strokes stay hairlines while the map grows under them */
+.wm-zoomable .wm-shapes .wm-region > :first-child, .wm-zoomable .wm-leader { vector-effect: non-scaling-stroke; }
+.wm-zoomable .wm-shapes .wm-region[role] { cursor: pointer; }
+.wm-zoomable .wm-label, .wm-zoomable .wm-num { transition: opacity .25s; }
+/* deep in: the region names step back so the places can be read */
+.wm-deep .wm-names .wm-region:not(.picked):not(.on) .wm-label { opacity: 0; }
+
+.wm-places { visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+.wm-zoomed .wm-places { visibility: visible; opacity: 1; }
+.wm-place { outline: none; cursor: pointer; }
+.wm-place-hit { fill: transparent; }
+.wm-place-halo { fill: #10160f; fill-opacity: .55; stroke: #e3cd92; stroke-opacity: .75; stroke-width: 1.4; transition: fill .15s, stroke-opacity .15s; }
+.wm-place-dot { fill: #f1dc9f; }
+.wm-place-name { font: 600 14px var(--font-display, Georgia, serif); letter-spacing: .06em; fill: #f7efd9; paint-order: stroke; stroke: #0b100d; stroke-opacity: .85; stroke-width: 4px; stroke-linejoin: round; pointer-events: all; }
+.wm-place:hover .wm-place-halo, .wm-place.picked .wm-place-halo { fill: #c8aa6a; fill-opacity: .9; stroke-opacity: 1; }
+.wm-place:hover .wm-place-dot, .wm-place.picked .wm-place-dot { fill: #10160f; }
+.wm-place:focus-visible .wm-place-halo { stroke: #fff; stroke-opacity: 1; stroke-width: 2.4; }
+
+.wm-ctl { position: absolute; top: 12px; right: 12px; display: grid; gap: 6px; }
+.wm-ctl button { width: 40px; height: 40px; display: grid; place-items: center; padding: 0; border-radius: 6px; border: 1px solid #e3cd9266; background: #10160fdd; color: #f2ead2; cursor: pointer; }
+.wm-ctl button:hover { background: #1d2a19; border-color: #e3cd92; }
+.wm-ctl button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.wm-ctl button[aria-disabled='true'] { opacity: .4; cursor: default; }
+.wm-hint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); padding: 8px 14px; border-radius: 99px; background: #10160fe6; border: 1px solid #e3cd9266; color: #f2ead2; font-size: 13px; pointer-events: none; opacity: 0; transition: opacity .2s; white-space: nowrap; }
+.wm-hint[data-show='1'] { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) { .wm-region, .wm-places, .wm-zoomable .wm-label, .wm-zoomable .wm-num, .wm-hint { transition: none !important; } }
 
 /* ---- the V2 map page ---- */
 .v2-mapbar { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; margin: 6px 0 18px; }
@@ -87,6 +120,10 @@
 .v2-maplegend button { display: inline-flex; gap: 9px; align-items: center; background: transparent; border: 1px solid #ffffff2e; color: #e9dcb8; border-radius: 99px; padding: 6px 14px 6px 6px; font: 14px var(--font-body, inherit); cursor: pointer; }
 .v2-maplegend button:hover, .v2-maplegend button[aria-pressed='true'] { border-color: var(--c); background: #ffffff0f; color: #fff; }
 .v2-maplegend-n { width: 24px; height: 24px; border-radius: 50%; background: var(--c); color: #10160f; display: grid; place-items: center; font: 700 12px var(--font-body, inherit); }
+.v2-placelegend { margin-top: -4px; }
+.v2-placelegend-h { margin: 6px 0 -8px; font: 400 11px var(--font-body, inherit); letter-spacing: .22em; text-transform: uppercase; color: #a9ad9d; }
+.v2-placelegend button { --c: var(--v2-gold); padding-left: 14px; }
+.v2-md-region { display: inline-flex; margin: 0 0 12px; padding: 0; background: none; border: 0; color: var(--v2-gold2); font: italic 17px var(--font-display); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .v2-maplist { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; counter-reset: m; }
 .v2-maplist a { display: grid; gap: 6px; height: 100%; background: var(--v2-dark2); border: 1px solid #ffffff1a; border-top: 3px solid var(--c); border-radius: 6px; padding: 22px; text-decoration: none; }
 .v2-maplist a:hover { border-color: var(--c); }

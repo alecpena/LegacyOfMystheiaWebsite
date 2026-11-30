@@ -180,5 +180,52 @@
         "leader": false
       }
     }
+  ],
+  "landmarks": [
+    {
+      "id": "abyssal-chasm",
+      "label": "Abyssal Chasm",
+      "regionId": "north",
+      "articleId": "ambrosial-concentrations",
+      "x": 331,
+      "y": 401,
+      "blurb": "The Abyssal Chasm of the North is a cavern network with icy, magma and necrotic-miasma regions. It is resource-rich and dangerous, and not uniformly usable."
+    },
+    {
+      "id": "world-tree",
+      "label": "The World Tree",
+      "regionId": "east",
+      "articleId": "ambrosial-concentrations",
+      "x": 520,
+      "y": 482,
+      "blurb": "The World Tree of the East is a vast living center tied to an extensive forest network, and one of the four notable concentrations of Ambrosia."
+    },
+    {
+      "id": "clear-lake",
+      "label": "Clear Lake",
+      "regionId": "west",
+      "articleId": "ambrosial-concentrations",
+      "x": 254,
+      "y": 541,
+      "blurb": "Clear Lake of the West is a deep lake that borders desert, rainforest and steppe. It is linked to the biome adaptation of the Kalaia."
+    },
+    {
+      "id": "aurora-mountain",
+      "label": "Aurora Mountain",
+      "regionId": "south",
+      "articleId": "diamach-republic",
+      "x": 441,
+      "y": 622,
+      "blurb": "Aurora Mountain is the highest point in Mystheia from sea level. The Diamach Republic lies around it, where Diamachs mine Ambrosia-rich minerals."
+    },
+    {
+      "id": "arohani-isles",
+      "label": "Arohani Isles",
+      "regionId": "west",
+      "articleId": "arohani",
+      "x": 66,
+      "y": 524,
+      "blurb": "Small fertile islands in the west sea, where the Arohani, once mostly ocean-dwellers, have settled."
+    }
   ]
 }

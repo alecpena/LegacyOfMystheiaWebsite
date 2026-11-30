@@ -49,6 +49,15 @@ describe('shipped payload', () => {
     for (const r of hiddenRegions) expect(blob, `map blurb for ${r.id}`).not.toContain(r.blurb);
   });
 
+  it('keeps only landmarks whose article ships, and none of the text of the others', () => {
+    const hidden = real.map.landmarks.filter((l) => !published.includes(l.articleId));
+    expect(hidden.length).toBeGreaterThan(3);
+    for (const l of hidden) expect(blob, `landmark blurb for ${l.id}`).not.toContain(l.blurb);
+    expect(payload.map?.landmarks).toBeUndefined();
+    const all = buildPayload(withPublished(real.articles.map((a) => a.id)));
+    expect(all.map?.landmarks.length).toBe(real.map.landmarks.length);
+  });
+
   it('keeps only map regions whose article ships', () => {
     expect(payload.map?.regions.map((r) => r.id)).toEqual(['south']);
   });
