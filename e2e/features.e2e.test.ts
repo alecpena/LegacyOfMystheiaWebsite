@@ -303,7 +303,7 @@ describe('map zoom', () => {
     // a place: pins show, the panel names it, the view lands on it
     await page.locator('.v2-placelegend button', { hasText: 'Clear Lake' }).click();
     expect(page.url()).toContain('place=clear-lake');
-    expect((await viewBox(page))[2]).toBeLessThan(400);
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(400); // the fly-to runs after the render
     expect(await page.locator('.wm-place').first().evaluate((e) => getComputedStyle(e).visibility)).toBe('visible');
     expect(await page.locator('.v2-md-title').innerText()).toBe('Clear Lake');
 
@@ -311,7 +311,7 @@ describe('map zoom', () => {
     await page.locator('.v2-maplegend:not(.v2-placelegend) button', { hasText: 'The Pristine East' }).click();
     expect(page.url()).toContain('region=east');
     expect(page.url()).not.toContain('place=');
-    expect((await viewBox(page))[2]).toBeLessThan(400);
+    await expect.poll(async () => (await viewBox(page))[2]).toBeLessThan(400);
     await page.keyboard.press('Escape');
     await expect.poll(() => viewBox(page)).toEqual([0, 0, 670, 859]);
     expect(page.url()).not.toContain('region=');
