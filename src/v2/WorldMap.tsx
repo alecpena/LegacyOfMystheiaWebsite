@@ -7,8 +7,18 @@ import { useMapView } from './useMapView';
 import type { MapLandmark, MapRegion, SchematicMap, Tone } from '../types/article';
 import './worldmap.css';
 
-export interface MapLayers { regions: boolean; names: boolean; borders: boolean; places: boolean }
-export const ALL_LAYERS: MapLayers = { regions: true, names: true, borders: true, places: true };
+export interface MapLayers { regions: boolean; names: boolean; peaceful: boolean; claims: boolean; disputed: boolean; places: boolean }
+export const ALL_LAYERS: MapLayers = { regions: true, names: true, peaceful: true, claims: true, disputed: true, places: true };
+/** What the small maps (regions index, mini maps) show: the claim and dispute layers are for the map page. */
+const PLAIN_LAYERS: MapLayers = { ...ALL_LAYERS, claims: false, disputed: false };
+
+/** Colours of the border layers: the peaceful border in the region's colour, its claim border and disputed stripes in a lighter one. */
+const BORDER_COLOUR: Record<string, { peaceful: string; claim: string }> = {
+  north: { peaceful: '#a24fb0', claim: '#c9c0e8' },
+  east: { peaceful: '#22b04a', claim: '#b5e61d' },
+  south: { peaceful: '#12a3e8', claim: '#9bd8e8' },
+  west: { peaceful: '#ff7a1a', claim: '#ffc20e' },
+};
 
 /** How far a landmark is zoomed to when picked. */
 const PLACE_ZOOM = 2.2;
@@ -59,7 +69,7 @@ function Shape({ r, fill, className }: { r: MapRegion; fill?: string; className?
 }
 
 /** One map renderer for the V2 map page, the regions index and the region pages' mini maps. */
-export function WorldMap({ data, mode, activeId = null, hoverId = null, highlightArticleId, layers = ALL_LAYERS, numbers, label, onHover, onSelect, bare = false, zoomable: zoomProp = false, activePlaceId = null, onSelectPlace }: Props) {
+export function WorldMap({ data, mode, activeId = null, hoverId = null, highlightArticleId, layers = PLAIN_LAYERS, numbers, label, onHover, onSelect, bare = false, zoomable: zoomProp = false, activePlaceId = null, onSelectPlace }: Props) {
   const uid = useId().replace(/:/g, '');
   const narrow = useNarrow();
   const base: Rect = (narrow || bare) && data.focus ? data.focus : data.viewBox;
@@ -119,13 +129,16 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
       viewBox={`${vx} ${vy} ${vw} ${vh}`}
       role={interactive ? 'group' : 'img'}
       aria-label={label}
-      data-layers={`${layers.regions ? 'r' : ''}${layers.names ? 'n' : ''}${layers.borders ? 'b' : ''}${layers.places ? 'p' : ''}`}
+      data-layers={`${layers.regions ? 'r' : ''}${layers.names ? 'n' : ''}${layers.peaceful ? 'b' : ''}${layers.claims ? 'c' : ''}${layers.disputed ? 'd' : ''}${layers.places ? 'p' : ''}`}
       style={zoomable ? ({ touchAction: k > 1.001 ? 'none' : 'pan-x pan-y', '--wm-places': swap, '--wm-names': 1 - swap } as CSSProperties) : undefined}
       {...(zoomable ? mv.bind : {})}
     >
       <defs>
         <clipPath id={`${uid}-land`}><path d={data.land} />{data.landPatch && <path d={data.landPatch} />}</clipPath>
         <linearGradient id={`${uid}-mist`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#cfd8e0" stopOpacity=".42" /><stop offset="1" stopColor="#cfd8e0" stopOpacity=".08" /></linearGradient>
+        {Object.entries(BORDER_COLOUR).map(([id, c]) => (
+          <pattern key={id} id={`${uid}-dis-${id}`} width="6.4" height="6.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6.4" stroke={c.claim} strokeWidth="1.7" strokeOpacity=".7" /></pattern>
+        ))}
         <pattern id={`${uid}-hatch`} width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="7" stroke="#c8aa6a" strokeOpacity=".16" strokeWidth="1" /></pattern>
       </defs>
       <rect className="wm-sea" x={base[0] - 40} y={base[1] - 40} width={base[2] + 80} height={base[3] + 80} />
@@ -139,6 +152,7 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
           const common = {
             className: cls(r),
             style: { ['--c' as string]: colour(r) },
+            'data-region': r.id,
             onMouseEnter: interactive ? () => hover(r.id) : undefined,
             onMouseLeave: interactive ? () => hover(null) : undefined,
           };
@@ -163,6 +177,13 @@ export function WorldMap({ data, mode, activeId = null, hoverId = null, highligh
           );
         })}
       </g>
+      {data.borders && !bare && (
+        <g clipPath={`url(#${uid}-land)`} className="wm-borders" aria-hidden="true">
+          <g className="wm-disputed">{data.borders.disputed?.map((b) => <path key={b.regionId} d={b.d} fill={`url(#${uid}-dis-${b.regionId})`} />)}</g>
+          <g className="wm-claims">{data.borders.claims?.map((b) => <path key={b.regionId} d={b.d} style={{ stroke: BORDER_COLOUR[b.regionId]?.claim }} />)}</g>
+          <g className="wm-peaceful">{data.borders.peaceful?.map((b) => <path key={b.regionId} d={b.d} style={{ stroke: BORDER_COLOUR[b.regionId]?.peaceful }} />)}</g>
+        </g>
+      )}
       <path className="wm-coast" d={data.land} />
 
       {!bare && (

@@ -4,14 +4,14 @@ import {
   DEFAULT_MAX_ZOOM, type Rect,
 } from '../src/v2/mapView';
 
-const base: Rect = [0, 0, 670, 859];
+const base: Rect = [0, 0, 670, 855];
 const MAX = DEFAULT_MAX_ZOOM;
 const close = (a: number, b: number) => expect(a).toBeCloseTo(b, 6);
 
 describe('map view maths', () => {
   it('starts fitted: the whole base, centred', () => {
     const v = fitView(base);
-    expect(v).toEqual({ cx: 335, cy: 429.5, k: 1 });
+    expect(v).toEqual({ cx: 335, cy: 427.5, k: 1 });
     expect(viewRect(v, base)).toEqual(base);
   });
 
@@ -47,7 +47,7 @@ describe('map view maths', () => {
     const far = panBy(z, base, MAX, 9999, 9999);
     const [x, y, w, h] = viewRect(far, base);
     close(x + w, 670);
-    close(y + h, 859);
+    close(y + h, 855);
   });
 
   it('works inside a base that is not at the origin (the phone crop)', () => {
@@ -61,7 +61,7 @@ describe('map view maths', () => {
   it('frames a rectangle with air around it, within the zoom limits', () => {
     const small = viewForRect([300, 400, 20, 20], base, MAX);
     expect(small.k).toBe(MAX);
-    const huge = viewForRect([0, 0, 670, 859], base, MAX);
+    const huge = viewForRect([0, 0, 670, 855], base, MAX);
     expect(huge.k).toBe(1.3);
     const mid = viewForRect([100, 100, 300, 300], base, MAX);
     expect(mid.k).toBeGreaterThan(1.3);

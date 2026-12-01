@@ -7,7 +7,7 @@ data, as with every other page, so an unpublished region's name and blurb never 
 
 - **Map view:** select a region (click, tap, or Tab to it and press Enter); a panel shows its tagline, summary, key facts and a link to its page. Esc clears.
   The selection lives in the URL (`/v2/map?region=north`), so a region can be linked to; every region page has an "Open on the map" link.
-- **Layers:** Regions (colour fills), Names (labels), Borders (outlines). Toggle them with the chips above the map.
+- **Layers:** Regions (colour fills), Names (labels), Peaceful borders, Claim borders, Disputed territory, and Places. Toggle them with the chips above the map. The three border layers come from `borders` in `schematic.json` (below) and are drawn over the painting; a region's own outline (shown when it is picked or hovered) follows the Peaceful borders chip.
 - **Zoom and pan:** drag to pan; scroll, pinch or the +/− buttons to zoom. The map is sized to the screen (as tall as fits under the header, with the side panel taking the rest of the width), so a plain scroll over it zooms it; at either zoom limit the wheel goes on to scroll the page (after a short pause, so trackpad momentum does not jump the page), so the map is never a trap. With focus on the map: arrow keys pan, `+` / `-` zoom, `0` shows the whole map. Picking a region zooms to its land (`src/v2/mapBounds.ts` measures it through the coastline); picking a landmark flies to it; Esc or picking it again zooms back out. Details below.
 - **Landmarks:** zoomed out you see the region names only; between 1.2× and 1.5× zoom the names fade out and the landmark pins fade in. There is also a "Landmarks" list under the regions, so they can be reached without zooming. The panel shows the Compendium text and links to the article. `?place=clear-lake` links straight to one.
 - **List view:** the same six regions as cards, for anyone who prefers not to use a map.
@@ -19,7 +19,7 @@ data, as with every other page, so an unpublished region's name and blurb never 
 Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `src/v2/useMapView.ts` (pointer, wheel and key handling, animated fly-to) and `WorldMap.tsx` (`zoomable` prop; only the map page sets it).
 
 - The view is a centre and a zoom `k`; the SVG's `viewBox` is set from it, so regions, hit areas and the painting all share one coordinate system and nothing else in the data changes.
-- `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 1108 px wide; past about 2.5× it is stretched more than 1.5 art pixels per screen pixel. **If you supply sharper art, raise `maxZoom` in the same change.**
+- `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 1160 px wide; past about 2.5× it is stretched more than 1.5 art pixels per screen pixel. **If you supply sharper art, raise `maxZoom` in the same change.**
 - Region names, pins and landmark labels are drawn at 1/k so they keep their size on screen; borders use `vector-effect: non-scaling-stroke`. Between 1.2× and 1.5× the region names give way to the landmark pins (`PLACES_ZOOM` / `PLACES_FULL` in `mapView.ts`); the pins follow the zoom only, so a picked landmark does not bring them back on a fitted map.
 - Layers: with Regions and Borders both off, nothing is drawn for hover or a pick (only the keyboard focus ring stays).
 - Touch: while fitted, one finger scrolls the page and two fingers pinch; once zoomed, one finger pans (the page cannot be scrolled from over the map, so use the − or "show the whole map" button, or scroll from outside it).
@@ -31,33 +31,30 @@ Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `
 
 ## The current map
 
-`/v2/map` shows the painted map (**Stormbound Forbidden Lands Map**, 1108 × 1420 px). The original is kept in
-`art-source/map/world-map-stormbound-1108x1420.png`; the published copy is `public/art/map/world-map.webp`.
+`/v2/map` shows the painted terrain map (`art-source/map/terrain-map-enhanced-preview (13).png`, cropped to **1160 × 1480 px** to drop its legends and scale bar). The published copy is `public/art/map/world-map.webp`. The earlier Stormbound painting (`world-map-stormbound-1108x1420.png`) is kept in `art-source/map/`.
 
-`src/content/map/schematic.json` holds, in map units (viewBox 670 × 859, so 1 unit = 1.654 art pixels):
+`src/content/map/schematic.json` holds, in map units (viewBox 670 × 855, so 1 unit = 1.731 art pixels):
 
-- `land`: the coastline traced over the art, which clips the region shapes. The lower island, the islets and the east are found by colour;
-  the storm over the Forbidden Lands and the floating rocks beside it have no coast, so they are traced by eye.
-- six regions drawn **over the art's landmarks** (the lava chasm, the World Tree, Clear Lake, Aurora Mountain, the central city). The borders are approximate:
-  the Compendium gives none. The Central Lands is the circle where the four principal regions meet.
+- `land`: the coastline, found by colour (the sea is dark navy; the storm over the Forbidden Lands is purple and has no coast, so its edge is the edge of the purple). It clips the region shapes.
+- six regions. The four principal ones are the peaceful regions of `art-source/map/central-borders-mockup-v3.svg` laid over the painting (the painting follows the v3 silhouette, shifted by 38 × 40 art px), with every land pixel given to the region it lies in or the nearest one. The Forbidden Lands is the storm. The Central Lands is the circle where the four claims overlap, drawn with a faint dashed outline, and its label sits just below it. The borders are approximate: the Compendium gives none.
+- `borders`: `peaceful` (the accepted border, a solid line in the region's colour), `claims` (how far each region claims, a broken line in a lighter colour) and `disputed` (land claimed beyond the peaceful border, striped in the claiming region's colour), one path per region (`north`, `east`, `south`, `west`). A border ships only with its region's article.
+- `landmarks`: the five painted landmarks at their places on this painting.
 - `artwork` (picture and alt text) and `notice` ("concept art, not a canonical map").
 
-The Arohani islands are in the art (four islets in the west sea) but are **not a region**: the map page lists the six region articles, so a seventh clickable
-shape would have no entry beside it. The small green islets north-east of the East and the brown islet off the Forbidden Lands' west coast count as Forbidden Lands.
+The Arohani islands are in the art (four islets in the west sea) but are **not a region**: the map page lists the six region articles, so a seventh clickable shape would have no entry beside it. The islets off the Forbidden Lands count as Forbidden Lands; the two islets off the south-east coast count as the South.
 
 With artwork, the renderer hides the gold coast rings and draws region fills as a light tint until a region is hovered or selected (`.wm-art` in `worldmap.css`).
 
-`docs/map-mockup/build_site_map.py` regenerates the picture and `schematic.json` from the original. Once you edit the JSON by hand, stop using it: it overwrites the file.
-Do not run `build_map.py`: it writes the *first* outline back over `schematic.json`.
+`docs/map-mockup/build_terrain_map.py` regenerates the picture and `schematic.json` (geometry only; titles, blurbs and article links are read from the existing file). Once you edit the JSON by hand, stop using it: it overwrites the geometry. `docs/map-mockup/build_site_map.py` made the previous map's data; do not run it, and do not run `build_map.py`.
 
 ```bash
-python3 docs/map-mockup/build_site_map.py
+python3 docs/map-mockup/build_terrain_map.py
 ```
 
 ### Replacing the art
 
 1. Put the original in `art-source/map/`, export a WebP to `public/art/map/world-map.webp` (keep the same ratio, or change `viewBox` and `focus`).
-2. Re-trace in `build_site_map.py`: the storm and rock outlines, the region borders and the label points are lists in art pixels at the top of the script.
+2. Re-trace in `build_terrain_map.py`: the land and storm masks are found by colour, the region borders, label points and landmark points are lists in art pixels in the script (borders are read from `central-borders-mockup-v3.svg`).
 3. `npm run validate` checks the shapes, names, outline, alt text and that the file exists.
 
 ## Guides used to make the art (not used by the site)
