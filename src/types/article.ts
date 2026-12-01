@@ -176,6 +176,19 @@ export interface SchematicMap {
   regions: MapRegion[];
   /** Pins that appear when zoomed in. */
   landmarks?: MapLandmark[];
+  /** Border layers, one SVG path per region (region ids of the four principal regions). Approximate: the Compendium gives no borders. */
+  borders?: MapBorders;
+}
+
+export interface MapBorder { regionId: string; d: string }
+
+export interface MapBorders {
+  /** The accepted border of each region (open line). */
+  peaceful?: MapBorder[];
+  /** How far each region claims (closed outline). */
+  claims?: MapBorder[];
+  /** Land claimed beyond the peaceful border (closed shape, drawn striped in the claiming region's colour). */
+  disputed?: MapBorder[];
 }
 
 /** Site-wide V2 settings (src/content/site.json). */

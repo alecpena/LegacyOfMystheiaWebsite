@@ -185,9 +185,15 @@ export function filterMap(map, shippedIds) {
   if (!map) return null;
   const regions = (map.regions ?? []).filter((r) => r.articleId && shippedIds.has(r.articleId));
   if (!regions.length) return null;
-  const { landmarks, ...rest } = map;
+  const { landmarks, borders, ...rest } = map;
   const places = (landmarks ?? []).filter((l) => l.articleId && shippedIds.has(l.articleId));
-  return places.length ? { ...rest, regions, landmarks: places } : { ...rest, regions };
+  // A border belongs to a region: it ships only with that region's article.
+  const kept = new Set(regions.map((r) => r.id));
+  const shownBorders = Object.fromEntries(Object.entries(borders ?? {}).map(([k, list]) => [k, (list ?? []).filter((b) => kept.has(b.regionId))]).filter(([, list]) => list.length));
+  const out = { ...rest, regions };
+  if (places.length) out.landmarks = places;
+  if (Object.keys(shownBorders).length) out.borders = shownBorders;
+  return out;
 }
 
 /** The single code path that produces what the browser receives. Used by the Vite plugin and the leak tests. */
@@ -401,6 +407,13 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
       if (l.regionId && !regionIds.has(l.regionId)) err(at, `regionId "${l.regionId}" is not a map region`);
       const [vx, vy, vw, vh] = map.viewBox ?? [];
       if (!Number.isFinite(l.x) || !Number.isFinite(l.y) || l.x < vx || l.x > vx + vw || l.y < vy || l.y > vy + vh) err(at, 'x and y must be numbers inside the viewBox');
+    }
+    for (const [kind, list] of Object.entries(map.borders ?? {})) {
+      if (!['peaceful', 'claims', 'disputed'].includes(kind)) { err('map', `borders.${kind}: unknown border layer (peaceful, claims or disputed)`); continue; }
+      for (const b of list ?? []) {
+        if (!regionIds.has(b.regionId)) err(`map:borders.${kind}`, `regionId "${b.regionId}" is not a map region`);
+        if (!/^\s*M/.test(b.d ?? '')) err(`map:borders.${kind}:${b.regionId}`, 'needs an SVG path "d" starting with M');
+      }
     }
     if (!map.land || !/^M/.test(map.land)) err('map', 'land must be an SVG path starting with M');
     if (!Array.isArray(map.viewBox) || map.viewBox.length !== 4 || !map.viewBox.every(Number.isFinite)) err('map', 'viewBox must be four numbers');

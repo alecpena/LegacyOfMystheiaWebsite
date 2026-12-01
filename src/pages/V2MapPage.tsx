@@ -48,6 +48,8 @@ function PlaceDetail({ place, regionLabel, onRegion }: { place: MapLandmark; reg
   );
 }
 
+const LAYER_CHIPS = [['regions', 'Regions'], ['names', 'Names'], ['peaceful', 'Peaceful borders'], ['claims', 'Claim borders'], ['disputed', 'Disputed territory']] as const;
+
 /** The V2 map: the painted map with selectable regions, layers and a list view. */
 export function V2MapPage() {
   usePageTitle('Map of Mystheia');
@@ -100,8 +102,8 @@ export function V2MapPage() {
           {view === 'map' && (
             <fieldset className="v2-layers">
               <legend>Layers</legend>
-              {(['regions', 'names', 'borders', ...(places.length ? ['places' as const] : [])] as const).map((k) => (
-                <label key={k}><input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} /><span>{k[0].toUpperCase() + k.slice(1)}</span></label>
+              {([...LAYER_CHIPS, ...(places.length ? [['places', 'Places'] as const] : [])] as const).filter(([k]) => k === 'regions' || k === 'names' || k === 'places' || !!map.borders?.[k]).map(([k, label]) => (
+                <label key={k}><input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} /><span>{label}</span></label>
               ))}
             </fieldset>
           )}
