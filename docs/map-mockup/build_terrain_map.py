@@ -30,6 +30,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from shapely.geometry import LineString, Polygon
+from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -44,6 +45,8 @@ K = AW / VB[2]                    # art px per map unit
 SHIFT = (39, 40)                  # v3 coordinates -> art pixels
 REGION_ORDER = ['south', 'west', 'east', 'north']   # the order of the paths in the v3 groups
 ISLE_RECT = (0, 800, 265, 1040)   # the Arohani isles: x0, y0, x1, y1 (no region)
+ARC_X0 = 668                      # art px: the foot of the arc's west leg
+WEDGE_Y = 757                     # art px: the East's top border where it meets the coast; the arc tip above it is the North's
 CENTRAL = (636, 990, 66)          # circle where the four claims overlap (art px)
 
 num = lambda v: ('%.1f' % v).rstrip('0').rstrip('.')
@@ -108,6 +111,11 @@ for i in range(1, n + 1):
 _, near = ndi.distance_transform_edt(labels < 0, return_indices=True)
 filled = labels[near[0], near[1]]
 region_px = {rid: main & (filled == i) for i, rid in enumerate(REGION_ORDER)}
+# the tip of the northern mountain arc (above the East's top border, y ~ 757) belongs to the Ominous North, not the East
+tip = region_px['east'].copy()
+tip[WEDGE_Y:] = False
+region_px['east'] &= ~tip
+region_px['north'] |= tip
 
 
 def contours(mask, eps, min_area=40):
@@ -139,23 +147,6 @@ shapes = {rid: to_path(contours(m, 1.4)) for rid, m in region_px.items()}
 JUNCTION = (CENTRAL[0], CENTRAL[1])
 
 
-def extension_to_coast(points, step=6, limit=260):
-    """The v3 north/east border ends at the old coast, near (905, 744); this map's coast is further on (its northern mountain arc).
-    Carry that border on, along its own direction (from the junction), to the new coast. Returns the extra points, or [] if there is no real gap."""
-    P = np.array(points)
-    tip = P[np.argmin(np.hypot(*(P - np.array([905.0, 744.0])).T))]
-    d = tip - np.array(JUNCTION, float)
-    d /= np.hypot(*d)
-    cur, extra = tip.copy(), []
-    for _ in range(limit // step):
-        cur = cur + d * step
-        x, y = int(round(cur[0])), int(round(cur[1]))
-        if not (0 <= x < AW and 0 <= y < AH) or not main_island[y, x]:
-            break
-        extra.append(tuple(cur))
-    return [tuple(tip)] + extra if len(extra) > 2 else []
-
-
 def border_path(points, closed):
     if closed:
         s = Polygon(points).buffer(0).simplify(0.7)
@@ -166,15 +157,41 @@ def border_path(points, closed):
     return 'M' + ' L'.join('%s %s' % (num(x), num(y)) for x, y in p) + (' Z' if closed else '')
 
 
+def largest(g):
+    return max(g.geoms, key=lambda x: x.area) if g.geom_type == 'MultiPolygon' else g
+
+
+north_in = ndi.binary_erosion(region_px['north'], iterations=6)
+land_in = ndi.binary_erosion(region_px['north'] | region_px['east'], iterations=5)
+
+
+def with_arc(points):
+    """The North's v3 outline stops under its northern mountain arc; widen it to the arc's own coast (the whole arc is the North's)."""
+    poly = Polygon(points).buffer(0)
+    layer = np.zeros((AH, AW), np.uint8)
+    cv2.fillPoly(layer, [np.round(np.array(points)).astype(np.int32)], 1)
+    extra = ndi.binary_opening(north_in & (layer == 0), iterations=2)
+    extra[:, :ARC_X0] = False                       # only the arc itself, not the highlands west of its foot
+    arc = unary_union([Polygon(c).buffer(0) for c in contours(extra, 1.0, min_area=300)])
+    return list(largest(poly.union(arc).buffer(4).buffer(-4)).exterior.coords)[:-1]
+
+
+def with_east_bump(points):
+    """The East's claim also reaches up into the arc tip, to a line a little above its top border."""
+    poly = Polygon(points).buffer(0)
+    bump = Polygon([(905, 721), (925, 717), (945, 714), (975, 713), (975, 775), (905, 775)])
+    land_poly = unary_union([Polygon(c).buffer(0) for c in contours(land_in, 1.0)])
+    return list(largest(poly.union(bump.intersection(land_poly)).buffer(3).buffer(-3)).exterior.coords)[:-1]
+
+
 borders = {}
 for key, gid, closed in (('peaceful', 'peaceful-borders', False), ('claims', 'claim-borders', True), ('disputed', 'disputed-territory', True)):
-    borders[key] = [{'regionId': rid, 'd': border_path(p, closed)} for rid, p in zip(REGION_ORDER, v3_group(v3, gid))]
-    if key == 'peaceful':
-        for entry, p in zip(borders[key], v3_group(v3, gid)):
-            if entry['regionId'] in ('north', 'east'):
-                ext = extension_to_coast(p)
-                if ext:
-                    entry['d'] += ' M' + ' L'.join('%s %s' % (num(x / K), num(y / K)) for x, y in ext)
+    groups = v3_group(v3, gid)
+    if key in ('peaceful', 'claims'):
+        groups[REGION_ORDER.index('north')] = with_arc(groups[REGION_ORDER.index('north')])
+    if key == 'claims':
+        groups[REGION_ORDER.index('east')] = with_east_bump(groups[REGION_ORDER.index('east')])
+    borders[key] = [{'regionId': rid, 'd': border_path(p, closed or (key == 'peaceful' and rid == 'north'))} for rid, p in zip(REGION_ORDER, groups)]
 
 # ---------------------------------------------------------------- landmarks, labels
 isles = land & isle_zone
