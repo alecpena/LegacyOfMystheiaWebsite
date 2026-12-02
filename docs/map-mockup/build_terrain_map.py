@@ -1,26 +1,29 @@
-"""Builds the site's map from the terrain painting ("terrain-map-enhanced-preview (13).png"): picture, coastline, regions, borders, landmarks.
+"""Builds the site's map from the terrain map (art-source/map/terrain-map-fog.svg): picture, coastline, regions, borders, landmarks.
 
-Input   art-source/map/terrain-map-enhanced-preview (13).png     the painting with its legends (cropped here to 1160 x 1480)
+Input   art-source/map/terrain-map-fog.svg                       the editable terrain map; rendered here (docs/map-mockup/render_terrain_svg.mjs)
+                                                                 without its legend and scale bar, as 2320 x 2960 (1160 x 1480 at 1x)
         art-source/map/central-borders-mockup-v3.svg             the peaceful borders, claim borders and disputed territory
         src/content/map/schematic.json                           read only for what is not geometry (titles, blurbs, tones, article links)
 Output  public/art/map/world-map.webp                            the published picture
         src/content/map/schematic.json                           what /v2/map and the region mini maps read
 
 Everything is measured in ART PIXELS (1160 x 1480) and converted to map units (viewBox 670 x 855, 1 unit = 1.7313 art px).
-  * Land: found by colour. The sea is dark navy; the storm over the Forbidden Lands is purple (it has no coast, so its edge is the edge of the purple);
-    the island, the islets and the Arohani isles are everything else. Regions are clipped to this land when drawn.
-  * Regions: the four principal regions are the v3 peaceful regions (the painting follows the v3 silhouette, shifted by (38, 40) art px);
+  * Land: read from the SVG's own layers (dry land, tropical islands, and the Forbidden Lands' own shapes under the fog) rather than found by colour.
+    Regions are clipped to this land when drawn.
+  * Regions: the four principal regions are the v3 peaceful regions (the map follows the v3 silhouette, shifted by (39, 40) art px; its northern mountain arc is new, so the N/E peaceful borders are extended to it);
     every land pixel goes to the region it lies in, or the nearest one. The Central Lands is the circle where the claims overlap.
     The Arohani isles have no region (the map page lists the six region articles). The two islets off the south-east count as the South;
     the islets off the Forbidden Lands' coasts count as the Forbidden Lands.
   * Borders: the v3 shapes, shifted the same way. They are approximate: the Compendium gives no borders.
 
-Run:  python3 docs/map-mockup/build_terrain_map.py        (needs numpy, scipy, opencv-python-headless, shapely, Pillow)
+Run:  python3 docs/map-mockup/build_terrain_map.py        (needs numpy, scipy, opencv-python-headless, shapely, Pillow, and `npm ci` for Playwright)
 Once you edit schematic.json by hand, stop using the script: it overwrites the geometry.
 """
 import json
 import os
 import re
+import subprocess
+import tempfile
 
 import cv2
 import numpy as np
@@ -30,7 +33,7 @@ from shapely.geometry import LineString, Polygon
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
-ART = os.path.join(ROOT, 'art-source', 'map', 'terrain-map-enhanced-preview (13).png')
+ART = os.path.join(ROOT, 'art-source', 'map', 'terrain-map-fog.svg')
 V3 = os.path.join(ROOT, 'art-source', 'map', 'central-borders-mockup-v3.svg')
 WEBP = os.path.join(ROOT, 'public', 'art', 'map', 'world-map.webp')
 SCHEMATIC = os.path.join(ROOT, 'src', 'content', 'map', 'schematic.json')
@@ -38,7 +41,7 @@ SCHEMATIC = os.path.join(ROOT, 'src', 'content', 'map', 'schematic.json')
 AW, AH = 1160, 1480
 VB = [0, 0, 670, 855]
 K = AW / VB[2]                    # art px per map unit
-SHIFT = (38, 40)                  # v3 coordinates -> art pixels
+SHIFT = (39, 40)                  # v3 coordinates -> art pixels
 REGION_ORDER = ['south', 'west', 'east', 'north']   # the order of the paths in the v3 groups
 ISLE_RECT = (0, 800, 265, 1040)   # the Arohani isles: x0, y0, x1, y1 (no region)
 CENTRAL = (636, 990, 66)          # circle where the four claims overlap (art px)
@@ -57,27 +60,32 @@ def v3_group(svg, gid):
 
 
 # ---------------------------------------------------------------- masks
-img = Image.open(ART).convert('RGB').crop((0, 0, AW, AH))
-a = np.asarray(img).astype(int)
-r, g, b = a[..., 0], a[..., 1], a[..., 2]
-lum = (r * 3 + g * 6 + b) / 10
+work = tempfile.mkdtemp(prefix='terrain-render-')
+subprocess.check_call(['node', os.path.join(HERE, 'render_terrain_svg.mjs'), ART, work], cwd=ROOT)
+img2x = Image.open(os.path.join(work, 'art@2x.png')).convert('RGB')
+alpha = lambda name: np.asarray(Image.open(os.path.join(work, name)).convert('RGBA'))[..., 3]
 
-storm = (b > r + 15) & (b > g + 25) & (b > 60) & (r > 40)
-storm[780:] = False
-storm = ndi.binary_closing(storm, iterations=6)
-storm = ndi.binary_fill_holes(ndi.binary_opening(storm, iterations=3))
-lab, n = ndi.label(storm)
-sz = ndi.sum(storm, lab, range(1, n + 1))
-storm = np.isin(lab, [i for i, s in enumerate(sz, 1) if s > 2500])
-storm = ndi.binary_fill_holes(ndi.binary_closing(ndi.binary_dilation(storm, iterations=3), iterations=8))
-
-land = ((g > r - 5) & (lum > 75)) | ((r > 150) & (g > 130)) | ((b > 150) & (g > 110) & (r < 120))
-land = ndi.binary_fill_holes(ndi.binary_closing(ndi.binary_opening(land, iterations=2), iterations=5))
-lab, n = ndi.label(land)
-sz = ndi.sum(land, lab, range(1, n + 1))
-land = np.isin(lab, [i for i, s in enumerate(sz, 1) if s > 1200])
-land[:690] = False
-land &= ~storm
+dry = ndi.binary_fill_holes(alpha('mask-dry-land.png') > 128)
+dry[:575] = False                                         # the dry-land layer also holds dark patches under the fog, far above the island
+lab, n = ndi.label(dry)
+sz = ndi.sum(dry, lab, range(1, n + 1))
+main_island = lab == (1 + int(np.argmax(sz)))            # the island; the dry-land layer also holds small bits under the fog
+tropical = ndi.binary_fill_holes(alpha('mask-isles.png') > 128) & ~dry
+lab, n = ndi.label(tropical)
+sz = ndi.sum(tropical, lab, range(1, n + 1))
+tropical = np.isin(lab, [i for i, s in enumerate(sz, 1) if s > 300])
+tropical[:700] = False                                    # the isles are all below the storm
+fog = alpha('mask-forbidden.png') > 20                    # the Forbidden Lands' own layers (the fog image is drawn over them)
+fog = ndi.binary_fill_holes(ndi.binary_closing(fog, iterations=4))
+# dark patches under the fog are gaps in these layers, some open to the sea: close them so the Forbidden Lands is one shape per landmass
+fog = ndi.binary_fill_holes(cv2.morphologyEx(fog.astype(np.uint8), cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (71, 71))) > 0)
+fog &= ~main_island
+lab, n = ndi.label(fog)
+sz = ndi.sum(fog, lab, range(1, n + 1))
+storm = np.isin(lab, [i for i, s in enumerate(sz, 1) if s > 300])
+storm = ndi.gaussian_filter(storm.astype(float), 3) > 0.5  # round the outline a little
+storm &= ~main_island
+land = main_island | tropical
 everything = land | storm
 
 # ---------------------------------------------------------------- regions
@@ -123,11 +131,31 @@ def to_path(polys):
     return ' '.join(parts)
 
 
-land_d = to_path(contours(everything, 1.6))
-storm_d = to_path(contours(storm, 1.6))
+land_d = to_path(contours(everything, 2.4))
+storm_d = to_path(contours(storm, 3.0))
 shapes = {rid: to_path(contours(m, 1.4)) for rid, m in region_px.items()}
 
 # ---------------------------------------------------------------- borders
+JUNCTION = (CENTRAL[0], CENTRAL[1])
+
+
+def extension_to_coast(points, step=6, limit=260):
+    """The v3 north/east border ends at the old coast, near (905, 744); this map's coast is further on (its northern mountain arc).
+    Carry that border on, along its own direction (from the junction), to the new coast. Returns the extra points, or [] if there is no real gap."""
+    P = np.array(points)
+    tip = P[np.argmin(np.hypot(*(P - np.array([905.0, 744.0])).T))]
+    d = tip - np.array(JUNCTION, float)
+    d /= np.hypot(*d)
+    cur, extra = tip.copy(), []
+    for _ in range(limit // step):
+        cur = cur + d * step
+        x, y = int(round(cur[0])), int(round(cur[1]))
+        if not (0 <= x < AW and 0 <= y < AH) or not main_island[y, x]:
+            break
+        extra.append(tuple(cur))
+    return [tuple(tip)] + extra if len(extra) > 2 else []
+
+
 def border_path(points, closed):
     if closed:
         s = Polygon(points).buffer(0).simplify(0.7)
@@ -141,6 +169,12 @@ def border_path(points, closed):
 borders = {}
 for key, gid, closed in (('peaceful', 'peaceful-borders', False), ('claims', 'claim-borders', True), ('disputed', 'disputed-territory', True)):
     borders[key] = [{'regionId': rid, 'd': border_path(p, closed)} for rid, p in zip(REGION_ORDER, v3_group(v3, gid))]
+    if key == 'peaceful':
+        for entry, p in zip(borders[key], v3_group(v3, gid)):
+            if entry['regionId'] in ('north', 'east'):
+                ext = extension_to_coast(p)
+                if ext:
+                    entry['d'] += ' M' + ' L'.join('%s %s' % (num(x / K), num(y / K)) for x, y in ext)
 
 # ---------------------------------------------------------------- landmarks, labels
 isles = land & isle_zone
@@ -198,6 +232,6 @@ data['borders'] = borders
 with open(SCHEMATIC, 'w') as f:
     json.dump(data, f, indent=2, ensure_ascii=False)
     f.write('\n')
-img.save(WEBP, 'WEBP', quality=90, method=6)
+img2x.save(WEBP, 'WEBP', quality=88, method=6)
 print('land', len(land_d), 'storm', len(storm_d), {k: len(v) for k, v in shapes.items()}, 'webp', os.path.getsize(WEBP))
 print('landmarks', {k: (round(v[0] / K), round(v[1] / K)) for k, v in LANDMARK_AT.items()})
