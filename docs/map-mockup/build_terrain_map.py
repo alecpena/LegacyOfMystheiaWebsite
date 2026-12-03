@@ -166,7 +166,7 @@ def border_path(points, closed):
 borders = {}
 for key, gid, closed in (('peaceful', 'peaceful-borders', False), ('claims', 'claim-borders', True), ('disputed', 'disputed-territory', True)):
     groups = v3_group(v3, gid)
-    borders[key] = [{'regionId': rid, 'd': border_path(p, closed or (key == 'peaceful' and rid == 'north'))} for rid, p in zip(REGION_ORDER, groups)]
+    borders[key] = [{'regionId': rid, 'd': border_path(p, closed or (key == 'peaceful' and rid in ('north', 'west')))} for rid, p in zip(REGION_ORDER, groups)]
 
 # ---------------------------------------------------------------- landmarks, labels
 isles = land & isle_zone
