@@ -346,6 +346,77 @@ describe('map zoom', () => {
   });
 });
 
+describe('immersive map', () => {
+  const css = (page: import('playwright').Page, name: string) => page.locator('.ix').evaluate((e, n) => parseFloat(getComputedStyle(e).getPropertyValue(n)), name);
+
+  it('starts flat, tilts as it zooms in, drags the map under the pointer, and the tilt switch and T turn the lean off', async () => {
+    const { page, context, errors } = await session(browser, motion);
+    await open(page, previewUrl(), '/v2/map/explore');
+    expect(await css(page, '--pitch')).toBe(0);
+    expect(await css(page, '--k')).toBe(1);
+    expect(await page.getByRole('switch', { name: /tilt/i }).getAttribute('aria-checked')).toBe('true');
+    // the stage fits the screen, controls included
+    const stage = (await page.locator('.ix').boundingBox())!;
+    expect(stage.y + stage.height).toBeLessThanOrEqual(900);
+
+    // picking a landmark flies in and leans over: pins appear, standing up
+    await page.locator('.ix-rail ul button', { hasText: 'World Tree' }).click();
+    await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ix')!).getPropertyValue('--k')) > 2.25); // the fly-in has finished
+    expect(await css(page, '--pitch')).toBeGreaterThan(25);
+    expect(await page.locator('.ix-pin.on').getAttribute('aria-pressed')).toBe('true');
+    expect(await page.locator('.v2-md-title').innerText()).toBe('The World Tree');
+    const dot = async () => (await page.locator('.ix-pin.on .ix-pin-dot').boundingBox())!;
+    const d0 = await dot();
+
+    // a drag moves the map one for one (the grabbed point follows the pointer) and does not select what is under it
+    const x0 = d0.x + d0.width / 2, y0 = d0.y + d0.height / 2 + 8;
+    await page.mouse.move(x0, y0);
+    await page.mouse.down();
+    await page.mouse.move(x0 - 140, y0 - 70, { steps: 8 });
+    await page.mouse.up();
+    const d1 = await dot();
+    expect(d1.x - d0.x).toBeGreaterThan(-146); expect(d1.x - d0.x).toBeLessThan(-134);
+    expect(d1.y - d0.y).toBeGreaterThan(-76); expect(d1.y - d0.y).toBeLessThan(-64);
+    expect(page.url()).toContain('place=world-tree');
+
+    // T and the switch ease the lean off and on, and the choice is remembered
+    await page.keyboard.press('t');
+    await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ix')!).getPropertyValue('--pitch')) === 0);
+    expect(await page.getByRole('switch', { name: /tilt/i }).getAttribute('aria-checked')).toBe('false');
+    await page.reload();
+    await page.waitForSelector('.ix');
+    expect(await page.getByRole('switch', { name: /tilt/i }).getAttribute('aria-checked')).toBe('false');
+    await page.getByRole('switch', { name: /tilt/i }).click();
+    expect(await page.getByRole('switch', { name: /tilt/i }).getAttribute('aria-checked')).toBe('true');
+
+    // Esc clears the pick and flies back to the whole map
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => parseFloat(getComputedStyle(document.querySelector('.ix')!).getPropertyValue('--k')) < 1.01);
+    expect(page.url()).not.toContain('place=');
+    await context.close();
+    expect(errors).toEqual([]);
+  });
+
+  it('stays flat by default for people who prefer reduced motion, and a region pick shows its panel', async () => {
+    const { page, context } = await session(browser); // reduced motion
+    await open(page, previewUrl(), '/v2/map/explore?region=east');
+    expect(await page.getByRole('switch', { name: /tilt/i }).getAttribute('aria-checked')).toBe('false');
+    expect(await css(page, '--pitch')).toBe(0);
+    expect(await css(page, '--k')).toBeGreaterThan(1.2); // opened on the region
+    expect(await page.locator('.v2-md-title').innerText()).toBe('The Pristine East');
+    await context.close();
+  });
+
+  it('can find a landmark with the search box', async () => {
+    const { page, context } = await session(browser, motion);
+    await open(page, previewUrl(), '/v2/map/explore');
+    await page.getByLabel('Find a region or landmark').fill('aurora');
+    await page.keyboard.press('Enter');
+    expect(page.url()).toContain('place=aurora-mountain');
+    await context.close();
+  });
+});
+
 describe('map layers', () => {
   it('draws no outline for a picked region when Regions and Peaceful borders are off, and shows it again when Peaceful borders is on', async () => {
     const { page, context } = await session(browser);

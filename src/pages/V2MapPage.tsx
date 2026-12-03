@@ -13,9 +13,9 @@ import type { Article, MapLandmark, MapRegion, Tone } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
-interface Entry { region: MapRegion; article: Article; n: number }
+export interface Entry { region: MapRegion; article: Article; n: number }
 
-function Detail({ e }: { e: Entry }) {
+export function Detail({ e }: { e: Entry }) {
   const { article } = e;
   const { tone } = presentationOf(article);
   const tagline = article.presentation?.tagline;
@@ -35,7 +35,7 @@ function Detail({ e }: { e: Entry }) {
   );
 }
 
-function PlaceDetail({ place, regionLabel, onRegion }: { place: MapLandmark; regionLabel?: string; onRegion?: () => void }) {
+export function PlaceDetail({ place, regionLabel, onRegion }: { place: MapLandmark; regionLabel?: string; onRegion?: () => void }) {
   const article = articleById.get(place.articleId);
   return (
     <div className="v2-md">
@@ -99,6 +99,7 @@ export function V2MapPage() {
             <button type="button" aria-pressed={view === 'map'} onClick={() => setView('map')}>Map</button>
             <button type="button" aria-pressed={view === 'list'} onClick={() => setView('list')}>List</button>
           </div>
+          <Link className="v2-btn" to="/v2/map/explore">Try the immersive map (preview)</Link>
           {view === 'map' && (
             <fieldset className="v2-layers">
               <legend>Layers</legend>

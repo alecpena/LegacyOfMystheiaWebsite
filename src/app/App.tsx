@@ -12,6 +12,7 @@ import { V2CategoryPage } from '../pages/V2CategoryPage';
 import { V2SearchPage } from '../pages/V2SearchPage';
 import { V2BrowsePage } from '../pages/V2BrowsePage';
 import { V2MapPage } from '../pages/V2MapPage';
+import { V2MapExplorePage } from '../pages/V2MapExplorePage';
 import { V2JourneyPage } from '../pages/V2JourneyPage';
 import { V2WebPage } from '../pages/V2WebPage';
 import { V2ComparePage } from '../pages/V2ComparePage';
@@ -28,6 +29,7 @@ export function App() {
       <Routes>
         <Route path="v2" element={<V2LandingPage />} />
         <Route path="v2/map" element={<V2MapPage />} />
+        <Route path="v2/map/explore" element={<V2MapExplorePage />} />
         <Route path="v2/regions" element={<V2RegionsPage />} />
         <Route path="v2/regions/compare" element={<V2ComparePage />} />
         <Route path="v2/regions/:slug" element={<V2RegionPage />} />

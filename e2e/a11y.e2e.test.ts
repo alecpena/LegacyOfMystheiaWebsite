@@ -8,7 +8,7 @@ import { axe, describeViolations, launch, open, previewUrl, session } from './ha
 const PAGES = [
   '/v2', '/v2/regions', '/v2/regions/unforgiving-west', '/v2/peoples', '/v2/peoples/kalaia', '/v2/factions', '/v2/factions/gnostics',
   '/v2/article/history-of-mystheia', '/v2/article/chasmics', '/v2/article/gnostics', '/v2/article/ambrosia',
-  '/v2/powers', '/v2/cosmology', '/v2/history', '/v2/map', '/v2/browse', '/v2/search?q=kalaya', '/v2/journey', '/v2/web?focus=unforgiving-west', '/v2/regions/compare?a=unforgiving-west&b=ominous-north', '/v2/regions/compare', '/v2/nope',
+  '/v2/powers', '/v2/cosmology', '/v2/history', '/v2/map', '/v2/map/explore', '/v2/browse', '/v2/search?q=kalaya', '/v2/journey', '/v2/web?focus=unforgiving-west', '/v2/regions/compare?a=unforgiving-west&b=ominous-north', '/v2/regions/compare', '/v2/nope',
 ];
 
 let browser: Browser;
@@ -52,6 +52,24 @@ describe('axe: interactive states', () => {
     await context.close();
     expect(place, describeViolations(place)).toEqual([]);
     expect(region, describeViolations(region)).toEqual([]);
+  });
+
+  it('immersive map: tilted on a place, on a region, and flat', async () => {
+    const { page, context } = await session(browser, { reducedMotion: 'no-preference' });
+    await open(page, previewUrl(), '/v2/map/explore');
+    await page.locator('.ix-rail ul button', { hasText: 'World Tree' }).click();
+    await page.waitForTimeout(1200);
+    const place = await axe(page);
+    await page.locator('.ix-rail ol button', { hasText: 'The Ominous North' }).click();
+    await page.waitForTimeout(1200);
+    const region = await axe(page);
+    await page.getByRole('switch', { name: /tilt/i }).click();
+    await page.waitForTimeout(700);
+    const flat = await axe(page);
+    await context.close();
+    expect(place, describeViolations(place)).toEqual([]);
+    expect(region, describeViolations(region)).toEqual([]);
+    expect(flat, describeViolations(flat)).toEqual([]);
   });
 
   it('link preview card', async () => {
