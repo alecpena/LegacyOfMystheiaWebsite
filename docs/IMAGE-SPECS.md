@@ -49,7 +49,7 @@ On desktop put the focal subject in the **centre-right**, away from the text. Th
 | Landing region card | `presentation.card` (`src` only, decorative) | 3:5 | 900 × 1500 | The tall cards in "The regions" on the landing page. **Optional:** with no card image the page uses the entry's header phone crop (`hero.mobileSrc`), then the built-in placeholder. A closed card shows only the central ~40% of the width (about 163 × 520 px on desktop), an open one about 372 × 520, and on phones a 354 × 190 strip. So put the subject in the **middle 40% of the width and the upper 60% of the height**; the lower 40% sits under the title and text. Under 150 KB. |
 | Gallery | `presentation.gallery` (up to 6) | 3:2 | 1500 × 1000 each | Thumbnails open in a lightbox and crop the edges slightly. Template: `gallery-1500x1000.png`. |
 | Social share image | (not wired up yet) | 1.91:1 | 1200 × 630 | Planned: one per region and a default. |
-| World map | `/v2/map` | 0.784 : 1 (670 × 855 view) | 1160 × 1480 (current art) | `public/art/map/world-map.webp`. The coastline, regions and borders are traced over it; see `docs/MAP.md`. |
+| World map | `/v2/map` | 0.784 : 1 (670 × 855 view) | 2320 × 2960 (current art, rendered from `terrain-map-fog.svg`) | `public/art/map/world-map.webp`. The coastline, regions and borders are traced over it; see `docs/MAP.md`. |
 
 ## Rules for every image
 
