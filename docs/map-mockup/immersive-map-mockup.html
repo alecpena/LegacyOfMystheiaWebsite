@@ -61,8 +61,12 @@ nav .on { color:#fff; border-bottom:2px solid var(--gold); padding-bottom:6px; }
 .cam .btns { display:grid; gap:6px; }
 .cam button { width:42px; height:42px; border-radius:6px; background:#10160fe6; border:1px solid #ffffff2c; color:#f4ecd9; font:20px var(--font-body); cursor:pointer; }
 .cam button:hover { border-color:var(--gold); }
-.tiltbtn { width:auto !important; padding:0 12px; font:700 11px var(--font-body) !important; letter-spacing:.16em; }
-.tiltbtn[aria-pressed=true] { background:var(--gold) !important; color:#10160f !important; }
+.tiltbtn { width:auto !important; padding:0 12px 0 10px; display:flex; gap:9px; align-items:center; font:700 10px var(--font-body) !important; letter-spacing:.16em; }
+.tiltbtn .knob { width:26px; height:14px; border-radius:99px; background:#ffffff2e; position:relative; flex:none; transition:background .2s; }
+.tiltbtn .knob::after { content:''; position:absolute; left:2px; top:2px; width:10px; height:10px; border-radius:50%; background:#cfd3c6; transition:transform .2s, background .2s; }
+.tiltbtn[aria-checked=true] { border-color:var(--gold); }
+.tiltbtn[aria-checked=true] .knob { background:#c8aa6a66; }
+.tiltbtn[aria-checked=true] .knob::after { transform:translateX(12px); background:var(--gold2); }
 .dial { width:88px; padding:10px; display:grid; gap:6px; justify-items:center; font-size:10px; letter-spacing:.18em; color:var(--gold); }
 .dial svg { width:64px; height:40px; overflow:visible; }
 .drawer { position:absolute; left:18px; top:78px; width:340px; padding:22px 22px 20px; border-left:3px solid var(--gold); }
@@ -119,7 +123,7 @@ nav .on { color:#fff; border-bottom:2px solid var(--gold); padding-bottom:6px; }
 
   <div class="cam">
     <div class="btns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show the whole map">⤢</button></div>
-    <button class="tiltbtn" id="tilt" aria-pressed="true">3D</button>
+    <button class="tiltbtn" id="tilt" role="switch" aria-checked="true" aria-label="Tilt the map when zoomed in (T)" title="Tilt on / off (T)"><span class="knob"></span><span id="tiltlbl">TILT ON</span></button>
     <div class="glass dial"><svg viewBox="0 0 64 40"><path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#ffffff33" stroke-width="2"/><line id="needle" x1="32" y1="36" x2="32" y2="10" stroke="#e3cd92" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#e3cd92"/></svg><span id="pitchlbl">TILT 0°</span></div>
   </div>
 
@@ -131,7 +135,7 @@ nav .on { color:#fff; border-bottom:2px solid var(--gold); padding-bottom:6px; }
 
 <div class="mockbar"><b>MOCKUP</b> zoom <input type="range" id="zr" min="1" max="2.5" step="0.01" value="1"> <span id="zv">1.00×</span>
   <button data-go="overview">Overview</button><button data-go="region">Fly to a region</button><button data-go="place">Fly to a landmark</button>
-  <span style="margin-left:auto;opacity:.75">Tilt is a function of zoom: flat at 1×, full tilt at 2.5×</span></div>
+  <span style="margin-left:auto;opacity:.75">Tilt follows zoom: flat at 1×, full at 2.5×. Switch it off with the TILT switch or the T key.</span></div>
 
 <script>
 const DATA = {"regions": [{"id": "forbidden", "tone": "mist", "title": "The Forbidden Lands", "label": {"lines": ["THE", "FORBIDDEN", "LANDS"], "sub": "A land filled with\nGreat Calamities", "x": 323.4, "y": 190.6, "anchor": "middle", "pin": [323.4, 242.6], "leader": false}}, {"id": "south", "tone": "south", "title": "The Flourishing South", "label": {"lines": ["THE FLOURISHING", "SOUTH"], "sub": "Home of the Humans\nand Diamachs", "x": 277.2, "y": 740.5, "anchor": "middle", "pin": [300.3, 693.1], "leader": false}}, {"id": "west", "tone": "west", "title": "The Unforgiving West", "label": {"lines": ["THE", "UNFORGIVING", "WEST"], "sub": "Home of the Kalaia\nand Arohani", "x": 216.6, "y": 589.1, "anchor": "middle", "pin": [219.5, 583.4], "leader": false}}, {"id": "east", "tone": "east", "title": "The Pristine East", "label": {"lines": ["THE PRISTINE", "EAST"], "sub": "Home of the Xoyaris\nand Porceelies", "x": 551.6, "y": 548.7, "anchor": "middle", "pin": [554.5, 514.1], "leader": false}}, {"id": "north", "tone": "north", "title": "The Ominous North", "label": {"lines": ["THE OMINOUS", "NORTH"], "sub": "Home of the Voracins\nand Wargrams", "x": 430.3, "y": 480.6, "anchor": "middle", "pin": [398.5, 456.3], "leader": false}}, {"id": "central", "tone": "central", "title": "The Central Lands", "label": {"lines": ["THE CENTRAL", "LANDS"], "sub": "Where all cultures\nmeet", "x": 367.3, "y": 623.8, "anchor": "middle", "pin": [367.3, 571.8], "leader": false}}], "landmarks": [{"id": "abyssal-chasm", "label": "Abyssal Chasm", "regionId": "north", "x": 335, "y": 449, "blurb": "The Abyssal Chasm of the North is a cavern network with icy, magma and necrotic-miasma regions. It is resource-rich and dangerous, and not uniformly usable."}, {"id": "world-tree", "label": "The World Tree", "regionId": "east", "x": 535, "y": 496, "blurb": "The World Tree of the East is a vast living center tied to an extensive forest network, and one of the four notable concentrations of Ambrosia."}, {"id": "clear-lake", "label": "Clear Lake", "regionId": "west", "x": 271, "y": 546, "blurb": "Clear Lake of the West is a deep lake that borders desert, rainforest and steppe. It is linked to the biome adaptation of the Kalaia."}, {"id": "aurora-mountain", "label": "Aurora Mountain", "regionId": "south", "x": 448, "y": 634, "blurb": "Aurora Mountain is the highest point in Mystheia from sea level. The Diamach Republic lies around it, where Diamachs mine Ambrosia-rich minerals."}, {"id": "arohani-isles", "label": "Arohani Isles", "regionId": "west", "x": 95, "y": 534, "blurb": "Small fertile islands in the west sea, where the Arohani, once mostly ocean-dwellers, have settled."}]};
@@ -215,9 +219,9 @@ function render() {
   const s = document.documentElement.style;
   s.setProperty('--k', st.k.toFixed(4)); s.setProperty('--pitch', p.toFixed(2)); s.setProperty('--p', (p / THETA).toFixed(3)); s.setProperty('--swap', swap.toFixed(3));
   $('#needle').setAttribute('transform', 'rotate(' + (-70 + (p / THETA) * 70).toFixed(1) + ' 32 36)');
-  $('#pitchlbl').textContent = 'TILT ' + Math.round(p) + '°';
+  $('#pitchlbl').textContent = st.tilt ? 'TILT ' + Math.round(p) + '°' : 'TILT OFF';
   $('#zr').value = st.k; $('#zv').textContent = st.k.toFixed(2) + '×'; $('#miniz').textContent = st.k.toFixed(1) + '×';
-  $('#tilt').setAttribute('aria-pressed', st.tilt);
+  $('#tilt').setAttribute('aria-checked', st.tilt); $('#tiltlbl').textContent = st.tilt ? 'TILT ON' : 'TILT OFF';
   // mini-map footprint (approximate trapezoid)
   const sw = stage.clientWidth, sh = stage.clientHeight, sp = Math.sin(p * Math.PI / 180), cp = Math.cos(p * Math.PI / 180);
   const hx = sw / (2 * st.k * W), hy = sh / (2 * st.k * H) / Math.max(cp, .5);
@@ -237,7 +241,9 @@ addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX
 addEventListener('pointerup', () => { drag = null; stage.classList.remove('grabbing'); });
 stage.addEventListener('wheel', (e) => { e.preventDefault(); plane.classList.remove('fly'); st.k *= Math.exp(-e.deltaY * 0.0018); clampView(); render(); }, { passive: false });
 $('#zin').onclick = () => flyTo(st.cx, st.cy, st.k * 1.4); $('#zout').onclick = () => flyTo(st.cx, st.cy, st.k / 1.4); $('#zfit').onclick = () => flyTo(VBW/2, VBH/2, 1);
-$('#tilt').onclick = () => { plane.classList.add('fly'); st.tilt = !st.tilt; render(); setTimeout(() => plane.classList.remove('fly'), 950); };
+function setTilt(on) { plane.classList.add('fly'); st.tilt = on; try { localStorage.setItem('wm-tilt', on ? '1' : '0'); } catch (e) {} render(); setTimeout(() => plane.classList.remove('fly'), 950); }
+$('#tilt').onclick = () => setTilt(!st.tilt);
+addEventListener('keydown', (e) => { if ((e.key === 't' || e.key === 'T') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) setTilt(!st.tilt); });
 $('#zr').oninput = (e) => { plane.classList.remove('fly'); st.k = +e.target.value; clampView(); render(); };
 document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => {
   const g = b.dataset.go;
@@ -254,6 +260,8 @@ if (h.get('place')) { pick('place', h.get('place'), false); }
 if (h.get('region')) { pick('region', h.get('region'), false); }
 if (h.get('k')) { st.k = +h.get('k'); }
 if (h.get('cx')) { st.cx = +h.get('cx'); st.cy = +h.get('cy'); }
+// Remembered choice; with no choice yet, tilt is off for people who prefer reduced motion.
+try { const saved = localStorage.getItem('wm-tilt'); st.tilt = saved === null ? !matchMedia('(prefers-reduced-motion: reduce)').matches : saved === '1'; } catch (e) {}
 if (h.get('flat')) st.tilt = false;
 render();
 </script>
