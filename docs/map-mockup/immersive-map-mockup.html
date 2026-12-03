@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: immersive map with zoom and tilt</title>
+<style>
+:root { --dark:#10160f; --dark2:#171d18; --gold:#c8aa6a; --gold2:#e3cd92; --mut:#c3c6b8; --sea:#0a1520; --p:0; --k:1; --pitch:0; --font-display: Georgia, 'Times New Roman', serif; --font-body: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin:0; background:#0b100d; color:#f4ecd9; font-family:var(--font-body); }
+.banner { background:#6a4a14; color:#fff3d6; font-size:12px; text-align:center; padding:6px; letter-spacing:.02em; }
+.banner b { letter-spacing:.14em; margin-right:8px; }
+header { height:58px; background:#0e130f; border-bottom:1px solid #ffffff14; display:flex; align-items:center; gap:34px; padding:0 28px; }
+.brand { display:flex; gap:12px; align-items:center; }
+.sigil { width:34px; height:34px; border:1px solid var(--gold); color:var(--gold); display:grid; place-items:center; font:22px var(--font-display); border-radius:4px; }
+.brand b { font:600 13px var(--font-display); letter-spacing:.2em; display:block; }
+.brand small { font-size:9px; letter-spacing:.2em; color:var(--gold); }
+nav { display:flex; gap:26px; font-size:12px; letter-spacing:.16em; color:#d8d5c4; }
+nav .on { color:#fff; border-bottom:2px solid var(--gold); padding-bottom:6px; }
+.search { margin-left:auto; border:1px solid #ffffff22; border-radius:6px; padding:9px 14px; width:300px; font-size:13px; color:#a9ad9d; }
+
+/* ---- the stage ---- */
+.stage { position:relative; height:calc(100vh - 58px - 28px); min-height:560px; overflow:hidden; background:
+  radial-gradient(ellipse at 50% 38%, #12303a 0%, #0c1c26 45%, #070d14 100%); user-select:none; cursor:grab; }
+.stage.grabbing { cursor:grabbing; }
+.waves { position:absolute; inset:0; opacity:.22; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='14'><path d='M0 7 Q15 0 30 7 T60 7' fill='none' stroke='%2367a8b5' stroke-width='1'/></svg>"); }
+.scene { position:absolute; inset:0; perspective:1500px; perspective-origin:50% 36%; }
+.plane { position:absolute; left:50%; top:50%; width:var(--W); height:var(--H); margin:calc(var(--H) / -2) 0 0 calc(var(--W) / -2); transform-style:preserve-3d; transform-origin:50% 50%; will-change:transform; }
+.plane.fly { transition:transform .9s cubic-bezier(.65,0,.35,1); }
+.art { position:absolute; inset:0; background:url(../../public/art/map/world-map.webp) center/100% 100% no-repeat; border-radius:2px; box-shadow:0 0 0 1px #0006, 0 30px 80px #000a; -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); mask-image:radial-gradient(ellipse 72% 70% at 50% 50%, #000 62%, transparent 100%); }
+.fogline { position:absolute; inset:0; pointer-events:none; }
+/* region names lie flat on the ground, so tilt foreshortens them */
+.rname { position:absolute; transform:translate(-50%,-50%) scale(calc(1 / var(--k))); text-align:center; font:600 13px/1.15 var(--font-display); letter-spacing:.12em; color:#f2ead2; text-shadow:0 0 4px #0b100d, 0 0 8px #0b100dcc; white-space:nowrap; opacity:calc(1 - var(--swap)); pointer-events:none; }
+.rname i { display:block; font:italic 11px var(--font-display); letter-spacing:.02em; opacity:.85; margin-top:3px; }
+/* pins stand upright and face the screen */
+.pinw { position:absolute; transform-style:preserve-3d; opacity:var(--swap); pointer-events:none; }
+.pin { position:absolute; left:0; top:0; transform-origin:50% 100%; transform:translate(-50%,-100%) rotateX(calc(var(--pitch) * -1deg)) scale(calc(1 / var(--k))); display:flex; flex-direction:column; align-items:center; pointer-events:auto; cursor:pointer; }
+.pin .lbl { font:600 13px var(--font-body); letter-spacing:.03em; color:#fff; background:#0b100dd9; border:1px solid #ffffff2e; padding:4px 9px; border-radius:4px; white-space:nowrap; margin-bottom:5px; backdrop-filter:blur(2px); }
+.pin .dot { width:16px; height:16px; border-radius:50%; background:var(--gold); border:2px solid #10160f; box-shadow:0 0 0 2px var(--gold2), 0 6px 14px #000a; }
+.pin .stem { width:2px; height:14px; background:linear-gradient(#e3cd92, transparent); margin-top:-1px; }
+.pin:hover .lbl, .pin.on .lbl { background:var(--gold); color:#10160f; border-color:var(--gold2); }
+.pin.on .dot { background:#fff; box-shadow:0 0 0 3px var(--gold), 0 0 24px 6px #e3cd9288; }
+.shadowdot { position:absolute; width:20px; height:20px; border-radius:50%; background:radial-gradient(#000a,#0000 70%); transform:translate(-50%,-50%) scale(calc(1 / var(--k))); }
+/* horizon haze + vignette */
+.haze { position:absolute; left:0; right:0; top:0; height:46%; pointer-events:none; opacity:calc(var(--p) * 1.15); background:linear-gradient(#0a1c25 0%, #0a1c25f0 18%, #0e2a33a8 52%, #0e2a3300 100%); }
+.vig { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 55%, transparent 55%, #05090dcc 100%); }
+
+/* ---- floating UI ---- */
+.glass { background:#10160fe6; border:1px solid #ffffff1f; border-radius:8px; backdrop-filter:blur(8px); box-shadow:0 12px 36px #0009; }
+.toolbar { position:absolute; left:18px; top:16px; right:18px; display:flex; gap:12px; align-items:center; pointer-events:none; }
+.toolbar > * { pointer-events:auto; }
+.seg { display:flex; border:1px solid #ffffff2a; border-radius:5px; overflow:hidden; }
+.seg button { background:transparent; color:#f4ecd9; border:0; padding:10px 18px; font:700 11px var(--font-body); letter-spacing:.2em; cursor:pointer; }
+.seg button[aria-pressed=true] { background:var(--gold); color:#10160f; }
+.chips { display:flex; gap:8px; padding:7px 10px; align-items:center; }
+.chips span.h { font-size:10px; letter-spacing:.2em; color:var(--gold); margin-right:2px; }
+.chip { border:1px solid #c8aa6a99; border-radius:99px; padding:6px 13px; font-size:12px; color:#f4ecd9; background:#c8aa6a1c; cursor:pointer; }
+.chip.off { background:transparent; border-color:#ffffff30; color:#a9ad9d; }
+.find { margin-left:auto; padding:10px 14px; width:260px; font-size:13px; color:#a9ad9d; display:flex; gap:8px; align-items:center; }
+.cam { position:absolute; right:18px; top:78px; display:grid; gap:8px; justify-items:end; }
+.cam .btns { display:grid; gap:6px; }
+.cam button { width:42px; height:42px; border-radius:6px; background:#10160fe6; border:1px solid #ffffff2c; color:#f4ecd9; font:20px var(--font-body); cursor:pointer; }
+.cam button:hover { border-color:var(--gold); }
+.tiltbtn { width:auto !important; padding:0 12px; font:700 11px var(--font-body) !important; letter-spacing:.16em; }
+.tiltbtn[aria-pressed=true] { background:var(--gold) !important; color:#10160f !important; }
+.dial { width:88px; padding:10px; display:grid; gap:6px; justify-items:center; font-size:10px; letter-spacing:.18em; color:var(--gold); }
+.dial svg { width:64px; height:40px; overflow:visible; }
+.drawer { position:absolute; left:18px; top:78px; width:340px; padding:22px 22px 20px; border-left:3px solid var(--gold); }
+.drawer .kick { font-size:10px; letter-spacing:.22em; color:var(--gold); font-weight:700; text-transform:uppercase; }
+.drawer h2 { font:400 30px/1.05 var(--font-display); margin:8px 0 8px; color:#f7efd9; }
+.drawer .reg { display:inline-block; font-size:12px; color:var(--gold2); border:1px solid #c8aa6a66; border-radius:99px; padding:3px 11px; margin-bottom:10px; background:none; cursor:pointer; }
+.drawer p { margin:0 0 14px; font-size:14px; line-height:1.55; color:#d6d3c3; }
+.btn { display:inline-flex; gap:8px; align-items:center; background:var(--gold); color:#10160f; font:700 12px var(--font-body); letter-spacing:.06em; padding:11px 16px; border-radius:4px; border:0; cursor:pointer; }
+.drawer .x { position:absolute; right:12px; top:10px; background:none; border:0; color:#a9ad9d; font-size:18px; cursor:pointer; }
+.hint { position:absolute; left:50%; transform:translateX(-50%); bottom:92px; font-size:11px; letter-spacing:.06em; color:#cdd1c4; background:#0b100db0; padding:6px 14px; border-radius:99px; pointer-events:none; }
+.rail { position:absolute; left:18px; right:230px; bottom:16px; padding:10px 12px; display:flex; gap:8px; align-items:center; overflow-x:auto; scrollbar-width:none; }
+.rail::-webkit-scrollbar { display:none; }
+.rail .h { font-size:10px; letter-spacing:.2em; color:var(--gold); padding:0 8px 0 4px; white-space:nowrap; }
+.rail .sep { width:1px; align-self:stretch; background:#ffffff26; margin:0 6px; }
+.rb { display:flex; align-items:center; gap:8px; border:1px solid #ffffff2c; border-radius:99px; padding:6px 13px 6px 6px; font-size:13px; white-space:nowrap; cursor:pointer; background:#0d130e; color:#f4ecd9; }
+.rb .n { width:22px; height:22px; border-radius:50%; display:grid; place-items:center; font:700 11px var(--font-body); color:#10160f; background:var(--c, var(--gold)); }
+.rb.on { border-color:var(--gold2); background:#c8aa6a26; }
+.mini { position:absolute; right:18px; bottom:16px; width:196px; padding:8px; }
+.mini .t { font-size:9px; letter-spacing:.2em; color:var(--gold); margin-bottom:6px; display:flex; justify-content:space-between; }
+.mini .map { position:relative; aspect-ratio:670/855; background:url(../../public/art/map/world-map.webp) center/100% 100%; border-radius:3px; height:150px; margin:0 auto; opacity:.9; }
+.mini svg { position:absolute; inset:0; width:100%; height:100%; }
+.mock { position:absolute; left:50%; top:16px; transform:translateX(-50%); display:none; }
+.mockbar { height:28px; background:#1a1409; border-top:1px solid #c8aa6a55; display:flex; gap:10px; align-items:center; padding:0 16px; font-size:11px; color:#e3cd92; letter-spacing:.06em; }
+.mockbar b { letter-spacing:.2em; }
+.mockbar button { background:#c8aa6a22; color:#f4ecd9; border:1px solid #c8aa6a66; border-radius:4px; font-size:11px; padding:3px 10px; cursor:pointer; }
+.mockbar input { width:160px; accent-color:#c8aa6a; }
+@media (max-width: 900px) { .chips, .find, .rail .sep, .mini { display:none; } .drawer { width:auto; right:18px; top:auto; bottom:84px; } .rail { right:18px; } }
+</style>
+</head>
+<body>
+<div class="banner"><b>PREVIEW BUILD</b> Design mockup of the immersive map. Not the live page.</div>
+<header>
+  <div class="brand"><div class="sigil">M</div><div><b>MYSTHEIA</b><small>THE WORLD ARCHIVE</small></div></div>
+  <nav><span>REGIONS</span><span>PEOPLES</span><span>FACTIONS</span><span>POWERS</span><span>COSMOLOGY</span><span>HISTORY</span><span class="on">MAP</span><span>BROWSE</span></nav>
+  <div class="search">Search the encyclopedia…</div>
+</header>
+
+<main class="stage" id="stage" aria-label="Map of Mystheia">
+  <div class="waves"></div>
+  <div class="scene"><div class="plane" id="plane">
+    <div class="art"></div>
+  </div></div>
+  <div class="haze"></div><div class="vig"></div>
+
+  <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Map of Mystheia</h1>
+
+  <div class="toolbar">
+    <div class="seg"><button aria-pressed="true">MAP</button><button aria-pressed="false">LIST</button></div>
+    <div class="glass chips" id="chips"><span class="h">LAYERS</span></div>
+    <div class="glass find"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a9ad9d" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Find a region or landmark…</div>
+  </div>
+
+  <aside class="glass drawer" id="drawer"></aside>
+
+  <div class="cam">
+    <div class="btns"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button><button id="zfit" aria-label="Show the whole map">⤢</button></div>
+    <button class="tiltbtn" id="tilt" aria-pressed="true">3D</button>
+    <div class="glass dial"><svg viewBox="0 0 64 40"><path d="M4 36 A28 28 0 0 1 60 36" fill="none" stroke="#ffffff33" stroke-width="2"/><line id="needle" x1="32" y1="36" x2="32" y2="10" stroke="#e3cd92" stroke-width="2.5" stroke-linecap="round"/><circle cx="32" cy="36" r="3" fill="#e3cd92"/></svg><span id="pitchlbl">TILT 0°</span></div>
+  </div>
+
+  <div class="hint">Drag to pan · scroll to zoom and tilt · click a pin or region</div>
+
+  <div class="glass rail" id="rail"></div>
+  <div class="glass mini"><div class="t"><span>OVERVIEW</span><span id="miniz"></span></div><div class="map"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><polygon id="foot" fill="#e3cd9233" stroke="#e3cd92" stroke-width=".9" points=""/></svg></div></div>
+</main>
+
+<div class="mockbar"><b>MOCKUP</b> zoom <input type="range" id="zr" min="1" max="2.5" step="0.01" value="1"> <span id="zv">1.00×</span>
+  <button data-go="overview">Overview</button><button data-go="region">Fly to a region</button><button data-go="place">Fly to a landmark</button>
+  <span style="margin-left:auto;opacity:.75">Tilt is a function of zoom: flat at 1×, full tilt at 2.5×</span></div>
+
+<script>
+const DATA = {"regions": [{"id": "forbidden", "tone": "mist", "title": "The Forbidden Lands", "label": {"lines": ["THE", "FORBIDDEN", "LANDS"], "sub": "A land filled with\nGreat Calamities", "x": 323.4, "y": 190.6, "anchor": "middle", "pin": [323.4, 242.6], "leader": false}}, {"id": "south", "tone": "south", "title": "The Flourishing South", "label": {"lines": ["THE FLOURISHING", "SOUTH"], "sub": "Home of the Humans\nand Diamachs", "x": 277.2, "y": 740.5, "anchor": "middle", "pin": [300.3, 693.1], "leader": false}}, {"id": "west", "tone": "west", "title": "The Unforgiving West", "label": {"lines": ["THE", "UNFORGIVING", "WEST"], "sub": "Home of the Kalaia\nand Arohani", "x": 216.6, "y": 589.1, "anchor": "middle", "pin": [219.5, 583.4], "leader": false}}, {"id": "east", "tone": "east", "title": "The Pristine East", "label": {"lines": ["THE PRISTINE", "EAST"], "sub": "Home of the Xoyaris\nand Porceelies", "x": 551.6, "y": 548.7, "anchor": "middle", "pin": [554.5, 514.1], "leader": false}}, {"id": "north", "tone": "north", "title": "The Ominous North", "label": {"lines": ["THE OMINOUS", "NORTH"], "sub": "Home of the Voracins\nand Wargrams", "x": 430.3, "y": 480.6, "anchor": "middle", "pin": [398.5, 456.3], "leader": false}}, {"id": "central", "tone": "central", "title": "The Central Lands", "label": {"lines": ["THE CENTRAL", "LANDS"], "sub": "Where all cultures\nmeet", "x": 367.3, "y": 623.8, "anchor": "middle", "pin": [367.3, 571.8], "leader": false}}], "landmarks": [{"id": "abyssal-chasm", "label": "Abyssal Chasm", "regionId": "north", "x": 335, "y": 449, "blurb": "The Abyssal Chasm of the North is a cavern network with icy, magma and necrotic-miasma regions. It is resource-rich and dangerous, and not uniformly usable."}, {"id": "world-tree", "label": "The World Tree", "regionId": "east", "x": 535, "y": 496, "blurb": "The World Tree of the East is a vast living center tied to an extensive forest network, and one of the four notable concentrations of Ambrosia."}, {"id": "clear-lake", "label": "Clear Lake", "regionId": "west", "x": 271, "y": 546, "blurb": "Clear Lake of the West is a deep lake that borders desert, rainforest and steppe. It is linked to the biome adaptation of the Kalaia."}, {"id": "aurora-mountain", "label": "Aurora Mountain", "regionId": "south", "x": 448, "y": 634, "blurb": "Aurora Mountain is the highest point in Mystheia from sea level. The Diamach Republic lies around it, where Diamachs mine Ambrosia-rich minerals."}, {"id": "arohani-isles", "label": "Arohani Isles", "regionId": "west", "x": 95, "y": 534, "blurb": "Small fertile islands in the west sea, where the Arohani, once mostly ocean-dwellers, have settled."}]};
+const VBW = 670, VBH = 855, MAXK = 2.5, THETA = 48;
+const TONE = { south:'#c9962f', west:'#c2703d', east:'#3f8f5a', north:'#7a68ad', central:'#3d8a96', mist:'#8eabb0' };
+const $ = (s) => document.querySelector(s);
+const stage = $('#stage'), plane = $('#plane');
+const st = { k:1, cx:VBW/2, cy:VBH/2, tilt:true, sel:null, selKind:null };
+const clamp = (n,a,b) => Math.min(b, Math.max(a, n));
+const smooth = (t) => t*t*(3-2*t);
+let W = 0, H = 0;
+
+// regions + pins live inside the tilted plane
+DATA.regions.forEach((r) => {
+  if (!r.label) return;
+  const d = document.createElement('div'); d.className = 'rname';
+  d.style.left = (r.label.x / VBW * 100) + '%'; d.style.top = (r.label.y / VBH * 100) + '%';
+  d.innerHTML = r.label.lines.join('<br>') + '<i>' + r.label.sub.replace('\n', '<br>') + '</i>';
+  plane.appendChild(d);
+});
+DATA.landmarks.forEach((l) => {
+  const w = document.createElement('div'); w.className = 'pinw';
+  w.style.left = (l.x / VBW * 100) + '%'; w.style.top = (l.y / VBH * 100) + '%';
+  w.innerHTML = '<div class="shadowdot"></div><div class="pin" data-id="'+l.id+'"><div class="lbl">'+l.label+'</div><div class="dot"></div></div>';
+  plane.appendChild(w);
+  w.querySelector('.pin').addEventListener('click', (e) => { e.stopPropagation(); pick('place', l.id); });
+});
+
+// layer chips
+const layers = ['Regions','Names','Peaceful borders','Claim borders','Disputed territory','Places'];
+layers.forEach((n) => { const c = document.createElement('span'); c.className = 'chip'; c.textContent = n; c.onclick = () => c.classList.toggle('off'); $('#chips').appendChild(c); });
+
+// region + landmark rail
+const rail = $('#rail');
+rail.insertAdjacentHTML('beforeend', '<span class="h">REGIONS</span>');
+DATA.regions.forEach((r, i) => {
+  if (!r.label) return;
+  const b = document.createElement('button'); b.className = 'rb'; b.dataset.k = 'region:' + r.id; b.style.setProperty('--c', TONE[r.tone] || '#c8aa6a');
+  b.innerHTML = '<span class="n">'+(i+1)+'</span>' + r.title; b.onclick = () => pick('region', r.id); rail.appendChild(b);
+});
+rail.insertAdjacentHTML('beforeend', '<span class="sep"></span><span class="h">LANDMARKS</span>');
+DATA.landmarks.forEach((l) => { const b = document.createElement('button'); b.className = 'rb'; b.dataset.k = 'place:' + l.id; b.innerHTML = '<span class="n">◆</span>' + l.label; b.onclick = () => pick('place', l.id); rail.appendChild(b); });
+
+function drawer() {
+  const el = $('#drawer');
+  if (!st.sel) { el.innerHTML = '<div class="kick">Map</div><h2>Choose a region</h2><p>Select a region or landmark on the map, or from the rail below. Zoom in to tilt the view and find landmarks.</p>'; return; }
+  if (st.selKind === 'place') {
+    const l = DATA.landmarks.find((x) => x.id === st.sel); const r = DATA.regions.find((x) => x.id === l.regionId);
+    el.style.borderLeftColor = TONE[r.tone];
+    el.innerHTML = '<button class="x" aria-label="Close">×</button><div class="kick">Landmark</div><h2>'+l.label+'</h2><button class="reg">'+r.title+'</button><p>'+l.blurb+'</p><button class="btn">Read the entry →</button>';
+  } else {
+    const r = DATA.regions.find((x) => x.id === st.sel);
+    el.style.borderLeftColor = TONE[r.tone];
+    el.innerHTML = '<button class="x" aria-label="Close">×</button><div class="kick">Region</div><h2>'+r.title+'</h2><p><i>'+r.label.sub.replace('\n',' ')+'.</i> Select a landmark pin to read about a place, or open the full region entry.</p><button class="btn">Read about '+r.title.replace(/^The /,'the ')+' →</button>';
+  }
+  el.querySelector('.x')?.addEventListener('click', () => pick(null, null));
+}
+
+function pick(kind, id, fly = true) {
+  const same = st.sel === id && st.selKind === kind;
+  st.sel = same ? null : id; st.selKind = same ? null : kind;
+  document.querySelectorAll('.pin').forEach((p) => p.classList.toggle('on', st.selKind === 'place' && p.dataset.id === st.sel));
+  document.querySelectorAll('.rb').forEach((b) => b.classList.toggle('on', st.sel && b.dataset.k === st.selKind + ':' + st.sel));
+  drawer();
+  if (!fly) return;
+  if (!st.sel) return flyTo(VBW/2, VBH/2, 1);
+  if (kind === 'place') { const l = DATA.landmarks.find((x) => x.id === id); flyTo(l.x - 45, l.y, 2.3); }
+  else { const r = DATA.regions.find((x) => x.id === id); flyTo(r.label.pin[0] - 30, r.label.pin[1], 1.45); }
+}
+
+function clampView() {
+  st.k = clamp(st.k, 1, MAXK);
+  const m = 0.55; // may drift a little into the sea, never off the art
+  st.cx = clamp(st.cx, VBW * (1 - m) * 0.5 * 0, VBW); st.cy = clamp(st.cy, 0, VBH);
+}
+function render() {
+  const p = st.tilt ? THETA * smooth(clamp(Math.log(st.k / 1.1) / Math.log(MAXK / 1.1), 0, 1)) : 0;
+  const swap = clamp((st.k - 1.2) / 0.3, 0, 1);
+  const tx = -(st.cx / VBW - 0.5) * W, ty = -(st.cy / VBH - 0.5) * H;
+  plane.style.transform = `rotateX(${p}deg) scale(${st.k}) translate(${tx}px, ${ty}px)`;
+  const s = document.documentElement.style;
+  s.setProperty('--k', st.k.toFixed(4)); s.setProperty('--pitch', p.toFixed(2)); s.setProperty('--p', (p / THETA).toFixed(3)); s.setProperty('--swap', swap.toFixed(3));
+  $('#needle').setAttribute('transform', 'rotate(' + (-70 + (p / THETA) * 70).toFixed(1) + ' 32 36)');
+  $('#pitchlbl').textContent = 'TILT ' + Math.round(p) + '°';
+  $('#zr').value = st.k; $('#zv').textContent = st.k.toFixed(2) + '×'; $('#miniz').textContent = st.k.toFixed(1) + '×';
+  $('#tilt').setAttribute('aria-pressed', st.tilt);
+  // mini-map footprint (approximate trapezoid)
+  const sw = stage.clientWidth, sh = stage.clientHeight, sp = Math.sin(p * Math.PI / 180), cp = Math.cos(p * Math.PI / 180);
+  const hx = sw / (2 * st.k * W), hy = sh / (2 * st.k * H) / Math.max(cp, .5);
+  const cx = st.cx / VBW, cy = st.cy / VBH, far = 1 + .75 * sp, near = 1 - .3 * sp;
+  const pts = [[cx - hx * far, cy - hy * (1 + .5*sp)], [cx + hx * far, cy - hy * (1 + .5*sp)], [cx + hx * near, cy + hy * (1 - .2*sp)], [cx - hx * near, cy + hy * (1 - .2*sp)]];
+  $('#foot').setAttribute('points', pts.map(([x, y]) => (clamp(x, 0, 1) * 100).toFixed(1) + ',' + (clamp(y, 0, 1) * 100).toFixed(1)).join(' '));
+}
+function layout() { H = stage.clientHeight * 0.94; W = H * VBW / VBH; plane.style.setProperty('--W', W + 'px'); plane.style.setProperty('--H', H + 'px'); render(); }
+function flyTo(x, y, k) { plane.classList.add('fly'); st.cx = x; st.cy = y; st.k = k; clampView(); render(); clearTimeout(flyTo.t); flyTo.t = setTimeout(() => plane.classList.remove('fly'), 950); }
+
+// pan, wheel, buttons
+let drag = null;
+stage.addEventListener('pointerdown', (e) => { if (e.target.closest('.glass,.cam,.toolbar,.pin')) return; drag = { x: e.clientX, y: e.clientY }; stage.classList.add('grabbing'); plane.classList.remove('fly'); });
+addEventListener('pointermove', (e) => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY };
+  const cp = Math.max(Math.cos((parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--pitch')) || 0) * Math.PI / 180), .55);
+  st.cx -= dx / (st.k * W) * VBW; st.cy -= dy / (st.k * H) * VBH / cp; clampView(); render(); });
+addEventListener('pointerup', () => { drag = null; stage.classList.remove('grabbing'); });
+stage.addEventListener('wheel', (e) => { e.preventDefault(); plane.classList.remove('fly'); st.k *= Math.exp(-e.deltaY * 0.0018); clampView(); render(); }, { passive: false });
+$('#zin').onclick = () => flyTo(st.cx, st.cy, st.k * 1.4); $('#zout').onclick = () => flyTo(st.cx, st.cy, st.k / 1.4); $('#zfit').onclick = () => flyTo(VBW/2, VBH/2, 1);
+$('#tilt').onclick = () => { plane.classList.add('fly'); st.tilt = !st.tilt; render(); setTimeout(() => plane.classList.remove('fly'), 950); };
+$('#zr').oninput = (e) => { plane.classList.remove('fly'); st.k = +e.target.value; clampView(); render(); };
+document.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => {
+  const g = b.dataset.go;
+  if (g === 'overview') { st.sel = null; pick(null, null); }
+  if (g === 'region') { st.sel = null; pick('region', 'east'); }
+  if (g === 'place') { st.sel = null; pick('place', 'world-tree'); }
+});
+addEventListener('resize', layout);
+
+// URL hash lets a screenshot script start in a given state: #k=2.3&place=world-tree
+const h = new URLSearchParams(location.hash.slice(1));
+layout(); drawer();
+if (h.get('place')) { pick('place', h.get('place'), false); }
+if (h.get('region')) { pick('region', h.get('region'), false); }
+if (h.get('k')) { st.k = +h.get('k'); }
+if (h.get('cx')) { st.cx = +h.get('cx'); st.cy = +h.get('cy'); }
+if (h.get('flat')) st.tilt = false;
+render();
+</script>
+</body>
+</html>
