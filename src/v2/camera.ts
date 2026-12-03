@@ -12,8 +12,14 @@
 export interface Cam { cx: number; cy: number; k: number; /** 0 = flat, 1 = fully tilted for this zoom. Animated by the tilt switch. */ t: number }
 export interface Size { w: number; h: number }
 
-/** Size of the plane on screen at k = 1, and the stage it sits in. */
-export interface Geometry { stage: Size; art: Size; W: number; H: number }
+/**
+ * Size of the plane on screen at k = 1, and the stage it sits in. `lift` is how far (px, negative = up) the middle of the plane
+ * is from the middle of the stage: the map is centred in the space left between the toolbar at the top and the rail at the bottom.
+ */
+export interface Geometry { stage: Size; art: Size; W: number; H: number; lift: number }
+
+/** Space (px) taken at the top and bottom of the stage by the page's own controls. */
+export interface Insets { top: number; bottom: number }
 
 export interface TiltSpec {
   /** Pitch, in degrees, at the maximum zoom. */
@@ -46,12 +52,16 @@ export function pitchAt(k: number, t: number, spec: TiltSpec): number {
   return spec.theta * smooth(u) * clamp(t, 0, 1);
 }
 
-/** How the plane is sized for a stage: the whole map fits by height, or by width on a narrow stage. */
-export function fitGeometry(stage: Size, art: Size): Geometry {
+/** How the plane is sized for a stage: the whole map fits by height (between the insets), or by width on a narrow stage. */
+export function fitGeometry(stage: Size, art: Size, insets: Insets = { top: 0, bottom: 0 }): Geometry {
   const ratio = art.w / art.h;
-  const H = Math.max(1, Math.min(stage.h * FILL, (stage.w * 0.98) / ratio));
-  return { stage, art, W: H * ratio, H };
+  const usable = Math.max(1, stage.h - insets.top - insets.bottom);
+  const H = Math.max(1, Math.min(usable * FILL, (stage.w * 0.98) / ratio));
+  return { stage, art, W: H * ratio, H, lift: (insets.top - insets.bottom) / 2 };
 }
+
+/** The middle of the space the map is fitted to. */
+export const middle = (g: Geometry): Screen => ({ x: g.stage.w / 2, y: g.stage.h / 2 + g.lift });
 
 export const clampCam = (c: Cam, art: Size, max: number): Cam => ({
   k: clamp(c.k, MIN_ZOOM, Math.max(MIN_ZOOM, max)),
@@ -80,7 +90,7 @@ export function project(c: Cam, g: Geometry, pitch: number, x: number, y: number
   const p = rad(pitch);
   const s = PERSPECTIVE / (PERSPECTIVE - Y * Math.sin(p));
   const oy = ORIGIN_Y * g.stage.h;
-  const d0 = g.stage.h / 2 - oy;
+  const d0 = g.stage.h / 2 + g.lift - oy;
   return { x: g.stage.w / 2 + X * s, y: oy + (d0 + Y * Math.cos(p)) * s, scale: s };
 }
 
@@ -88,7 +98,7 @@ export function project(c: Cam, g: Geometry, pitch: number, x: number, y: number
 export function unproject(c: Cam, g: Geometry, pitch: number, sx: number, sy: number): { x: number; y: number } | null {
   const p = rad(pitch);
   const oy = ORIGIN_Y * g.stage.h;
-  const d0 = g.stage.h / 2 - oy;
+  const d0 = g.stage.h / 2 + g.lift - oy;
   const dx = sx - g.stage.w / 2;
   const dy = sy - oy;
   const denom = PERSPECTIVE * Math.cos(p) + dy * Math.sin(p);
@@ -124,7 +134,7 @@ export function zoomAtScreen(c: Cam, g: Geometry, spec: TiltSpec, max: number, f
 }
 
 /** The camera that shows (x, y) at zoom `k`, with that point at `target` on the stage (default the middle). */
-export function camFor(x: number, y: number, k: number, t: number, g: Geometry, spec: TiltSpec, max: number, target: Screen = { x: g.stage.w / 2, y: g.stage.h / 2 }): Cam {
+export function camFor(x: number, y: number, k: number, t: number, g: Geometry, spec: TiltSpec, max: number, target: Screen = middle(g)): Cam {
   const base = clampCam({ cx: x, cy: y, k, t }, g.art, max);
   return clampCam(anchor(base, g, spec, { x, y }, target.x, target.y), g.art, max);
 }

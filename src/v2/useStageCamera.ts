@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent, MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent } from 'react';
 import {
-  anchor, camFor, clampCam, easeInOutCubic, fitCam, fitGeometry, lerpCam, pitchAt, project, tiltSpec, unproject, zoomAtScreen, zoomForRect,
-  type Cam, type Geometry, type Screen, type Size,
+  anchor, camFor, clampCam, easeInOutCubic, fitCam, fitGeometry, lerpCam, middle, pitchAt, project, tiltSpec, unproject, zoomAtScreen, zoomForRect,
+  type Cam, type Geometry, type Insets, type Screen, type Size,
 } from './camera';
 
 const KEY_ZOOM = 1.4;
@@ -19,6 +19,8 @@ interface Options {
   art: Size;
   max: number;
   narrow: boolean;
+  /** Space taken at the top and bottom of the stage by the page's own controls; the map is fitted between them. */
+  insets: Insets;
   /** The tilt switch. */
   tilt: boolean;
 }
@@ -29,10 +31,10 @@ const prefersReducedMotion = () => typeof window !== 'undefined' && window.match
  * The immersive map's camera: drag, pinch, wheel, keys and animated fly-to, all through the exact projection in camera.ts so
  * the grabbed point stays under the pointer however far the view is tilted. It owns the camera; the caller draws it.
  */
-export function useStageCamera({ art, max, narrow, tilt }: Options) {
+export function useStageCamera({ art, max, narrow, insets, tilt }: Options) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState<Size>({ w: 1280, h: 720 });
-  const geo = useMemo<Geometry>(() => fitGeometry(size, art), [size, art]);
+  const geo = useMemo<Geometry>(() => fitGeometry(size, art, insets), [size, art, insets]);
   const spec = useMemo(() => tiltSpec(max, narrow), [max, narrow]);
 
   const [cam, setCamState] = useState<Cam>(() => fitCam(art, tilt ? 1 : 0));
@@ -41,6 +43,8 @@ export function useStageCamera({ art, max, narrow, tilt }: Options) {
   const specRef = useRef(spec);
   const maxRef = useRef(max);
   const tiltRef = useRef(tilt);
+  const insetsRef = useRef(insets);
+  insetsRef.current = insets;
   geoRef.current = geo;
   specRef.current = spec;
   maxRef.current = max;
@@ -96,14 +100,14 @@ export function useStageCamera({ art, max, narrow, tilt }: Options) {
     const r = stageRef.current?.getBoundingClientRect();
     return { x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) };
   };
-  const centre = (): Screen => ({ x: geoRef.current.stage.w / 2, y: geoRef.current.stage.h / 2 });
+  const centre = (): Screen => middle(geoRef.current);
   const clampNow = (c: Cam) => clampCam(c, geoRef.current.art, maxRef.current);
 
   const api = useMemo(() => {
     const target = (x: number, y: number, k: number, shift: number, shiftY = 0): Cam => {
       const g = geoRef.current;
       const t = tiltRef.current ? 1 : 0;
-      return camFor(x, y, k, t, g, specRef.current, maxRef.current, { x: g.stage.w / 2 + shift, y: g.stage.h / 2 + shiftY });
+      return camFor(x, y, k, t, g, specRef.current, maxRef.current, { x: g.stage.w / 2 + shift, y: g.stage.h / 2 + g.lift + shiftY });
     };
     return {
       zoomStep: (factor: number) => { const c = centre(); animateTo(zoomAtScreen({ ...camRef.current, t: tiltRef.current ? 1 : 0 }, geoRef.current, specRef.current, maxRef.current, factor, c.x, c.y), 260); },
@@ -113,7 +117,7 @@ export function useStageCamera({ art, max, narrow, tilt }: Options) {
       /** Fly to a rectangle of the map, fitted to the stage minus `inset` px on the left and `insetY` px at the bottom. */
       flyToRect: (rect: [number, number, number, number], inset = 0, ms?: number, insetY = 0) => {
         const g = geoRef.current;
-        const k = zoomForRect(rect, { w: g.stage.w - inset, h: g.stage.h * 0.8 - insetY }, g, { max: Math.min(maxRef.current, 2) });
+        const k = zoomForRect(rect, { w: g.stage.w - inset, h: (g.stage.h - insetsRef.current.top - insetsRef.current.bottom) * 0.9 - insetY }, g, { max: Math.min(maxRef.current, 2) });
         animateTo(target(rect[0] + rect[2] / 2, rect[1] + rect[3] / 2, k, inset / 2, -insetY / 2), ms);
       },
       /** Bring a point into view without changing the zoom (keyboard focus on a pin that is off screen). */

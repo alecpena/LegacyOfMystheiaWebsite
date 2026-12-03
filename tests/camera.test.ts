@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  anchor, camFor, clampCam, fitCam, fitGeometry, footprint, lerpCam, pitchAt, planeTransform, project, tiltSpec, unproject, zoomAtScreen,
+  anchor, camFor, clampCam, fitCam, fitGeometry, footprint, lerpCam, middle, pitchAt, planeTransform, project, tiltSpec, unproject, zoomAtScreen,
   THETA_DESKTOP, THETA_NARROW, type Cam, type Size,
 } from '../src/v2/camera';
 
@@ -77,6 +77,37 @@ describe('project and unproject', () => {
     const bottom = project(fitCam(art, 0), geo, 0, 335, art.h);
     close(bottom.y - top.y, geo.H);
     expect(planeTransform(fitCam(art), geo, 0)).toBe('rotateX(0.000deg) scale(1.00000) translate(0.00px, 0.00px)');
+  });
+});
+
+describe('insets (the space taken by the toolbar and the rail)', () => {
+  const inset = fitGeometry(stage, art, { top: 70, bottom: 130 });
+
+  it('fits the map between the insets and centres it in the space left', () => {
+    expect(inset.H).toBeLessThanOrEqual(stage.h - 200);
+    expect(inset.lift).toBe(-30);
+    expect(middle(inset)).toEqual({ x: stage.w / 2, y: stage.h / 2 - 30 });
+    const top = project(fitCam(art, 0), inset, 0, 335, 0);
+    const bottom = project(fitCam(art, 0), inset, 0, 335, art.h);
+    expect(top.y).toBeGreaterThanOrEqual(70);
+    expect(bottom.y).toBeLessThanOrEqual(stage.h - 130);
+  });
+
+  it('still round-trips, tilted or not, and still anchors', () => {
+    for (const c of [{ cx: 300, cy: 500, k: 1.7, t: 1 }, { cx: 520, cy: 480, k: 2.5, t: 1 }] as Cam[]) {
+      const pitch = pitchAt(c.k, c.t, spec);
+      const s = project(c, inset, pitch, 410, 380);
+      const back = unproject(c, inset, pitch, s.x, s.y)!;
+      close(back.x, 410, 4); close(back.y, 380, 4);
+      const mid = project(c, inset, pitch, c.cx, c.cy);
+      close(mid.x, stage.w / 2, 3); close(mid.y, stage.h / 2 - 30, 3);
+    }
+    const c: Cam = { cx: 335, cy: 427, k: 2.4, t: 1 };
+    const pitch = pitchAt(c.k, c.t, spec);
+    const grabbed = unproject(c, inset, pitch, 700, 450)!;
+    const moved = anchor(c, inset, spec, grabbed, 640, 380);
+    const under = unproject(moved, inset, pitch, 640, 380)!;
+    close(under.x, grabbed.x, 3); close(under.y, grabbed.y, 3);
   });
 });
 

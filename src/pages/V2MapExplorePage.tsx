@@ -137,6 +137,7 @@ export function V2MapExplorePage() {
         </aside>
 
         <div className="ix-glass ix-rail">
+          <div className="ix-rail-group">
           <h2>Regions</h2>
           <ol aria-label="Regions">
             {entries.map((e) => (
@@ -154,9 +155,9 @@ export function V2MapExplorePage() {
               </li>
             ))}
           </ol>
+          </div>
           {places.length > 0 && (
-            <>
-              <span className="ix-rail-sep" aria-hidden="true" />
+            <div className="ix-rail-group">
               <h2>Landmarks</h2>
               <ul aria-label="Landmarks">
                 {places.map((l) => (
@@ -167,7 +168,7 @@ export function V2MapExplorePage() {
                   </li>
                 ))}
               </ul>
-            </>
+            </div>
           )}
         </div>
       </ImmersiveMap>

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { Maximize2, Minus, Plus } from 'lucide-react';
 import { WorldMap, useNarrow, type MapLayers } from './WorldMap';
-import { footprintPoints, planeTransform, type Size } from './camera';
+import { footprintPoints, planeTransform, type Insets, type Size } from './camera';
 import { landBounds } from './mapBounds';
 import { clamp, DEFAULT_MAX_ZOOM, PLACES_FULL, PLACES_ZOOM } from './mapView';
 import { useStageCamera } from './useStageCamera';
@@ -60,7 +60,8 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
   const [tilt, setTilt] = useTilt();
   const art = useMemo<Size>(() => ({ w: data.viewBox[2], h: data.viewBox[3] }), [data.viewBox]);
   const max = data.artwork?.maxZoom ?? DEFAULT_MAX_ZOOM;
-  const cam = useStageCamera({ art, max, narrow, tilt });
+  const [insets, setInsets] = useState<Insets>({ top: 76, bottom: 76 });
+  const cam = useStageCamera({ art, max, narrow, insets, tilt });
   const { cam: c, geo, spec, pitch, api } = cam;
   const places = data.landmarks ?? [];
   const wide = geo.stage.w >= WIDE;
@@ -98,14 +99,26 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey]);
 
-  // The stage is as tall as fits under the sticky header; a preview build's banner above the header takes some of that too.
+  // The stage is as tall as fits under the sticky header (a preview build's banner above it takes some of that too). The map is
+  // fitted between the toolbar at the top and the rail at the bottom, so neither hides part of it.
   useEffect(() => {
     const el = cam.stageRef.current;
     if (!el) return;
-    const fit = () => el.style.setProperty('--ix-above', `${document.querySelector('.preview-banner')?.getBoundingClientRect().height ?? 0}px`);
-    fit();
-    window.addEventListener('resize', fit);
-    return () => window.removeEventListener('resize', fit);
+    const measure = () => {
+      el.style.setProperty('--ix-above', `${document.querySelector('.preview-banner')?.getBoundingClientRect().height ?? 0}px`);
+      const box = el.getBoundingClientRect();
+      const toolbar = el.querySelector('.ix-toolbar')?.getBoundingClientRect();
+      const rail = el.querySelector('.ix-rail')?.getBoundingClientRect();
+      const top = toolbar ? Math.max(0, toolbar.bottom - box.top) + 6 : 6;
+      const bottom = rail ? Math.max(0, box.bottom - rail.top) + 6 : 6;
+      el.style.setProperty('--ix-rail', `${Math.round(rail ? rail.height : 0)}px`);
+      setInsets((i) => (Math.abs(i.top - top) < 1 && Math.abs(i.bottom - bottom) < 1 ? i : { top: Math.round(top), bottom: Math.round(bottom) }));
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(measure);
+    for (const sel of ['.ix-toolbar', '.ix-rail']) { const n = el.querySelector(sel); if (n) ro?.observe(n); }
+    return () => { window.removeEventListener('resize', measure); ro?.disconnect(); };
   }, [cam.stageRef]);
 
   const style = {
@@ -122,7 +135,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
     cam.onKeyDown(e);
   };
 
-  const planeStyle: CSSProperties = { width: geo.W, height: geo.H, margin: `${-geo.H / 2}px 0 0 ${-geo.W / 2}px`, transform: planeTransform(c, geo, pitch) };
+  const planeStyle: CSSProperties = { width: geo.W, height: geo.H, top: `calc(50% + ${geo.lift}px)`, margin: `${-geo.H / 2}px 0 0 ${-geo.W / 2}px`, transform: planeTransform(c, geo, pitch) };
   const pct = (x: number, y: number): CSSProperties => ({ left: `${(x / art.w) * 100}%`, top: `${(y / art.h) * 100}%` });
   const footprint = footprintPoints(c, geo, spec);
   const tiltLabel = tilt ? `Tilt ${Math.round(pitch)}°` : 'Tilt off';

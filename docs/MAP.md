@@ -37,7 +37,8 @@ Code: `src/v2/camera.ts` (the projection maths, unit-tested in `tests/camera.tes
 - **The ground is the existing `WorldMap`** (`fullBase`, not `zoomable`): painting, region shapes, borders and region names lie on the plane, so the tilt foreshortens them. Region names fade out as the landmark pins fade in (1.2x to 1.5x, as on the classic map). **Pins are a second layer with the same camera**, above the haze, standing up (`rotateX(-pitch)`) and drawn at 1/k.
 - **The stage** fills the screen under the sticky header (the preview banner's height is taken off). The whole painting fits at 1x with sea around it; the page background, haze and vignette hide the far edge when tilted. Picking something flies the camera so it sits in the part of the stage the drawer does not cover (a sheet at the bottom on phones).
 - Keys when the stage is focused: arrows pan, + / - zoom, 0 fits, T tilts, Esc clears. The region and landmark rail and the find box are the keyboard route to every place; the classic page's List view is one link away.
-- Known limits: the painting is 1160 px wide, so zoomed and tilted it is soft (see `maxZoom` above; a 2x re-export is the real fix). The painting is drawn as an SVG `<image>`; check Safari and iOS before promoting this page.
+- The art is the current terrain map (2320 px wide), sharp enough for the tilt at the default 2.5x. The painting is drawn as an SVG `<image>`; check Safari and iOS before promoting this page.
+- The region and landmark rail wraps onto a second row on wide screens instead of clipping; on phones it is one row that scrolls sideways, with a fade at the edge.
 
 ### Landmarks
 
