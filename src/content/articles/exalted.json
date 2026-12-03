@@ -127,6 +127,15 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "mist",
-    "placeholderArt": "mist"
+    "placeholderArt": "mist",
+    "hero": {
+      "src": "/art/exalted/hero.webp",
+      "alt": "A crowned Exalted figure in white-and-gold robes beneath a golden halo, seen from behind on a marble balcony, gazing over a sunlit river valley and distant mountains.",
+      "mobileSrc": "/art/exalted/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/exalted/portrait.webp",
+      "alt": "A serene Exalted figure in white and gold stained-glass robes, a golden halo and laurel crown behind their head, with a white-spired city on a waterfall cliff beyond."
+    }
   }
 }

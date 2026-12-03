@@ -116,6 +116,15 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "nether",
-    "placeholderArt": "rift"
+    "placeholderArt": "rift",
+    "hero": {
+      "src": "/art/chasmics/hero.webp",
+      "alt": "A towering Chasmic in thorned, shadowed armour stands before a violet rift that opens onto a bright, sunlit valley.",
+      "mobileSrc": "/art/chasmics/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/chasmics/portrait.webp",
+      "alt": "A Chasmic: a tall, clawed figure of purple and crimson shadow wrapped in sharp, gold-veined plates, beneath broken golden rings."
+    }
   }
 }
