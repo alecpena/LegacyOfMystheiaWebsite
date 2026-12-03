@@ -116,12 +116,22 @@ region_px['east'] &= ~tip
 region_px['north'] |= tip
 # the Arohani isles are the West's: they light up with it
 region_px['west'] |= land & isle_zone
-# the highlands under the fog are the Forbidden Lands': the North's northern limit is the top of its grey rock (traced by hand, map units)
-NORTH_LIMIT = [(150, 418.5), (197.5, 418.5), (227, 409), (276, 405.5), (335, 402.5), (369, 407), (382, 416), (386, 426), (386, 0), (150, 0)]
-cut = np.zeros((AH, AW), np.uint8)
-cv2.fillPoly(cut, [np.round(np.array(NORTH_LIMIT) * K).astype(np.int32)], 1)
-under_fog = region_px['north'] & (cut > 0)
-region_px['north'] &= ~(cut > 0)
+# the highlands under the fog are the Forbidden Lands': the North's northern limit is a smooth line along the top of its grey rock (traced by hand, map units)
+NORTH_TOP = [(150, 433), (226.6, 433.2), (235, 425), (245, 417.9), (257.3, 413), (282, 411.1), (321.6, 410.1), (363.7, 410.1), (376, 414.9), (386, 425)]
+top_x = np.array([p[0] for p in NORTH_TOP]) * K
+top_y = np.array([p[1] for p in NORTH_TOP]) * K
+ys = np.arange(AH)[:, None]
+curve = np.interp(np.arange(AW), top_x, top_y, left=top_y[0], right=1e9)[None, :]   # right of the arc's foot there is no limit
+above = (ys < curve) & (np.arange(AW)[None, :] < 386 * K) & (np.arange(AW)[None, :] > 150 * K)
+under_fog = region_px['north'] & above
+north = region_px['north'] & ~above
+# straighten: where the rock's top edge is ragged, the North runs up to the line
+for x in range(int(top_x[1]), int(386 * K)):
+    col = np.flatnonzero(north[:, x])
+    cy = int(round(curve[0, x]))
+    if len(col) and col[0] > cy and col[0] - cy < 90:
+        north[cy:col[0], x] = True
+region_px['north'] = north
 
 
 def contours(mask, eps, min_area=40):
