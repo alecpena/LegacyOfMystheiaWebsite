@@ -19,7 +19,7 @@ data, as with every other page, so an unpublished region's name and blurb never 
 Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `src/v2/useMapView.ts` (pointer, wheel and key handling, animated fly-to) and `WorldMap.tsx` (`zoomable` prop; only the map page sets it).
 
 - The view is a centre and a zoom `k`; the SVG's `viewBox` is set from it, so regions, hit areas and the painting all share one coordinate system and nothing else in the data changes.
-- `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 1160 px wide; past about 2.5× it is stretched more than 1.5 art pixels per screen pixel. **If you supply sharper art, raise `maxZoom` in the same change.**
+- `k = 1` shows the whole painting (the island crop on phones); the visible area can never leave it. The limit is `artwork.maxZoom` in `schematic.json` (default **2.5**). The painting is 2320 px wide, so 2.5× is still sharp and it could take up to about 5× (raise `artwork.maxZoom` and the e2e zoom test together). **If you supply sharper art, raise `maxZoom` in the same change.**
 - Region names, pins and landmark labels are drawn at 1/k so they keep their size on screen; borders use `vector-effect: non-scaling-stroke`. Between 1.2× and 1.5× the region names give way to the landmark pins (`PLACES_ZOOM` / `PLACES_FULL` in `mapView.ts`); the pins follow the zoom only, so a picked landmark does not bring them back on a fitted map.
 - Layers: with Regions and Borders both off, nothing is drawn for hover or a pick (only the keyboard focus ring stays).
 - Touch: while fitted, one finger scrolls the page and two fingers pinch; once zoomed, one finger pans (the page cannot be scrolled from over the map, so use the − or "show the whole map" button, or scroll from outside it).
@@ -45,12 +45,12 @@ Code: `src/v2/camera.ts` (the projection maths, unit-tested in `tests/camera.tes
 
 ## The current map
 
-`/v2/map` shows the painted terrain map (`art-source/map/terrain-map-enhanced-preview (13).png`, cropped to **1160 × 1480 px** to drop its legends and scale bar). The published copy is `public/art/map/world-map.webp`. The earlier Stormbound painting (`world-map-stormbound-1108x1420.png`) is kept in `art-source/map/`.
+`/v2/map` shows the terrain map **`art-source/map/terrain-map-fog.svg`** (editable, layered; the Forbidden Lands sits under a fog layer). It is rendered without its legend and scale bar to a **2320 × 2960 px** picture (the 1160 × 1480 crop at 2x), published as `public/art/map/world-map.webp`. Earlier maps are kept in `art-source/map/`: `terrain-map-enhanced-preview (13).png` (the previous one, purple storm) and the Stormbound painting.
 
 `src/content/map/schematic.json` holds, in map units (viewBox 670 × 855, so 1 unit = 1.731 art pixels):
 
-- `land`: the coastline, found by colour (the sea is dark navy; the storm over the Forbidden Lands is purple and has no coast, so its edge is the edge of the purple). It clips the region shapes.
-- six regions. The four principal ones are the peaceful regions of `art-source/map/central-borders-mockup-v3.svg` laid over the painting (the painting follows the v3 silhouette, shifted by 38 × 40 art px), with every land pixel given to the region it lies in or the nearest one. The Forbidden Lands is the storm. The Central Lands is the circle where the four claims overlap, drawn with a faint dashed outline, and its label sits just below it. The borders are approximate: the Compendium gives none.
+- `land`: the coastline, read from the SVG's own layers (`dry-land`, the tropical islands and the Forbidden Lands' shapes under the fog). It clips the region shapes.
+- six regions. The four principal ones are the peaceful regions of `art-source/map/central-borders-mockup-v3.svg` laid over the painting (the map follows the v3 silhouette, shifted by 39 × 40 art px; its northern mountain arc is new, so the north and east peaceful borders are extended up to it), with every land pixel given to the region it lies in or the nearest one. The Forbidden Lands is the storm. The Central Lands is the circle where the four claims overlap, drawn with a faint dashed outline, and its label sits just below it. The borders are approximate: the Compendium gives none.
 - `borders`: `peaceful` (the accepted border, a solid line in the region's colour), `claims` (how far each region claims, a broken line in a lighter colour) and `disputed` (land claimed beyond the peaceful border, striped in the claiming region's colour), one path per region (`north`, `east`, `south`, `west`). A border ships only with its region's article.
 - `landmarks`: the five painted landmarks at their places on this painting.
 - `artwork` (picture and alt text) and `notice` ("concept art, not a canonical map").
@@ -59,7 +59,7 @@ The Arohani islands are in the art (four islets in the west sea) but are **not a
 
 With artwork, the renderer hides the gold coast rings and draws region fills as a light tint until a region is hovered or selected (`.wm-art` in `worldmap.css`).
 
-`docs/map-mockup/build_terrain_map.py` regenerates the picture and `schematic.json` (geometry only; titles, blurbs and article links are read from the existing file). Once you edit the JSON by hand, stop using it: it overwrites the geometry. `docs/map-mockup/build_site_map.py` made the previous map's data; do not run it, and do not run `build_map.py`.
+`docs/map-mockup/build_terrain_map.py` regenerates the picture and `schematic.json` (geometry only; titles, blurbs and article links are read from the existing file). It calls `docs/map-mockup/render_terrain_svg.mjs` (Playwright, so `npm ci` first) to render the SVG and its layer masks. Once you edit the JSON by hand, stop using it: it overwrites the geometry. `docs/map-mockup/build_site_map.py` made the previous map's data; do not run it, and do not run `build_map.py`.
 
 ```bash
 python3 docs/map-mockup/build_terrain_map.py
@@ -67,7 +67,7 @@ python3 docs/map-mockup/build_terrain_map.py
 
 ### Replacing the art
 
-1. Put the original in `art-source/map/`, export a WebP to `public/art/map/world-map.webp` (keep the same ratio, or change `viewBox` and `focus`).
+1. Put the original in `art-source/map/`, export a WebP to `public/art/map/world-map.webp` (keep the same ratio, or change `viewBox` and `focus`); `build_terrain_map.py` does this for the SVG.
 2. Re-trace in `build_terrain_map.py`: the land and storm masks are found by colour, the region borders, label points and landmark points are lists in art pixels in the script (borders are read from `central-borders-mockup-v3.svg`).
 3. `npm run validate` checks the shapes, names, outline, alt text and that the file exists.
 

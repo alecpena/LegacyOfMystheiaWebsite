@@ -8,7 +8,7 @@ export type Rect = [x: number, y: number, w: number, h: number];
 export interface MapView { cx: number; cy: number; k: number }
 
 export const MIN_ZOOM = 1;
-/** The painting is 1160 px wide; past about 2.5x it is stretched more than 1.5 art pixels per screen pixel and looks soft. */
+/** The painting is 2320 px wide, so 2.5x is still sharp; the limit is kept low and can be raised (artwork.maxZoom) up to about 5x before the art looks soft. */
 export const DEFAULT_MAX_ZOOM = 2.5;
 /** Zoomed out, only the region names show. From PLACES_ZOOM the landmark pins fade in and the region names fade out; at PLACES_FULL the swap is complete. */
 export const PLACES_ZOOM = 1.2;
