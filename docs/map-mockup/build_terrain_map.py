@@ -10,7 +10,7 @@ Output  public/art/map/world-map.webp                            the published p
 Everything is measured in ART PIXELS (1160 x 1480) and converted to map units (viewBox 670 x 855, 1 unit = 1.7313 art px).
   * Land: read from the SVG's own layers (dry land, tropical islands, and the Forbidden Lands' own shapes under the fog) rather than found by colour.
     Regions are clipped to this land when drawn.
-  * Regions: the four principal regions are the v3 peaceful regions (the map follows the v3 silhouette, shifted by (39, 40) art px; its northern mountain arc is new, so the N/E peaceful borders are extended to it);
+  * Regions: the four principal regions are the v3 peaceful regions (the map follows the v3 silhouette, shifted by (39, 40) art px; the North's region and its peaceful and claim outlines include the whole northern mountain arc, and the East's claim reaches up into the arc tip);
     every land pixel goes to the region it lies in, or the nearest one. The Central Lands is the circle where the claims overlap.
     The Arohani isles have no region (the map page lists the six region articles). The two islets off the south-east count as the South;
     the islets off the Forbidden Lands' coasts count as the Forbidden Lands.
@@ -30,7 +30,6 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
 from shapely.geometry import LineString, Polygon
-from shapely.ops import unary_union
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, '..', '..'))
@@ -45,7 +44,6 @@ K = AW / VB[2]                    # art px per map unit
 SHIFT = (39, 40)                  # v3 coordinates -> art pixels
 REGION_ORDER = ['south', 'west', 'east', 'north']   # the order of the paths in the v3 groups
 ISLE_RECT = (0, 800, 265, 1040)   # the Arohani isles: x0, y0, x1, y1 (no region)
-ARC_X0 = 668                      # art px: the foot of the arc's west leg
 WEDGE_Y = 757                     # art px: the East's top border where it meets the coast; the arc tip above it is the North's
 CENTRAL = (636, 990, 66)          # circle where the four claims overlap (art px)
 
@@ -157,40 +155,9 @@ def border_path(points, closed):
     return 'M' + ' L'.join('%s %s' % (num(x), num(y)) for x, y in p) + (' Z' if closed else '')
 
 
-def largest(g):
-    return max(g.geoms, key=lambda x: x.area) if g.geom_type == 'MultiPolygon' else g
-
-
-north_in = ndi.binary_erosion(region_px['north'], iterations=6)
-land_in = ndi.binary_erosion(region_px['north'] | region_px['east'], iterations=5)
-
-
-def with_arc(points):
-    """The North's v3 outline stops under its northern mountain arc; widen it to the arc's own coast (the whole arc is the North's)."""
-    poly = Polygon(points).buffer(0)
-    layer = np.zeros((AH, AW), np.uint8)
-    cv2.fillPoly(layer, [np.round(np.array(points)).astype(np.int32)], 1)
-    extra = ndi.binary_opening(north_in & (layer == 0), iterations=2)
-    extra[:, :ARC_X0] = False                       # only the arc itself, not the highlands west of its foot
-    arc = unary_union([Polygon(c).buffer(0) for c in contours(extra, 1.0, min_area=300)])
-    return list(largest(poly.union(arc).buffer(4).buffer(-4)).exterior.coords)[:-1]
-
-
-def with_east_bump(points):
-    """The East's claim also reaches up into the arc tip, to a line a little above its top border."""
-    poly = Polygon(points).buffer(0)
-    bump = Polygon([(905, 721), (925, 717), (945, 714), (975, 713), (975, 775), (905, 775)])
-    land_poly = unary_union([Polygon(c).buffer(0) for c in contours(land_in, 1.0)])
-    return list(largest(poly.union(bump.intersection(land_poly)).buffer(3).buffer(-3)).exterior.coords)[:-1]
-
-
 borders = {}
 for key, gid, closed in (('peaceful', 'peaceful-borders', False), ('claims', 'claim-borders', True), ('disputed', 'disputed-territory', True)):
     groups = v3_group(v3, gid)
-    if key in ('peaceful', 'claims'):
-        groups[REGION_ORDER.index('north')] = with_arc(groups[REGION_ORDER.index('north')])
-    if key == 'claims':
-        groups[REGION_ORDER.index('east')] = with_east_bump(groups[REGION_ORDER.index('east')])
     borders[key] = [{'regionId': rid, 'd': border_path(p, closed or (key == 'peaceful' and rid == 'north'))} for rid, p in zip(REGION_ORDER, groups)]
 
 # ---------------------------------------------------------------- landmarks, labels
