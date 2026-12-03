@@ -103,6 +103,15 @@
   "updatedAt": "2026-11-28",
   "presentation": {
     "tone": "mist",
-    "placeholderArt": "mist"
+    "placeholderArt": "mist",
+    "hero": {
+      "src": "/art/draconoblesse/hero.webp",
+      "alt": "A draconic noble with swept horns and long pale hair, in scaled armour and a red dragon-sigil cloak, looks out from a marble balcony over a golden sunrise valley.",
+      "mobileSrc": "/art/draconoblesse/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/draconoblesse/portrait.webp",
+      "alt": "A Draconoblesse in scaled gold-and-black armour and a red cloak marked with a dragon sigil, a pale dragon coiling behind them above a castle and waterfalls."
+    }
   }
 }
