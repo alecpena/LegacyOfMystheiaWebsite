@@ -25,6 +25,21 @@ Code: `src/v2/mapView.ts` (the maths, unit-tested in `tests/mapview.test.ts`), `
 - Touch: while fitted, one finger scrolls the page and two fingers pinch; once zoomed, one finger pans (the page cannot be scrolled from over the map, so use the − or "show the whole map" button, or scroll from outside it).
 - Reduced motion: fly-to jumps instead of animating.
 
+## The immersive map (preview, `/v2/map/explore`)
+
+A full-width stage where the camera leans over the painting as you zoom in. The classic page at `/v2/map` is unchanged and links to it ("Try the immersive map (preview)"); the preview links back ("Classic view"). When it has been judged, it is meant to replace `/v2/map`, keeping the List view and a flat mode.
+
+Code: `src/v2/camera.ts` (the projection maths, unit-tested in `tests/camera.test.ts`), `src/v2/useStageCamera.ts` (drag, pinch, wheel, keys, fly-to), `src/v2/ImmersiveMap.tsx` + `immersive.css` (the stage), `src/pages/V2MapExplorePage.tsx` (toolbar, detail drawer, region and landmark rail, find box). Tests: `e2e/features.e2e.test.ts` ("immersive map") and the axe run in `e2e/a11y.e2e.test.ts`.
+
+- **The camera is CSS 3D.** `.ix-scene` has `perspective: 1500px; perspective-origin: 50% 36%` and `.ix-plane` has `rotateX(pitch) scale(k) translate(...)`. `camera.ts` has the exact algebra of those two rules (`project` and `unproject`): a drag moves the map one for one however far it is tilted, zoom keeps the point under the cursor fixed, and pins and the overview footprint are placed with it. **If you change the perspective, its origin or the transform order in the CSS, change `PERSPECTIVE`, `ORIGIN_Y` and `planeTransform` in `camera.ts` in the same change** (the unit tests and the e2e drag test will fail if they drift apart).
+- **Tilt follows zoom.** `pitchAt`: flat until 1.1x, easing to 48 degrees (30 on phones) at `maxZoom`. Flat at 1x, so the overview is the same top-down map as before.
+- **Tilt switch.** The Tilt switch, the T key and the dial all use one state, remembered in `localStorage` (`wm-tilt`). With no saved choice it is off for people who ask for reduced motion. Off, the map still zooms and pans, flat.
+- **The ground is the existing `WorldMap`** (`fullBase`, not `zoomable`): painting, region shapes, borders and region names lie on the plane, so the tilt foreshortens them. Region names fade out as the landmark pins fade in (1.2x to 1.5x, as on the classic map). **Pins are a second layer with the same camera**, above the haze, standing up (`rotateX(-pitch)`) and drawn at 1/k.
+- **The stage** fills the screen under the sticky header (the preview banner's height is taken off). The whole painting fits at 1x with sea around it; the page background, haze and vignette hide the far edge when tilted. Picking something flies the camera so it sits in the part of the stage the drawer does not cover (a sheet at the bottom on phones).
+- Keys when the stage is focused: arrows pan, + / - zoom, 0 fits, T tilts, Esc clears. The region and landmark rail and the find box are the keyboard route to every place; the classic page's List view is one link away.
+- The art is the current terrain map (2320 px wide), sharp enough for the tilt at the default 2.5x. The painting is drawn as an SVG `<image>`; check Safari and iOS before promoting this page.
+- The region and landmark rail wraps onto a second row on wide screens instead of clipping; on phones it is one row that scrolls sideways, with a fade at the edge.
+
 ### Landmarks
 
 `landmarks` in `schematic.json`: `id`, `label`, `articleId` (the article that says the place exists), `regionId` (optional, a map region), `x`/`y` in map units, `blurb` (Compendium wording). Like regions, a landmark whose article is not in the build is dropped from the data (`filterMap`), and `npm run validate` checks the fields. Current set: the four ambrosia concentrations named in *Sources and Concentrations of Ambrosia* (World Tree, Aurora Mountain, Clear Lake, Abyssal Chasm) and the Arohani Isles. Do not add places the Compendium does not name.

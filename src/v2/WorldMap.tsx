@@ -54,6 +54,8 @@ interface Props {
   onSelect?: (region: MapRegion) => void;
   /** Hide names and pins (small previews). */
   bare?: boolean;
+  /** Always draw the whole painting, even on a phone (the immersive map crops it with its own camera). */
+  fullBase?: boolean;
   /** Pan and zoom (drag, pinch, Ctrl+wheel, keys, +/- buttons) and fly to the active region or place. The map page only. */
   zoomable?: boolean;
   activePlaceId?: string | null;
@@ -69,10 +71,10 @@ function Shape({ r, fill, className }: { r: MapRegion; fill?: string; className?
 }
 
 /** One map renderer for the V2 map page, the regions index and the region pages' mini maps. */
-export function WorldMap({ data, mode, activeId = null, hoverId = null, highlightArticleId, layers = PLAIN_LAYERS, numbers, label, onHover, onSelect, bare = false, zoomable: zoomProp = false, activePlaceId = null, onSelectPlace }: Props) {
+export function WorldMap({ data, mode, activeId = null, hoverId = null, highlightArticleId, layers = PLAIN_LAYERS, numbers, label, onHover, onSelect, bare = false, zoomable: zoomProp = false, activePlaceId = null, onSelectPlace, fullBase = false }: Props) {
   const uid = useId().replace(/:/g, '');
   const narrow = useNarrow();
-  const base: Rect = (narrow || bare) && data.focus ? data.focus : data.viewBox;
+  const base: Rect = (narrow || bare) && data.focus && !fullBase ? data.focus : data.viewBox;
   const interactive = mode !== 'static';
   const zoomable = zoomProp && interactive && !bare;
   const maxZoom = data.artwork?.maxZoom ?? DEFAULT_MAX_ZOOM;

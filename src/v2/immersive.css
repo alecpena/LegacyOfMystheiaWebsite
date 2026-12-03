@@ -1,0 +1,126 @@
+/* The immersive map: a full-width stage with the painting on a plane that a camera leans over as you zoom in. */
+
+.ix { --k: 1; --pitch: 0; --p: 0; --swap: 0; position: relative; height: max(540px, calc(100svh - 74px - var(--ix-above, 0px))); overflow: hidden; touch-action: none; user-select: none; cursor: grab; outline: none;
+  background: radial-gradient(ellipse at 50% 38%, #12303a 0%, #0c1c26 45%, #070d14 100%); }
+.ix[data-grabbing] { cursor: grabbing; }
+.ix:focus-visible { box-shadow: inset 0 0 0 2px var(--v2-gold2); }
+.ix-waves { position: absolute; inset: 0; opacity: .2; pointer-events: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='14'><path d='M0 7 Q15 0 30 7 T60 7' fill='none' stroke='%2367a8b5' stroke-width='1'/></svg>"); }
+
+/* The camera. The projection maths in camera.ts mirrors these two rules; keep them in step. */
+.ix-scene { position: absolute; inset: 0; perspective: 1500px; perspective-origin: 50% 36%; }
+.ix-scene-pins { pointer-events: none; }
+.ix-scene-pins .ix-pin { pointer-events: auto; }
+.ix-plane { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform-origin: 50% 50%; }
+.ix-ground { position: absolute; inset: 0; box-shadow: 0 30px 80px #000a;
+  /* Fade the outer 5% of the painting into the sea on every side: the clouds run right to its edge. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
+.ix-ground .wm { width: 100%; height: 100%; }
+/* Region names lie on the ground (so the tilt foreshortens them) and give way to the landmark pins as you zoom in. */
+.ix .wm-names { opacity: calc(1 - var(--swap)); transition: none; }
+.ix[data-swapped] .wm-names { pointer-events: none; }
+
+/* Landmark pins stand up facing the screen: undo the pitch, and keep their size on screen. */
+.ix-pinw { position: absolute; width: 0; height: 0; transform-style: preserve-3d; opacity: var(--swap); }
+.ix-pinw[data-hidden] { visibility: hidden; }
+.ix-pin { position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 0; background: none; border: 0; color: #fff; cursor: pointer; transform-origin: 50% 100%;
+  transform: translate(-50%, -100%) rotateX(calc(var(--pitch) * -1deg)) scale(calc(1 / var(--k))); }
+.ix-pin-label { font: 600 13px var(--font-body, system-ui); letter-spacing: .03em; background: #0b100dd9; border: 1px solid #ffffff2e; padding: 4px 9px; border-radius: 4px; white-space: nowrap; }
+.ix-pin-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--v2-gold); border: 2px solid #10160f; box-shadow: 0 0 0 2px var(--v2-gold2), 0 6px 14px #000a; }
+.ix-pin:hover .ix-pin-label, .ix-pin.on .ix-pin-label { background: var(--v2-gold); color: #10160f; border-color: var(--v2-gold2); }
+.ix-pin.on .ix-pin-dot { background: #fff; box-shadow: 0 0 0 3px var(--v2-gold), 0 0 24px 6px #e3cd9288; }
+.ix-pin:focus-visible { outline: none; }
+.ix-pin:focus-visible .ix-pin-label { outline: 2px solid #fff; outline-offset: 2px; }
+.ix-pin-shadow { position: absolute; left: 0; top: 0; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(#000a, #0000 70%); transform: translate(-50%, -50%) scale(calc(1 / var(--k))); pointer-events: none; }
+
+/* Atmosphere: haze toward the horizon as the view tilts, and a vignette. */
+.ix-haze { position: absolute; left: 0; right: 0; top: 0; height: 46%; pointer-events: none; opacity: calc(var(--p) * 1.15); background: linear-gradient(#0a1c25 0%, #0a1c25f0 18%, #0e2a33a8 52%, #0e2a3300 100%); }
+.ix-vignette { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 55%, transparent 55%, #05090dcc 100%); }
+
+/* ---- controls drawn over the stage ---- */
+.ix-ui { position: absolute; inset: 0; pointer-events: none; }
+.ix-ui > * { pointer-events: auto; }
+.ix-glass { background: #10160fe6; border: 1px solid #ffffff1f; border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 12px 36px #0009; }
+
+.ix-cam { position: absolute; right: 18px; top: 78px; display: grid; gap: 8px; justify-items: end; cursor: default; }
+.ix-cam-btns { display: grid; gap: 6px; }
+.ix-cam button { width: 42px; height: 42px; border-radius: 6px; background: #10160fe6; border: 1px solid #ffffff2c; color: #f4ecd9; cursor: pointer; display: grid; place-items: center; }
+.ix-cam button:hover { border-color: var(--v2-gold); }
+.ix-cam button[aria-disabled='true'] { opacity: .4; cursor: default; }
+.ix-cam button:focus-visible, .ix-mini:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ix-cam .ix-tilt { width: auto; display: flex; gap: 9px; align-items: center; padding: 0 12px 0 10px; font: 700 10px var(--font-body, system-ui); letter-spacing: .16em; text-transform: uppercase; }
+.ix-knob { position: relative; width: 26px; height: 14px; border-radius: 99px; background: #ffffff2e; flex: none; transition: background .2s; }
+.ix-knob::after { content: ''; position: absolute; left: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #cfd3c6; transition: transform .2s, background .2s; }
+.ix-tilt[aria-checked='true'] { border-color: var(--v2-gold); }
+.ix-tilt[aria-checked='true'] .ix-knob { background: #c8aa6a66; }
+.ix-tilt[aria-checked='true'] .ix-knob::after { transform: translateX(12px); background: var(--v2-gold2); }
+.ix-dial { width: 92px; padding: 10px; display: grid; gap: 6px; justify-items: center; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--v2-gold); background: #10160fe6; border: 1px solid #ffffff1f; border-radius: 8px; }
+.ix-dial svg { width: 64px; height: 40px; overflow: visible; }
+
+.ix-mini { position: absolute; right: 18px; bottom: calc(var(--ix-rail, 60px) + 30px); width: 196px; padding: 8px; display: block; text-align: left; cursor: pointer; color: inherit; background: #10160fe6; border: 1px solid #ffffff1f; border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 12px 36px #0009; }
+.ix-mini-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold); }
+.ix-mini-map { position: relative; display: block; height: 150px; margin: 0 auto; background-size: 100% 100%; border-radius: 3px; }
+.ix-mini-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ix-mini-map polygon { fill: #e3cd9233; stroke: var(--v2-gold2); stroke-width: .9; vector-effect: non-scaling-stroke; }
+
+.ix-hint { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); margin: 0; max-width: calc(100% - 36px); text-align: center; font-size: 11px; letter-spacing: .05em; color: #cdd1c4; background: #0b100db0; padding: 6px 14px; border-radius: 99px; pointer-events: none; opacity: 0; transition: opacity .3s; }
+.ix-hint[data-visible] { opacity: 1; }
+.ix:focus-within .ix-hint, .ix:focus .ix-hint { opacity: 1; }
+
+/* ---- the page's own controls (toolbar, drawer, rail) ---- */
+.ix-toolbar { position: absolute; left: 18px; top: 16px; right: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; pointer-events: none; }
+.ix-toolbar > * { pointer-events: auto; }
+.ix-chips { display: flex; gap: 8px; padding: 6px 10px; align-items: center; flex-wrap: wrap; }
+.ix-chips legend { float: left; margin-right: 6px; padding: 0; font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold); line-height: 30px; }
+.ix-chips label { cursor: pointer; }
+.ix-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ix-chips span { display: inline-block; padding: 6px 13px; border: 1px solid #ffffff30; border-radius: 99px; font-size: 12px; color: #a9ad9d; }
+.ix-chips input:checked + span { background: #c8aa6a1c; border-color: #c8aa6a99; color: #f4ecd9; }
+.ix-chips input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+.ix-classic { display: inline-flex; padding: 10px 16px; font: 700 11px var(--font-body, system-ui); letter-spacing: .16em; text-transform: uppercase; color: #e9dcb8; text-decoration: none; }
+.ix-classic:hover { color: #fff; }
+.ix-find { position: relative; margin-left: auto; width: 270px; }
+.ix-find input { width: 100%; height: 42px; padding: 0 14px 0 38px; background: #10160fe6; border: 1px solid #ffffff2a; border-radius: 8px; color: #f4ecd9; font: 14px var(--font-body, system-ui); }
+.ix-find input::placeholder { color: #a9ad9d; }
+.ix-find svg { position: absolute; left: 12px; top: 13px; color: #a9ad9d; pointer-events: none; }
+.ix-find ul { position: absolute; left: 0; right: 0; top: 48px; margin: 0; padding: 6px; list-style: none; max-height: 300px; overflow: auto; }
+.ix-find li button { display: flex; width: 100%; gap: 10px; align-items: center; text-align: left; padding: 8px 10px; background: none; border: 0; border-radius: 5px; color: #f4ecd9; font: 14px var(--font-body, system-ui); cursor: pointer; }
+.ix-find li button:hover, .ix-find li button[aria-selected='true'] { background: #ffffff14; }
+.ix-find li small { margin-left: auto; color: #a9ad9d; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+
+.ix-drawer { position: absolute; left: 18px; top: 78px; width: 340px; max-height: calc(100% - 170px); overflow: auto; padding: 4px 22px 18px; border-left: 3px solid var(--c, var(--v2-gold)); cursor: default; }
+.ix-drawer .v2-md-title { font-size: 28px; }
+.ix-drawer .v2-md-facts div { grid-template-columns: 7em 1fr; }
+.ix-drawer-x { position: absolute; right: 8px; top: 8px; width: 34px; height: 34px; background: none; border: 0; color: #a9ad9d; cursor: pointer; display: grid; place-items: center; border-radius: 6px; }
+.ix-drawer-x:hover { color: #fff; }
+.ix-drawer-x:focus-visible { outline: 2px solid #fff; }
+.ix-drawer .v2-md { padding-top: 18px; }
+
+.ix-rail { position: absolute; left: 18px; right: 18px; bottom: 16px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; cursor: default; }
+/* Wide screens: the landmarks drop to a second row when they do not fit beside the regions, so no button is cut off. */
+.ix-rail-group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; min-width: 0; }
+.ix-rail h2 { margin: 0; padding: 0 6px 0 4px; font: 400 10px var(--font-body, system-ui); letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold); white-space: nowrap; }
+.ix-rail ol, .ix-rail ul { display: contents; list-style: none; margin: 0; padding: 0; }
+.ix-rail button { --c: var(--v2-gold); display: flex; align-items: center; gap: 8px; border: 1px solid #ffffff2c; border-radius: 99px; padding: 5px 13px 5px 5px; font: 13px var(--font-body, system-ui); white-space: nowrap; cursor: pointer; background: #0d130e; color: #f4ecd9; }
+.ix-rail ul button { padding-left: 13px; }
+.ix-rail button:hover, .ix-rail button[aria-pressed='true'] { border-color: var(--v2-gold2); background: #c8aa6a26; }
+.ix-rail button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ix-rail .v2-maplegend-n { flex: none; }
+
+/* Narrow screens: the drawer becomes a sheet at the bottom, the overview map goes, and the tilt is gentler (see camera.ts). */
+@media (max-width: 899px) {
+  .ix { height: max(520px, calc(100svh - 64px - var(--ix-above, 0px))); }
+  .ix-cam { top: auto; bottom: 96px; right: 12px; }
+  .ix-dial, .ix-mini, .ix-chips, .ix-hint { display: none; }
+  /* The switch shrinks to its toggle (its name is still read out). */
+  .ix-cam .ix-tilt { width: 42px; padding: 0; justify-content: center; }
+  .ix-tilt-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .ix-find { width: auto; flex: 1; }
+  .ix-toolbar { left: 12px; right: 12px; top: 12px; }
+  /* Phones: one row that scrolls sideways, with a fade at the edge to say so. */
+  .ix-rail { left: 12px; right: 12px; bottom: 12px; flex-wrap: nowrap; gap: 14px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .ix-rail::-webkit-scrollbar { display: none; }
+  .ix-rail-group { flex-wrap: nowrap; flex: none; }
+  .ix-drawer { left: 12px; right: 66px; top: auto; bottom: 76px; width: auto; max-height: 42%; }
+}
+@media (prefers-reduced-motion: reduce) { .ix-knob, .ix-knob::after, .ix-hint { transition: none; } }
