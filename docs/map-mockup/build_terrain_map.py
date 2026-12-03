@@ -12,7 +12,7 @@ Everything is measured in ART PIXELS (1160 x 1480) and converted to map units (v
     Regions are clipped to this land when drawn.
   * Regions: the four principal regions are the v3 peaceful regions (the map follows the v3 silhouette, shifted by (39, 40) art px; the North's region and its peaceful and claim outlines include the whole northern mountain arc, and the East's claim reaches up into the arc tip);
     every land pixel goes to the region it lies in, or the nearest one. The Central Lands is the circle where the claims overlap.
-    The Arohani isles have no region (the map page lists the six region articles). The two islets off the south-east count as the South;
+    The Arohani isles belong to the West and light up with it. The two islets off the south-east count as the South;
     the islets off the Forbidden Lands' coasts count as the Forbidden Lands.
   * Borders: the v3 shapes, shifted the same way. They are approximate: the Compendium gives no borders.
 
@@ -114,6 +114,14 @@ tip = region_px['east'].copy()
 tip[WEDGE_Y:] = False
 region_px['east'] &= ~tip
 region_px['north'] |= tip
+# the Arohani isles are the West's: they light up with it
+region_px['west'] |= land & isle_zone
+# the highlands under the fog are the Forbidden Lands': the North's northern limit is the top of its grey rock (traced by hand, map units)
+NORTH_LIMIT = [(150, 418.5), (197.5, 418.5), (227, 409), (276, 405.5), (335, 402.5), (369, 407), (382, 416), (386, 426), (386, 0), (150, 0)]
+cut = np.zeros((AH, AW), np.uint8)
+cv2.fillPoly(cut, [np.round(np.array(NORTH_LIMIT) * K).astype(np.int32)], 1)
+under_fog = region_px['north'] & (cut > 0)
+region_px['north'] &= ~(cut > 0)
 
 
 def contours(mask, eps, min_area=40):
@@ -138,7 +146,7 @@ def to_path(polys):
 
 
 land_d = to_path(contours(everything, 2.4))
-storm_d = to_path(contours(storm, 3.0))
+storm_d = to_path(contours(storm | under_fog, 3.0))
 shapes = {rid: to_path(contours(m, 1.4)) for rid, m in region_px.items()}
 
 # ---------------------------------------------------------------- borders
