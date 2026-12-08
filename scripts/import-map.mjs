@@ -445,7 +445,7 @@ export const ARTICLES = [
     rel: [['practices', 'ichorial-arts']],
   }),
   A({
-    id: 'exalted', title: 'The Exalted', type: 'Order', category: 'factions', subcategory: 'groups', featured: true,
+    id: 'exalted', title: 'Exalted', type: 'Order', category: 'factions', subcategory: 'groups', featured: true,
     aliases: ['Exalted'], terms: ['Exalted', 'The Exalted'],
     infobox: [
       ['Classification', 'Order, not a people'],

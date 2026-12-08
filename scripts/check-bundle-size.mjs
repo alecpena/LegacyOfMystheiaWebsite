@@ -8,8 +8,9 @@ import zlib from 'node:zlib';
 // Measured 2026-11: main JS 147.4 kB, CSS 17.2 kB gzipped, with 53 entries. Raise a budget on purpose, in the same change that needs it.
 // Raised 155 -> 162 kB JS for the map's pan, zoom and landmarks (+4.7 kB: gestures, fly-to, region bounds, controls). Measured then: JS 157.7 kB, CSS 19.1 kB.
 // Raised CSS 20 -> 23 kB for the immersive map preview (src/v2/immersive.css, +2.2 kB gzipped). Measured then: JS 94.7 kB (public build), CSS 21.7 kB.
+// Raised JS 162 -> 168 kB: main was already at 164.7 kB (preview build) before the Theraxi and Musteri entries, which add 0.9 kB. Measured then: JS 165.6 kB, CSS 21.8 kB.
 // Lazy-loading the map page would not lower this number: every chunk except Classic is summed below.
-const BUDGET_KB = { js: 162, css: 23 };
+const BUDGET_KB = { js: 168, css: 23 };
 
 const dir = path.resolve(process.argv[2] ?? 'dist', 'assets');
 if (!fs.existsSync(dir)) { console.error(`No build found at ${dir}. Run a build first.`); process.exit(2); }
