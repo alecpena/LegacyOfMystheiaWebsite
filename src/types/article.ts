@@ -173,6 +173,8 @@ export interface SchematicMap {
   landPatch?: string;
   /** Optional approved artwork, in viewBox units; when set it replaces the flat land fill. File lives in public/. */
   artwork?: { src: string; alt: string; /** How far the map may zoom in (default 2.5). Raise it when sharper art is supplied. */ maxZoom?: number };
+  /** Wider painting for the immersive map: the island plus the clouded lands beyond it. `viewBox` is in the same map units as the rest (it starts at negative x and y, because it reaches past the island's own box). */
+  beyond?: { src: string; alt: string; viewBox: [number, number, number, number]; maxZoom?: number };
   regions: MapRegion[];
   /** Pins that appear when zoomed in. */
   landmarks?: MapLandmark[];

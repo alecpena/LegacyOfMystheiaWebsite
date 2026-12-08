@@ -55,9 +55,17 @@ interface Props {
  * lie on the plane (the existing WorldMap draws them); landmark pins stand up facing the screen. Zoomed out it is the flat
  * top-down map; the tilt switch turns the lean off.
  */
-export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activePlaceId, onHover, onSelect, onSelectPlace, label, children }: Props) {
+export function ImmersiveMap({ data: base, layers, numbers, hoverId, activeId, activePlaceId, onHover, onSelect, onSelectPlace, label, children }: Props) {
   const narrow = useNarrow();
   const [tilt, setTilt] = useTilt();
+  // With the wider painting the plane covers more than the island: its box starts at a negative x and y, so everything the
+  // camera is told about (pins, fly-to targets, the overview) is moved by (ox, oy) from map units into plane units.
+  const data = useMemo<SchematicMap>(
+    () => (base.beyond ? { ...base, viewBox: base.beyond.viewBox, artwork: { src: base.beyond.src, alt: base.beyond.alt, maxZoom: base.beyond.maxZoom } } : base),
+    [base],
+  );
+  const ox = -data.viewBox[0];
+  const oy = -data.viewBox[1];
   const art = useMemo<Size>(() => ({ w: data.viewBox[2], h: data.viewBox[3] }), [data.viewBox]);
   const max = data.artwork?.maxZoom ?? DEFAULT_MAX_ZOOM;
   const [insets, setInsets] = useState<Insets>({ top: 76, bottom: 76 });
@@ -87,12 +95,13 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
     firstFocus.current = false;
     if (focusKey?.startsWith('p:')) {
       const place = places.find((l) => l.id === activePlaceId);
-      if (place) flyToPoint(place.x, place.y, PLACE_ZOOM, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
+      if (place) flyToPoint(place.x + ox, place.y + oy, PLACE_ZOOM, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
     } else if (focusKey?.startsWith('r:')) {
       const region = data.regions.find((r) => r.id === activeId);
-      const rect = region ? landBounds(data, region.shape) : null;
+      const found = region ? landBounds(base, region.shape) : null;
+      const rect: [number, number, number, number] | null = found ? [found[0] + ox, found[1] + oy, found[2], found[3]] : null;
       if (rect) flyToRect(rect, insetRef.current.x, ms, insetRef.current.y);
-      else if (region) flyToPoint(region.name.pin[0], region.name.pin[1], 1.5, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
+      else if (region) flyToPoint(region.name.pin[0] + ox, region.name.pin[1] + oy, 1.5, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
     } else if (was) {
       reset(ms);
     }
@@ -136,7 +145,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
   };
 
   const planeStyle: CSSProperties = { width: geo.W, height: geo.H, top: `calc(50% + ${geo.lift}px)`, margin: `${-geo.H / 2}px 0 0 ${-geo.W / 2}px`, transform: planeTransform(c, geo, pitch) };
-  const pct = (x: number, y: number): CSSProperties => ({ left: `${(x / art.w) * 100}%`, top: `${(y / art.h) * 100}%` });
+  const pct = (x: number, y: number): CSSProperties => ({ left: `${((x + ox) / art.w) * 100}%`, top: `${((y + oy) / art.h) * 100}%` });
   const footprint = footprintPoints(c, geo, spec);
   const tiltLabel = tilt ? `Tilt ${Math.round(pitch)}°` : 'Tilt off';
   // The needle swings from flat (pointing left) to fully tilted (pointing up).
@@ -168,7 +177,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
               label={label}
               activeId={activeId}
               hoverId={hoverId}
-              layers={layers}
+              layers={{ ...layers, names: false }}
               numbers={numbers}
               onHover={onHover}
               onSelect={onSelect}
@@ -194,7 +203,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
                   aria-pressed={on}
                   tabIndex={hidden ? -1 : 0}
                   onClick={() => onSelectPlace(l)}
-                  onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) api.ensureVisible(l.x, l.y); }}
+                  onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) api.ensureVisible(l.x + ox, l.y + oy); }}
                 >
                   <span className="ix-pin-label">{l.label}</span>
                   <span className="ix-pin-dot" aria-hidden="true" />

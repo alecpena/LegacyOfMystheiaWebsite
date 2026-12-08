@@ -11,6 +11,8 @@ const KEY_PAN = 0.18;
 const WHEEL_HANDOFF_MS = 350;
 /** A press that moves less than this (screen px) is still a click. */
 const DRAG_SLOP = 5;
+/** Wheel zoom glides: the zoom closes this fraction of the remaining distance every `GLIDE_MS` (an exponential ease-out). */
+const GLIDE_MS = 85;
 /** Parts of the stage that are controls: a press on them never starts a drag. */
 const UI_SELECTOR = '[data-ix-ui]';
 
@@ -25,6 +27,7 @@ interface Options {
   tilt: boolean;
 }
 
+const clamp1 = (k: number, max: number) => Math.min(max, Math.max(1, k));
 const prefersReducedMotion = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
@@ -58,7 +61,7 @@ export function useStageCamera({ art, max, narrow, insets, tilt }: Options) {
   });
 
   const commit = useCallback((c: Cam) => { camRef.current = c; setCamState(c); }, []);
-  const stop = useCallback(() => { cancelAnimationFrame(raf.current); raf.current = 0; }, []);
+  const stop = useCallback(() => { cancelAnimationFrame(raf.current); raf.current = 0; glide.current = null; }, []);
 
   const animateTo = useCallback((target: Cam, ms = 700) => {
     stop();
@@ -69,6 +72,34 @@ export function useStageCamera({ art, max, narrow, insets, tilt }: Options) {
       const u = Math.min(1, (now - t0) / ms);
       commit(lerpCam(from, target, easeInOutCubic(u)));
       if (u < 1) raf.current = requestAnimationFrame(step);
+    };
+    raf.current = requestAnimationFrame(step);
+  }, [commit, stop]);
+
+  /** The zoom a wheel gesture is gliding to, and the point of the stage it keeps still. */
+  const glide = useRef<{ k: number; x: number; y: number } | null>(null);
+  const glideTo = useCallback((k: number, x: number, y: number) => {
+    const wasRunning = glide.current !== null && raf.current !== 0;
+    if (wasRunning) { glide.current = { k, x, y }; return; }
+    stop();
+    glide.current = { k, x, y };
+    if (prefersReducedMotion()) {
+      commit(zoomAtScreen(camRef.current, geoRef.current, specRef.current, maxRef.current, k / camRef.current.k, x, y));
+      glide.current = null;
+      return;
+    }
+    let last = performance.now();
+    const step = (now: number) => {
+      const g = glide.current;
+      if (!g) return;
+      const c = camRef.current;
+      const dt = Math.min(64, now - last);
+      last = now;
+      const ratio = g.k / c.k;
+      const done = Math.abs(Math.log(ratio)) < 0.0008;
+      const f = done ? ratio : Math.pow(ratio, 1 - Math.exp(-dt / GLIDE_MS));
+      commit(zoomAtScreen(c, geoRef.current, specRef.current, maxRef.current, f, g.x, g.y));
+      if (done) { glide.current = null; raf.current = 0; } else raf.current = requestAnimationFrame(step);
     };
     raf.current = requestAnimationFrame(step);
   }, [commit, stop]);
@@ -110,14 +141,14 @@ export function useStageCamera({ art, max, narrow, insets, tilt }: Options) {
       return camFor(x, y, k, t, g, specRef.current, maxRef.current, { x: g.stage.w / 2 + shift, y: g.stage.h / 2 + g.lift + shiftY });
     };
     return {
-      zoomStep: (factor: number) => { const c = centre(); animateTo(zoomAtScreen({ ...camRef.current, t: tiltRef.current ? 1 : 0 }, geoRef.current, specRef.current, maxRef.current, factor, c.x, c.y), 260); },
+      zoomStep: (factor: number) => { const c = centre(); animateTo(zoomAtScreen({ ...camRef.current, t: tiltRef.current ? 1 : 0 }, geoRef.current, specRef.current, maxRef.current, factor, c.x, c.y), 420); },
       reset: (ms?: number) => animateTo(fitCam(geoRef.current.art, tiltRef.current ? 1 : 0), ms),
       /** Fly to a point of the map. `shift` moves it right of the middle of the stage, and `shiftY` down (negative: up), by that many px, to clear a panel. */
       flyToPoint: (x: number, y: number, k: number, shift = 0, ms?: number, shiftY = 0) => animateTo(target(x, y, k, shift, shiftY), ms),
       /** Fly to a rectangle of the map, fitted to the stage minus `inset` px on the left and `insetY` px at the bottom. */
       flyToRect: (rect: [number, number, number, number], inset = 0, ms?: number, insetY = 0) => {
         const g = geoRef.current;
-        const k = zoomForRect(rect, { w: g.stage.w - inset, h: (g.stage.h - insetsRef.current.top - insetsRef.current.bottom) * 0.9 - insetY }, g, { max: Math.min(maxRef.current, 2) });
+        const k = zoomForRect(rect, { w: g.stage.w - inset, h: (g.stage.h - insetsRef.current.top - insetsRef.current.bottom) * 0.9 - insetY }, g, { max: Math.min(maxRef.current, 3.5) });
         animateTo(target(rect[0] + rect[2] / 2, rect[1] + rect[3] / 2, k, inset / 2, -insetY / 2), ms);
       },
       /** Bring a point into view without changing the zoom (keyboard focus on a pin that is off screen). */
@@ -146,20 +177,21 @@ export function useStageCamera({ art, max, narrow, insets, tilt }: Options) {
       // Scrolling up zooms in, down zooms out. Past either limit the wheel goes on to scroll the page, so the map is never a
       // trap; but not while a gesture is still running (trackpad momentum would otherwise jump the page the moment a limit is hit).
       const c = camRef.current;
-      const blocked = delta > 0 ? c.k <= 1.0001 : c.k >= maxRef.current - 0.0001;
+      const goal = glide.current?.k ?? c.k;
+      const blocked = delta > 0 ? goal <= 1.0001 : goal >= maxRef.current - 0.0001;
       const now = performance.now();
       if (blocked && !pinch && now - lastCapture.current > WHEEL_HANDOFF_MS) return;
       e.preventDefault();
       lastCapture.current = now;
       if (blocked) return;
-      stop();
       const p = local(e);
-      commit(zoomAtScreen(c, geoRef.current, specRef.current, maxRef.current, Math.exp(-delta * (e.ctrlKey ? 0.012 : 0.0018)), p.x, p.y));
+      const next = clamp1(goal * Math.exp(-delta * (e.ctrlKey ? 0.012 : 0.0018)), maxRef.current);
+      glideTo(next, p.x, p.y);
     };
     el.addEventListener('wheel', onWheel, { passive: false });
     return () => el.removeEventListener('wheel', onWheel);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [commit, stop]);
+  }, [commit, stop, glideTo]);
 
   const bind = {
     onPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
