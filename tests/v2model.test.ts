@@ -117,7 +117,7 @@ describe('V2 peoples and factions', () => {
   const arohani = people('arohani', 'Arohani');
   const wights = people('wights', 'Wights', [{ type: 'caused_by', target: 'requiemzirkel' }]);
   const infected = make({ id: 'infected', title: 'The Infected', category: 'peoples', subcategory: 'peoples', type: 'Condition' });
-  const exalted = make({ id: 'exalted', title: 'The Exalted', category: 'factions', subcategory: 'groups', type: 'Order' });
+  const exalted = make({ id: 'exalted', title: 'Exalted', category: 'factions', subcategory: 'groups', type: 'Order' });
   const draconoblesse = people('draconoblesse', 'Draconoblesse');
   const west = make({ id: 'unforgiving-west', title: 'The Unforgiving West',
     infobox: [{ label: 'Predominant people', value: '[[kalaia|Kalaia]]' }, { label: 'Notable minority', value: '[[arohani|Arohani]]' }],

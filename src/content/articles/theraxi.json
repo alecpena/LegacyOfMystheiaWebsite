@@ -1,0 +1,84 @@
+{
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "relationships": [],
+  "updatedAt": "2026-12-08",
+  "id": "theraxi",
+  "slug": "theraxi",
+  "title": "Theraxi",
+  "aliases": [
+    "Theraxi"
+  ],
+  "summary": "The Founders of the Gnostics, who came from the Soul Realm. They built an ark to save their people and to preserve as much flora, fauna and knowledge as they could from their dying realm, and they are known for their exceptional control and mastery of Ichor.",
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People from another world"
+    },
+    {
+      "label": "Origin",
+      "value": "[[soul-realm|The Soul Realm]]"
+    },
+    {
+      "label": "Known as",
+      "value": "The Founders of the Gnostics"
+    },
+    {
+      "label": "Mastery",
+      "value": "[[ichor|Ichor]]"
+    }
+  ],
+  "relatedEntryIds": [
+    "gnostics",
+    "soul-realm",
+    "ichor",
+    "ichorial-arts",
+    "musteri",
+    "peoples-of-mystheia"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The Founders of the [[gnostics|Gnostics]], who came from the [[soul-realm|Soul Realm]]. They built an ark to save their people and to preserve as much flora, fauna and knowledge as they could from their dying realm, and they are known for their exceptional control and mastery of [[ichor|Ichor]]."
+        }
+      ]
+    },
+    {
+      "id": "the-ark",
+      "heading": "The ark",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Facing the end of their realm, the Theraxi made an ark to carry their people across, and filled it with as much of its flora, fauna and knowledge as it could hold."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "tone": "ichor",
+    "placeholderArt": "orbs",
+    "hero": {
+      "src": "/art/theraxi/hero.webp",
+      "alt": "Two tall, violet-scaled Theraxi in cream-and-gold robes, one holding a crystal-topped staff and the other a bowl of golden light, look out over a river of flowering fields, waterfalls and a distant crystal city under two moons.",
+      "mobileSrc": "/art/theraxi/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/theraxi/portrait.webp",
+      "alt": "Two violet-scaled Theraxi with golden markings stand before a golden ring and a terraced tree city, one holding a crystal-topped staff and the other a glowing golden bowl."
+    }
+  }
+}

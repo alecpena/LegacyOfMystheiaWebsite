@@ -54,7 +54,7 @@ export const FORCE_CARDS: { id: string; hue: ForceHue }[] = [
 export const NETHER_ENERGY_CARD: { id: string; hue: ForceHue } = { id: 'miasma', hue: 'nether' };
 
 /** Peoples with a V2 profile page, in display order (the overview entries stay Classic for now). */
-export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'infected', 'cursed', 'draconoblesse'];
+export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 'porceelie', 'voracins', 'wargrams', 'wights', 'infected', 'cursed', 'draconoblesse', 'theraxi', 'musteri'];
 
 /**
  * Entries the peoples index shows after the regional groups, because no region owns them. `role` replaces the card's
@@ -63,8 +63,13 @@ export const PEOPLE_IDS = ['humans', 'diamachs', 'kalaia', 'arohani', 'xoyari', 
 export const BEYOND_GROUPS: { id: string; eyebrow: string; title: string; lede: string; tone: Tone; entries: { id: string; role?: string }[] }[] = [
   {
     id: 'exceptional', eyebrow: 'Beyond the regions', title: 'Exceptional beings', tone: 'mist',
-    lede: 'Orders, bloodlines and visitors from beyond the world. They cut across the peoples rather than belonging to one.',
-    entries: [{ id: 'exalted', role: 'Order' }, { id: 'chasmics', role: 'Beings of the Nether' }, { id: 'draconoblesse', role: 'People and bloodline' }],
+    lede: 'Orders and bloodlines that cut across the peoples rather than belonging to one.',
+    entries: [{ id: 'exalted', role: 'Order' }, { id: 'draconoblesse', role: 'People and bloodline' }],
+  },
+  {
+    id: 'otherworld', eyebrow: 'Beyond the regions', title: 'Beings from another world', tone: 'ichor',
+    lede: 'Visitors and refugees from realms beyond the Physical Realm.',
+    entries: [{ id: 'chasmics', role: 'Beings of the Nether' }, { id: 'theraxi', role: 'People of the Soul Realm' }, { id: 'musteri', role: 'Mustelid people' }],
   },
   {
     id: 'afflictions', eyebrow: 'Conditions', title: 'Afflictions', tone: 'nether',

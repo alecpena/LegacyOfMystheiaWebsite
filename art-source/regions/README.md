@@ -29,6 +29,8 @@ The landing header original is `Stained-Glass Twilight of the Sacred Valley.png`
 | `diamachs` | Stained-Glass Guardians Over Diamachs.png | 0.26 |
 | `porceelie` | Moonlit Stained-Glass Fae Glen 2.png | 0.28 |
 | `arohani` | Arohani at Sunset Harbor.png | 0.22 |
+| `theraxi` | Theraxi People - Header.png | 0.30 |
+| `musteri` | Musteri Header.png (cropped to 3:1) | 0.33 |
 
 ### People portraits (4:5, 1122 × 1402)
 
@@ -44,3 +46,5 @@ Exported to `public/art/<article-id>/portrait.webp` (resized to 900 × 1125, Web
 | `porceelie` | Gilded Porcelain Fae in an Enchanted Glen.png |
 | `diamachs` | Stained Glass Automaton in the Emerald City.png |
 | `arohani` | Stained-Glass Sea-Folk Portrait.png |
+| `theraxi` | Theraxi People - Portrait.png |
+| `musteri` | Musteri Portrait.png |

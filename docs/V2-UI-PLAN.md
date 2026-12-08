@@ -189,7 +189,7 @@ appears on index cards. Sizes live in one place (`src/v2/imageSlots.ts`) and in 
 
 ## 13. Phase B: what was built
 
-- `/v2/peoples` (grouped by the region that names each people, with predominant/minority roles, then two groups no region owns: "Exceptional beings" (the Exalted, Chasmics, Draconoblesse) and "Afflictions" (Wights, the Infected, the Cursed), configured in `BEYOND_GROUPS`) and `/v2/factions` (regional identities, groups and orders, organizations), each with a "go deeper" link to the Classic overview.
+- `/v2/peoples` (grouped by the region that names each people, with predominant/minority roles, then two groups no region owns: "Exceptional beings" (Exalted, Draconoblesse), "Beings from another world" (Chasmics, Theraxi, Musteri) and "Afflictions" (Wights, the Infected, the Cursed), configured in `BEYOND_GROUPS`) and `/v2/factions` (regional identities, groups and orders, organizations), each with a "go deeper" link to the Classic overview.
 - A shared profile page for every people and faction (`/v2/peoples/:slug`, `/v2/factions/:slug`): hero, fact strip, tabs, **every section of the article** in the V2 style (with Provisional chips), home-region cards, a connections graph and a "keep exploring" strip. This is the template the general reader (phase C) will reuse.
 - `ProseBlocks` renders all block types in the V2 dark style, `PeopleCard` / `EntryCard` are shared, and V2 links now go to V2 profiles wherever one exists (landing, region pages, search).
 - `presentation` (tone and placeholder art) added to the ten peoples and ten factions.

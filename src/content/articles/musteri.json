@@ -1,0 +1,71 @@
+{
+  "type": "People",
+  "category": "peoples",
+  "subcategory": "peoples",
+  "tags": [
+    "people"
+  ],
+  "publicationStatus": "review",
+  "canonStatus": "established",
+  "spoilerLevel": "none",
+  "heroImage": null,
+  "relationships": [],
+  "updatedAt": "2026-12-08",
+  "id": "musteri",
+  "slug": "musteri",
+  "title": "Musteri",
+  "aliases": [
+    "Musteri"
+  ],
+  "summary": "Mustelid people known for being great hunters, inventors and resilient survivors. Despite a natural affinity to Ichor, they prefer to create inventions, weapons, traps and tools.",
+  "infobox": [
+    {
+      "label": "Classification",
+      "value": "People from another world"
+    },
+    {
+      "label": "Kind",
+      "value": "Mustelid people"
+    },
+    {
+      "label": "Known for",
+      "value": "Hunting, invention and resilience"
+    },
+    {
+      "label": "Affinity",
+      "value": "[[ichor|Ichor]], though they favour made things"
+    }
+  ],
+  "relatedEntryIds": [
+    "theraxi",
+    "ichor",
+    "gnostics",
+    "peoples-of-mystheia"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "heading": "Overview",
+      "canonStatus": "established",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mustelid people known for being great hunters, inventors and resilient survivors. Despite a natural affinity to [[ichor|Ichor]], they prefer to create inventions, weapons, traps and tools."
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "tone": "ichor",
+    "placeholderArt": "orbs",
+    "hero": {
+      "src": "/art/musteri/hero.webp",
+      "alt": "Two Musteri, a bow-carrying huntress and a cloaked, dagger-bearing hunter with ringed tails, stand on a mossy branch in a forest of lantern-lit tree halls, a stag in a sunlit glade beyond.",
+      "mobileSrc": "/art/musteri/hero-mobile.webp"
+    },
+    "portrait": {
+      "src": "/art/musteri/portrait.webp",
+      "alt": "Two Musteri with ringed tails stand before a golden ring and a terraced forest city, one in a green cloak with tools at the belt, the other with arms crossed and a braid."
+    }
+  }
+}
