@@ -14,7 +14,7 @@ import type { MapLandmark, MapRegion, Tone } from '../types/article';
 
 const get = (id: string) => articleById.get(id);
 
-const LAYER_CHIPS = [['regions', 'Regions'], ['names', 'Names'], ['peaceful', 'Peaceful borders'], ['claims', 'Claim borders'], ['disputed', 'Disputed territory']] as const;
+const LAYER_CHIPS = [['regions', 'Regions'], ['peaceful', 'Peaceful borders'], ['claims', 'Claim borders'], ['disputed', 'Disputed territory']] as const;
 
 interface Hit { kind: 'region' | 'place'; id: string; label: string; hint: string }
 
@@ -118,7 +118,7 @@ export function V2MapExplorePage() {
           <fieldset className="ix-glass ix-chips">
             <legend>Layers</legend>
             {([...LAYER_CHIPS, ...(places.length ? [['places', 'Places'] as const] : [])] as const)
-              .filter(([k]) => k === 'regions' || k === 'names' || k === 'places' || !!map.borders?.[k])
+              .filter(([k]) => k === 'regions' || k === 'places' || !!map.borders?.[k])
               .map(([k, label]) => (
                 <label key={k}><input type="checkbox" checked={layers[k]} onChange={() => toggle(k)} /><span>{label}</span></label>
               ))}

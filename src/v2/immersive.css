@@ -11,11 +11,14 @@
 .ix-scene-pins { pointer-events: none; }
 .ix-scene-pins .ix-pin { pointer-events: auto; }
 .ix-plane { position: absolute; left: 50%; top: 50%; transform-style: preserve-3d; transform-origin: 50% 50%; }
-.ix-ground { position: absolute; inset: 0; box-shadow: 0 30px 80px #000a;
+.ix-ground { position: absolute; inset: 0; box-shadow: 0 calc(30px * var(--S)) calc(80px * var(--S)) #000a;
   /* Fade the outer 5% of the painting into the sea on every side: the clouds run right to its edge. */
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in;
   mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent), linear-gradient(180deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
 .ix-ground .wm { width: 100%; height: 100%; }
+/* The ground is laid out --S times larger and shrunk back, so strokes drawn in screen px (borders) are multiplied by --S. */
+.ix .wm-peaceful path { stroke-width: calc(2.6px * var(--S)); }
+.ix .wm-claims path { stroke-width: calc(2.2px * var(--S)); stroke-dasharray: calc(9px * var(--S)) calc(7px * var(--S)); }
 /* Region names lie on the ground (so the tilt foreshortens them) and give way to the landmark pins as you zoom in. */
 .ix .wm-names { opacity: calc(1 - var(--swap)); transition: none; }
 .ix[data-swapped] .wm-names { pointer-events: none; }
@@ -59,7 +62,7 @@
 
 .ix-mini { position: absolute; right: 18px; bottom: calc(var(--ix-rail, 60px) + 30px); width: 196px; padding: 8px; display: block; text-align: left; cursor: pointer; color: inherit; background: #10160fe6; border: 1px solid #ffffff1f; border-radius: 8px; backdrop-filter: blur(8px); box-shadow: 0 12px 36px #0009; }
 .ix-mini-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; color: var(--v2-gold); }
-.ix-mini-map { position: relative; display: block; height: 150px; margin: 0 auto; background-size: 100% 100%; border-radius: 3px; }
+.ix-mini-map { position: relative; display: block; height: auto; margin: 0 auto; background-size: 100% 100%; border-radius: 3px; }
 .ix-mini-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ix-mini-map polygon { fill: #e3cd9233; stroke: var(--v2-gold2); stroke-width: .9; vector-effect: non-scaling-stroke; }
 

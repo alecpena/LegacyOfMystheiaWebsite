@@ -15,6 +15,8 @@ const DRAWER_INSET = 372;
 /** The drawer is a floating panel only on screens at least this wide; below that it is a sheet at the bottom. */
 const WIDE = 900;
 const TILT_KEY = 'wm-tilt';
+/** How much larger the ground is laid out than it is shown (see `groundStyle`). Strokes set in screen px in the CSS are multiplied by it. */
+const GROUND_SCALE = 5;
 
 /**
  * The tilt switch. It is remembered in this browser; with no saved choice the view stays flat for people who ask their
@@ -55,9 +57,17 @@ interface Props {
  * lie on the plane (the existing WorldMap draws them); landmark pins stand up facing the screen. Zoomed out it is the flat
  * top-down map; the tilt switch turns the lean off.
  */
-export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activePlaceId, onHover, onSelect, onSelectPlace, label, children }: Props) {
+export function ImmersiveMap({ data: base, layers, numbers, hoverId, activeId, activePlaceId, onHover, onSelect, onSelectPlace, label, children }: Props) {
   const narrow = useNarrow();
   const [tilt, setTilt] = useTilt();
+  // With the wider painting the plane covers more than the island: its box starts at a negative x and y, so everything the
+  // camera is told about (pins, fly-to targets, the overview) is moved by (ox, oy) from map units into plane units.
+  const data = useMemo<SchematicMap>(
+    () => (base.beyond ? { ...base, viewBox: base.beyond.viewBox, artwork: { src: base.beyond.src, alt: base.beyond.alt, maxZoom: base.beyond.maxZoom } } : base),
+    [base],
+  );
+  const ox = -data.viewBox[0];
+  const oy = -data.viewBox[1];
   const art = useMemo<Size>(() => ({ w: data.viewBox[2], h: data.viewBox[3] }), [data.viewBox]);
   const max = data.artwork?.maxZoom ?? DEFAULT_MAX_ZOOM;
   const [insets, setInsets] = useState<Insets>({ top: 76, bottom: 76 });
@@ -87,12 +97,13 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
     firstFocus.current = false;
     if (focusKey?.startsWith('p:')) {
       const place = places.find((l) => l.id === activePlaceId);
-      if (place) flyToPoint(place.x, place.y, PLACE_ZOOM, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
+      if (place) flyToPoint(place.x + ox, place.y + oy, PLACE_ZOOM, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
     } else if (focusKey?.startsWith('r:')) {
       const region = data.regions.find((r) => r.id === activeId);
-      const rect = region ? landBounds(data, region.shape) : null;
+      const found = region ? landBounds(base, region.shape) : null;
+      const rect: [number, number, number, number] | null = found ? [found[0] + ox, found[1] + oy, found[2], found[3]] : null;
       if (rect) flyToRect(rect, insetRef.current.x, ms, insetRef.current.y);
-      else if (region) flyToPoint(region.name.pin[0], region.name.pin[1], 1.5, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
+      else if (region) flyToPoint(region.name.pin[0] + ox, region.name.pin[1] + oy, 1.5, insetRef.current.x / 2, ms, -insetRef.current.y / 2);
     } else if (was) {
       reset(ms);
     }
@@ -128,6 +139,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
     '--swap': swap.toFixed(3),
     '--W': `${geo.W}px`,
     '--H': `${geo.H}px`,
+    '--S': GROUND_SCALE,
   } as CSSProperties;
 
   const onStageKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -136,7 +148,14 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
   };
 
   const planeStyle: CSSProperties = { width: geo.W, height: geo.H, top: `calc(50% + ${geo.lift}px)`, margin: `${-geo.H / 2}px 0 0 ${-geo.W / 2}px`, transform: planeTransform(c, geo, pitch) };
-  const pct = (x: number, y: number): CSSProperties => ({ left: `${(x / art.w) * 100}%`, top: `${(y / art.h) * 100}%` });
+  // Chrome draws a tilted (3D) layer at less than its true scale, which looks blocky when zoomed in. So the ground is laid out
+  // GROUND_SCALE times larger and shrunk back by the same factor: the plane's own scale (k) then needs the layer drawn at
+  // k / GROUND_SCALE (at most 1), which is never an enlargement, and the painting stays sharp at every zoom and tilt.
+  const groundStyle: CSSProperties = {
+    inset: 'auto', left: '50%', top: '50%', width: geo.W * GROUND_SCALE, height: geo.H * GROUND_SCALE,
+    margin: `${(-geo.H * GROUND_SCALE) / 2}px 0 0 ${(-geo.W * GROUND_SCALE) / 2}px`, transform: `scale(${1 / GROUND_SCALE})`,
+  };
+  const pct = (x: number, y: number): CSSProperties => ({ left: `${((x + ox) / art.w) * 100}%`, top: `${((y + oy) / art.h) * 100}%` });
   const footprint = footprintPoints(c, geo, spec);
   const tiltLabel = tilt ? `Tilt ${Math.round(pitch)}°` : 'Tilt off';
   // The needle swings from flat (pointing left) to fully tilted (pointing up).
@@ -160,7 +179,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
       <div className="ix-waves" aria-hidden="true" />
       <div className="ix-scene">
         <div className="ix-plane" style={planeStyle}>
-          <div className="ix-ground">
+          <div className="ix-ground" style={groundStyle}>
             <WorldMap
               data={data}
               mode="select"
@@ -168,7 +187,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
               label={label}
               activeId={activeId}
               hoverId={hoverId}
-              layers={layers}
+              layers={{ ...layers, names: false }}
               numbers={numbers}
               onHover={onHover}
               onSelect={onSelect}
@@ -194,7 +213,7 @@ export function ImmersiveMap({ data, layers, numbers, hoverId, activeId, activeP
                   aria-pressed={on}
                   tabIndex={hidden ? -1 : 0}
                   onClick={() => onSelectPlace(l)}
-                  onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) api.ensureVisible(l.x, l.y); }}
+                  onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) api.ensureVisible(l.x + ox, l.y + oy); }}
                 >
                   <span className="ix-pin-label">{l.label}</span>
                   <span className="ix-pin-dot" aria-hidden="true" />
