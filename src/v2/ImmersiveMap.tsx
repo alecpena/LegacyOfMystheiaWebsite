@@ -15,6 +15,8 @@ const DRAWER_INSET = 372;
 /** The drawer is a floating panel only on screens at least this wide; below that it is a sheet at the bottom. */
 const WIDE = 900;
 const TILT_KEY = 'wm-tilt';
+/** How much larger the ground is laid out than it is shown (see `groundStyle`). Strokes set in screen px in the CSS are multiplied by it. */
+const GROUND_SCALE = 5;
 
 /**
  * The tilt switch. It is remembered in this browser; with no saved choice the view stays flat for people who ask their
@@ -137,6 +139,7 @@ export function ImmersiveMap({ data: base, layers, numbers, hoverId, activeId, a
     '--swap': swap.toFixed(3),
     '--W': `${geo.W}px`,
     '--H': `${geo.H}px`,
+    '--S': GROUND_SCALE,
   } as CSSProperties;
 
   const onStageKey = (e: React.KeyboardEvent<HTMLDivElement>) => {
@@ -145,6 +148,13 @@ export function ImmersiveMap({ data: base, layers, numbers, hoverId, activeId, a
   };
 
   const planeStyle: CSSProperties = { width: geo.W, height: geo.H, top: `calc(50% + ${geo.lift}px)`, margin: `${-geo.H / 2}px 0 0 ${-geo.W / 2}px`, transform: planeTransform(c, geo, pitch) };
+  // Chrome draws a tilted (3D) layer at less than its true scale, which looks blocky when zoomed in. So the ground is laid out
+  // GROUND_SCALE times larger and shrunk back by the same factor: the plane's own scale (k) then needs the layer drawn at
+  // k / GROUND_SCALE (at most 1), which is never an enlargement, and the painting stays sharp at every zoom and tilt.
+  const groundStyle: CSSProperties = {
+    inset: 'auto', left: '50%', top: '50%', width: geo.W * GROUND_SCALE, height: geo.H * GROUND_SCALE,
+    margin: `${(-geo.H * GROUND_SCALE) / 2}px 0 0 ${(-geo.W * GROUND_SCALE) / 2}px`, transform: `scale(${1 / GROUND_SCALE})`,
+  };
   const pct = (x: number, y: number): CSSProperties => ({ left: `${((x + ox) / art.w) * 100}%`, top: `${((y + oy) / art.h) * 100}%` });
   const footprint = footprintPoints(c, geo, spec);
   const tiltLabel = tilt ? `Tilt ${Math.round(pitch)}°` : 'Tilt off';
@@ -169,7 +179,7 @@ export function ImmersiveMap({ data: base, layers, numbers, hoverId, activeId, a
       <div className="ix-waves" aria-hidden="true" />
       <div className="ix-scene">
         <div className="ix-plane" style={planeStyle}>
-          <div className="ix-ground">
+          <div className="ix-ground" style={groundStyle}>
             <WorldMap
               data={data}
               mode="select"
