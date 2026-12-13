@@ -35,6 +35,8 @@ export const PERSPECTIVE = 1500;
 export const ORIGIN_Y = 0.36;
 export const MIN_ZOOM = 1;
 export const TILT_FROM = 1.1;
+/** The tilt is complete by this zoom at the latest, so a higher zoom limit (sharper art) does not flatten the lean at mid zooms. */
+export const TILT_TO_CAP = 4;
 export const THETA_DESKTOP = 48;
 export const THETA_NARROW = 30;
 /** The map fills this much of the stage at k = 1, leaving a margin of sea. */
@@ -44,7 +46,7 @@ export const clamp = (n: number, lo: number, hi: number): number => Math.min(hi,
 const smooth = (t: number): number => t * t * (3 - 2 * t);
 const rad = (deg: number): number => (deg * Math.PI) / 180;
 
-export const tiltSpec = (max: number, narrow: boolean): TiltSpec => ({ theta: narrow ? THETA_NARROW : THETA_DESKTOP, from: TILT_FROM, to: Math.max(max, TILT_FROM + 0.1) });
+export const tiltSpec = (max: number, narrow: boolean): TiltSpec => ({ theta: narrow ? THETA_NARROW : THETA_DESKTOP, from: TILT_FROM, to: Math.max(Math.min(max, TILT_TO_CAP), TILT_FROM + 0.1) });
 
 /** The pitch (degrees) at zoom `k`: 0 until `from`, easing to `theta` at `to`, scaled by the blend `t`. */
 export function pitchAt(k: number, t: number, spec: TiltSpec): number {

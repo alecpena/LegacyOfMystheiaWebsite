@@ -417,6 +417,11 @@ export function validateContent({ articles, categories, map, site = {} }, { publ
     }
     if (!map.land || !/^M/.test(map.land)) err('map', 'land must be an SVG path starting with M');
     if (!Array.isArray(map.viewBox) || map.viewBox.length !== 4 || !map.viewBox.every(Number.isFinite)) err('map', 'viewBox must be four numbers');
+    if (map.beyond) {
+      if (!map.beyond.alt) err('map', 'beyond needs alt text');
+      if (!Array.isArray(map.beyond.viewBox) || map.beyond.viewBox.length !== 4) err('map', 'beyond.viewBox must be four numbers');
+      if (publicDir && map.beyond.src && !fs.existsSync(path.join(publicDir, map.beyond.src))) err('map', `beyond file not found in public/: ${map.beyond.src}`);
+    }
     if (map.artwork) {
       if (!map.artwork.alt) err('map', 'artwork needs alt text');
       if (map.artwork.maxZoom !== undefined && !(map.artwork.maxZoom > 1 && map.artwork.maxZoom <= 12)) err('map', 'artwork.maxZoom must be a number above 1 and at most 12');
